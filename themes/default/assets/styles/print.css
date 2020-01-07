@@ -1,0 +1,21 @@
+body { color: #000; font-size: 11px; }
+            #wrapper { max-width: 480px; margin: 0 auto; padding-top: 20px; }
+            .btn { border-radius: 0; margin-bottom: 5px; }
+            h3 { margin: 5px 0; font-size:18px; }
+            h5 { margin: 8px 0; font-size:11px; }
+            @media print {
+                .no-print { display: none; }
+                #wrapper { max-width: 480px; width: 100%; min-width: 250px; margin: 0 auto; }
+                .no-border { border: none !important; }
+                .border-bottom { border-bottom: 1px solid #ddd !important; }
+            }
+            .mnop{
+    float: left;
+}
+.uio td{
+    border-top: none !important;
+}
+address
+{
+    margin-bottom:5px; 
+}

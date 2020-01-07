@@ -1,0 +1,8 @@
+ @media print{
+ @for $i from 1 through 12 {
+      .col-sm-#{$i} {
+          width: #{percentage(round($i*8.33)/100)};
+          float: left;
+      }
+  }
+  }

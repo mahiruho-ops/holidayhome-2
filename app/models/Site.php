@@ -1,0 +1,346 @@
+<?php defined('BASEPATH') OR exit('No direct script access allowed');
+//ini_set('display_errors',0);
+class Site extends CI_Model
+{
+
+    public function __construct() {
+        parent::__construct();
+    }
+
+    public function get_setting() {
+        $q = $this->db->get('settings');
+        if ($q->num_rows() > 0) {
+            return $q->row();
+        }
+        return FALSE;
+    }
+
+    public function getDateFormat($id) {
+        $q = $this->db->get_where('date_format', array('id' => $id), 1);
+        if ($q->num_rows() > 0) {
+            return $q->row();
+        }
+        return FALSE;
+    }
+
+    public function getAllCompanies($group_name, $uid = null) {
+        if($uid)
+        {
+            $this->db->where_in('user_id',$uid);
+        }
+        $q = $this->db->get_where('companies', array('group_name' => $group_name));
+        if ($q->num_rows() > 0) {
+            foreach (($q->result()) as $row) {
+                $data[] = $row;
+            }
+            return $data;
+        }
+        return FALSE;
+    }
+
+    public function getCompanyByID($id) {
+        $q = $this->db->get_where('companies', array('id' => $id), 1);
+        if ($q->num_rows() > 0) {
+            return $q->row();
+        }
+        return FALSE;
+    }
+
+    public function getUser($id = NULL) {
+        if (!$id) {
+            $id = $this->session->userdata('user_id');
+        }
+        $this->db->select('users.*,departments.name as department_name')
+        ->join('departments','departments.id = users.department_id','left');
+        $q = $this->db->get_where('users', array('users.id' => $id), 1);
+        if ($q->num_rows() > 0) {
+            return $q->row();
+        }
+        return FALSE;
+    }
+    public function getUserName($id=NULL)   
+    {
+        $row = $this->getUser($id);
+        if($row)
+            return $row->first_name . ' '. $row->last_name . ' (' . $row->department_name . ')';
+        return false;
+    }
+   public function getUserByDepartment($id = NULL, $output = TRUE) {
+        if ($id) {
+            $this->db->where('department_id',$id);
+        }
+        $q = $this->db->get_where('users',array('users.id !='=>$this->session->userdata('user_id')));
+        if ($q->num_rows() > 0) {
+            if($output)
+                return $q->result_array();
+            else
+                return $q->result();
+        }
+        return FALSE;
+    }
+    public function modal_js() {
+        return '<script type="text/javascript">' . file_get_contents($this->data['assets'] . 'js/modal.js') . '</script>';
+    }
+
+    public function getReference($field) {
+
+        $user_id = $this->session->userdata('user_id');
+        $userData = $this->getUser($user_id);
+        $q = $this->db->get_where('order_ref', array('ref_id' => '1'), 1); 
+        if ($q->num_rows() > 0) {
+            $ref = $q->row();
+            switch ($field) {
+                case 'task':
+                    $ref_no = $ref->task;
+                    break;
+                case 'task_item':
+                    $ref_no = $ref->task_item;
+                    break;
+                default:
+                    $ref_no = '';
+            }
+            return $ref_no;
+        }
+        return FALSE;
+    }
+    public function updateReference($field) {
+        $user_id = $this->session->userdata('user_id');
+        $q = $this->db->get_where('order_ref', array('ref_id' => '1'), 1);
+        if ($q->num_rows() > 0) {
+            $ref = $q->row();
+            $this->db->update('order_ref', array($field => $ref->{$field} + 1), array('ref_id' => '1'));
+            return TRUE;
+        }
+        return FALSE;
+    }
+    public function getRandomReference($len = 12) {
+        $result = '';
+        for ($i = 0; $i < $len; $i++) {
+            $result .= mt_rand(0, 9);
+        }
+
+        if ($this->getSaleByReference($result)) {
+            $this->getRandomReference();
+        }
+
+        return $result;
+    }
+
+    public function checkPermissions() {
+        $q = $this->db->get_where('permissions', array('user_id' => $this->session->userdata('user_id')), 1);
+        if ($q->num_rows() > 0) {
+            return $q->result_array();
+        }
+        return FALSE;
+    }
+
+    public function getNotifications() {
+        $date = date('Y-m-d H:i:s', time());
+        $this->db->where("from_date <=", $date);
+        $this->db->where("till_date >=", $date);
+        // if (!$this->Owner) {
+        //     if ($this->Supplier) {
+        //         $this->db->where('scope', 4);
+        //     } elseif ($this->Customer) {
+        //         $this->db->where('scope', 1)->or_where('scope', 3);
+        //     } elseif (!$this->Customer && !$this->Supplier) {
+        //         $this->db->where('scope', 2)->or_where('scope', 3);
+        //     }
+        // }
+        $q = $this->db->get("notifications");
+        if ($q->num_rows() > 0) {
+            foreach (($q->result()) as $row) {
+                $data[] = $row;
+            }
+            return $data;
+        }
+    }
+
+    public function getUpcomingEvents() {
+        $dt = date('Y-m-d');
+        $this->db->where('start >=', $dt)->order_by('start')->limit(5);
+        if ($this->Settings->restrict_calendar) {
+            $this->db->where('user_id', $this->session->userdata('user_id'));
+        }
+
+        $q = $this->db->get('calendar');
+
+        if ($q->num_rows() > 0) {
+            foreach (($q->result()) as $row) {
+                $data[] = $row;
+            }
+            return $data;
+        }
+        return FALSE;
+    }
+
+    public function getUserGroup($user_id = false) {
+        if (!$user_id) {
+            $user_id = $this->session->userdata('user_id');
+        }
+        $group_id = $this->getUserGroupID($user_id);
+        $q = $this->db->get_where('groups', array('id' => $group_id), 1);
+        if ($q->num_rows() > 0) {
+            return $q->row();
+        }
+        return FALSE;
+    }
+
+    public function getUserGroupID($user_id = false) {
+        $user = $this->getUser($user_id);
+        return $user->group_id;
+    }
+
+    // to get visitors by name, or mobile, or email
+    function getVisitors($term=null)
+    {
+        if($term)
+            $this->db->like('name',$term,'after')->or_like('mobile',$term,'after')->or_like('email',$term,'after');
+        $q = $this->db->get('visitors');
+        if ($q->num_rows() > 0) {
+            foreach (($q->result()) as $row) {
+                $data[] = $row;
+            }
+            return $data;
+        }
+        return FALSE;
+    }
+
+    function getVisitorById($id)
+    {
+        $q = $this->db->get_where('visitors',array('id'=>$id),1);
+        if ($q->num_rows() > 0) {
+            return $q->row();
+        }
+        return FALSE;
+    }
+
+    function addVisitor($data)
+    {
+        if($this->db->insert('visitors',$data))
+        {
+            return $this->db->insert_id();
+        }
+        return FALSE;
+    }
+
+    function updateVisitor($data,$id)
+    {
+        if($this->db->update('visitors',$data,array('id'=>$id)))
+        {
+            return TRUE;
+        }
+        return FALSE;
+    }
+    function checkVisitor($data)
+    {
+        $q = $this->db->get_where('visitors',array('name'=>$data['name'],'mobile'=>$data['mobile']),1);
+        if($q->num_rows() > 0)
+        {
+            $row = $q->row();
+            if($data['email'] && $row->email != $data['email'])
+                $this->db->update('visitors',array('email'=>$data['email']),array('id'=>$row->id));
+            return $row->id;
+        }else{
+            return $this->addVisitor($data);
+        }
+    }
+    function getDepartments($id=null)
+    {
+        if($id)
+            $this->db->where('id',$id)->limit(1);
+        $q = $this->db->get('departments');
+        // die($this->db->last_query());
+        if($q->num_rows() > 0){
+            if($id)
+            {
+                return $q->row();
+            }
+            return $q->result();
+        }
+        return FALSE;
+    }
+
+    function getDocumentTypes($id=null)
+    {
+        if($id)
+            $this->db->where('id',$id)->limit(1);
+        $q = $this->db->get('document_types');
+        if($q->num_rows() > 0){
+            if($q->num_rows() > 1)
+            {
+                foreach ($q->result() as $row) {
+                    $data[] = $row;
+                }
+                return $data;
+            }
+            return $q->row();
+        }
+        return FALSE;
+    }
+
+    function getDocumentTypesByCode($code)
+    {
+        $q = $this->db->get_where('document_types',array('code'=>$code),1);
+        if ($q->num_rows() > 0) {
+            return $q->row();
+        }
+        return FALSE;
+    }
+    function get_menu_dlt() 
+    {
+        if($this->session->userdata('group_id')==1)
+        {
+            $this->db->select()
+            ->from('menu');
+            $menu = $this->db->get();
+            foreach ($menu->result() as $key => $menu_val) {
+                $data[]=$menu_val;
+                $this->db->select()
+                ->from('submenu')
+                ->where('menu_id',$menu_val->id)
+                ->where("status","Not_Action")
+                ->order_by('menu_order','asc');
+                $sub_menu = $this->db->get();
+                $menu_val->child =$sub_menu->result();
+            }
+            return $data;
+        }
+        else
+        {
+            $this->db->select()
+            ->from('permissions')
+            ->where('user_id',$this->session->userdata('user_id'));
+            $query = $this->db->get()->result();
+            foreach ($query as $key => $permission_menu) 
+            {
+                if($permission_menu->submenu_id==0)
+                {
+                    $this->db->select()
+                    ->from("menu")
+                    ->where('id',$permission_menu->menu_id);
+                    $menu = $this->db->get()->result();
+                    foreach ($menu as $key => $menu_val) 
+                    {
+                        $data[] = $menu_val;
+                        $menu_val->child=$this->submenu($permission_menu->menu_id);
+                    }
+                }
+            }
+            return $data;
+        }
+    }
+    public function submenu($id)
+    {
+        $this->db->select('submenu.submenu_id,submenu.menu_id,li_id,href,i_class,submenu_name,status')
+        ->from('permissions')
+        ->join('submenu','submenu.submenu_id=permissions.submenu_id')
+        ->where('user_id',$this->session->userdata('user_id'))
+        ->where('permissions.menu_id',$id)
+        ->where('submenu.status','Not_Action')
+        ->order_by('menu_order','asc');
+        $data = $this->db->get()->result();
+        return $data;
+    }
+    
+}
