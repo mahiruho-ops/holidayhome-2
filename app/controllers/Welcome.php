@@ -2,7 +2,6 @@
 
 class Welcome extends MY_Controller
 {
-
     function __construct()
     {
         parent::__construct();
@@ -19,83 +18,11 @@ class Welcome extends MY_Controller
 
     public function index()
     {
-        // // $this->output->enable_profiler(TRUE);
-        // //var_dump($this->allowed_users);
-        // if ($this->Settings->version == '2.3') {
-        //     $this->session->set_flashdata('warning', 'Please complete your update by synchronizing your database.');
-        //     redirect('sync');
-        // }
-
-        // $this->data['error'] = (validation_errors() ? validation_errors() : $this->session->flashdata('error'));
-        // // $this->data['chatData'] = $this->db_model->getChartData();
-        // $this->data['cal_lang'] = 'en';
-        // $chart = $this->db_model->getChartData2($this->session->userdata('user_id'));
-
-        // foreach ($chart as $key => $value) {
-        // 	$arr[$key] = array_column($value,$key,'days');
-        // }
-        // $days = array();
-        // array_walk_recursive($arr, function($value,$key)use(&$days){
-        // 	// $days[] = date('M-Y', strtotime($key));
-        //     $days[] = $key;
-        // });
-        // $days = array_values(array_unique($days));
-        // $chartData = array();
-        // foreach ($arr as $key => $value) {
-        // 	foreach ($days as $day) {
-        // 		$chartData[$key][] = $value[$day] ? $value[$day] : 0.01;
-        // 	}
-        // }
-        // $this->data['days'] = $days;
-        // // $this->sma->print_arrays($days);
-        // $this->data['chartData'] = $chartData;
-        // if($this->Admin){
-        //     $this->data['total_tasks'] = $this->db_model->getTaskCount();
-        //     $this->data['closed_tasks'] = $this->db_model->getTaskCount('close');
-        //     $this->data['open_tasks'] = $this->db_model->getTaskCount('open');
-        //     $this->data['not_assigned_tasks'] = $this->db_model->getNotAssignedTask();
-        //     $this->data['in_progress_tasks'] = $this->data['open_tasks'] - $this->data['not_assigned_tasks'];
-        // }
-        // // $this->sma->print_arrays($chartData,$days,$arr,$chart);
-        // $bc = array(array('link' => '#', 'page' => lang('dashboard')));
-        // $meta = array('page_title' => lang('dashboard'), 'bc' => $bc);
-        // $this->page_construct('dashboard', $meta, $this->data);
-        // $this->output->enable_profiler(TRUE);
-        //var_dump($this->allowed_users);
         if ($this->Settings->version == '2.3') {
             $this->session->set_flashdata('warning', 'Please complete your update by synchronizing your database.');
             redirect('sync');
         }
-    //     $this->data['error'] = (validation_errors() ? validation_errors() : $this->session->flashdata('error'));
-    //     // $this->data['chatData'] = $this->db_model->getChartData();
-    //     $this->data['cal_lang'] = 'en';
-    //     $chart = $this->db_model->getChartData2($this->session->userdata('user_id'));
-    //     foreach ($chart as $key => $value) {
-    //      $arr[$key] = array_column($value,$key,'days');
-    //     }
-    //     $days = array();
-    //     array_walk_recursive($arr, function($value,$key)use(&$days){
-    //      // $days[] = date('M-Y', strtotime($key));
-    //         $days[] = $key;
-    //     });
-    //     $days = array_values(array_unique($days));
-    //     $chartData = array();
-    //     foreach ($arr as $key => $value) {
-    //      foreach ($days as $day) {
-    //          $chartData[$key][] = $value[$day] ? $value[$day] : 0.01;
-    //      }
-    //     }
-    //     $this->data['days'] = $days;
-    //     // $this->sma->print_arrays($days);
-    //     $this->data['chartData'] = $chartData;
-    //     if($this->Admin){
-    //         $this->data['total_tasks'] = $this->db_model->getTaskCount();
-    //         $this->data['closed_tasks'] = $this->db_model->getTaskCount('close');
-    //         $this->data['open_tasks'] = $this->db_model->getTaskCount('open');
-    //         $this->data['not_assigned_tasks'] = $this->db_model->getNotAssignedTask();
-    //         $this->data['in_progress_tasks'] = $this->data['open_tasks'] - $this->data['not_assigned_tasks'];
-    //     }
-    //     // $this->sma->print_arrays($chartData,$days,$arr,$chart);
+
         $bc = array(array('link' => '#', 'page' => lang('dashboard')));
         $meta = array('page_title' => lang('dashboard'), 'bc' => $bc);
         $this->page_construct('dashboard', $meta, $this->data);

@@ -4,6 +4,13 @@
     // print_r();
     // die();
 ?>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+        <!-- Optional theme -->
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css" integrity="sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp" crossorigin="anonymous">
+        <!-- Latest compiled and minified JavaScript -->
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
 <div class="box">
     <div class="box-header">
         <h2 class="blue"><i class="fa-fw fa fa-cloud"></i><?= lang('Databse Restore')?></h2>
@@ -35,3 +42,46 @@
     </div>
 </div>
 
+<script>
+            $(function () {
+                $('#btn').click(function () {
+                    $('.myprogress').css('width', '0');
+                    $('.msg').text('');
+                    var filename = $('#filename').val();
+                    var myfile = $('#myfile').val();
+                    if (filename == '' || myfile == '') {
+                        alert('Please enter file name and select file');
+                        return;
+                    }
+                    var formData = new FormData();
+                    formData.append('myfile', $('#myfile')[0].files[0]);
+                    formData.append('filename', filename);
+                    $('#btn').attr('disabled', 'disabled');
+                     $('.msg').text('Uploading in progress...');
+                    $.ajax({
+                        url: 'uploadscript.php',
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        type: 'POST',
+                        // this part is progress bar
+                        xhr: function () {
+                            var xhr = new window.XMLHttpRequest();
+                            xhr.upload.addEventListener("progress", function (evt) {
+                                if (evt.lengthComputable) {
+                                    var percentComplete = evt.loaded / evt.total;
+                                    percentComplete = parseInt(percentComplete * 100);
+                                    $('.myprogress').text(percentComplete + '%');
+                                    $('.myprogress').css('width', percentComplete + '%');
+                                }
+                            }, false);
+                            return xhr;
+                        },
+                        success: function (data) {
+                            $('.msg').text(data);
+                            $('#btn').removeAttr('disabled');
+                        }
+                    });
+                });
+            });
+        </script>
