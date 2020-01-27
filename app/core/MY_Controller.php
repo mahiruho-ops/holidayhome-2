@@ -44,6 +44,7 @@ class MY_Controller extends CI_Controller {
             $this->Admin = $this->sma->in_group('admin') ? TRUE : NULL;
             $this->data['Admin'] = $this->Admin;
             $this->Owner = $this->Admin;
+            $this->Client_id = '1';
             $this->Operator = $this->sma->in_group('operator') ? TRUE : NULL;
             $this->data['Operator'] = $this->operator;
             if($sd = $this->site->getDateFormat($this->Settings->dateformat)) {

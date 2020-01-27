@@ -34,7 +34,7 @@ class Category_Controller extends MY_Controller
             $data = array(
                 'name'          => $this->input->post('category_name') , 
                 'price'         => $this->input->post('category_price') ,
-                'client_id'     => '1', 
+                'client_id'     => $this->Client_id, 
                 'create_date'   => date('Y-m-d H:i:s'), 
             );
         }

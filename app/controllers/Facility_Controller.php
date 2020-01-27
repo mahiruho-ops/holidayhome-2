@@ -34,7 +34,7 @@ class Facility_Controller extends MY_Controller
             $data = array(
                 'name'          => $this->input->post('facility_name') , 
                 'price'         => $this->input->post('facility_price') ,
-                'client_id'     => '1', 
+                'client_id'     => $this->Client_id, 
                 'create_date'   => date('Y-m-d H:i:s'), 
             );
         }
