@@ -21,14 +21,14 @@
                 </div>
                 <div class="col-sm-4">
                   <div class="form-group">
-                    <label for="addrs_line1">Address line 1</label>
-                    <input type="text" name="addrs_line1" id="addrs_line1" class="form-control" value="<?=set_value('addrs_line1')?>" placeholder="Address">
+                    <label for="addrs	">Address</label>
+                    <input type="text" name="addrs" id="addrs" class="form-control" value="<?=set_value('addrs')?>" placeholder="Address">
                   </div>
                 </div> 
                 <div class="col-sm-4">
                   <div class="form-group">
-                    <label for="addrs_line2">Address line 2</label>
-                    <input type="text" name="addrs_line2" id="addrs_line2" class="form-control" value="<?=set_value('addrs_line2')?>" placeholder="Address">
+                    <label for="streat">Streat</label>
+                    <input type="text" name="streat" id="streat" class="form-control" value="<?=set_value('streat')?>" placeholder="Address">
                   </div>
                 </div> 
                 <div class="col-sm-4">
@@ -41,6 +41,12 @@
                   <div class="form-group">
                     <label for="state">State</label>
                     <input type="text" name="state" id="state" class="form-control" value="<?=set_value('state')?>" placeholder="State name">
+                  </div>
+                </div>
+                <div class="col-sm-4">
+                  <div class="form-group">
+                    <label for="country">Country</label>
+                    <input type="text" name="country" id="country" class="form-control" value="<?=set_value('country')?>" placeholder="Country name">
                   </div>
                 </div>
                 <div class="col-sm-4">
@@ -69,35 +75,12 @@
                 </div>
                 <div class="col-sm-4">
                   <div class="form-group">
-                    <label for="create_date">Create Date </label>
-                    <input type="text" name="create_date" id="create_date" class="form-control date" value="<?=set_value('create_date')?>" placeholder="dd/mm/yyyy">
-                  </div>
-                </div>
-                <div class="col-sm-4">
-                  <div class="form-group">
-                    <label for="create_by">Create By</label>
-                    <input type="text" name="create_by" id="create_by" class="form-control" value="<?=set_value('create_by')?>" placeholder="Create By">
-                  </div>
-                </div>
-                <div class="col-sm-4">
-                  <div class="form-group">
-                    <label for="update_date">Update Date </label>
-                    <input type="text" name="update_date" id="update_date" class="form-control date" value="<?=set_value('update_date')?>" placeholder="dd/mm/yyyy">
-                  </div>
-                </div>
-                <div class="col-sm-4">
-                  <div class="form-group">
-                    <label for="update_by">Update By</label>
-                    <input type="text" name="update_by" id="update_by" class="form-control" value="<?=set_value('update_by')?>" placeholder="Update By">
-                  </div>
-                </div>
-                <div class="col-sm-4">
-                  <div class="form-group">
                     <label>Status</label>
                     <select name="status" class="form-control" id="status" >
                       <option>-- Select Status --</option>
-                      <option value="active">Active</option>
-                      <option value="inactive">Inactive</option>
+                      <option value="Active">Active</option>
+                      <option value="Deactive">Deactive</option>
+                      <option value="Coming_Soon">Hold</option>
                     </select>
                   </div>
                 </div>

@@ -22,8 +22,8 @@
             }, null, null,{"bSortable":false}]
         }).fnSetFilteringDelay().dtFilter([
             {column_number: 1, filter_default_label: "[Hotel Name]", filter_type: "text", data: []},
-            {column_number: 2, filter_default_label: "[Contact]", filter_type: "text", data: []},
             {column_number: 3, filter_default_label: "[Address]", filter_type: "text", data: []},
+            {column_number: 2, filter_default_label: "[Contact]", filter_type: "text", data: []},
             {column_number: 4, filter_default_label: "[City]", filter_type: "text", data: []},
             {column_number: 5, filter_default_label: "[Status]", filter_type: "text", data: []},
         ], "footer");
@@ -64,8 +64,8 @@
                                 <input class="checkbox checkth col-xs-1" type="checkbox" name="check"/>
                             </th>
                             <th class="col-xs-2">Hotel Name</th>
-                            <th class="col-xs-2">Contact</th>
                             <th class="col-xs-2">Address</th>
+                            <th class="col-xs-2">Contact</th>
                             <th class="col-xs-2">City</th>
                             <th class="col-xs-2">Status</th>
                             <th style="width:80px;" class="col-xs-1"><?php echo lang('actions'); ?></th>
