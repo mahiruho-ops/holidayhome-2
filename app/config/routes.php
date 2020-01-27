@@ -90,3 +90,12 @@ $route['category/update-category/(:num)'] = 'Category_Controller/modify_category
 $route['category/delete-category/(:num)'] = "Category_Controller/remove_category/$1";
 
 //  End Category  //
+
+//  Hotel Master  //
+
+$route['hotel'] = "Hotel_Controller";
+$route['hotel/add'] = "Hotel_Controller/create_hotel";
+$route['hotel/update-hotel/(:num)'] = 'Hotel_Controller/modify_hotel/$1';
+$route['hotel/delete-hotel/(:num)'] = "Hotel_Controller/remove_hotel/$1";
+
+//  Hotel Master  //
