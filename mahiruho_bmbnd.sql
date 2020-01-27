@@ -19,10 +19,10 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `mahiruho_bmbnd`
+-- Database: `holidayhome`
 --
-CREATE DATABASE IF NOT EXISTS `mahiruho_bmbnd` DEFAULT CHARACTER SET latin1 COLLATE latin1_swedish_ci;
-USE `mahiruho_bmbnd`;
+CREATE DATABASE IF NOT EXISTS `holidayhome` DEFAULT CHARACTER SET latin1 COLLATE latin1_swedish_ci;
+USE `holidayhome`;
 
 DELIMITER $$
 --

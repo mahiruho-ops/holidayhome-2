@@ -1,0 +1,93 @@
+<?php defined('BASEPATH') OR exit('No direct script access allowed');
+/**
+ * 
+ */
+class Facility_Controller extends MY_Controller
+{
+	
+	function __construct()
+	{
+		parent::__construct();
+        $this->lang->load('auth', $this->Settings->user_language);
+        $this->load->library('form_validation');
+        $this->form_validation->set_error_delimiters($this->config->item('error_start_delimiter', 'ion_auth'), $this->config->item('error_end_delimiter', 'ion_auth'));
+        $this->load->library('ion_auth');
+        $this->check_permission();
+	}
+    public function index(){
+        if ( ! $this->loggedIn) {
+            redirect('login');
+        }
+        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('facility'), 'page' => lang('Facility')), array('link' => '#', 'page' => 'List'));
+        $meta = array('page_title' => 'Facility List', 'bc' => $bc);
+        $this->page_construct('facility/list_facility', $meta, $this->data);
+    }
+    public function create_facility(){
+        if ( ! $this->loggedIn) {
+            redirect('login');
+        }
+        $this->form_validation->set_rules('facility_name', lang("Facility Name"), 'required');
+        $this->form_validation->set_rules('facility_price', lang("Facility Price"), 'required');
+        if($this->form_validation->run() === true)
+        { 
+            $data = array(
+                'name'          => $this->input->post('facility_name') , 
+                'price'         => $this->input->post('facility_price') ,
+                'client_id'     => '1', 
+                'create_date'   => date('Y-m-d H:i:s'), 
+            );
+        }
+        if($this->form_validation->run() === true && $this->Facility_Model->insert_facility($data))
+        {
+            $this->session->set_flashdata("message","Facility Inserted Successfully ");
+            redirect(site_url("facility"));
+        }
+        else
+        {
+            $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => lang('Facility')));
+            $meta = array('page_title' => lang('Add Facility'), 'bc' => $bc);
+            $this->page_construct('facility/create_facility', $meta, $this->data);
+        }
+    }
+    public function modify_facility($id){
+        if ( ! $this->loggedIn) {
+            redirect('login');
+        }
+        $this->form_validation->set_rules('facility_name', lang("Facility Name"), 'required');
+        $this->form_validation->set_rules('facility_price', lang("Facility Price"), 'required');
+        if($this->form_validation->run() === true)
+        { 
+            $data = array(
+                'name'          => $this->input->post('facility_name') , 
+                'price'         => $this->input->post('facility_price') ,
+            );
+        }
+        if($this->form_validation->run() === true && $this->Facility_Model->update_facility($data,$id))
+        {
+            $this->session->set_flashdata("message","Facility Updated Successfully ");
+            redirect(site_url("facility"));
+        }
+        else
+        {
+            $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => lang('Facility')));
+            $meta = array('page_title' => lang('Add Facility'), 'bc' => $bc);
+            $this->data['id'] = $id;
+            $this->data['sel_facility'] = $this->Facility_Model->select_facility_by_id($id);
+            $this->page_construct('facility/update_facility', $meta, $this->data);
+        }
+    }
+    public function remove_facility($id){
+        if ( ! $this->loggedIn) {
+            redirect('login');
+        }
+        if($id!='' && !empty($id))
+        {
+            $this->Facility_Model->delete_facility($id);
+            $this->session->set_flashdata("message","Facility Deleted Successfully ".$id." !");
+            redirect(site_url("facility"));            
+        }
+    }
+}

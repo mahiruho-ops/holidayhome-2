@@ -73,23 +73,20 @@ $route['reports/closed-tasks'] = 'reports/closed_tasks';
 
 // ===================  Start my projects
 
-// Date Of Birth
-$route['add-dob'] = 'DateOfBirth/insert_dob_details';
-$route['list-dob'] = 'DateOfBirth/list_dob_info';
-$route['delete-dob/(:any)']='DateOfBirth/delete_dob/$1';
-$route['edit-dob/(:any)']='DateOfBirth/update_dob_details/$1';
-$route['view-dob/(:any)']='DateOfBirth/view_dob_details/$1';
+//  Start Facility  //
 
-// Date Of Death
-$route['add-dod'] = 'DateOfDeath/insert_dod_details';
-$route['list-dod'] = 'DateOfDeath/list_dod_info';
-$route['delete-dod/(:any)']='DateOfDeath/delete_dod/$1';
-$route['edit-dod/(:any)']='DateOfDeath/update_dod_details/$1';
-$route['view-dod/(:any)']='DateOfDeath/view_dod_details/$1';
+$route['facility/add'] = "Facility_Controller/create_facility";
+$route['facility'] = "Facility_Controller";
+$route['facility/update-facility/(:num)'] = 'Facility_Controller/modify_facility/$1';
+$route['facility/delete-facility/(:num)'] = "Facility_Controller/remove_facility/$1";
 
+//  End Facility  //
 
-$route['data-backup'] = 'DbBackupRestore/data_backup';
-$route['db-backup'] = 'DbBackupRestore/db_backup';
+//  Start Category  //
 
-$route['data-restore'] = 'DbBackupRestore/data_restore';
-$route['db-restore'] = 'DbBackupRestore/db_restore';
+$route['category/add'] = "Category_Controller/create_category";
+$route['category'] = "Category_Controller";
+$route['category/update-category/(:num)'] = 'Category_Controller/modify_category/$1';
+$route['category/delete-category/(:num)'] = "Category_Controller/remove_category/$1";
+
+//  End Category  //

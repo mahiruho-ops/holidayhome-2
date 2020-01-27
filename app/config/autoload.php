@@ -59,7 +59,7 @@ $autoload['packages'] = array();
 |	$autoload['libraries'] = array('user_agent' => 'ua');
 */
 
-$autoload['libraries'] = array('session', 'database', 'parser', 'sma', 'upload');
+$autoload['libraries'] = array('session', 'database', 'parser', 'sma', 'upload','excel');
 
 
 /*
@@ -135,4 +135,4 @@ $autoload['language'] = array();
 |	$autoload['model'] = array('first_model' => 'first');
 */
 
-$autoload['model'] = array('site','Bank_Model','Scheme_model','Party_model','Allotment_Model','Bill_Model','Deduction_model','Settings_model','DOB_Model','DOD_Model');
+$autoload['model'] = array('site','Facility_Model','Category_Model');

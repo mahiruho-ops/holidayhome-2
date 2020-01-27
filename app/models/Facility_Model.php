@@ -1,0 +1,24 @@
+<?php defined('BASEPATH') OR exit('No direct script access allowed');
+class Facility_Model extends CI_Model
+{
+
+    // public function __construct() {
+    //     parent::__construct();
+    // }
+
+    public function insert_facility($data){
+        $this->db->insert('facility',$data);
+        return true;
+    }
+    public function update_facility($data,$id){
+        $this->db->update('facility',$data,array('id' => $id));
+        return true;
+    }
+    public function select_facility_by_id($id){
+        return $this->db->get_where('facility',array('id'=>$id))->row();
+    }
+    public function delete_facility($id){
+        $this->db->delete('facility',array('id'=>$id));
+        return true;
+    }
+}
