@@ -105,137 +105,119 @@ class Ajax extends MY_Controller
             echo $this->datatables->generate();
         }
     }
+    public function get_facility_price_by_id(){
+        $id = $this->input->post('val');
+        $data = $this->Facility_Model->select_facility_by_id($id);
+        echo $data->price;
+    }
 //  End Facility  //
 
 //  Start Category  //
-public function get_category($pdf = NULL, $xls = NULL){
-    if ($pdf || $xls) {
-        $this->db->select('id,name,price')
-        ->from('category');
-        $data = $this->db->get()->result();
-        if(!empty($data)){
-            $this->excel->setActiveSheetIndex(0);
-            $this->excel->getActiveSheet()->setTitle(lang('Category List'));
-            if ($pdf) {
-                $styleArray = array(
-                    'borders' => array(
-                        'allborders' => array(
-                            'style' => PHPExcel_Style_Border::BORDER_THIN
+    public function get_category($pdf = NULL, $xls = NULL){
+        if ($pdf || $xls) {
+            $this->db->select('id,name,price')
+            ->from('category');
+            $data = $this->db->get()->result();
+            if(!empty($data)){
+                $this->excel->setActiveSheetIndex(0);
+                $this->excel->getActiveSheet()->setTitle(lang('Category List'));
+                if ($pdf) {
+                    $styleArray = array(
+                        'borders' => array(
+                            'allborders' => array(
+                                'style' => PHPExcel_Style_Border::BORDER_THIN
+                            )
                         )
-                    )
-                );
-                $this->excel->getDefaultStyle()->applyFromArray($styleArray);
-            }
-            $this->excel->getActiveSheet()->getStyle("A1:B1")->getFont()->setBold( true );
-            $this->excel->getActiveSheet()->SetCellValue('A1', lang('Category Name'));
-            $this->excel->getActiveSheet()->SetCellValue('B1', lang('Price'));
-            $row = 2;
-                foreach ($data as $data_row) {
-                    $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->name);
-                    $this->excel->getActiveSheet()->SetCellValue('B' . $row, $data_row->price);
-                    $row++;
+                    );
+                    $this->excel->getDefaultStyle()->applyFromArray($styleArray);
                 }
-            if ($pdf) {
-                $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(70);
-                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(70);
-            }else{
-                $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(20);
-                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(20);
-            }
-            
-            $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
-            $filename = 'Category_List_' . date('Y_m_d_H_i_s');
-            if ($pdf) {
-                error_reporting(E_STRICT);
-                $this->excel->getDefaultStyle()->applyFromArray($styleArray);
-                $this->excel->getActiveSheet()->getPageSetup()->setOrientation(PHPExcel_Worksheet_PageSetup::ORIENTATION_LANDSCAPE);
-                require_once(APPPATH . "third_party" . DIRECTORY_SEPARATOR . "MPDF" . DIRECTORY_SEPARATOR . "mpdf.php");
-                $rendererName = PHPExcel_Settings::PDF_RENDERER_MPDF;
-                $rendererLibrary = 'MPDF';
-                $rendererLibraryPath = APPPATH . 'third_party' . DIRECTORY_SEPARATOR . $rendererLibrary;
-                if (!PHPExcel_Settings::setPdfRenderer($rendererName, $rendererLibraryPath)) {
-                    die('Please set the $rendererName: ' . $rendererName . ' and $rendererLibraryPath: ' . $rendererLibraryPath . ' values' .
-                        PHP_EOL . ' as appropriate for your directory structure');
+                $this->excel->getActiveSheet()->getStyle("A1:B1")->getFont()->setBold( true );
+                $this->excel->getActiveSheet()->SetCellValue('A1', lang('Category Name'));
+                $this->excel->getActiveSheet()->SetCellValue('B1', lang('Price'));
+                $row = 2;
+                    foreach ($data as $data_row) {
+                        $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->name);
+                        $this->excel->getActiveSheet()->SetCellValue('B' . $row, $data_row->price);
+                        $row++;
+                    }
+                if ($pdf) {
+                    $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(70);
+                    $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(70);
+                }else{
+                    $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(20);
+                    $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(20);
                 }
+                
+                $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
+                $filename = 'Category_List_' . date('Y_m_d_H_i_s');
+                if ($pdf) {
+                    error_reporting(E_STRICT);
+                    $this->excel->getDefaultStyle()->applyFromArray($styleArray);
+                    $this->excel->getActiveSheet()->getPageSetup()->setOrientation(PHPExcel_Worksheet_PageSetup::ORIENTATION_LANDSCAPE);
+                    require_once(APPPATH . "third_party" . DIRECTORY_SEPARATOR . "MPDF" . DIRECTORY_SEPARATOR . "mpdf.php");
+                    $rendererName = PHPExcel_Settings::PDF_RENDERER_MPDF;
+                    $rendererLibrary = 'MPDF';
+                    $rendererLibraryPath = APPPATH . 'third_party' . DIRECTORY_SEPARATOR . $rendererLibrary;
+                    if (!PHPExcel_Settings::setPdfRenderer($rendererName, $rendererLibraryPath)) {
+                        die('Please set the $rendererName: ' . $rendererName . ' and $rendererLibraryPath: ' . $rendererLibraryPath . ' values' .
+                            PHP_EOL . ' as appropriate for your directory structure');
+                    }
 
-                header('Content-Type: application/pdf');
-                header('Content-Disposition: attachment;filename="' . $filename . '.pdf"');
-                header('Cache-Control: max-age=0');
+                    header('Content-Type: application/pdf');
+                    header('Content-Disposition: attachment;filename="' . $filename . '.pdf"');
+                    header('Cache-Control: max-age=0');
 
-                $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'PDF');
-                $objWriter->save('php://output');
-                exit();
+                    $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'PDF');
+                    $objWriter->save('php://output');
+                    exit();
+                }
+                if ($xls) {
+                    $this->excel->getActiveSheet()->getStyle('F2:F' . $row)->getAlignment()->setWrapText(true);
+                    ob_clean();
+                    header('Content-Type: application/vnd.ms-excel');
+                    header('Content-Disposition: attachment;filename="' . $filename . '.xls"');
+                    header('Cache-Control: max-age=0');
+                    ob_clean();
+                    $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'Excel5');
+                    $objWriter->save('php://output');
+                    exit();
+                }
             }
-            if ($xls) {
-                $this->excel->getActiveSheet()->getStyle('F2:F' . $row)->getAlignment()->setWrapText(true);
-                ob_clean();
-                header('Content-Type: application/vnd.ms-excel');
-                header('Content-Disposition: attachment;filename="' . $filename . '.xls"');
-                header('Cache-Control: max-age=0');
-                ob_clean();
-                $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'Excel5');
-                $objWriter->save('php://output');
-                exit();
-            }
+            $this->session->set_flashdata('error', lang('nothing_found'));
+            redirect($_SERVER["HTTP_REFERER"]);
+        }else{
+            $edit_link = anchor('category/update-category/$1','<i class="fa fa-edit"></i> Edit Category');
+            $delete_link = anchor('category/delete-category/$1', '<i class="fa fa-file-text-o"></i> Delete Category');
+            $action = '<div class="text-center"><div class="btn-group text-left">'
+            . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
+            . lang('actions') . ' <span class="caret"></span></button>
+            <ul class="dropdown-menu pull-right" role="menu">
+                <li>' . $edit_link . '</li>
+                <li>' . $delete_link . '</li>
+            </ul>
+            </div></div>';
+           $this->datatables->select('id,name,price')
+            ->from('category');
+            $this->datatables->add_column("Actions", $action, "id");
+            echo $this->datatables->generate();
         }
-        $this->session->set_flashdata('error', lang('nothing_found'));
-        redirect($_SERVER["HTTP_REFERER"]);
-    }else{
-        $edit_link = anchor('category/update-category/$1','<i class="fa fa-edit"></i> Edit Category');
-        $delete_link = anchor('category/delete-category/$1', '<i class="fa fa-file-text-o"></i> Delete Category');
-        $action = '<div class="text-center"><div class="btn-group text-left">'
-        . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
-        . lang('actions') . ' <span class="caret"></span></button>
-        <ul class="dropdown-menu pull-right" role="menu">
-            <li>' . $edit_link . '</li>
-            <li>' . $delete_link . '</li>
-        </ul>
-        </div></div>';
-       $this->datatables->select('id,name,price')
-        ->from('category');
-        $this->datatables->add_column("Actions", $action, "id");
-        echo $this->datatables->generate();
     }
-}
-public function get_facility_price_by_id(){
-    $id = $this->input->post('val');
-    $data = $this->Facility_Model->select_facility_by_id($id);
-    echo $data->price;
-}
 //  End Category  //
 
 //  Start Hotel  //
 
     public function get_hotel($pdf=null,$xls=null){
-        if ($this->Admin) {
-            
-        }else{
-            $this->session->set_flashdata('warning', lang('access_denied'));
-            $this->sma->md();
-        }
         if($pdf || $xls)
         {
-            // echo "string 3";
-            // die();
             $this->db->select('hotel_name, addrs_line1, addrs_line2, city, state, pin_code, latitude, longitude, contact, create_date, create_by, update_date, update_by, client_id, status')
             ->from("hotel_master")
             ->join("park_master",'park_master.pk_id = park_booking_detail.park_name')
             ->join("park_spot_master",'park_spot_master.psm_id = park_booking_detail.spot_name')
             ->order_by('id');
-            // ->join('allotment_scheme','allotment_scheme.scheme_name=scheme_master.scheme_id','left');
-            // if($this->input->get('sel_val')!='')
-            // {
-            //     $arr=explode(',',$this->input->get('sel_val'));
-            //     $this->db->where_in('pbd_id',$arr);
-            // }
             $this->db->order_by('pbd_id');
             $query = $this->db->get();
-            // echo "<pre>";
-            // print_r($query);
-            // die();
             $this->load->library('excel');
             $this->excel->setActiveSheetIndex(0);
-            // $this->excel->getActiveSheet()->setTitle(lang('tasks'));
             $this->excel->getActiveSheet()->getStyle('A1')->getFont()->setSize(15);
             $this->excel->getActiveSheet()->getStyle('A1')->getFont()->setBold(true);
             $this->excel->getActiveSheet()->getStyle('A1')->getAlignment()->setHorizontal(PHPExcel_Style_Alignment::HORIZONTAL_CENTER);
@@ -268,8 +250,6 @@ public function get_facility_price_by_id(){
             $filename = 'Booking_report_details_' . date('Y_m_d_H_i_s');
 
             if ($pdf) {
-                // echo "string";
-                // die();
                 error_reporting(E_STRICT);
                 $styleArray = array('borders' => array('allborders' => array('style' => PHPExcel_Style_Border::BORDER_THIN)));
                 $this->excel->getDefaultStyle()->applyFromArray($styleArray);
