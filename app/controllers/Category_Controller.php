@@ -48,6 +48,7 @@ class Category_Controller extends MY_Controller
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
             $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => lang('Category')));
             $meta = array('page_title' => lang('Add Category'), 'bc' => $bc);
+            $this->data['sel_facility'] = $this->Facility_Model->select_facility();
             $this->page_construct('category/create_category', $meta, $this->data);
         }
     }
@@ -76,6 +77,7 @@ class Category_Controller extends MY_Controller
             $meta = array('page_title' => lang('Add Category'), 'bc' => $bc);
             $this->data['id'] = $id;
             $this->data['sel_category'] = $this->Category_Model->select_category_by_id($id);
+            $this->data['sel_facility'] = $this->Facility_Model->select_facility();
             $this->page_construct('category/update_category', $meta, $this->data);
         }
     }

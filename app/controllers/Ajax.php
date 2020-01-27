@@ -181,8 +181,8 @@ class Ajax extends MY_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor('category/update-category/$1','<i class="fa fa-edit"></i> Edit Facility');
-            $delete_link = anchor('category/delete-category/$1', '<i class="fa fa-file-text-o"></i> Delete Facility');
+            $edit_link = anchor('category/update-category/$1','<i class="fa fa-edit"></i> Edit Category');
+            $delete_link = anchor('category/delete-category/$1', '<i class="fa fa-file-text-o"></i> Delete Category');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
             . lang('actions') . ' <span class="caret"></span></button>
@@ -196,6 +196,11 @@ class Ajax extends MY_Controller
             $this->datatables->add_column("Actions", $action, "id");
             echo $this->datatables->generate();
         }
+    }
+    public function get_facility_price_by_id(){
+        $id = $this->input->post('val');
+        $data = $this->Facility_Model->select_facility_by_id($id);
+        echo $data->price;
     }
 //  End Category  //
 }

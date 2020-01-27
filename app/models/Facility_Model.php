@@ -21,4 +21,7 @@ class Facility_Model extends CI_Model
         $this->db->delete('facility',array('id'=>$id));
         return true;
     }
+    public function select_facility(){
+        return $this->db->get('facility')->result();
+    }
 }
