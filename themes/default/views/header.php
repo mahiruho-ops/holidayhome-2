@@ -10,7 +10,7 @@
     <base href="<?= site_url() ?>"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-    <title>Bhadraswar Muicipality Birth & Death Register</title>
+    <title>HolidayHome</title>
     <link rel="shortcut icon" href="<?= $assets ?>images/icon.png"/>
     <link href="<?= $assets ?>styles/theme.css?v=1.0.2" rel="stylesheet"/>
     <link href="<?= $assets ?>styles/style.css?v=1.0.3" rel="stylesheet"/>
