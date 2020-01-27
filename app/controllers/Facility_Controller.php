@@ -36,6 +36,7 @@ class Facility_Controller extends MY_Controller
                 'price'         => $this->input->post('facility_price') ,
                 'client_id'     => $this->Client_id, 
                 'create_date'   => date('Y-m-d H:i:s'), 
+                'create_by'     => $this->session->userdata('user_id')
             );
         }
         if($this->form_validation->run() === true && $this->Facility_Model->insert_facility($data))
