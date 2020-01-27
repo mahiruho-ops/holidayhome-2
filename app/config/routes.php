@@ -93,8 +93,8 @@ $route['category/delete-category/(:num)'] = "Category_Controller/remove_category
 
 //  Hotel Master  //
 
-$route['hotel'] = "Hotel_Controller";
 $route['hotel/add'] = "Hotel_Controller/create_hotel";
+$route['hotel'] = "Hotel_Controller";
 $route['hotel/update-hotel/(:num)'] = 'Hotel_Controller/modify_hotel/$1';
 $route['hotel/delete-hotel/(:num)'] = "Hotel_Controller/remove_hotel/$1";
 

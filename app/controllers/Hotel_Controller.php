@@ -33,25 +33,31 @@ class Hotel_Controller extends MY_Controller
             redirect('login');
         }
         $this->form_validation->set_rules('hotel_name', lang("Hotel Name"), 'required');
-        $this->form_validation->set_rules('addrs_line1', lang("Address Line 1"), 'required');
+        $this->form_validation->set_rules('addrs', lang("Address"), 'required');
         if($this->form_validation->run() === true)
         { 
+            // print_r("<pre>");
+            // print_r($this->session->userdata());
+            // die();
             $data = array(
                 'hotel_name'        => $this->input->post('hotel_name') , 
-                'addrs_line1'       => $this->input->post('addrs_line1') ,
-                'addrs_line2'       => $this->input->post('addrs_line2') ,
+                'addrs'             => $this->input->post('addrs') ,
+                'streat'            => $this->input->post('streat') ,
                 'city'              => $this->input->post('city') ,
                 'state'             => $this->input->post('state') ,
+                'country'           => $this->input->post('country') ,
                 'pin_code'          => $this->input->post('pin_code') ,
                 'latitude'          => $this->input->post('latitude') ,
                 'longitude'         => $this->input->post('longitude') ,
                 'contact'           => $this->input->post('contact') ,
-                'create_date'       => $this->sma->fsd($this->input->post('create_date')) ,
-                'create_by'         => $this->input->post('create_by') ,
-                'update_date'       => $this->sma->fsd($this->input->post('update_date')) ,
-                'update_by'         => $this->input->post('update_by') ,
-                'status'         => $this->input->post('status') ,
+                
+                'create_date'       => date('Y-m-d H:i:s'), 
+                'create_by'         => $this->session->userdata('user_id') ,
+                'update_date'       => date('Y-m-d H:i:s'), 
+                'update_by'         => $this->session->userdata('user_id') ,
                 'client_id'         => $this->Client_id,
+
+                'status'            => $this->input->post('status') ,
             );
 
             // echo "<pre>";
@@ -59,7 +65,7 @@ class Hotel_Controller extends MY_Controller
             // die();
             
         }
-        if($this->form_validation->run() === true && $this->HotelMaster_Model->insert_hotel($data))
+        if($this->form_validation->run() === true && $this->Hotel_Model->insert_hotel($data))
         {
             $this->session->set_flashdata("message","Hotel Inserted Successfully ");
             redirect(site_url("hotel"));

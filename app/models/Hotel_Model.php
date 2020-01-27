@@ -7,9 +7,9 @@ class Hotel_Model extends CI_Model
     // }
 
     public function insert_hotel($data){
-        echo "<pre>";
-        print_r($data);
-        die();
+        // echo "<pre>";
+        // print_r($data);
+        // die();
         $this->db->insert('hotel_master',$data);
         return true;
     }
