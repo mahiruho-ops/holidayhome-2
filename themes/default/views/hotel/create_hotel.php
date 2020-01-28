@@ -80,7 +80,7 @@
                       <option>-- Select Status --</option>
                       <option value="Active">Active</option>
                       <option value="Deactive">Deactive</option>
-                      <option value="Coming_Soon">Hold</option>
+                      <option value="Comming_Soon">Comming Soon</option>
                     </select>
                   </div>
                 </div>

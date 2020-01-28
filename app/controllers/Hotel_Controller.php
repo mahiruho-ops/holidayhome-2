@@ -78,43 +78,69 @@ class Hotel_Controller extends MY_Controller
             $this->page_construct('hotel/create_hotel', $meta, $this->data);
         }
     }
-    public function modify_facility($id){
+    public function modify_hotel($id){
         if ( ! $this->loggedIn) {
             redirect('login');
         }
-        $this->form_validation->set_rules('facility_name', lang("Facility Name"), 'required');
-        $this->form_validation->set_rules('facility_price', lang("Facility Price"), 'required');
+        $this->form_validation->set_rules('hotel_name', lang("Hotel Name"), 'required');
+        $this->form_validation->set_rules('addrs', lang("Address"), 'required');
         if($this->form_validation->run() === true)
         { 
             $data = array(
-                'name'          => $this->input->post('facility_name') , 
-                'price'         => $this->input->post('facility_price') ,
+                'hotel_name'        => $this->input->post('hotel_name') , 
+                'addrs'             => $this->input->post('addrs') ,
+                'streat'            => $this->input->post('streat') ,
+                'city'              => $this->input->post('city') ,
+                'state'             => $this->input->post('state') ,
+                'country'           => $this->input->post('country') ,
+                'pin_code'          => $this->input->post('pin_code') ,
+                'latitude'          => $this->input->post('latitude') ,
+                'longitude'         => $this->input->post('longitude') ,
+                'contact'           => $this->input->post('contact') ,
+                
+                'create_date'       => date('Y-m-d H:i:s'), 
+                'create_by'         => $this->session->userdata('user_id') ,
+                'update_date'       => date('Y-m-d H:i:s'), 
+                'update_by'         => $this->session->userdata('user_id') ,
+                'client_id'         => $this->Client_id,
+
+                'status'            => $this->input->post('status') ,
             );
+            
+            // echo "<pre>";
+            // print_r($data);
+            // die();
         }
-        if($this->form_validation->run() === true && $this->Facility_Model->update_facility($data,$id))
+        if($this->form_validation->run() === true && $this->Hotel_Model->update_hotel($data,$id))
         {
-            $this->session->set_flashdata("message","Facility Updated Successfully ");
-            redirect(site_url("facility"));
+            $this->session->set_flashdata("message","Hotel Updated Successfully ");
+            redirect(site_url("hotel"));
         }
         else
         {
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => lang('Facility')));
-            $meta = array('page_title' => lang('Add Facility'), 'bc' => $bc);
+            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => lang('Hotel')));
+            $meta = array('page_title' => lang('Update Hotel'), 'bc' => $bc);
             $this->data['id'] = $id;
-            $this->data['sel_facility'] = $this->Facility_Model->select_facility_by_id($id);
-            $this->page_construct('facility/update_facility', $meta, $this->data);
+            $this->data['get_hotel'] = $this->Hotel_Model->select_hotel_by_id($id);
+            $this->page_construct('hotel/update_hotel', $meta, $this->data);
         }
     }
-    public function remove_facility($id){
+    public function remove_hotel($id){
+        // echo "<pre>";
+        // print_r($id);
+        // die();
         if ( ! $this->loggedIn) {
             redirect('login');
         }
-        if($id!='' && !empty($id))
+        if($id!=''&& !empty($id))
         {
-            $this->Facility_Model->delete_facility($id);
-            $this->session->set_flashdata("message","Facility Deleted Successfully ".$id." !");
-            redirect(site_url("facility"));            
+            // echo "<pre>";
+            // print_r($id);
+            // die();
+            $this->Hotel_Model->delete_hotel($id);
+            $this->session->set_flashdata("message","Hotel Deleted Successfully");
+            redirect(site_url("hotel"));
         }
     }
 }

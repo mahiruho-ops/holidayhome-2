@@ -209,36 +209,35 @@ class Ajax extends MY_Controller
     public function get_hotel($pdf=null,$xls=null){
         if($pdf || $xls)
         {
-            $this->db->select('hotel_name, addrs_line1, addrs_line2, city, state, pin_code, latitude, longitude, contact, create_date, create_by, update_date, update_by, client_id, status')
+            $this->db->select('hotel_name, concat(addrs ,"," ,streat, "," ,state) as address, contact, city, status')
             ->from("hotel_master")
-            ->join("park_master",'park_master.pk_id = park_booking_detail.park_name')
-            ->join("park_spot_master",'park_spot_master.psm_id = park_booking_detail.spot_name')
             ->order_by('id');
-            $this->db->order_by('pbd_id');
             $query = $this->db->get();
+            // echo "<pre>";
+            // print_r($query);
+            // die();
             $this->load->library('excel');
             $this->excel->setActiveSheetIndex(0);
             $this->excel->getActiveSheet()->getStyle('A1')->getFont()->setSize(15);
             $this->excel->getActiveSheet()->getStyle('A1')->getFont()->setBold(true);
+            $this->excel->getActiveSheet()->getStyle('A2:E2')->getFont()->setBold(true);
             $this->excel->getActiveSheet()->getStyle('A1')->getAlignment()->setHorizontal(PHPExcel_Style_Alignment::HORIZONTAL_CENTER);
             $this->excel->getActiveSheet()->getStyle('A1:F1')->getAlignment()->setHorizontal(PHPExcel_Style_Alignment::HORIZONTAL_CENTER);
             $this->excel->getActiveSheet()->mergeCells('A1:F1');
-            $this->excel->getActiveSheet()->SetCellValue('A1', lang('Payment Report'));
-            $this->excel->getActiveSheet()->SetCellValue('A2', lang('Customer Name'));
-            $this->excel->getActiveSheet()->SetCellValue('B2', lang('Coustomer Contact'));
-            $this->excel->getActiveSheet()->SetCellValue('C2', lang('Park Name'));
-            $this->excel->getActiveSheet()->SetCellValue('D2', lang('Spot Name'));
-            $this->excel->getActiveSheet()->SetCellValue('E2', lang('Booking Date'));
-            $this->excel->getActiveSheet()->SetCellValue('F2', lang('Booking Amount'));
+            $this->excel->getActiveSheet()->SetCellValue('A1', lang('Hotel'));
+            $this->excel->getActiveSheet()->SetCellValue('A2', lang('Hotel Name'));
+            $this->excel->getActiveSheet()->SetCellValue('B2', lang('Address'));
+            $this->excel->getActiveSheet()->SetCellValue('C2', lang('Contact'));
+            $this->excel->getActiveSheet()->SetCellValue('D2', lang('City'));
+            $this->excel->getActiveSheet()->SetCellValue('E2', lang('Status'));
             $row = 3;
             foreach ($query->result() as $result) 
             {
-                $this->excel->getActiveSheet()->SetCellValue('A' . $row, $result->customer_name);
-                $this->excel->getActiveSheet()->SetCellValue('B' . $row, $result->customer_contact);
-                $this->excel->getActiveSheet()->SetCellValue('C' . $row, $result->park_name);
-                $this->excel->getActiveSheet()->SetCellValue('D' . $row, $result->spot_name);
-                $this->excel->getActiveSheet()->SetCellValue('E' . $row, $result->booking_date_from);
-                $this->excel->getActiveSheet()->SetCellValue('F' . $row, $result->total_booking_amount);
+                $this->excel->getActiveSheet()->SetCellValue('A' . $row, $result->hotel_name);
+                $this->excel->getActiveSheet()->SetCellValue('B' . $row, $result->address);
+                $this->excel->getActiveSheet()->SetCellValue('C' . $row, $result->contact);
+                $this->excel->getActiveSheet()->SetCellValue('D' . $row, $result->city);
+                $this->excel->getActiveSheet()->SetCellValue('E' . $row, $result->status);
                 $row++;
             }
             $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(40);
@@ -246,8 +245,7 @@ class Ajax extends MY_Controller
             $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(40);
             $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(40);
             $this->excel->getActiveSheet()->getColumnDimension('E')->setWidth(40);
-            $this->excel->getActiveSheet()->getColumnDimension('F')->setWidth(40);
-            $filename = 'Booking_report_details_' . date('Y_m_d_H_i_s');
+            $filename = 'Hotel_Master_Details_' . date('Y_m_d_H_i_s');
 
             if ($pdf) {
                 error_reporting(E_STRICT);
@@ -282,11 +280,21 @@ class Ajax extends MY_Controller
                     exit();
             }
         }else{
-        $this->load->library('datatables');
-        $this->datatables
-            ->select('hotel_name, addrs_line1, addrs_line2, city, state, pin_code, latitude, longitude, contact, create_date, create_by, update_date, update_by, client_id, status')
+            $edit_link = anchor('hotel/update-hotel/$1','<i class="fa fa-edit"></i> Edit Hotel');
+            $delete_link = anchor('hotel/delete-hotel/$1', '<i class="fa fa-file-text-o"></i> Delete Hotel');
+            $action = '<div class="text-center"><div class="btn-group text-left">'
+            . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
+            . lang('actions') . ' <span class="caret"></span></button>
+            <ul class="dropdown-menu pull-right" role="menu">
+                <li>' . $edit_link . '</li>
+                <li>' . $delete_link . '</li>
+            </ul>
+            </div></div>';
+            $this->datatables
+            ->select('id,hotel_name, concat(addrs ,"," ,streat, "," ,state) as address, contact, city,replace(status,"_"," ")')
             ->from("hotel_master")
             ->order_by('id');
+            $this->datatables->add_column("Actions", $action, "id");
             echo $this->datatables->generate();
         }
     }
