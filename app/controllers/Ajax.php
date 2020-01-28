@@ -290,6 +290,7 @@ class Ajax extends MY_Controller
             echo $this->datatables->generate();
         }
     }
+//  End Hotel  //
     
 }
 ?>

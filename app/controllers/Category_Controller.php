@@ -36,6 +36,9 @@ class Category_Controller extends MY_Controller
                 'price'         => $this->input->post('category_price') ,
                 'client_id'     => $this->Client_id, 
                 'create_date'   => date('Y-m-d H:i:s'), 
+                'create_by'     => $this->session->userdata('user_id'),
+                'update_date'   => date('Y-m-d H:i:s'),
+                'update_by'     => $this->session->userdata('user_id'),
             );
         }
         if($this->form_validation->run() === true && $this->Category_Model->insert_category($data))
@@ -63,6 +66,8 @@ class Category_Controller extends MY_Controller
             $data = array(
                 'name'          => $this->input->post('category_name') , 
                 'price'         => $this->input->post('category_price') ,
+                'update_date'   => date('Y-m-d H:i:s'),
+                'update_by'     => $this->session->userdata('user_id'),
             );
         }
         if($this->form_validation->run() === true && $this->Category_Model->update_category($data,$id))

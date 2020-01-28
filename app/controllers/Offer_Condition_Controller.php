@@ -1,0 +1,101 @@
+<?php defined('BASEPATH') OR exit('No direct script access allowed');
+/**
+ * 
+ */
+class Offer_Condition_Controller extends MY_Controller
+{
+	
+	function __construct()
+	{
+		parent::__construct();
+        $this->lang->load('auth', $this->Settings->user_language);
+        $this->load->library('form_validation');
+        $this->form_validation->set_error_delimiters($this->config->item('error_start_delimiter', 'ion_auth'), $this->config->item('error_end_delimiter', 'ion_auth'));
+        $this->load->library('ion_auth');
+        $this->check_permission();
+	}
+	// public function index(){
+ //        if ( ! $this->loggedIn) {
+ //            redirect('login');
+ //        }
+ //        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+ //        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('facility'), 'page' => lang('Facility')), array('link' => '#', 'page' => 'List'));
+ //        $meta = array('page_title' => 'Facility List', 'bc' => $bc);
+ //        $this->page_construct('category/list_category', $meta, $this->data);
+ //    }
+    public function create_condition(){
+        if ( ! $this->loggedIn) {
+            redirect('login');
+        }
+        $this->form_validation->set_rules('category_name', lang("Category Name"), 'required');
+        $this->form_validation->set_rules('category_price', lang("Category Price"), 'required');
+        if($this->form_validation->run() === true)
+        { 
+            $data = array(
+                'name'          => $this->input->post('category_name') , 
+                'price'         => $this->input->post('category_price') ,
+                'client_id'     => $this->Client_id, 
+                'create_date'   => date('Y-m-d H:i:s'), 
+                'create_by'     => $this->session->userdata('user_id'),
+                'update_date'   => date('Y-m-d H:i:s'),
+                'update_by'     => $this->session->userdata('user_id'),
+            );
+        }
+        if($this->form_validation->run() === true && $this->Category_Model->insert_category($data))
+        {
+            $this->session->set_flashdata("message","Category Inserted Successfully ");
+            redirect(site_url("category"));
+        }
+        else
+        {
+            $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => lang('Offer Condition')));
+            $meta = array('page_title' => lang('Add Offer Condition'), 'bc' => $bc);
+            $this->data['sel_facility'] = $this->Facility_Model->select_facility();
+            $this->page_construct('category/create_category', $meta, $this->data);
+        }
+    }
+ //    public function modify_category($id){
+ //        if ( ! $this->loggedIn) {
+ //            redirect('login');
+ //        }
+ //        $this->form_validation->set_rules('category_name', lang("Facility Name"), 'required');
+ //        $this->form_validation->set_rules('category_price', lang("Facility Price"), 'required');
+ //        if($this->form_validation->run() === true)
+ //        { 
+ //            $data = array(
+ //                'name'          => $this->input->post('category_name') , 
+ //                'price'         => $this->input->post('category_price') ,
+ //                'update_date'   => date('Y-m-d H:i:s'),
+ //                'update_by'     => $this->session->userdata('user_id'),
+ //            );
+ //        }
+ //        if($this->form_validation->run() === true && $this->Category_Model->update_category($data,$id))
+ //        {
+ //            $this->session->set_flashdata("message","Category Updated Successfully ");
+ //            redirect(site_url("category"));
+ //        }
+ //        else
+ //        {
+ //            $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+ //            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => lang('Category')));
+ //            $meta = array('page_title' => lang('Add Category'), 'bc' => $bc);
+ //            $this->data['id'] = $id;
+ //            $this->data['sel_category'] = $this->Category_Model->select_category_by_id($id);
+ //            $this->data['sel_facility'] = $this->Facility_Model->select_facility();
+ //            $this->page_construct('category/update_category', $meta, $this->data);
+ //        }
+ //    }
+ //    public function remove_category($id){
+ //        if ( ! $this->loggedIn) {
+ //            redirect('login');
+ //        }
+ //        if($id!='' && !empty($id))
+ //        {
+ //            $this->Category_Model->delete_category($id);
+ //            $this->session->set_flashdata("message","Category Deleted Successfully ".$id." !");
+ //            redirect(site_url("category"));            
+ //        }
+ //    }
+}
+?>
