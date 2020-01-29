@@ -291,13 +291,35 @@ class Ajax extends MY_Controller
             </ul>
             </div></div>';
             $this->datatables
-            ->select('id,hotel_name, concat(addrs ,"," ,streat, "," ,state) as address, contact, city,replace(status,"_"," ")')
+            ->select('id,hotel_name, concat(addrs ,"," ,streat, "," ,StateName) as address, contact, DistrictName,replace(status,"_"," ")')
             ->from("hotel_master")
+            ->join('state','hotel_master.state=state.StCode','left')
+            ->join('district','district.DistCode=hotel_master.city','left')
             ->order_by('id');
             $this->datatables->add_column("Actions", $action, "id");
             echo $this->datatables->generate();
         }
     }
+
+    
+	public function ajaxcontrol_state()
+	{
+		$city=$this->input->post('cityvalue');
+		$data= $this->input->post('newstatevalue');
+		$result=$this->Hotel_Model->get_stateAjax($data);
+		// echo "hi";
+		// print_r($result);
+		// die();
+
+		echo '<option value="">Select city</option>';
+		foreach ($result as $row) {
+            echo '<option value="'.$row->DistCode.'">'.$row->DistrictName.'</option>';
+            
+            
+			// echo '<option value="'.$result->ct_id.'" '.($result->ct_id==$data?'selected':'').'>'.$result->cities.'</option>';
+		}
+	}
+// End Hotel
     
 }
 ?>

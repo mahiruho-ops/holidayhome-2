@@ -30,4 +30,19 @@ class Hotel_Model extends CI_Model
         $this->db->delete('hotel_master',array('id'=>$id));
         return true;
     }
+    
+    public function getStatedata(){    
+        $query = $this->db->get('state');
+        // echo"<pre>";
+        // print_r($query->result());
+        // die();
+        return $query->result();
+    }
+    public function get_stateAjax($data)
+    {
+           $this->db->where('StCode',$data);
+           $query = $this->db->get('district');
+        //    print_r($query->result());
+           return $query->result();
+    }
 }
