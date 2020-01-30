@@ -659,7 +659,7 @@ class Sma
 
     public function md($page = FALSE)
     {
-        die("<script type='text/javascript'>setTimeout(function(){ window.top.location.href = '" . ($page ? site_url($page) : (isset($_SERVER["HTTP_REFERER"]) ? $_SERVER["HTTP_REFERER"] : 'welcome')) . "'; }, 10);</script>");
+        die("<script type='text/javascript'>setTimeout(function(){ window.top.location.href = '" . ($page ? site_url("admin/".$page) : (isset($_SERVER["HTTP_REFERER"]) ? $_SERVER["HTTP_REFERER"] : 'welcome')) . "'; }, 10);</script>");
     }
 
     public function analyze_term($term)

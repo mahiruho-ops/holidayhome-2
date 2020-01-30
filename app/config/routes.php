@@ -49,16 +49,22 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 | Examples:	my-controller/index	-> my_controller/index
 |		my-controller/my-method	-> my_controller/my_method
 */
-$route['default_controller'] = 'welcome';
+// $route['default_controller'] = 'User_Controller';
+
 $route['404_override'] = 'errors/error_404';
 $route['translate_uri_dashes'] = FALSE;
+//  Start User  //
+$route['default_controller'] = "user/home";
+//  End User  //
 
-$route['users'] = 'auth/users';
-$route['create_user'] = 'auth/create_user';
+$route['admin'] = 'welcome';
+$route['admin/welcome'] = 'welcome';
+$route['admin/users'] = 'auth/users';
+$route['admin/create_user'] = 'auth/create_user';
 $route['users/profile/(:num)'] = 'auth/profile/$1';
-$route['login'] = 'auth/login';
+$route['admin/login'] = 'auth/login';
 $route['login/(:any)'] = 'auth/login/$1';
-$route['logout'] = 'auth/logout';
+$route['admin/logout'] = 'auth/logout';
 $route['logout/(:any)'] = 'auth/logout/$1';
 $route['register'] = 'auth/register';
 $route['forgot_password'] = 'auth/forgot_password';
@@ -75,37 +81,37 @@ $route['reports/closed-tasks'] = 'reports/closed_tasks';
 
 //  Start Facility  //
 
-$route['facility/add'] = "Facility_Controller/create_facility";
-$route['facility'] = "Facility_Controller";
-$route['facility/update-facility/(:num)'] = 'Facility_Controller/modify_facility/$1';
-$route['facility/delete-facility/(:num)'] = "Facility_Controller/remove_facility/$1";
+$route['admin/facility/add'] = "Facility_Controller/create_facility";
+$route['admin/facility'] = "Facility_Controller";
+$route['admin/facility/update-facility/(:num)'] = 'Facility_Controller/modify_facility/$1';
+$route['admin/facility/delete-facility/(:num)'] = "Facility_Controller/remove_facility/$1";
 
 //  End Facility  //
 
 //  Start Category  //
 
-$route['category/add'] = "Category_Controller/create_category";
-$route['category'] = "Category_Controller";
-$route['category/update-category/(:num)'] = 'Category_Controller/modify_category/$1';
-$route['category/delete-category/(:num)'] = "Category_Controller/remove_category/$1";
+$route['admin/category/add'] = "Category_Controller/create_category";
+$route['admin/category'] = "Category_Controller";
+$route['admin/category/update-category/(:num)'] = 'Category_Controller/modify_category/$1';
+$route['admin/category/delete-category/(:num)'] = "Category_Controller/remove_category/$1";
 
 //  End Category  //
 
 //  Start Hotel Master  //
 
-$route['hotel/add'] = "Hotel_Controller/create_hotel";
-$route['hotel'] = "Hotel_Controller";
-$route['hotel/update-hotel/(:num)'] = 'Hotel_Controller/modify_hotel/$1';
-$route['hotel/delete-hotel/(:num)'] = "Hotel_Controller/remove_hotel/$1";
+$route['admin/hotel/add'] = "Hotel_Controller/create_hotel";
+$route['admin/hotel'] = "Hotel_Controller";
+$route['admin/hotel/update-hotel/(:num)'] = 'Hotel_Controller/modify_hotel/$1';
+$route['admin/hotel/delete-hotel/(:num)'] = "Hotel_Controller/remove_hotel/$1";
 
 //  End Hotel Master  //
 
 
 //  Start Offer Condition  //
 
-$route['offer-condition/add'] = "Offer_Condition_Controller/create_condition";
-$route['offer-condition'] = "Offer_Condition_Controller";
-$route['offer-condition/update-condition/(:any)'] = "Offer_Condition_Controller/modify_condition/$1";
-$route['offer-condition/delete-condition/(:num)'] = "Offer_Condition_Controller/remove_condition/$1";
+$route['admin/offer-condition/add'] = "Offer_Condition_Controller/create_condition";
+$route['admin/offer-condition'] = "Offer_Condition_Controller";
+$route['admin/offer-condition/update-condition/(:any)'] = "Offer_Condition_Controller/modify_condition/$1";
+$route['admin/offer-condition/delete-condition/(:num)'] = "Offer_Condition_Controller/remove_condition/$1";
 //  End Offer Condition  //
 

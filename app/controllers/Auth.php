@@ -287,7 +287,7 @@ class Auth extends MY_Controller
                     redirect('auth/logout/1');
                 }
                 $this->session->set_flashdata('message', $this->ion_auth->messages());
-                $referrer = $this->session->userdata('requested_page') ? $this->session->userdata('requested_page') : 'welcome';
+                $referrer = $this->session->userdata('requested_page') ? $this->session->userdata('requested_page') : 'admin/welcome';
                  //var_dump($referrer,$this->session->userdata);die();
                 redirect($referrer);
             } else {
@@ -382,7 +382,7 @@ class Auth extends MY_Controller
         $logout = $this->ion_auth->logout();
         $this->session->set_flashdata('message', $this->ion_auth->messages());
 
-        redirect('login/' . $m);
+        redirect('admin/login/' . $m);
     }
 
     function change_password()
