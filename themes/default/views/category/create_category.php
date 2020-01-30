@@ -1,7 +1,8 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 ?>
     <?php
-    echo form_open('category/add', 'id="action-form" data-toggle = "validator"');
+    echo form_open(public_url.'category/add', 'id="action-form" data-toggle = "validator"');
+    // print_r(test_url());
 ?>
 <div class="box">
     <div class="box-header">
@@ -16,7 +17,7 @@
                 <div class="col-sm-4">
                   <div class="form-group">
                     <label for="category_name">Category Name</label>
-                    <input type="text" name="category_name" id="category_name" class="form-control" value="<?=set_value('category_name')?>">
+                    <input type="text" name="category_name" id="category_name" class="form-control" value="<?=set_value('category_name')?>" autocomplete="off">
                   </div>
                 </div>
                 <div class="col-sm-4">
@@ -89,6 +90,7 @@
     var counter = 1;
     $("#addrow").click(function(){
       $("#myTable").append('<tr id="row_'+counter+'"><td class="col-sm-6"><select class="form-control check_facility_price" id="facility_name_'+counter+'" name="facility_name[]"><option value="0">Select Facility name</option><?php foreach ($sel_facility as $facility_key => $facility_value) { echo '<option value="'.$facility_value->id.'">'.$facility_value->name.'</option>'; } ?></select></td><td class="col-sm-6"><input type="text" name="facility_price[]" id="facility_price_'+counter+'" class="form-control" readonly="readonly"></td><td><button type="button" class="ibtnDel btn btn-md btn-danger" id="'+counter+'" onclick="remove_row(this.id)">-</button></td></tr>');
+      $("#facility_name_"+counter).select2();
       counter++;
     });
   });

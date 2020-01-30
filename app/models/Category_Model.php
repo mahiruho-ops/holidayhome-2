@@ -34,18 +34,18 @@ class Category_Model extends CI_Model
         }
     }
     public function update_category($data,$id){
-        $this->db->update('category',$data,array('id' => $id));
-        $this->insert_category_facility($id);
+        $this->db->update('category',$data,array('id' => $this->helper->decrypt_sha1($id)));
+        $this->insert_category_facility($this->helper->decrypt_sha1($id));
         return true;
     }
     public function select_category_by_id($id){
-        $query = $this->db->get_where('category',array('id'=>$id))->row();
-        $query->category_facility = $this->select_category_facility_by_cat_id($id);
+        $query = $this->db->get_where('category',array('id'=>$this->helper->decrypt_sha1($id),'client_id'=>$this->Client_id))->row();
+        $query->category_facility = $this->select_category_facility_by_cat_id($this->helper->decrypt_sha1($id));
         return $query;
     }
     public function delete_category($id){
-        $this->db->delete('category',array('id'=>$id));
-        $this->db->delete('category_facility',array('cat_id'=>$id));
+        $this->db->delete('category',array('id'=>$this->helper->decrypt_sha1($id)));
+        $this->db->delete('category_facility',array('cat_id'=>$this->helper->decrypt_sha1($id)));
         return true;
     }
     public function select_category_facility_by_cat_id($cat_id){

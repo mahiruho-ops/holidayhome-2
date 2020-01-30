@@ -616,6 +616,7 @@ class Auth extends MY_Controller
                 'group_id' => $this->input->post('group') ? $this->input->post('group') : '2',
                 'create_right' => $this->input->post('create_right'),
                 'department_id' => $this->input->post('department_id'),
+                'client_id' => $this->helper->decrypt_sha1($this->session->userdata('client_id')),
             );
             $active = $this->input->post('status');
         }
@@ -674,6 +675,7 @@ class Auth extends MY_Controller
                     'group_id' => $this->input->post('group') ? $this->input->post('group') : '2',
                     'create_right' => $this->input->post('create_right'),
                 	'department_id' => $this->input->post('department_id'),
+                    'client_id' => $this->helper->decrypt_sha1($this->session->userdata('client_id')),
                 	// 'active' => $this->input->post('status'),
                     // 'settings'=> $settings,
                 );

@@ -83,8 +83,8 @@ $route['reports/closed-tasks'] = 'reports/closed_tasks';
 
 $route['admin/facility/add'] = "Facility_Controller/create_facility";
 $route['admin/facility'] = "Facility_Controller";
-$route['admin/facility/update-facility/(:num)'] = 'Facility_Controller/modify_facility/$1';
-$route['admin/facility/delete-facility/(:num)'] = "Facility_Controller/remove_facility/$1";
+$route['admin/facility/update-facility/(:any)'] = 'Facility_Controller/modify_facility/$1';
+$route['admin/facility/delete-facility/(:any)'] = "Facility_Controller/remove_facility/$1";
 
 //  End Facility  //
 
@@ -92,8 +92,8 @@ $route['admin/facility/delete-facility/(:num)'] = "Facility_Controller/remove_fa
 
 $route['admin/category/add'] = "Category_Controller/create_category";
 $route['admin/category'] = "Category_Controller";
-$route['admin/category/update-category/(:num)'] = 'Category_Controller/modify_category/$1';
-$route['admin/category/delete-category/(:num)'] = "Category_Controller/remove_category/$1";
+$route['admin/category/update-category/(:any)'] = 'Category_Controller/modify_category/$1';
+$route['admin/category/delete-category/(:any)'] = "Category_Controller/remove_category/$1";
 
 //  End Category  //
 
@@ -101,8 +101,8 @@ $route['admin/category/delete-category/(:num)'] = "Category_Controller/remove_ca
 
 $route['admin/hotel/add'] = "Hotel_Controller/create_hotel";
 $route['admin/hotel'] = "Hotel_Controller";
-$route['admin/hotel/update-hotel/(:num)'] = 'Hotel_Controller/modify_hotel/$1';
-$route['admin/hotel/delete-hotel/(:num)'] = "Hotel_Controller/remove_hotel/$1";
+$route['admin/hotel/update-hotel/(:any)'] = 'Hotel_Controller/modify_hotel/$1';
+$route['admin/hotel/delete-hotel/(:any)'] = "Hotel_Controller/remove_hotel/$1";
 
 //  End Hotel Master  //
 
@@ -112,6 +112,6 @@ $route['admin/hotel/delete-hotel/(:num)'] = "Hotel_Controller/remove_hotel/$1";
 $route['admin/offer-condition/add'] = "Offer_Condition_Controller/create_condition";
 $route['admin/offer-condition'] = "Offer_Condition_Controller";
 $route['admin/offer-condition/update-condition/(:any)'] = "Offer_Condition_Controller/modify_condition/$1";
-$route['admin/offer-condition/delete-condition/(:num)'] = "Offer_Condition_Controller/remove_condition/$1";
+$route['admin/offer-condition/delete-condition/(:any)'] = "Offer_Condition_Controller/remove_condition/$1";
 //  End Offer Condition  //
 

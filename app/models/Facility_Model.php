@@ -11,17 +11,17 @@ class Facility_Model extends CI_Model
         return true;
     }
     public function update_facility($data,$id){
-        $this->db->update('facility',$data,array('id' => $id));
+        $this->db->update('facility',$data,array('id' => $this->helper->decrypt_sha1($id)));
         return true;
     }
     public function select_facility_by_id($id){
-        return $this->db->get_where('facility',array('id'=>$id))->row();
+        return $this->db->get_where('facility',array('id'=>$this->helper->decrypt_sha1($id)))->row();
     }
     public function delete_facility($id){
-        $this->db->delete('facility',array('id'=>$id));
+        $this->db->delete('facility',array('id'=>$this->helper->decrypt_sha1($id)));
         return true;
     }
     public function select_facility(){
-        return $this->db->get('facility')->result();
+        return $this->db->get_where('facility',array('client_id'=>$this->Client_id))->result();
     }
 }
