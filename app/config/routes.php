@@ -99,3 +99,10 @@ $route['hotel/update-hotel/(:num)'] = 'Hotel_Controller/modify_hotel/$1';
 $route['hotel/delete-hotel/(:num)'] = "Hotel_Controller/remove_hotel/$1";
 
 //  End Hotel Master  //
+
+
+//  Start Offer Condition  //
+
+$route['offer-condition/add'] = "Offer_Condition_Controller/create_condition";
+//  End Offer Condition  //
+

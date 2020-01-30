@@ -36,7 +36,9 @@ class Facility_Controller extends MY_Controller
                 'price'         => $this->input->post('facility_price') ,
                 'client_id'     => $this->Client_id, 
                 'create_date'   => date('Y-m-d H:i:s'), 
-                'create_by'     => $this->session->userdata('user_id')
+                'create_by'     => $this->session->userdata('user_id'),
+                'update_date'   => date('Y-m-d H:i:s'),
+                'update_by'     => $this->session->userdata('user_id'),
             );
         }
         if($this->form_validation->run() === true && $this->Facility_Model->insert_facility($data))
@@ -63,6 +65,8 @@ class Facility_Controller extends MY_Controller
             $data = array(
                 'name'          => $this->input->post('facility_name') , 
                 'price'         => $this->input->post('facility_price') ,
+                'update_date'   => date('Y-m-d H:i:s'),
+                'update_by'     => $this->session->userdata('user_id'),
             );
         }
         if($this->form_validation->run() === true && $this->Facility_Model->update_facility($data,$id))

@@ -108,4 +108,13 @@
       }
     });
   });
+  
+  $(document).on('keyup','#category_price',function(){
+    if($(this).val()!=''){
+      if(!$.isNumeric($(this).val())){
+        alert("Please Enter only numeric value");
+        $(this).val('');
+      }
+    }
+  });
 </script>
