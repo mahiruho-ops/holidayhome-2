@@ -48,7 +48,8 @@ h6 {
 .logo {
     font-weight: bold;
     word-spacing: -1px;
-    width: 50%;
+    width: 200px;
+    margin-top: 5px;
 }
 .alert {
     border-radius: 0;
