@@ -96,7 +96,7 @@
                 <a href="<?= site_url('users/profile/' . $this->session->userdata('user_id')); ?>" class="btn">
                     <span class="fa fa-user"></span>
                 </a>
-                <a href="<?= site_url('logout'); ?>" class="btn">
+                <a href="<?= site_url('admin/logout'); ?>" class="btn">
                     <span class="fa fa-sign-out"></span>
                 </a>
             </div>
@@ -125,7 +125,7 @@
                             <?php }?>
                             <li class="divider"></li>
                             <li>
-                                <a href="<?= site_url('logout'); ?>">
+                                <a href="<?= site_url('admin/logout'); ?>">
                                     <i class="fa fa-sign-out"></i> <?= lang('logout'); ?>
                                 </a>
                             </li>

@@ -1,0 +1,127 @@
+<?php defined('BASEPATH') OR exit('No direct script access allowed');
+?>
+    <?php
+    echo form_open('offer-condition/update-condition/'.$id, 'id="action-form" data-toggle = "validator"');
+    echo form_hidden('id',$id);
+?>
+<div class="box">
+    <div class="box-header">
+        <h2 class="blue"><i class="fa-fw fa fa-download"></i>Add Offer Condition</h2>
+    </div>
+    <div class="box-content">
+        <div class="row">
+            <div class="col-lg-12">
+                <p class="introtext">
+                    <?= lang('enter_info'); ?>
+                </p>
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label for="offer_name">Offer Name</label>
+                        <input type="text" name="offer_name" id="offer_name" class="form-control" value="<?=set_value('offer_name')?>" placeholder="Enter Offer Name">
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label for="offer_from">Offer From</label>
+                        <input type="text" name="offer_from" placeholder="Enter Start Offer Date " id="offer_from" class="form-control datetime" value="<?=set_value('offer_from')?>" autocomplete="off">
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label for="offer_to">Offer To</label>
+                        <input type="text" name="offer_to" placeholder="Enter End Offer Date" id="offer_to" class="form-control datetime" value="<?=set_value('offer_to')?>" autocomplete="off">
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label for="room_type">Room Type</label>
+                        <select name="room_type[]" id="room_type" class="form-control" multiple>
+                            <?php
+                                foreach ($sel_room_type as $sel_room_type_key => $sel_room_type_value) {
+                                  echo '<option value="'.$sel_room_type_value->id.'">'.$sel_room_type_value->name.'</option>';
+                                }
+                            ?>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label for="offer_condition">Condition</label>
+                        <input type="text" name="offer_condition" id="offer_condition" class="form-control" value="<?=set_value('offer_condition')?>" autocomplete="off" placeholder="Enter Offer Condition">
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label for="offer_rate_amount">Amount</label>
+                        <input type="text" name="offer_rate_amount" id="offer_rate_amount" class="form-control" value="<?=set_value('offer_rate_amount')?>" autocomplete="off" placeholder="Enter Discount Rate in Amount" onkeyup="chek_number(this.id)";>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label for="offer_rate_percentage">Percentage</label>
+                        <input type="text" name="offer_rate_percentage" id="offer_rate_percentage" class="form-control" value="<?=set_value('offer_rate_percentage')?>" autocomplete="off" placeholder="Enter Discoutn Rate in Percentage" onkeyup="chek_number(this.id)";>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label for="offer_status">Offer Status</label>
+                        <select name="offer_status" id="offer_status" class="form-control">
+                            <option value="0">Select Status</option>
+                            <option value="Active">Active</option>
+                            <option value="Deactive">Deactive</option>
+                            <option value="coming_soon">Coming Soon</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-12">
+                  <button type="submit" class="btn btn-primary">sumbit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<?= form_close() ?>
+<style type="text/css">
+    .display{
+      display: block;
+    }
+    .mar-top{
+      margin-top: 30px;
+    }
+    .col-sm-12 table tbody td{
+      text-align: left !important;
+    }
+</style> 
+<script type="text/javascript">
+  // function process(date){
+  //     var dateTime = date.split(" ");
+  //     var date = dateTime[0].split("/");
+  //     var time = dateTime[1].split(":");
+
+  //     //(year, month, day, hours, minutes, seconds, milliseconds)
+  //     //subtract 1 from month because Jan is 0 and Dec is 11
+  //     return new Date(date[2], (date[1]-1), date[0], time[0], time[1], 0, 0);
+  // }
+  // $("#offer_to").change(function(){
+  //   var from_date = $("#offer_from").val();
+  //   var to_date =  $(this).val();
+  //   if(from_date!=''){
+  //     if(process(from_date+':00')>process(to_date+':00')){
+  //       alert("Offer End Date can't before Offer Start Date !");
+  //       $(this).val('');
+  //     }
+  //   }else{
+  //       alert("Please Select Offer Start Date !");
+  //       $(this).val('');
+  //       $("#offer_from").focus();
+  //   }
+  // });  
+  // var chek_number= function(id){
+  //   if($("#"+id).val()!=''){
+  //       if(!$.isNumeric($("#"+id).val())){
+  //           alert("Please Enter only numeric value");
+  //           $("#"+id).val('');
+  //       }
+  //   }
+  // }
+</script>

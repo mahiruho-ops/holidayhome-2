@@ -14,78 +14,93 @@ class Offer_Condition_Controller extends MY_Controller
         $this->load->library('ion_auth');
         $this->check_permission();
 	}
-	// public function index(){
- //        if ( ! $this->loggedIn) {
- //            redirect('login');
- //        }
- //        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
- //        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('facility'), 'page' => lang('Facility')), array('link' => '#', 'page' => 'List'));
- //        $meta = array('page_title' => 'Facility List', 'bc' => $bc);
- //        $this->page_construct('category/list_category', $meta, $this->data);
- //    }
+	public function index(){
+        if ( ! $this->loggedIn) {
+            redirect('login');
+        }
+        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('offer-condition'), 'page' => lang('Client Offer')), array('link' => '#', 'page' => 'List'));
+        $meta = array('page_title' => 'Client Offer List', 'bc' => $bc);
+        $this->page_construct('offer_condition/list_condition', $meta, $this->data);
+    }
     public function create_condition(){
         if ( ! $this->loggedIn) {
             redirect('login');
         }
-        $this->form_validation->set_rules('category_name', lang("Category Name"), 'required');
-        $this->form_validation->set_rules('category_price', lang("Category Price"), 'required');
+        $this->form_validation->set_rules('offer_name', lang("Offer Name"), 'required');
+        $this->form_validation->set_rules('offer_from', lang("Offer From"), 'required');
+        $this->form_validation->set_rules('offer_to', lang("Offer To"), 'required');
         if($this->form_validation->run() === true)
         { 
-            $data = array(
-                'name'          => $this->input->post('category_name') , 
-                'price'         => $this->input->post('category_price') ,
-                'client_id'     => $this->Client_id, 
-                'create_date'   => date('Y-m-d H:i:s'), 
-                'create_by'     => $this->session->userdata('user_id'),
-                'update_date'   => date('Y-m-d H:i:s'),
-                'update_by'     => $this->session->userdata('user_id'),
-            );
+        	$data = array(
+        		'name' 					=> $this->input->post('offer_name') , 
+        		'discount_from' 		=> $this->sma->fld($this->input->post('offer_from')) , 
+        		'discount_to' 			=> $this->sma->fld($this->input->post('offer_to')) , 
+        		'condition' 			=> $this->input->post('offer_condition') , 
+        		'rate_in_amount' 		=> $this->input->post('offer_rate_amount') , 
+        		'rate_in_percentage' 	=> $this->input->post('offer_rate_percentage') , 
+        		'client_id' 			=> $this->Client_id , 
+        		'status' 				=> $this->input->post('offer_status') , 
+        		'create_date' 			=> date("Y-m-d H:i:s") , 
+        		'create_by' 			=> $this->session->userdata('user_id') , 
+        		'update_date' 			=> date('Y-m-d H:i:s') , 
+        		'update_by' 			=> $this->session->userdata('user_id') , 
+        	);
         }
-        if($this->form_validation->run() === true && $this->Category_Model->insert_category($data))
+        if($this->form_validation->run() === true && $this->Offer_Condition_Model->insert_condition($data))
         {
-            $this->session->set_flashdata("message","Category Inserted Successfully ");
-            redirect(site_url("category"));
+            $this->session->set_flashdata("message","Offer Inserted Successfully ");
+            redirect(site_url("offer-condition"));
         }
         else
         {
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
             $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => lang('Offer Condition')));
             $meta = array('page_title' => lang('Add Offer Condition'), 'bc' => $bc);
-            $this->data['sel_facility'] = $this->Facility_Model->select_facility();
-            $this->page_construct('category/create_category', $meta, $this->data);
+            $this->data['sel_room_type'] = $this->Category_Model->select_category();
+            $this->page_construct('offer_condition/create_condition', $meta, $this->data);
         }
     }
- //    public function modify_category($id){
- //        if ( ! $this->loggedIn) {
- //            redirect('login');
- //        }
- //        $this->form_validation->set_rules('category_name', lang("Facility Name"), 'required');
- //        $this->form_validation->set_rules('category_price', lang("Facility Price"), 'required');
- //        if($this->form_validation->run() === true)
- //        { 
- //            $data = array(
- //                'name'          => $this->input->post('category_name') , 
- //                'price'         => $this->input->post('category_price') ,
- //                'update_date'   => date('Y-m-d H:i:s'),
- //                'update_by'     => $this->session->userdata('user_id'),
- //            );
- //        }
- //        if($this->form_validation->run() === true && $this->Category_Model->update_category($data,$id))
- //        {
- //            $this->session->set_flashdata("message","Category Updated Successfully ");
- //            redirect(site_url("category"));
- //        }
- //        else
- //        {
- //            $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
- //            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => lang('Category')));
- //            $meta = array('page_title' => lang('Add Category'), 'bc' => $bc);
- //            $this->data['id'] = $id;
- //            $this->data['sel_category'] = $this->Category_Model->select_category_by_id($id);
- //            $this->data['sel_facility'] = $this->Facility_Model->select_facility();
- //            $this->page_construct('category/update_category', $meta, $this->data);
- //        }
- //    }
+    public function modify_condition($id){
+        if ( ! $this->loggedIn) {
+            redirect('login');
+        }
+        $this->form_validation->set_rules('offer_name', lang("Offer Name"), 'required');
+        $this->form_validation->set_rules('offer_from', lang("Offer From"), 'required');
+        $this->form_validation->set_rules('offer_to', lang("Offer To"), 'required');
+        if($this->form_validation->run() === true)
+        { 
+            $data = array(
+                'name'                  => $this->input->post('offer_name') , 
+                'discount_from'         => $this->sma->fld($this->input->post('offer_from')) , 
+                'discount_to'           => $this->sma->fld($this->input->post('offer_to')) , 
+                'condition'             => $this->input->post('offer_condition') , 
+                'rate_in_amount'        => $this->input->post('offer_rate_amount') , 
+                'rate_in_percentage'    => $this->input->post('offer_rate_percentage') , 
+                'client_id'             => $this->Client_id , 
+                'status'                => $this->input->post('offer_status') , 
+                'create_date'           => date("Y-m-d H:i:s") , 
+                'create_by'             => $this->session->userdata('user_id') , 
+                'update_date'           => date('Y-m-d H:i:s') , 
+                'update_by'             => $this->session->userdata('user_id') , 
+            );
+        }
+        if($this->form_validation->run() === true && $this->Category_Model->update_category($data,$id))
+        {
+            $this->session->set_flashdata("message","Category Updated Successfully ");
+            redirect(site_url("category"));
+        }
+        else
+        {
+            $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => lang('Category')));
+            $meta = array('page_title' => lang('Add Category'), 'bc' => $bc);
+            $this->data['id'] = $id;
+            // $this->data['sel_category'] = $this->Category_Model->select_category_by_id($id);
+            // $this->data['sel_facility'] = $this->Facility_Model->select_facility();
+            $this->page_construct('offer_condition/update_condition', $meta, $this->data);
+        }
+    }
  //    public function remove_category($id){
  //        if ( ! $this->loggedIn) {
  //            redirect('login');

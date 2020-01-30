@@ -59,7 +59,7 @@ $autoload['packages'] = array();
 |	$autoload['libraries'] = array('user_agent' => 'ua');
 */
 
-$autoload['libraries'] = array('session', 'database', 'parser', 'sma', 'upload','excel');
+$autoload['libraries'] = array('session', 'database', 'parser', 'sma', 'upload','excel','Helper');
 
 
 /*
@@ -86,7 +86,7 @@ $autoload['drivers'] = array();
 |	$autoload['helper'] = array('url', 'file');
 */
 
-$autoload['helper'] = array('url', 'form', 'cookie', 'language', 'file', 'date', 'download');
+$autoload['helper'] = array('url', 'form', 'cookie', 'language', 'file', 'date', 'download','Custom_helper');
 
 
 /*
@@ -135,4 +135,4 @@ $autoload['language'] = array();
 |	$autoload['model'] = array('first_model' => 'first');
 */
 
-$autoload['model'] = array('site','Facility_Model','Category_Model', 'Hotel_Model');
+$autoload['model'] = array('site','Facility_Model','Category_Model', 'Hotel_Model','Offer_Condition_Model');
