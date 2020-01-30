@@ -30,28 +30,45 @@
                 </div> 
                 <div class="col-sm-4">
                   <div class="form-group">
-                    <label for="streat">Streat</label>
-                    <input type="text" name="streat" id="streat" class="form-control" value="<?=set_value('streat')?set_value('streat'):$get_hotel->streat?>" placeholder="Address">
-                  </div>
-                </div> 
-                <div class="col-sm-4">
-                  <div class="form-group">
-                    <label for="city">City</label>
-                    <input type="text" name="city" id="city" class="form-control" value="<?=set_value('city')?set_value('city'):$get_hotel->city?>"  placeholder="City name">
-                  </div>
-                </div> 
-                <div class="col-sm-4">
-                  <div class="form-group">
-                    <label for="state">State</label>
-                    <input type="text" name="state" id="state" class="form-control" value="<?=set_value('state')?set_value('state'):$get_hotel->state?>" placeholder="State name">
-                  </div>
-                </div>
-                <div class="col-sm-4">
-                  <div class="form-group">
                     <label for="country">Country</label>
                     <input type="text" name="country" id="country" class="form-control" value="<?=set_value('country')?set_value('country'):$get_hotel->country?>" placeholder="Country name">
                   </div>
                 </div>
+                <div class="col-sm-4">
+                  <div class="form-group">
+                    <label for="state">State</label>
+                    <select name="state" class="form-control" id="state" >
+                      <option>-- Select Status --</option>
+                      <?php 
+                        if (count($state) > 0) {
+                          foreach ($state as $row) {
+                            ?>
+                            <option value="<?php echo $row->StCode; ?>" <?=$get_hotel->state==$row->StCode?'selected':''?>><?php echo $row->StateName; ?></option>
+                            <?php
+                          }
+                        } else {
+                          ?>
+                          <option value="">No Data</option>
+                          <?php
+                        }
+                      ?>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-sm-4">
+                  <div class="form-group">
+                    <label for="city">City</label>
+                    <select name="city" class="form-control" id="city" >
+                        <option value="">-- Select City --</option>
+                    </select>
+                  </div>
+                </div> 
+                <div class="col-sm-4">
+                  <div class="form-group">
+                    <label for="streat">Street</label>
+                    <input type="text" name="streat" id="streat" class="form-control" value="<?=set_value('streat')?set_value('streat'):$get_hotel->streat?>" placeholder="Address">
+                  </div>
+                </div> 
                 <div class="col-sm-4">
                   <div class="form-group">
                     <label for="pin_code">Pin Code</label>
@@ -101,11 +118,41 @@
     </div>
 </div>
 <?= form_close() ?>
-<style type="text/css">
-  .display{
-    display: block;
-  }
-  .mar-top{
-    margin-top: 30px;
-  }
-</style> 
+
+<script>
+
+$(document).ready(function(){
+  var GetValue=<?=$get_hotel->state?>;
+  var cityId = <?=$get_hotel->city?>;
+  $('#state').change(function(){
+    populateCity("");
+  });
+  
+  populateCity(cityId);
+});
+function populateCity(cityId)
+{
+  var GetValue= $('#state').val();
+    $("#city").html('');
+    $("#city").select2('val','');
+    //alert(GetValue);
+    
+    var cityVal=<?=$get_hotel->city?>;
+
+		$.ajax({
+			url : '<?=base_url('Ajax/ajaxcontrol_state')?>',
+			type : 'post',
+			data : {cityvalue : cityVal, newstatevalue : GetValue,<?= $this->security->get_csrf_token_name() ?>:"<?= $this->security->get_csrf_hash() ?>"},
+			success : function(result) {
+				// console.log(result);
+        $("#city").html(result);
+        if(cityId==undefined || cityId==""){
+          $("#city").select2('val','');
+        }
+        else{
+          $("#city").select2('val',cityId);
+        }
+			}
+		});
+}
+</script>

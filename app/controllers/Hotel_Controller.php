@@ -75,6 +75,7 @@ class Hotel_Controller extends MY_Controller
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
             $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => lang('Hotel')));
             $meta = array('page_title' => lang('Add Hotel'), 'bc' => $bc);
+            $this->data['state']=$this->Hotel_Model->getStatedata();
             $this->page_construct('hotel/create_hotel', $meta, $this->data);
         }
     }
@@ -123,6 +124,7 @@ class Hotel_Controller extends MY_Controller
             $meta = array('page_title' => lang('Update Hotel'), 'bc' => $bc);
             $this->data['id'] = $id;
             $this->data['get_hotel'] = $this->Hotel_Model->select_hotel_by_id($id);
+            $this->data['state']=$this->Hotel_Model->getStatedata();
             $this->page_construct('hotel/update_hotel', $meta, $this->data);
         }
     }

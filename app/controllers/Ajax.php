@@ -292,15 +292,37 @@ class Ajax extends MY_Controller
             </ul>
             </div></div>';
             $this->datatables
-            ->select('id,hotel_name, concat(addrs ,"," ,streat, "," ,state) as address, contact, city,replace(status,"_"," ")')
+            ->select('id,hotel_name, concat(addrs ,"," ,streat, "," ,StateName) as address, contact, DistrictName,replace(status,"_"," ")')
             ->from("hotel_master")
+            ->join('state','hotel_master.state=state.StCode','left')
+            ->join('district','district.DistCode=hotel_master.city','left')
             ->order_by('id');
             $this->datatables->add_column("Actions", $action, "id");
             echo $this->datatables->generate();
         }
     }
-//  End Hotel  //
-//  Srate Clent Offer Condition  //
+
+    
+	public function ajaxcontrol_state()
+	{
+		$city=$this->input->post('cityvalue');
+		$data= $this->input->post('newstatevalue');
+		$result=$this->Hotel_Model->get_stateAjax($data);
+		// echo "hi";
+		// print_r($result);
+		// die();
+
+		echo '<option value="">Select city</option>';
+		foreach ($result as $row) {
+            echo '<option value="'.$row->DistCode.'">'.$row->DistrictName.'</option>';
+            
+            
+			// echo '<option value="'.$result->ct_id.'" '.($result->ct_id==$data?'selected':'').'>'.$result->cities.'</option>';
+		}
+	}
+// End Hotel
+
+//  State Clent Offer Condition  //
     public function get_offer_condition(){
         $edit_link = anchor('offer-condition/update-condition/$1','<i class="fa fa-edit"></i> Edit Offer');
         $delete_link = anchor('offer-condition/delete-condition/$1', '<i class="fa fa-file-text-o"></i> Delete Offer');

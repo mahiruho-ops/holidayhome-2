@@ -34,7 +34,7 @@
 ?>
 <div class="box">
     <div class="box-header">
-        <h2 class="blue"><i class="fa-fw fa fa-info-circle"></i>Facelity List</h2>
+        <h2 class="blue"><i class="fa-fw fa fa-info-circle"></i>Hotel List</h2>
         <div class="box-icon">
             <ul class="btn-tasks">
                 <li class="dropdown">
