@@ -173,4 +173,32 @@ class MY_Controller extends CI_Controller {
         // die();
         return $row;
     }
+
+    function page_userconstruct($page, $meta = array(), $data = array()) {
+        
+        if(isset($data['devMode']) && $data['devMode'] == true)
+        {
+            $data['title'] = "Work is in progress";
+            $this->load->view($this->theme . 'errors/working', $data);
+        }else
+        {
+            $meta['message'] = isset($data['message']) ? $data['message'] : $this->session->flashdata('message');
+            $meta['error'] = isset($data['error']) ? $data['error'] : $this->session->flashdata('error');
+            $meta['warning'] = isset($data['warning']) ? $data['warning'] : $this->session->flashdata('warning');
+            $meta['info'] = $this->site->getNotifications();
+            $meta['events'] = $this->site->getUpcomingEvents();
+            $meta['ip_address'] = $this->input->ip_address();
+            $meta['Admin'] = $data['Admin'];
+            $meta['Settings'] = $data['Settings'];
+            $meta['dateFormats'] = $data['dateFormats'];
+            $meta['assets'] = $data['assets'];
+            $meta['GP'] = $data['GP'];
+            $meta['m'] = $data['m'];
+            $meta['v'] = $data['v'];
+            $meta['menu']=$this->site->get_menu_dlt();
+            $this->load->view(public_view . 'include/header', $meta);
+            $this->load->view(public_view . $page, $data);
+            $this->load->view(public_view . 'include/footer');
+        }
+    }
 }
