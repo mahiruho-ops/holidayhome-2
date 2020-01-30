@@ -19,7 +19,8 @@ class Ajax extends MY_Controller
     public function get_facility($pdf = NULL, $xls = NULL){
         if ($pdf || $xls) {
             $this->db->select('id,name,price')
-            ->from('facility');
+            ->from('facility')
+            ->where('client_id',$this->Client_id);
             $data = $this->db->get()->result();
             if(!empty($data)){
                 $this->excel->setActiveSheetIndex(0);
@@ -89,8 +90,8 @@ class Ajax extends MY_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor('facility/update-facility/$1','<i class="fa fa-edit"></i> Edit Facility');
-            $delete_link = anchor('facility/delete-facility/$1', '<i class="fa fa-file-text-o"></i> Delete Facility');
+            $edit_link = anchor(public_url.'facility/update-facility/$1','<i class="fa fa-edit"></i> Edit Facility');
+            $delete_link = anchor(public_url.'facility/delete-facility/$1', '<i class="fa fa-file-text-o"></i> Delete Facility');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
             . lang('actions') . ' <span class="caret"></span></button>
@@ -100,13 +101,14 @@ class Ajax extends MY_Controller
             </ul>
             </div></div>';
            $this->datatables->select('id,name,price')
-            ->from('facility');
-            $this->datatables->add_column("Actions", $action, "id");
+            ->from('facility')
+            ->where('client_id',$this->Client_id);
+            $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)");
             echo $this->datatables->generate();
         }
     }
     public function get_facility_price_by_id(){
-        $id = $this->input->post('val');
+        $id = $this->helper->encrypt_sha1($this->input->post('val'));
         $data = $this->Facility_Model->select_facility_by_id($id);
         echo $data->price;
     }
@@ -116,7 +118,8 @@ class Ajax extends MY_Controller
     public function get_category($pdf = NULL, $xls = NULL){
         if ($pdf || $xls) {
             $this->db->select('id,name,price')
-            ->from('category');
+            ->from('category')
+            ->where('client_id',$this->Client_id);
             $data = $this->db->get()->result();
             if(!empty($data)){
                 $this->excel->setActiveSheetIndex(0);
@@ -186,8 +189,8 @@ class Ajax extends MY_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor('category/update-category/$1','<i class="fa fa-edit"></i> Edit Category');
-            $delete_link = anchor('category/delete-category/$1', '<i class="fa fa-file-text-o"></i> Delete Category');
+            $edit_link = anchor(public_url.'category/update-category/$1','<i class="fa fa-edit"></i> Edit Category');
+            $delete_link = anchor(public_url.'category/delete-category/$1', '<i class="fa fa-file-text-o"></i> Delete Category');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
             . lang('actions') . ' <span class="caret"></span></button>
@@ -197,8 +200,9 @@ class Ajax extends MY_Controller
             </ul>
             </div></div>';
            $this->datatables->select('id,name,price')
-            ->from('category');
-            $this->datatables->add_column("Actions", $action, "id");
+            ->from('category')
+            ->where('client_id',$this->Client_id);
+            $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)");
             echo $this->datatables->generate();
         }
     }
@@ -209,10 +213,15 @@ class Ajax extends MY_Controller
     public function get_hotel($pdf=null,$xls=null){
         if($pdf || $xls)
         {
-            $this->db->select('hotel_name, concat(addrs ,"," ,streat, "," ,state) as address, contact, city, status')
+            $this->db->select('id,hotel_name, concat(addrs ,"," ,streat, "," ,StateName) as address, contact, DistrictName,replace(status,"_"," ") as status')
             ->from("hotel_master")
+            ->join('state','hotel_master.state=state.StCode','left')
+            ->join('district','district.DistCode=hotel_master.city','left')
+            ->where('client_id',$this->Client_id)
             ->order_by('id');
             $query = $this->db->get();
+            print_r($query->result());
+            die();
             $this->load->library('excel');
             $this->excel->setActiveSheetIndex(0);
             $this->excel->getActiveSheet()->getStyle('A1')->getFont()->setSize(15);
@@ -292,6 +301,7 @@ class Ajax extends MY_Controller
             ->from("hotel_master")
             ->join('state','hotel_master.state=state.StCode','left')
             ->join('district','district.DistCode=hotel_master.city','left')
+            ->where('client_id',$this->Client_id)
             ->order_by('id');
             $this->datatables->add_column("Actions", $action, "id");
             echo $this->datatables->generate();
@@ -299,21 +309,14 @@ class Ajax extends MY_Controller
     }
 
     
-	public function ajaxcontrol_state()
+	public function get_state_by_city()
 	{
 		$city=$this->input->post('cityvalue');
 		$data= $this->input->post('newstatevalue');
 		$result=$this->Hotel_Model->get_stateAjax($data);
-		// echo "hi";
-		// print_r($result);
-		// die();
-
-		echo '<option value="">Select city</option>';
+		echo '<option value="0">Select City</option>';
 		foreach ($result as $row) {
             echo '<option value="'.$row->DistCode.'">'.$row->DistrictName.'</option>';
-            
-            
-			// echo '<option value="'.$result->ct_id.'" '.($result->ct_id==$data?'selected':'').'>'.$result->cities.'</option>';
 		}
 	}
 // End Hotel

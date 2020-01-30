@@ -10,7 +10,6 @@ class Welcome extends MY_Controller
         if (!$this->loggedIn) {
             $this->session->set_userdata('requested_page', $this->uri->uri_string());
             $this->sma->md('login');
-            die();
         }
         $this->load->library('form_validation');
         $this->load->model('db_model');

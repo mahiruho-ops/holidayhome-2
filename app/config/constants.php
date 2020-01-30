@@ -19,6 +19,8 @@ define('FILE_WRITE_MODE', 0666);
 define('DIR_READ_MODE', 0755);
 define('DIR_WRITE_MODE', 0755);
 define('public_view', 'default/views/frontend/');
+define('public_url', 'http://localhost/HolidayHome/admin/');
+
 /*
 |--------------------------------------------------------------------------
 | File Stream Modes

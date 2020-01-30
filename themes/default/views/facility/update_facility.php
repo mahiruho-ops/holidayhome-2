@@ -1,7 +1,7 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 ?>
     <?php
-    echo form_open('facility/update-facility/'.$id, 'id="action-form" data-toggle = "validator"');
+    echo form_open(public_url.'facility/update-facility/'.$id, 'id="action-form" data-toggle = "validator"');
     echo form_hidden('id',$id);
     // print_r($sel_facility);
 ?>

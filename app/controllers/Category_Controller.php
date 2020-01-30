@@ -44,7 +44,7 @@ class Category_Controller extends MY_Controller
         if($this->form_validation->run() === true && $this->Category_Model->insert_category($data))
         {
             $this->session->set_flashdata("message","Category Inserted Successfully ");
-            redirect(site_url("category"));
+            redirect(public_url."category");
         }
         else
         {
@@ -73,7 +73,7 @@ class Category_Controller extends MY_Controller
         if($this->form_validation->run() === true && $this->Category_Model->update_category($data,$id))
         {
             $this->session->set_flashdata("message","Category Updated Successfully ");
-            redirect(site_url("category"));
+            redirect(public_url."category");
         }
         else
         {
@@ -93,8 +93,8 @@ class Category_Controller extends MY_Controller
         if($id!='' && !empty($id))
         {
             $this->Category_Model->delete_category($id);
-            $this->session->set_flashdata("message","Category Deleted Successfully ".$id." !");
-            redirect(site_url("category"));            
+            $this->session->set_flashdata("message","Category Deleted Successfully !");
+            redirect(public_url."category");            
         }
     }
 }

@@ -50,6 +50,7 @@ DEBUG - 2020-01-30 13:39:17 --> Loader Class Initialized
 DEBUG - 2020-01-30 13:39:18 --> Loader Class Initialized
 DEBUG - 2020-01-30 14:34:28 --> No URI present. Default controller set.
 DEBUG - 2020-01-30 14:35:51 --> No URI present. Default controller set.
+<<<<<<< HEAD
 DEBUG - 2020-01-30 15:02:07 --> No URI present. Default controller set.
 DEBUG - 2020-01-30 15:02:09 --> No URI present. Default controller set.
 DEBUG - 2020-01-30 15:17:21 --> No URI present. Default controller set.
@@ -142,3 +143,19 @@ DEBUG - 2020-01-30 18:50:08 --> No URI present. Default controller set.
 DEBUG - 2020-01-30 18:50:24 --> No URI present. Default controller set.
 DEBUG - 2020-01-30 18:53:33 --> No URI present. Default controller set.
 DEBUG - 2020-01-30 18:53:46 --> No URI present. Default controller set.
+=======
+DEBUG - 2020-01-30 18:53:53 --> $format"A4"
+DEBUG - 2020-01-30 18:53:53 --> $format >> >> A4
+DEBUG - 2020-01-30 18:53:53 --> $format >> go >> A4
+DEBUG - 2020-01-30 18:53:53 --> $format >> test >> A4
+DEBUG - 2020-01-30 18:53:53 --> $format >> >> LETTER
+DEBUG - 2020-01-30 18:53:53 --> $format >> go >> LETTER
+DEBUG - 2020-01-30 18:53:53 --> $format >> test >> LETTER
+DEBUG - 2020-01-30 18:54:26 --> $format"A4"
+DEBUG - 2020-01-30 18:54:26 --> $format >> >> A4
+DEBUG - 2020-01-30 18:54:26 --> $format >> go >> A4
+DEBUG - 2020-01-30 18:54:26 --> $format >> test >> A4
+DEBUG - 2020-01-30 18:54:26 --> $format >> >> LETTER
+DEBUG - 2020-01-30 18:54:26 --> $format >> go >> LETTER
+DEBUG - 2020-01-30 18:54:26 --> $format >> test >> LETTER
+>>>>>>> b460b16fa3695396fdbc9abb7886b7cc610b9c13

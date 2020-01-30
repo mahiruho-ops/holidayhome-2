@@ -1,9 +1,8 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 ?>
     <?php
-    echo form_open('category/update-category/'.$id, 'id="action-form" data-toggle = "validator"');
+    echo form_open(public_url.'category/update-category/'.$id, 'id="action-form" data-toggle = "validator"');
     echo form_hidden('id',$id);
-    // print_r($sel_category);
 ?>
 <div class="box">
     <div class="box-header">
@@ -113,6 +112,7 @@
 var counter = "<?=$i?>";
 $("#addrow").click(function(){
   $("#myTable").append('<tr id="row_'+counter+'"><td class="col-sm-6"><select class="form-control check_facility_price" id="facility_name_'+counter+'" name="facility_name[]"><option value="0">Select Facility name</option><?php foreach ($sel_facility as $facility_key => $facility_value) { echo '<option value="'.$facility_value->id.'">'.$facility_value->name.'</option>'; } ?></select></td><td class="col-sm-6"><input type="text" name="facility_price[]" id="facility_price_'+counter+'" class="form-control" readonly="readonly"></td><td><button type="button" class="ibtnDel btn btn-md btn-danger" id="'+counter+'" onclick="remove_row(this.id)">-</button></td></tr>');
+  $("#facility_name_"+counter).select2();
   counter++;
 });
 var remove_row = function(id){

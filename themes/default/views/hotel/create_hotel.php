@@ -1,10 +1,7 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
-// echo "<pre>";
-// print_r($state);
-// die();
 ?>
     <?php
-    echo form_open('hotel/add', 'id="action-form" data-toggle = "validator"');
+    echo form_open(public_url.'hotel/add', 'id="action-form" data-toggle = "validator"');
 ?>
 <div class="box">
     <div class="box-header">
@@ -31,15 +28,14 @@
                 <div class="col-sm-4">
                   <div class="form-group">
                     <label for="country">Country</label>
-                    <input type="text" name="country" id="country" class="form-control" value="India" placeholder="Country name" readonly>
+                    <input type="text" name="country" id="country" class="form-control" placeholder="Country name">
                   </div>
                 </div>
                 <div class="col-sm-4">
                   <div class="form-group">
                     <label for="state">State</label>
-                    <!-- <input type="text" name="state" id="state" class="form-control" value="<?=set_value('state')?>" placeholder="State name"> -->
                     <select name="state" class="form-control" id="state" >
-                      <option>-- Select Status --</option>
+                      <option value="0">Select Status</option>
                       <?php 
                         if (count($state) > 0) {
                           foreach ($state as $row) {
@@ -49,7 +45,7 @@
                           }
                         } else {
                           ?>
-                          <option value="">No Data</option>
+                          <option value="0">No Data</option>
                           <?php
                         }
                       ?>
@@ -60,9 +56,8 @@
                   <div class="form-group">
                     <label for="city">City</label>
                     <select name="city" class="form-control" id="city" >
-                        <option value="">-- Select City --</option>
+                        <option value="0">Select City</option>
                     </select>
-
                   </div>
                 </div> 
                 <div class="col-sm-4">
@@ -99,7 +94,7 @@
                   <div class="form-group">
                     <label>Status</label>
                     <select name="status" class="form-control" id="status" >
-                      <option>-- Select Status --</option>
+                      <option value="0">Select Status</option>
                       <option value="Active">Active</option>
                       <option value="Deactive">Deactive</option>
                       <option value="Comming_Soon">Comming Soon</option>
@@ -119,17 +114,13 @@
 $(document).ready(function(){
 	$('#state').change(function(){
 		var GetValue=this.value;
-    $("#city").html('');
-    $("#city").select2('val','');
-    // alert(GetValue);
 		$.ajax({
-			url : '<?=base_url('Ajax/ajaxcontrol_state')?>',
+			url : '<?=base_url('Ajax/get_state_by_city')?>',
 			type : 'post',
 			data : {newstatevalue : GetValue,<?= $this->security->get_csrf_token_name() ?>:"<?= $this->security->get_csrf_hash() ?>"},
 			success : function(result) {
-				// console.log(result);
         $("#city").html(result);
-        $("#city").select2('val','');
+        $("#city").select2();
 			}
 		});
 
