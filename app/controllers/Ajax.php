@@ -213,10 +213,15 @@ class Ajax extends MY_Controller
     public function get_hotel($pdf=null,$xls=null){
         if($pdf || $xls)
         {
-            $this->db->select('hotel_name, concat(addrs ,"," ,streat, "," ,state) as address, contact, city, status')
+            $this->db->select('id,hotel_name, concat(addrs ,"," ,streat, "," ,StateName) as address, contact, DistrictName,replace(status,"_"," ") as status')
             ->from("hotel_master")
+            ->join('state','hotel_master.state=state.StCode','left')
+            ->join('district','district.DistCode=hotel_master.city','left')
+            ->where('client_id',$this->Client_id)
             ->order_by('id');
             $query = $this->db->get();
+            print_r($query->result());
+            die();
             $this->load->library('excel');
             $this->excel->setActiveSheetIndex(0);
             $this->excel->getActiveSheet()->getStyle('A1')->getFont()->setSize(15);
@@ -296,6 +301,7 @@ class Ajax extends MY_Controller
             ->from("hotel_master")
             ->join('state','hotel_master.state=state.StCode','left')
             ->join('district','district.DistCode=hotel_master.city','left')
+            ->where('client_id',$this->Client_id)
             ->order_by('id');
             $this->datatables->add_column("Actions", $action, "id");
             echo $this->datatables->generate();
@@ -303,21 +309,14 @@ class Ajax extends MY_Controller
     }
 
     
-	public function ajaxcontrol_state()
+	public function get_state_by_city()
 	{
 		$city=$this->input->post('cityvalue');
 		$data= $this->input->post('newstatevalue');
 		$result=$this->Hotel_Model->get_stateAjax($data);
-		// echo "hi";
-		// print_r($result);
-		// die();
-
-		echo '<option value="">Select city</option>';
+		echo '<option value="0">Select City</option>';
 		foreach ($result as $row) {
             echo '<option value="'.$row->DistCode.'">'.$row->DistrictName.'</option>';
-            
-            
-			// echo '<option value="'.$result->ct_id.'" '.($result->ct_id==$data?'selected':'').'>'.$result->cities.'</option>';
 		}
 	}
 // End Hotel

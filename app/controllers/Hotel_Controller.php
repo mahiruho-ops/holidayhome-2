@@ -24,11 +24,6 @@ class Hotel_Controller extends MY_Controller
         $this->page_construct('hotel/list_hotel', $meta, $this->data);
     }
     public function create_hotel(){
-
-        // echo "<pre>";
-        // print_r($_POST);
-        // die();
-
         if ( ! $this->loggedIn) {
             redirect('login');
         }
@@ -36,9 +31,6 @@ class Hotel_Controller extends MY_Controller
         $this->form_validation->set_rules('addrs', lang("Address"), 'required');
         if($this->form_validation->run() === true)
         { 
-            // print_r("<pre>");
-            // print_r($this->session->userdata());
-            // die();
             $data = array(
                 'hotel_name'        => $this->input->post('hotel_name') , 
                 'addrs'             => $this->input->post('addrs') ,
@@ -50,25 +42,18 @@ class Hotel_Controller extends MY_Controller
                 'latitude'          => $this->input->post('latitude') ,
                 'longitude'         => $this->input->post('longitude') ,
                 'contact'           => $this->input->post('contact') ,
-                
                 'create_date'       => date('Y-m-d H:i:s'), 
                 'create_by'         => $this->session->userdata('user_id') ,
                 'update_date'       => date('Y-m-d H:i:s'), 
                 'update_by'         => $this->session->userdata('user_id') ,
                 'client_id'         => $this->Client_id,
-
                 'status'            => $this->input->post('status') ,
             );
-
-            // echo "<pre>";
-            // print_r($data);
-            // die();
-            
         }
         if($this->form_validation->run() === true && $this->Hotel_Model->insert_hotel($data))
         {
             $this->session->set_flashdata("message","Hotel Inserted Successfully ");
-            redirect(site_url("hotel"));
+            redirect(public_url."hotel");
         }
         else
         {
