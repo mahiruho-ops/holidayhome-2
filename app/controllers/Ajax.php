@@ -213,9 +213,6 @@ class Ajax extends MY_Controller
             ->from("hotel_master")
             ->order_by('id');
             $query = $this->db->get();
-            // echo "<pre>";
-            // print_r($query);
-            // die();
             $this->load->library('excel');
             $this->excel->setActiveSheetIndex(0);
             $this->excel->getActiveSheet()->getStyle('A1')->getFont()->setSize(15);
@@ -299,6 +296,28 @@ class Ajax extends MY_Controller
         }
     }
 //  End Hotel  //
+//  Srate Clent Offer Condition  //
+    public function get_offer_condition(){
+        $edit_link = anchor('offer-condition/update-condition/$1','<i class="fa fa-edit"></i> Edit Offer');
+        $delete_link = anchor('offer-condition/delete-condition/$1', '<i class="fa fa-file-text-o"></i> Delete Offer');
+        $action = '<div class="text-center"><div class="btn-group text-left">'
+        . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
+        . lang('actions') . ' <span class="caret"></span></button>
+        <ul class="dropdown-menu pull-right" role="menu">
+            <li>' . $edit_link . '</li>
+            <li>' . $delete_link . '</li>
+        </ul>
+        </div></div>';
+        $this->datatables
+        ->select('client_offer_condition.id as id,client_offer_condition.name as offer_name,discount_from,discount_to,rate_in_amount,rate_in_percentage,GROUP_CONCAT(mcs_category.name SEPARATOR " | ") as room_type')
+        ->from("client_offer_condition")
+        ->join('client_offer_condition_room_type','client_offer_condition.id=client_offer_condition_room_type.offer_id','left')
+        ->join('category','client_offer_condition_room_type.room_type=category.id','left')
+        ->group_by('client_offer_condition.id','asc');
+        $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)");
+        echo $this->datatables->generate();
+    }
+//  End Client Offer Condition  //
     
 }
 ?>

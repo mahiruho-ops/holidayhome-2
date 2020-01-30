@@ -104,5 +104,8 @@ $route['hotel/delete-hotel/(:num)'] = "Hotel_Controller/remove_hotel/$1";
 //  Start Offer Condition  //
 
 $route['offer-condition/add'] = "Offer_Condition_Controller/create_condition";
+$route['offer-condition'] = "Offer_Condition_Controller";
+$route['offer-condition/update-condition/(:any)'] = "Offer_Condition_Controller/modify_condition/$1";
+$route['offer-condition/delete-condition/(:num)'] = "Offer_Condition_Controller/remove_condition/$1";
 //  End Offer Condition  //
 

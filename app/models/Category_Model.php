@@ -56,4 +56,7 @@ class Category_Model extends CI_Model
         $query = $this->db->get()->result();
         return $query;
     }
+    public function select_category(){
+        return $this->db->get('category')->result();
+    }
 }
