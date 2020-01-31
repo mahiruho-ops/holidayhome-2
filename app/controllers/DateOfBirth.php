@@ -14,9 +14,9 @@ class DateOfBirth extends MY_Controller
     // =============================
     public function insert_dob_details()
     {
-        echo "<pre>";
-        print_r($_POST);
-        die();
+        // echo "<pre>";
+        // print_r($_POST);
+        // die();
         // $this->form_validation->set_rules('register_no', 'Date of Register', 'required');
         // $this->form_validation->set_rules('page_no', 'Page no', 'required');
         // $this->form_validation->set_rules('thana', 'Thana name', 'required');

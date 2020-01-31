@@ -115,7 +115,7 @@
                   <div class="form-group">
                     <label for="state">State</label>
                     <select name="state" class="form-control" id="state" >
-                      <option value="0">Select Status</option>
+                      <option value="0">Select State</option>
                       <?php 
                         if (count($state) > 0) {
                           foreach ($state as $row) {

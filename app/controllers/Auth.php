@@ -187,7 +187,7 @@ class Auth extends MY_Controller
 
         $user = $this->ion_auth->user($id)->row();
         $groups = $this->ion_auth->groups()->result_array();
-        
+        $user->d_o_b = $user->d_o_b == "0000-00-00"?"" : $this->sma->hrsd($user->d_o_b);
         $this->data['csrf'] = $this->_get_csrf_nonce();
         $this->data['user'] = $user;
         $this->data['groups'] = $groups;
@@ -614,9 +614,12 @@ class Auth extends MY_Controller
                 'phone' => $this->input->post('phone'),
                 'gender' => $this->input->post('gender'),
                 'group_id' => $this->input->post('group') ? $this->input->post('group') : '2',
-                'create_right' => $this->input->post('create_right'),
                 'department_id' => $this->input->post('department_id'),
                 'client_id' => $this->helper->decrypt_sha1($this->session->userdata('client_id')),
+                'state'=> $this->input->post('state'),
+                'city'=>$this->input->post('city'),
+                'pincode'=>$this->input->post('pincode'),
+                'd_o_b'=>($this->input->post('d_o_b') ? $this->sma->fsd($this->input->post('d_o_b')):'')
             );
             $active = $this->input->post('status');
         }
@@ -639,7 +642,6 @@ class Auth extends MY_Controller
 
     function edit_user($id = NULL)
     {
-        //var_dump($this->input->post('tax_option')); die();
         if ($this->input->post('id')) {
             $id = $this->input->post('id');
         }
@@ -661,9 +663,7 @@ class Auth extends MY_Controller
         
         
         if ($this->form_validation->run() === TRUE) {
-           // $setting['print_size'] = $this->input->post('print_size');
-            //$terms_cond_for_bill = $this->input->post('terms_cond_for_bill');
-            //$settings = json_encode($setting);
+           
             if ($this->Admin) {
                 $data = array(
                     'first_name' => $this->input->post('first_name'),
@@ -673,13 +673,13 @@ class Auth extends MY_Controller
                     'email'=>strtolower($this->input->post('email')),
                     'gender' => $this->input->post('gender'),
                     'group_id' => $this->input->post('group') ? $this->input->post('group') : '2',
-                    'create_right' => $this->input->post('create_right'),
                 	'department_id' => $this->input->post('department_id'),
-                    'client_id' => $this->helper->decrypt_sha1($this->session->userdata('client_id')),
-                	// 'active' => $this->input->post('status'),
-                    // 'settings'=> $settings,
+                    'city'=>$this->input->post('city'),
+                    'state'=>$this->input->post('state'),
+                    'pincode'=>$this->input->post('pincode'),
+                    'd_o_b'=>($this->input->post('d_o_b') ? $this->sma->fsd($this->input->post('d_o_b')):'')
                 );
-                //
+               
             } else {
                 $data = array(
                     'first_name' => $this->input->post('first_name'),
@@ -688,10 +688,10 @@ class Auth extends MY_Controller
                     'phone' => $this->input->post('phone'),
                     'email'=>strtolower($this->input->post('email')),
                     'gender' => $this->input->post('gender'),
-                    // 'group_id' => $this->input->post('group') ? $this->input->post('group') : '2',
-                    // 'create_right' => $this->input->post('create_right'),
-                	// 'department_id' => $this->input->post('department_id'),
-                    // 'settings'=> $settings,
+                    'city'=>$this->input->post('city'),
+                    'state'=>$this->input->post('state'),
+                    'pincode'=>$this->input->post('pincode'),
+                    'd_o_b'=>($this->input->post('d_o_b') ? $this->sma->fsd($this->input->post('d_o_b')):'')
                 );
             }
             if ($this->Admin) {
@@ -701,13 +701,11 @@ class Auth extends MY_Controller
                     $data['password'] = $this->input->post('password');
                 }
             }
-            //$this->sma->print_arrays($data);
 
         }
         if ($this->form_validation->run() === TRUE && $this->ion_auth->update($user->id, $data)) {
             $this->session->set_flashdata('message', lang('user_updated'));
             redirect("auth/profile/" . $id);
-           // redirect("logout");
         } else {
             $this->session->set_flashdata('error', validation_errors());
             redirect($_SERVER["HTTP_REFERER"]);

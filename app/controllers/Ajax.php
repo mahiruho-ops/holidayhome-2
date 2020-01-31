@@ -14,6 +14,8 @@ class Ajax extends MY_Controller
         $this->form_validation->set_error_delimiters($this->config->item('error_start_delimiter', 'ion_auth'), $this->config->item('error_end_delimiter', 'ion_auth'));
         $this->load->library('ion_auth');
         $this->load->library('datatables');
+        $this->load->model('Site');
+
 	}
 //  Start Facility  //
     public function get_facility($pdf = NULL, $xls = NULL){
@@ -348,6 +350,20 @@ class Ajax extends MY_Controller
         echo $this->datatables->generate();
     }
 //  End Client Offer Condition  //
+
+// State and City - Common //
+
+    public function get_states(){
+        $states = $this->Site->getStates();
+        echo json_encode($states);
+    }
+
+    public function get_cities($stateId){
+        $cities = $this->site->getCities($stateId);
+        echo json_encode($cities);
+    }
+
+// End State and City - Common //
     
 }
 ?>

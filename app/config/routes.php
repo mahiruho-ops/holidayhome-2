@@ -54,7 +54,13 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 $route['404_override'] = 'errors/error_404';
 $route['translate_uri_dashes'] = FALSE;
 //  Start User  //
-$route['default_controller'] = "user/home";
+$route['default_controller'] = "user/Home";
+$route['destination'] = "user/Home/destination";
+$route['about'] = "user/home/about";
+$route['contact'] = "user/home/contact";
+$route['hotels_list'] = "user/home/hotels_list";
+$route['tour_details'] = "user/home/tour_details";
+// $route['about'] = "user/home/about";
 //  End User  //
 
 $route['admin'] = 'welcome';

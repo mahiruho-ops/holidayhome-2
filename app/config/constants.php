@@ -19,6 +19,8 @@ define('FILE_WRITE_MODE', 0666);
 define('DIR_READ_MODE', 0755);
 define('DIR_WRITE_MODE', 0755);
 define('PUBLIC_URL', 'http://localhost/HolidayHome/admin/');
+define('public_view', 'default/views/frontend/');
+
 
 /*
 |--------------------------------------------------------------------------
