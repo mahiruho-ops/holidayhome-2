@@ -54,6 +54,18 @@
                                                 </div>
                                             </div>
                                             <div class="form-group">
+                                                <?php echo lang('phone', 'phone'); ?>
+                                                <div class="controls">
+                                                    <input type="tel" name="phone" class="form-control" id="phone" value="<?= $user->phone ?>"/>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <?php echo lang('email', 'email'); ?>
+                                                <div class="controls">
+                                                    <input type="email" id="email" name="email" class="form-control" value="<?=$user->email?>" />
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
                                                 <?= lang('gender', 'gender'); ?>
                                                 <div class="controls"> 
                                                     <?php
@@ -69,20 +81,37 @@
                                                 </div>
                                             </div>
                                             <div class="form-group">
-                                                <?php echo lang('phone', 'phone'); ?>
+                                                <label for="select2State">State</label>
                                                 <div class="controls">
-                                                    <input type="tel" name="phone" class="form-control" id="phone" value="<?= $user->phone ?>"/>
+                                                    <input type="text" class="form-control select2State" id="select2State" name="state" value="<?=(isset($_POST['state'])?$_POST['state']:$user->state)?>"/>
+                                                    
                                                 </div>
                                             </div>
                                             <div class="form-group">
-                                                <?php echo lang('email', 'email'); ?>
+                                                <label for="select2City">City</label>
                                                 <div class="controls">
-                                                    <input type="email" id="email" name="email" class="form-control" value="<?=$user->email?>" />
+                                                    <input type="text" class="form-control select2City" id="select2City" name="city" value="<?=(isset($_POST['city'])?$_POST['city']:$user->city)?>"/>
+                                                    
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="pinCode">Pin Code</label>
+                                                <div class="controls">
+                                                    <input type="text" class="form-control" id="pinCode" name="pincode" pattern="[0-9]{6}|[0-9]{3}\s[0-9]{3}" value="<?=(isset($_POST['pincode'])?$_POST['pincode']:$user->pincode)?>" data-bv-regexp-message="Please enter a valid pin code"/>
+                                                    
                                                 </div>
                                             </div>
                                             
+                                            
                                         </div>
                                         <div class="col-md-6 col-md-offset-1">
+                                            <div class="form-group">
+                                                <label for="dob">Date of Birth</label>
+                                                <div class="controls">
+                                                    <input type="text" class="form-control date" id="dob" name="d_o_b" value="<?=(isset($_POST['d_o_b'])?$_POST['d_o_b']:$user->d_o_b)?>" />
+                                                    
+                                                </div>
+                                            </div>
                                             <?php if($this->Admin){?>
                                             <!-- <div class="form-group">
                                                 <?= lang('status', 'status'); ?>
@@ -96,7 +125,7 @@
                                                 <?= lang("group", "group"); ?>
                                                     <?php
                                                         foreach ($groups as $group) {
-                                                            $gp[$group['id']] = $group['name'];
+                                                            $gp[$group['id']] = $group['description'];
                                                         }
                                                         echo form_dropdown('group', $gp, (isset($_POST['group']) ? $_POST['group'] : $user->group_id), 'id="group" required="required" class="form-control select" style="width:100%;"');
                                                     ?>
@@ -111,29 +140,8 @@
                                                     ?>
                                             </div>
                                             <?php }?>
-                                            <!-- <div class="form-group">
-                                                <?= lang("view_right", "view_right"); ?>
-                                                <?php
-                                                    $vropts = array(1 => lang('all_records'), 0 => lang('own_records'));
-                                                    echo form_dropdown('view_right', $vropts, (isset($_POST['view_right']) ? $_POST['view_right'] : 1), 'id="view_right" class="form-control select" style="width:100%;"');
-                                                ?>
-                                            </div>
-                                            <div class="form-group">
-                                                <?= lang("edit_right", "edit_right"); ?>
-                                                <?php
-                                                    $opts = array(1 => lang('yes'), 0 => lang('no'));
-                                                    echo form_dropdown('edit_right', $opts, (isset($_POST['edit_right']) ? $_POST['edit_right'] : 0), 'id="edit_right" class="form-control select" style="width:100%;"');
-                                                ?>
-                                            </div> -->
-                                            <?php if($this->Admin){?>
-                                             <div class="form-group">
-                                                <label for="create_right">Create Right</label>
-                                                <?php
-                                                $opts = array(1 => lang('yes'), 0 => lang('no'));
-                                                echo form_dropdown('create_right', $opts, (isset($_POST['create_right']) ? $_POST['create_right'] : $user->create_right), 'id="create_right" class="form-control select" style="width:100%;"');
-                                                ?>
-                                            </div>
-                                            <?php }?>
+                                            
+                                            
                                             <?php if($id!=$this->session->userdata('user_id') || $this->Admin){ ?>
                                             <div class="row">
                                                 <div class="panel panel-warning">
@@ -142,11 +150,11 @@
                                                         <div class="col-md-12">
                                                             <div class="form-group">
                                                                 <?php echo lang('password', 'password'); ?>
-                                                                <?php echo form_input($password); ?>
+                                                                <?php echo form_input($password,'','autocomplete="new-password"'); ?>
                                                             </div>
                                                             <div class="form-group">
                                                                 <?php echo lang('confirm_password', 'password_confirm'); ?>
-                                                                <?php echo form_input($password_confirm); ?>
+                                                                <?php echo form_input($password_confirm,'','autocomplete="new-password"'); ?>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -185,19 +193,19 @@
                                         <div class="col-md-5">
                                             <div class="form-group">
                                                 <?php echo lang('old_password', 'curr_password'); ?> <br/>
-                                                <?php echo form_password('old_password', '', 'class="form-control" id="curr_password" required="required"'); ?>
+                                                <?php echo form_password('old_password', '', 'class="form-control" id="curr_password" required="required" autocomplete="current-password"'); ?>
                                             </div>
                                             <div class="form-group">
                                                 <label for="new_password"><?php echo sprintf(lang('new_password'), $min_password_length); ?></label>
                                                 <br/>
-                                                <?php echo form_password('new_password', '', 'class="form-control" id="new_password" required="required" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" data-bv-regexp-message="'.lang('pasword_hint').'"');
+                                                <?php echo form_password('new_password', '', 'class="form-control" autocomplete="new-password" id="new_password" required="required" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" data-bv-regexp-message="'.lang('pasword_hint').'"');
                                                 ?>
                                                 <span class="help-block"><?= lang('pasword_hint') ?></span>
                                             </div>
                                             <div class="form-group">
                                                 <?php echo lang('confirm_password', 'new_password_confirm'); ?>
                                                 <br/>
-                                                <?php echo form_password('new_password_confirm', '', 'class="form-control" id="new_password_confirm" required="required" data-bv-identical="true" data-bv-identical-field="new_password" data-bv-identical-message="' . lang('pw_not_same') . '"');
+                                                <?php echo form_password('new_password_confirm', '', 'class="form-control" autocomplete="new-password" id="new_password_confirm" required="required" data-bv-identical="true" data-bv-identical-field="new_password" data-bv-identical-message="' . lang('pw_not_same') . '"');
                                                 ?>
                                             </div>
                                             <?php echo form_input($user_id); ?>

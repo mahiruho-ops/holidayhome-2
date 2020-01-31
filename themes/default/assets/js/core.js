@@ -2,15 +2,8 @@ var monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun","Jul", "Aug", "Sept",
 var i=0;
 $(window).on('load',function () {
     $("#loading").fadeOut("slow");
-    // $('.sidebar-con .fa-angle-double-left').click();    
-    
-
 });
-// $(window).scroll(function () { 
-//             if ($(window).scrollTop() == $(document).height() - $(window).height()) { 
-//                 console.log(i++);
-//             } 
-//         });
+
 function cssStyle() {
     if ($.cookie('sma_style') == 'light') {
         $('link[href="'+site.base_url+'themes/default/assets/styles/blue.css"]').attr('disabled', 'disabled');
@@ -88,27 +81,7 @@ $('#csv_file').change(function(e) {
 });
 
 $(document).ready(function() {
-    $("#suggest_product").autocomplete({
-        source: site.base_url+'reports/suggestions',
-        select: function (event, ui) {
-            $('#report_product_id').val(ui.item.id);
-        },
-        minLength: 1,
-        autoFocus: false,
-        delay: 250,
-        response: function (event, ui) {
-            if(ui.content != null){
-                if (ui.content.length == 1 && ui.content[0].id != 0) {
-                    ui.item = ui.content[0];
-                    $(this).val(ui.item.label);
-                    $(this).data('ui-autocomplete')._trigger('select', 'autocompleteselect', ui);
-                    $(this).autocomplete('close');
-                    $(this).removeClass('ui-autocomplete-loading');
-                }    
-            }
-            
-        },
-    });
+    
     $("#mobile").autocomplete({
             // source: '<?= site_url('purchases/suggestions'); ?>',
             source: function (request, response) {
@@ -375,9 +348,60 @@ if (e("#sidebar-left").hasClass("minified")) {
     e("body").addClass("sidebar-minified")
 }
 });
-
+function select2StateCity()
+{
+    var stateEle = $(".select2State");
+    if(stateEle.length > 0)
+    {
+        $.ajax({
+            url:site.base_url + "ajax/get_states",
+            type:"GET",
+            dataType:'json',
+            success:function(result){
+                stateEle.select2({
+                    data:result,
+                    placeholder:"Selecte State"
+                });
+                populateCity(stateEle.val());
+            }
+        });
+    }
+}
+function populateCity(stateId)
+{
+    var cityEle = $(".select2City");
+    if(cityEle.length > 0)
+    {
+        if(stateId==undefined || stateId=='')
+        {
+            cityEle.select2({
+                data:[],
+                placeholder:"Select State First"
+            });
+            
+        }
+        else{
+            $.ajax({
+                url:site.base_url + "ajax/get_cities/" + stateId,
+                type:'GET',
+                //data:{stateId:stateId},
+                dataType:'json',
+                success:function(result){
+                    cityEle.select2({
+                        data:result,
+                        placeholder:"Select City"
+                    });
+                }
+            });
+        }
+    }
+}
 $(document).ready(function() {
     cssStyle();
+    select2StateCity();
+    $('body').on('change','.select2State',function(){
+        populateCity($(this).val());
+    });
     $('select, .select').select2({minimumResultsForSearch: 7});
     $('#customer, #rcustomer').select2({
        minimumInputLength: 1,
@@ -399,6 +423,7 @@ $(document).ready(function() {
             }
         }
     }
+    
 });
     $('#supplier, #rsupplier, .rsupplier').select2({
        minimumInputLength: 1,
