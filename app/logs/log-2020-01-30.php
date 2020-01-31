@@ -64,3 +64,5 @@ DEBUG - 2020-01-30 18:54:26 --> $format >> test >> A4
 DEBUG - 2020-01-30 18:54:26 --> $format >> >> LETTER
 DEBUG - 2020-01-30 18:54:26 --> $format >> go >> LETTER
 DEBUG - 2020-01-30 18:54:26 --> $format >> test >> LETTER
+DEBUG - 2020-01-30 19:05:05 --> No URI present. Default controller set.
+DEBUG - 2020-01-30 19:05:10 --> No URI present. Default controller set.

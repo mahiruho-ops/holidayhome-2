@@ -213,66 +213,68 @@ class Ajax extends MY_Controller
     public function get_hotel($pdf=null,$xls=null){
         if($pdf || $xls)
         {
-            $this->db->select('id,hotel_name, concat(addrs ,"," ,streat, "," ,StateName) as address, contact, DistrictName,replace(status,"_"," ") as status')
+            $this->db->select('id,hotel_name, concat(addrs ,"," ,street, "," ,StateName) as address, contact, DistrictName,replace(status,"_"," ") as status')
             ->from("hotel_master")
             ->join('state','hotel_master.state=state.StCode','left')
             ->join('district','district.DistCode=hotel_master.city','left')
             ->where('client_id',$this->Client_id)
             ->order_by('id');
-            $query = $this->db->get();
-            print_r($query->result());
-            die();
-            $this->load->library('excel');
-            $this->excel->setActiveSheetIndex(0);
-            $this->excel->getActiveSheet()->getStyle('A1')->getFont()->setSize(15);
-            $this->excel->getActiveSheet()->getStyle('A1')->getFont()->setBold(true);
-            $this->excel->getActiveSheet()->getStyle('A2:E2')->getFont()->setBold(true);
-            $this->excel->getActiveSheet()->getStyle('A1')->getAlignment()->setHorizontal(PHPExcel_Style_Alignment::HORIZONTAL_CENTER);
-            $this->excel->getActiveSheet()->getStyle('A1:F1')->getAlignment()->setHorizontal(PHPExcel_Style_Alignment::HORIZONTAL_CENTER);
-            $this->excel->getActiveSheet()->mergeCells('A1:F1');
-            $this->excel->getActiveSheet()->SetCellValue('A1', lang('Hotel'));
-            $this->excel->getActiveSheet()->SetCellValue('A2', lang('Hotel Name'));
-            $this->excel->getActiveSheet()->SetCellValue('B2', lang('Address'));
-            $this->excel->getActiveSheet()->SetCellValue('C2', lang('Contact'));
-            $this->excel->getActiveSheet()->SetCellValue('D2', lang('City'));
-            $this->excel->getActiveSheet()->SetCellValue('E2', lang('Status'));
-            $row = 3;
-            foreach ($query->result() as $result) 
-            {
-                $this->excel->getActiveSheet()->SetCellValue('A' . $row, $result->hotel_name);
-                $this->excel->getActiveSheet()->SetCellValue('B' . $row, $result->address);
-                $this->excel->getActiveSheet()->SetCellValue('C' . $row, $result->contact);
-                $this->excel->getActiveSheet()->SetCellValue('D' . $row, $result->city);
-                $this->excel->getActiveSheet()->SetCellValue('E' . $row, $result->status);
-                $row++;
-            }
-            $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(40);
-            $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(40);
-            $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(40);
-            $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(40);
-            $this->excel->getActiveSheet()->getColumnDimension('E')->setWidth(40);
-            $filename = 'Hotel_Master_Details_' . date('Y_m_d_H_i_s');
-
-            if ($pdf) {
-                error_reporting(E_STRICT);
-                $styleArray = array('borders' => array('allborders' => array('style' => PHPExcel_Style_Border::BORDER_THIN)));
-                $this->excel->getDefaultStyle()->applyFromArray($styleArray);
-
-                $this->excel->getActiveSheet()->getPageSetup()->setOrientation(PHPExcel_Worksheet_PageSetup::ORIENTATION_LANDSCAPE);
-                require_once APPPATH . "third_party" . DIRECTORY_SEPARATOR . "MPDF" . DIRECTORY_SEPARATOR . "mpdf.php";
-                $rendererName = PHPExcel_Settings::PDF_RENDERER_MPDF;
-                $rendererLibrary = 'MPDF';
-                $rendererLibraryPath = APPPATH . 'third_party' . DIRECTORY_SEPARATOR . $rendererLibrary;
-                if (!PHPExcel_Settings::setPdfRenderer($rendererName, $rendererLibraryPath)) {
-                    die('Please set the $rendererName: ' . $rendererName . ' and $rendererLibraryPath: ' . $rendererLibraryPath . ' values' .
-                        PHP_EOL . ' as appropriate for your directory structure');
+            $data = $this->db->get()->result();
+            if(!empty($data)){
+                $this->excel->setActiveSheetIndex(0);
+                $this->excel->getActiveSheet()->setTitle(lang('Hotel List'));
+                if ($pdf) {
+                    $styleArray = array(
+                        'borders' => array(
+                            'allborders' => array(
+                                'style' => PHPExcel_Style_Border::BORDER_THIN
+                            )
+                        )
+                    );
+                    $this->excel->getDefaultStyle()->applyFromArray($styleArray);
                 }
-                header('Content-Type: application/pdf');
-                header('Content-Disposition: attachment;filename="' . $filename . '.pdf"');
-                header('Cache-Control: max-age=0');
-                $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'PDF');
-                $objWriter->save('php://output');
-                exit();
+                $this->excel->getActiveSheet()->getStyle("A1:E1")->getFont()->setBold( true );
+                $this->excel->getActiveSheet()->SetCellValue('A1', lang('Hotel Name'));
+                $this->excel->getActiveSheet()->SetCellValue('B1', lang('Address'));
+                $this->excel->getActiveSheet()->SetCellValue('C1', lang('Contact'));
+                $this->excel->getActiveSheet()->SetCellValue('D1', lang('City'));
+                $this->excel->getActiveSheet()->SetCellValue('E1', lang('Status'));
+                $row = 2;
+                foreach ($data as $data_row) {
+                    $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->hotel_name);
+                    $this->excel->getActiveSheet()->SetCellValue('B' . $row, $data_row->address);
+                    $this->excel->getActiveSheet()->SetCellValue('C' . $row, $data_row->contact);
+                    $this->excel->getActiveSheet()->SetCellValue('D' . $row, $data_row->city);
+                    $this->excel->getActiveSheet()->SetCellValue('E' . $row, $data_row->status);
+                    $row++;
+                }
+                $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(40);
+                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(40);
+                $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(15);
+                $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(40);
+                $this->excel->getActiveSheet()->getColumnDimension('E')->setWidth(20);
+                $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
+                $filename = 'Hotel_Master_Details_' . date('Y_m_d_H_i_s');
+                if ($pdf) {
+                    error_reporting(E_STRICT);
+                    $this->excel->getDefaultStyle()->applyFromArray($styleArray);
+                    $this->excel->getActiveSheet()->getPageSetup()->setOrientation(PHPExcel_Worksheet_PageSetup::ORIENTATION_LANDSCAPE);
+                    require_once(APPPATH . "third_party" . DIRECTORY_SEPARATOR . "MPDF" . DIRECTORY_SEPARATOR . "mpdf.php");
+                    $rendererName = PHPExcel_Settings::PDF_RENDERER_MPDF;
+                    $rendererLibrary = 'MPDF';
+                    $rendererLibraryPath = APPPATH . 'third_party' . DIRECTORY_SEPARATOR . $rendererLibrary;
+                    if (!PHPExcel_Settings::setPdfRenderer($rendererName, $rendererLibraryPath)) {
+                        die('Please set the $rendererName: ' . $rendererName . ' and $rendererLibraryPath: ' . $rendererLibraryPath . ' values' .
+                            PHP_EOL . ' as appropriate for your directory structure');
+                    }
+
+                    header('Content-Type: application/pdf');
+                    header('Content-Disposition: attachment;filename="' . $filename . '.pdf"');
+                    header('Cache-Control: max-age=0');
+
+                    $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'PDF');
+                    $objWriter->save('php://output');
+                    exit();
                 }
                 if ($xls) {
                     $this->excel->getActiveSheet()->getStyle('F2:F' . $row)->getAlignment()->setWrapText(true);
@@ -284,10 +286,13 @@ class Ajax extends MY_Controller
                     $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'Excel5');
                     $objWriter->save('php://output');
                     exit();
+                }
             }
+            $this->session->set_flashdata('error', lang('nothing_found'));
+            redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor('hotel/update-hotel/$1','<i class="fa fa-edit"></i> Edit Hotel');
-            $delete_link = anchor('hotel/delete-hotel/$1', '<i class="fa fa-file-text-o"></i> Delete Hotel');
+            $edit_link = anchor(PUBLIC_URL.'hotel/update-hotel/$1','<i class="fa fa-edit"></i> Edit Hotel');
+            $delete_link = anchor(PUBLIC_URL.'hotel/delete-hotel/$1', '<i class="fa fa-file-text-o"></i> Delete Hotel');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
             . lang('actions') . ' <span class="caret"></span></button>
@@ -297,13 +302,13 @@ class Ajax extends MY_Controller
             </ul>
             </div></div>';
             $this->datatables
-            ->select('id,hotel_name, concat(addrs ,"," ,streat, "," ,StateName) as address, contact, DistrictName,replace(status,"_"," ")')
+            ->select('id,hotel_name, concat(addrs ,"," ,street, "," ,StateName) as address, contact, DistrictName,replace(status,"_"," ")')
             ->from("hotel_master")
             ->join('state','hotel_master.state=state.StCode','left')
             ->join('district','district.DistCode=hotel_master.city','left')
             ->where('client_id',$this->Client_id)
             ->order_by('id');
-            $this->datatables->add_column("Actions", $action, "id");
+            $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)");
             echo $this->datatables->generate();
         }
     }
