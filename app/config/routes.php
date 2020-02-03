@@ -60,6 +60,9 @@ $route['about'] = "user/home/about";
 $route['contact'] = "user/home/contact";
 $route['hotels_list'] = "user/home/hotels_list";
 $route['tour_details'] = "user/home/tour_details";
+$route['hotels_grid'] = "user/home/hotels_grid";
+$route['login'] = "user/home/user_login";
+$route['signup'] = "user/home/user_signup";
 // $route['about'] = "user/home/about";
 //  End User  //
 

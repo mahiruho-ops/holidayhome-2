@@ -1,4 +1,9 @@
-<!-- Footer Section -->
+
+
+    </div>
+
+    <!-- page-content -->
+        <!-- Footer Section -->
 
         <footer>
 

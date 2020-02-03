@@ -174,7 +174,7 @@ class MY_Controller extends CI_Controller {
         return $row;
     }
 
-    function page_userconstruct($page, $meta = array(), $data = array()) {
+    function page_userconstruct($page, $data = array()) {
         
         if(isset($data['devMode']) && $data['devMode'] == true)
         {
@@ -196,9 +196,24 @@ class MY_Controller extends CI_Controller {
             $meta['m'] = $data['m'];
             $meta['v'] = $data['v'];
             $meta['menu']=$this->site->get_menu_dlt();
-            $this->load->view(public_view . 'include/header', $meta);
+            $head=empty($data['header'])?'true':$data['header'];
+            $foot=empty($data['footer'])?'true':$data['footer'];
+            // echo $foot;
+            // if(!empty($data['footer'])){
+            //     echo "string";
+            // }else{
+            //     echo "hfhfhfhf";
+            // }
+            // print_r($data);
+            // die();
+            if($head=='true'){
+                $this->load->view(public_view . 'include/header', $meta);
+            }
+            
             $this->load->view(public_view . $page, $data);
-            $this->load->view(public_view . 'include/footer');
+            if($foot=='true'){
+                $this->load->view(public_view . 'include/footer');
+            }
         }
     }
 }

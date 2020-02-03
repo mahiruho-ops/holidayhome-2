@@ -147,7 +147,7 @@
 
                                         <!-- The element that will contain Google Map. This is used in both the Javascript and CSS above. -->
 
-                                        <div id="map"></div>
+                                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3681.735740226741!2d88.3742239144356!3d22.663639335335578!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f89c4c6d10077f%3A0xf3c88867c57e2f5a!2sKamarhati%20Municipality!5e0!3m2!1sen!2sin!4v1580467803627!5m2!1sen!2sin" width="100%" height="450" frameborder="0" style="border:0;" allowfullscreen=""></iframe>
 
                                     </div>
 
@@ -889,70 +889,3 @@
 
         <!-- Footer Section -->
 
-
-
-        <!-- Modal -->
-
-  <div class="modal fade success" id="myModal" role="dialog">
-
-    <div class="modal-dialog">
-
-    
-
-      <!-- Modal content-->
-
-      <div class="modal-content">
-
-        <!-- <div class="modal-header">
-
-          <button type="button" class="close" data-dismiss="modal">&times;</button>
-
-          <h4 class="modal-title">Modal Header</h4>
-
-        </div> -->
-
-        <div class="">
-
-          
-
-            <div class="container">
-
-                    <div class="row">
-
-                        <div class="modalbox success col-sm-8 col-md-6 col-lg-5 center animate">
-
-                            <div class="icon">
-
-                                <span class="glyphicon glyphicon-ok"></span>
-
-                            </div>
-
-                            <!--/.icon-->
-
-                            <h1>Success!</h1>
-
-                            <p>We've sent a confirmation to your e-mail
-
-                                <br>for verification.</p>
-
-                            <button type="button" class="thm-btn btn-block" data-dismiss="modal">Ok</button>
-
-                            <span class="change">-- Click to see opposite state --</span>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-        </div>
-
-        
-
-      </div>
-
-      
-
-    </div>
-
-  </div>
