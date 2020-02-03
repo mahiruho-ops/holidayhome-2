@@ -323,8 +323,8 @@ class Ajax extends MY_Controller
 
 //  State Clent Offer Condition  //
     public function get_offer_condition(){
-        $edit_link = anchor('offer-condition/update-condition/$1','<i class="fa fa-edit"></i> Edit Offer');
-        $delete_link = anchor('offer-condition/delete-condition/$1', '<i class="fa fa-file-text-o"></i> Delete Offer');
+        $edit_link = anchor(PUBLIC_URL.'offer-condition/update-condition/$1','<i class="fa fa-edit"></i> Edit Offer');
+        $delete_link = anchor(PUBLIC_URL.'offer-condition/delete-condition/$1', '<i class="fa fa-file-text-o"></i> Delete Offer');
         $action = '<div class="text-center"><div class="btn-group text-left">'
         . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
         . lang('actions') . ' <span class="caret"></span></button>

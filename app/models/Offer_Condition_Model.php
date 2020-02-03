@@ -48,11 +48,12 @@ class Offer_Condition_Model extends CI_Model
     //         return true;
     //     }
     // }
-    // public function update_category($data,$id){
-    //     $this->db->update('category',$data,array('id' => $id));
-    //     $this->insert_category_facility($id);
-    //     return true;
-    // }
+    public function update_condition($data,$id){
+        // $this->db->update('category',$data,array('id' => $id));
+        $this->db->update('client_offer_condition',$data,array('id' => $this->helper->decrypt_sha1($id)));
+        // $this->insert_category_facility($id);
+        return true;
+    }
     // public function select_category_by_id($id){
     //     $query = $this->db->get_where('category',array('id'=>$id))->row();
     //     $query->category_facility = $this->select_category_facility_by_cat_id($id);

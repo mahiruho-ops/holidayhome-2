@@ -31,7 +31,7 @@ class Offer_Condition_Controller extends MY_Controller
         $this->form_validation->set_rules('offer_from', lang("Offer From"), 'required');
         $this->form_validation->set_rules('offer_to', lang("Offer To"), 'required');
         if($this->form_validation->run() === true)
-        { 
+        {
         	$data = array(
         		'name' 					=> $this->input->post('offer_name') , 
         		'discount_from' 		=> $this->sma->fld($this->input->post('offer_from')) , 
@@ -62,6 +62,8 @@ class Offer_Condition_Controller extends MY_Controller
         }
     }
     public function modify_condition($id){
+        // print_r($this->helper->decrypt_sha1($id));
+        // die();
         if ( ! $this->loggedIn) {
             redirect('login');
         }
@@ -85,7 +87,7 @@ class Offer_Condition_Controller extends MY_Controller
                 'update_by'             => $this->session->userdata('user_id') , 
             );
         }
-        if($this->form_validation->run() === true && $this->Category_Model->update_category($data,$id))
+        if($this->form_validation->run() === true && $this->Offer_Condition_Model->update_condition($data,$id))
         {
             $this->session->set_flashdata("message","Category Updated Successfully ");
             redirect(site_url("category"));
