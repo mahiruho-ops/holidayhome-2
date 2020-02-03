@@ -1,11 +1,88 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 ?>
     <?php
-    echo form_open('hotel/update-hotel/'.$id, 'id="action-form" data-toggle = "validator"');
+    echo form_open(PUBLIC_URL.'hotel/update-hotel/'.$id, 'id="action-form" data-toggle = "validator"');
     echo form_hidden('id',$id);
     // echo "<pre>";
-    // print_r($get_hotel);
+    print_r($get_hotel);
+    print_r($get_hotel_image);
 ?>
+<style type="text/css">
+  .preview-images-zone {
+    width: 100%;
+    border: 1px solid #ddd;
+    min-height: 180px;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 5px 5px 0px 5px;
+    position: relative;
+    overflow:auto;
+}
+.preview-images-zone > .preview-image:first-child {
+    height: 185px;
+    width: 16.2%;
+    position: relative;
+    margin-right: 5px;
+}
+.preview-images-zone > .preview-image {
+    height: 185px;
+    width: 16.2%;
+    position: relative;
+    margin-right: 5px;
+    float: left;
+    margin-bottom: 5px;
+}
+.preview-images-zone > .preview-image > .image-zone {
+    width: 100%;
+    height: 100%;
+}
+.preview-images-zone > .preview-image > .image-zone > img {
+    width: 100%;
+    height: 100%;
+}
+.preview-images-zone > .preview-image > .tools-edit-image {
+    position: absolute;
+    z-index: 100;
+    color: #fff;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 10px;
+    display: none;
+}
+.preview-images-zone > .preview-image > .image-cancel {
+    font-size: 18px;
+    border: 1px solid #fff;
+    position: absolute;
+    top: 8px;
+    right: 0;
+    font-weight: bold;
+    margin-right: 10px;
+    cursor: pointer;
+    display: none;
+    z-index: 100;
+    padding: 1px 5px 5px 5px;
+    line-height: 15px;
+    border-radius: 50px;
+    background: #fff;
+}
+.preview-image:hover > .image-zone {
+    cursor: move;
+    opacity: .5;
+}
+.preview-image:hover > .tools-edit-image,
+.preview-image:hover > .image-cancel {
+    display: block;
+}
+.ui-sortable-helper {
+    width: 20% !important;
+    height: 20% !important;
+}
+
+.container {
+    padding-top: 50px;
+}
+</style>
 <div class="box">
     <div class="box-header">
         <h2 class="blue"><i class="fa-fw fa fa-download"></i>Update Hotel</h2>
@@ -65,8 +142,8 @@
                 </div> 
                 <div class="col-sm-4">
                   <div class="form-group">
-                    <label for="streat">Street</label>
-                    <input type="text" name="streat" id="streat" class="form-control" value="<?=set_value('streat')?set_value('streat'):$get_hotel->streat?>" placeholder="Address">
+                    <label for="street">Street</label>
+                    <input type="text" name="street" id="street" class="form-control" value="<?=set_value('street')?set_value('street'):$get_hotel->street?>" placeholder="Address">
                   </div>
                 </div> 
                 <div class="col-sm-4">
@@ -97,17 +174,26 @@
                   <div class="form-group">
                     <label>Status</label>
                     <select name="status" class="form-control" id="status" >
-                      <!-- <option>-- Select Status --</option>
-                      <option value="Active">Active</option>
-                      <option value="Deactive">Deactive</option>
-                      <option value="Coming_Soon">Hold</option>
-                    </select>
-                    <select> -->
-                      <option>-- Select Status --</option>
+                      <option>Select Status</option>
                       <option value="Active" <?=($this->input->post('status')=='Active'?'selected':($get_hotel->status=='Active'?'selected':''))?>>Active</option>
                       <option value="Deactive" <?=($this->input->post('status')=='Deactive'?'selected':($get_hotel->status=='Deactive'?'selected':''))?>>Deactive</option>
                       <option value="Comming_Soon" <?=($this->input->post('status')=='Comming_Soon'?'selected':($get_hotel->status=='Comming_Soon'?'selected':''))?>>Comming Soon</option>
                     </select>
+                  </div>
+                </div>
+                <div class="col-sm-12">
+                  <div class="form-group">
+                      <fieldset class="form-group">
+                        <a class="btn btn-primary" href="javascript:void(0)" onclick="$('#pro-image').click()"><i class="fa fa-folder"></i>Upload Image</a>
+                        <input type="file" id="pro-image" name="pro_image[]" style="display: none;" class="form-control" multiple>
+                      </fieldset>
+                      <div class="preview-images-zone">
+                        <?php
+                            foreach ($get_hotel_image as $get_hotel_image_key => $get_hotel_image_value) {
+                              echo '<div class="preview-image preview-show-'.($get_hotel_image_key + 1).'"></div>';
+                            }
+                        ?>
+                      </div>
                   </div>
                 </div>
                 <div class="col-lg-12">
@@ -133,21 +219,16 @@ $(document).ready(function(){
 function populateCity(cityId)
 {
   var GetValue= $('#state').val();
-    $("#city").html('');
-    $("#city").select2('val','');
-    //alert(GetValue);
-    
     var cityVal=<?=$get_hotel->city?>;
-
 		$.ajax({
-			url : '<?=base_url('Ajax/ajaxcontrol_state')?>',
+			url : '<?=base_url('Ajax/get_state_by_city')?>',
 			type : 'post',
 			data : {cityvalue : cityVal, newstatevalue : GetValue,<?= $this->security->get_csrf_token_name() ?>:"<?= $this->security->get_csrf_hash() ?>"},
 			success : function(result) {
-				// console.log(result);
         $("#city").html(result);
+        $("#city").select2();
         if(cityId==undefined || cityId==""){
-          $("#city").select2('val','');
+          $("#city").select2();
         }
         else{
           $("#city").select2('val',cityId);
@@ -155,4 +236,53 @@ function populateCity(cityId)
 			}
 		});
 }
+
+$(document).ready(function() {
+  document.getElementById('pro-image').addEventListener('change', readImage, false);
+  $( ".preview-images-zone" ).sortable();
+  $(document).on('click', '.image-cancel', function() {
+      let no = $(this).data('no');
+      $(".preview-image.preview-show-"+no).remove();
+  });
+  var num = 1;
+  <?php
+    // if(isset($id))
+    // {
+    //   foreach ($get_hotel_image as $get_hotel_image_key => $get_hotel_image_value) {
+  ?>
+    //   console.log("php Image==",'<?=$get_hotel_image_value->image?>');
+    // if (window.File && window.FileList && window.FileReader) {
+    //   // var files = event.target.files;
+    //   var files = '<?=base_url('assets/uploads/hotel_image/'.$get_hotel_image_value->image)?>';
+    //   // var files = event.target.;
+    //   console.log("from php",event.target.files);
+    // }
+  <?php
+    //   }
+    // }
+  ?>
+  function readImage() {
+      if (window.File && window.FileList && window.FileReader) {
+          var files = event.target.files; //FileList object
+          console.log(files);
+          var output = $(".preview-images-zone");
+          for (let i = 0; i < files.length; i++) {
+              var file = files[i];
+              if (!file.type.match('image')) continue;
+              var picReader = new FileReader();
+              picReader.addEventListener('load', function (event) {
+                  var picFile = event.target;
+                  var html =  '<div class="preview-image preview-show-' + num + '">' +
+                              '<div class="image-cancel" data-no="' + num + '">x</div>' +
+                              '<div class="image-zone"><img id="pro-img-' + num + '" src="' + picFile.result + '"></div>';
+                  output.append(html);
+                  num = num + 1;
+              });
+              picReader.readAsDataURL(file);
+          }
+      } else {
+          console.log('Browser not support');
+      }
+  }
+});
 </script>

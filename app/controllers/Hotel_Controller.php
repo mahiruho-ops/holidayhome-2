@@ -29,12 +29,13 @@ class Hotel_Controller extends MY_Controller
         }
         $this->form_validation->set_rules('hotel_name', lang("Hotel Name"), 'required');
         $this->form_validation->set_rules('addrs', lang("Address"), 'required');
+        $this->form_validation->set_rules('contact', lang('Contact'),'numeric|max_length[10]');
         if($this->form_validation->run() === true)
         { 
             $data = array(
                 'hotel_name'        => $this->input->post('hotel_name') , 
                 'addrs'             => $this->input->post('addrs') ,
-                'streat'            => $this->input->post('streat') ,
+                'street'            => $this->input->post('street') ,
                 'city'              => $this->input->post('city') ,
                 'state'             => $this->input->post('state') ,
                 'country'           => $this->input->post('country') ,
@@ -49,11 +50,74 @@ class Hotel_Controller extends MY_Controller
                 'client_id'         => $this->Client_id,
                 'status'            => $this->input->post('status') ,
             );
+            $data_image = array();
+            $i=0;
+            //  Start Multiple Image Upload  //
+            foreach ($_FILES['pro_image']['name'] as $key => $value) {
+                if(!empty($value)){
+                    $_FILES['file']['name']       = $_FILES['pro_image']['name'][$key];
+                    $_FILES['file']['type']       = $_FILES['pro_image']['type'][$key];
+                    $_FILES['file']['tmp_name']   = $_FILES['pro_image']['tmp_name'][$key];
+                    $_FILES['file']['error']      = $_FILES['pro_image']['error'][$key];
+                    $_FILES['file']['size']       = $_FILES['pro_image']['size'][$key];
+
+                    // File upload configuration
+                    $config['upload_path'] = 'assets/uploads/hotel_image/';
+                    $config['allowed_types'] = 'jpg|jpeg|png|gif';
+                    $config['overwrite'] = FALSE;
+                    $config['remove_spaces'] = TRUE;
+                    $type_name = explode("/",$_FILES['pro_image']['type'][$key]);
+                    $image_name = rand(0,99999).date('YmdHis').".".$type_name[1];
+                    $config['file_name'] = $image_name;
+
+                    // Load and initialize upload library
+                    $this->load->library('upload', $config);
+                    $this->upload->initialize($config);
+
+                    // Upload file to server
+                    if (!$this->upload->do_upload('file')) {
+                        $error = array('error' => $this->upload->display_errors());
+                        $this->session->set_flashdata("error","Something went wrong ! File Type error in Image !!");
+                    } else {
+                        unset($config);
+                        //  Start Upload Multiple Thumb Image  //
+                        $config['upload_path'] = 'assets/uploads/hotel_image/thumb/';
+                        $config['allowed_types'] = 'jpg|jpeg|png|gif';
+                        $config['overwrite'] = FALSE;
+                        $config['remove_spaces'] = TRUE;
+                        $thumb = "thumb_".$image_name;
+                        $config['file_name'] = $thumb;
+                        $this->load->library('upload', $config);
+                        $this->upload->initialize($config);
+                        if($this->upload->do_upload('file')){
+                            //  start Resize Multiple Image  //
+                            $image_data =   $config['upload_path'].$thumb;
+                            $configer['image_library'] = 'gd2';
+                            $configer['source_image'] = $image_data;
+                            $configer['create_thumb']     = FALSE;
+                            $configer['maintain_ratio']   = FALSE;
+                            $configer['quality'] = '100%';
+                            $configer['width'] = 100;
+                            $configer['height'] = 100;
+                            $this->load->library('image_lib');
+                            $this->image_lib->initialize($configer);
+                            $this->image_lib->resize();
+                            //  End Resize Multiple Image  //
+                        }
+                        //  End Upload Multiple Thumb Image  //
+                        $data_image[$i]['image'] = $image_name;
+                        $data_image[$i]['create_date'] = date("Y-m-d H:i:s");
+                        $i++;
+                    }
+                }
+            }
+            // print_r($data_image);
+            // die();
         }
-        if($this->form_validation->run() === true && $this->Hotel_Model->insert_hotel($data))
+        if($this->form_validation->run() === true && $this->Hotel_Model->insert_hotel($data,$data_image))
         {
             $this->session->set_flashdata("message","Hotel Inserted Successfully ");
-            redirect(public_url."hotel");
+            redirect(PUBLIC_URL."hotel");
         }
         else
         {
@@ -83,19 +147,13 @@ class Hotel_Controller extends MY_Controller
                 'latitude'          => $this->input->post('latitude') ,
                 'longitude'         => $this->input->post('longitude') ,
                 'contact'           => $this->input->post('contact') ,
-                
                 'create_date'       => date('Y-m-d H:i:s'), 
                 'create_by'         => $this->session->userdata('user_id') ,
                 'update_date'       => date('Y-m-d H:i:s'), 
                 'update_by'         => $this->session->userdata('user_id') ,
                 'client_id'         => $this->Client_id,
-
                 'status'            => $this->input->post('status') ,
             );
-            
-            // echo "<pre>";
-            // print_r($data);
-            // die();
         }
         if($this->form_validation->run() === true && $this->Hotel_Model->update_hotel($data,$id))
         {
@@ -109,6 +167,7 @@ class Hotel_Controller extends MY_Controller
             $meta = array('page_title' => lang('Update Hotel'), 'bc' => $bc);
             $this->data['id'] = $id;
             $this->data['get_hotel'] = $this->Hotel_Model->select_hotel_by_id($id);
+            $this->data['get_hotel_image'] = $this->Hotel_Model->select_hotel_image_by_hotel_id($id);
             $this->data['state']=$this->Hotel_Model->getStatedata();
             $this->page_construct('hotel/update_hotel', $meta, $this->data);
         }
