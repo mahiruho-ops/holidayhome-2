@@ -87,7 +87,7 @@
 <div id="app_wrapper">
     <header id="header" class="navbar">
         <div class="container">
-            <a class="navbar-brand" href="<?= site_url() ?>"><span class="logo"><img class="logo" src="themes/default/assets/images/logomretail.png" alt=""></span></a>
+            <a class="navbar-brand" href="<?= site_url('admin') ?>"><span class="logo"><img class="logo" src="themes/default/assets/images/logomretail.png" alt=""></span></a>
             
             <div class="btn-group visible-xs pull-right btn-visible-sm">
                 <button class="navbar-toggle btn" type="button" data-toggle="collapse" data-target="#sidebar_menu">
