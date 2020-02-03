@@ -343,4 +343,17 @@ class Site extends CI_Model
         return $data;
     }
     
+    public function getStates(){    
+        $query = $this->db->select('Stcode as id, StateName as text')->get('state');
+        // echo"<pre>";
+        // print_r($query->result());
+        // die();
+        return $query->result();
+    }
+
+    public function getCities($stateId)
+    {
+        $query = $this->db->select('DistCode as id, DistrictName as text')->get_where('district',array('StCode'=>$stateId));
+        return $query->result();
+    }
 }
