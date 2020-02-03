@@ -191,8 +191,8 @@ class Ajax extends MY_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor(public_url.'category/update-category/$1','<i class="fa fa-edit"></i> Edit Category');
-            $delete_link = anchor(public_url.'category/delete-category/$1', '<i class="fa fa-file-text-o"></i> Delete Category');
+            $edit_link = anchor(PUBLIC_URL.'category/update-category/$1','<i class="fa fa-edit"></i> Edit Category');
+            $delete_link = anchor(PUBLIC_URL.'category/delete-category/$1', '<i class="fa fa-file-text-o"></i> Delete Category');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
             . lang('actions') . ' <span class="caret"></span></button>
