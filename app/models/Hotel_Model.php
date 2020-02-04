@@ -5,7 +5,24 @@ class Hotel_Model extends CI_Model
     // public function __construct() {
     //     parent::__construct();
     // }
-
+    public function insert_bed($data){
+        $this->db->insert('bed',$data);
+        return true;
+    }
+    public function select_bed_by_id($id){
+        return $this->db->get_where('bed',array('id'=>$this->helper->decrypt_sha1($id),"client_id"=>$this->Client_id))->row();
+    }
+    public function update_bed($data,$id){
+        $this->db->update("bed",$data,array("id"=>$this->helper->decrypt_sha1($id)));
+        return true;
+    }
+    public function delete_bed($id){
+        $this->db->delete("bed",array("id"=>$this->helper->decrypt_sha1($id),"client_id"=>$this->Client_id));
+        return true;
+    }
+    public function selecty_bed(){
+        return $this->db->get_where("bed",array("client_id"=>$this->Client_id))->result();
+    }
     public function insert_hotel($data,$data_image){
         $this->db->insert('hotel_master',$data);
         $id = $this->db->insert_id();
@@ -26,29 +43,99 @@ class Hotel_Model extends CI_Model
         $this->db->insert_batch('hotel_image', $data);
         return true;
     }
-    public function update_hotel($data,$id){
-        $this->db->update('hotel_master',$data,array('id' => $id));
+    public function update_hotel($data,$data_image,$remove_image,$remove_image_id,$id){
+        $this->db->update('hotel_master',$data,array('id'=>$this->helper->decrypt_sha1($id),'client_id'=>$this->Client_id));
+        if(!empty($data_image)){
+            $this->insert_hotel_image($this->helper->decrypt_sha1($id),$data_image);
+        }
+        $this->remove_image($id,$remove_image,$remove_image_id);
+        return true;
+    }
+    public function remove_image($id,$remove_image,$remove_image_id){
+        //  Start Remove Image from Folder  //
+        $remove_image = explode(",", $remove_image);
+        foreach ($remove_image as $key => $value) {
+            unlink("assets/uploads/hotel_image/".$value);  // Remove main image
+            unlink("assets/uploads/hotel_image/thumb/thumb_".$value);  // Remove Thumb image 
+        }
+        //  End Remove Image from Folder  //
+        $remove_id = explode(',',$remove_image_id);
+        foreach ($remove_id as $key => $value) {
+            $this->db->delete('hotel_image',array('id'=>$value,'hotel_id'=>$this->helper->decrypt_sha1($id)));
+        }
         return true;
     }
     public function select_hotel_by_id($id){
         return $this->db->get_where('hotel_master',array('id'=>$this->helper->decrypt_sha1($id)))->row();
     }
     public function delete_hotel($id){
-        $this->db->delete('hotel_master',array('id'=>$id));
+        $this->db->delete('hotel_master',array('id'=>$this->helper->decrypt_sha1($id),'client_id'=>$this->Client_id));
+        $this->delete_image($id);
         return true;
     }
-    
+    public function delete_image($id){
+        $get_image = $this->get_image($id);
+        if(!empty($get_image)){
+            foreach ($get_image as $key => $value) {
+                unlink("assets/uploads/hotel_image/".$value->image);
+                unlink("assets/uploads/hotel_image/thumb/thumb_".$value->image);
+            }
+            $this->db->delete('hotel_image',array('hotel_id'=>$this->helper->decrypt_sha1($id)));
+        }
+        return true;
+    }
+    public function get_image($id){
+        return $this->db->get_where('hotel_image',array('hotel_id'=>$this->helper->decrypt_sha1($id)))->result();
+    }
     public function getStatedata(){    
         $query = $this->db->get('state');
         return $query->result();
     }
-    public function get_stateAjax($data)
+    public function get_city_by_state($data)
     {
        $this->db->where('StCode',$data);
-       $query = $this->db->get('district');
+       $query = $this->db->get('city');
        return $query->result();
     }
     public function select_hotel_image_by_hotel_id($id){
         return $this->db->get_where('hotel_image',array('hotel_id'=>$this->helper->decrypt_sha1($id)))->result();
+    }
+    public function select_hotel(){
+        $this->db->select('id,hotel_name')
+        ->from("hotel_master")
+        ->where('client_id',$this->Client_id);
+        $query = $this->db->get();
+        return $query->result();
+    }
+    public function get_price_by_room_type($id){
+        $this->db->select('price')
+        ->from('category')
+        ->where('id',$id)
+        ->where('client_id',$this->Client_id);
+        $query = $this->db->get()->row();
+        return $query;
+    }
+    public function insert_room($data,$id){
+        $this->db->insert("room",$data);
+        $room_id = $this->db->insert_id();
+        if(isset($room_id)){
+            $this->insert_room_type($data,$id,$room_id);
+            return true;
+        }
+    }
+    public function insert_room_type($data,$id,$room_id){
+        foreach ($this->input->post('room_type') as $key => $value) {
+            $data_value[$key]=array(
+                'hotel_id'      => $this->helper->decrypt_sha1($id) ,
+                'room_id'       => $room_id ,
+                'room_type'     => $this->input->post('room_type')[$key] ,
+                'price'         => $this->input->post('room_price')[$key] ,
+                'create_by'     => $this->session->userdata('user_id') ,
+                'create_date'   => date('Y-m-d H:i:s') ,
+                'client_id'     => $this->Client_id ,
+            );
+        }
+        $this->db->insert_batch("room_type",$data_value);
+        return true;
     }
 }

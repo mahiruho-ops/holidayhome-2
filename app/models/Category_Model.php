@@ -57,6 +57,6 @@ class Category_Model extends CI_Model
         return $query;
     }
     public function select_category(){
-        return $this->db->get('category')->result();
+        return $this->db->get_where('category',array('client_id'=>$this->Client_id))->result();
     }
 }

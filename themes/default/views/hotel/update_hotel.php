@@ -1,11 +1,13 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 ?>
     <?php
-    echo form_open(PUBLIC_URL.'hotel/update-hotel/'.$id, 'id="action-form" data-toggle = "validator"');
+    echo form_open_multipart(PUBLIC_URL.'hotel/update-hotel/'.$id, 'id="action-form" data-toggle = "validator"');
     echo form_hidden('id',$id);
+    echo form_hidden("img");
+    echo form_hidden('img_id');
     // echo "<pre>";
-    print_r($get_hotel);
-    print_r($get_hotel_image);
+    // print_r($get_hotel);
+    // print_r($get_hotel_image);
 ?>
 <style type="text/css">
   .preview-images-zone {
@@ -115,7 +117,7 @@
                   <div class="form-group">
                     <label for="state">State</label>
                     <select name="state" class="form-control" id="state" >
-                      <option>-- Select Status --</option>
+                      <option value="0">Select State</option>
                       <?php 
                         if (count($state) > 0) {
                           foreach ($state as $row) {
@@ -190,7 +192,14 @@
                       <div class="preview-images-zone">
                         <?php
                             foreach ($get_hotel_image as $get_hotel_image_key => $get_hotel_image_value) {
-                              echo '<div class="preview-image preview-show-'.($get_hotel_image_key + 1).'"></div>';
+                              // print_r($get_hotel_image_value);
+                              echo '<div class="preview-image preview-show-'.($get_hotel_image_key + 1).'">
+                                    <div class="image-cancel loop_class" data-no="'.($get_hotel_image_key + 1).'">x</div>
+                                    <div class="image-zone"><img id="pro-img-'.($get_hotel_image_key + 1).'" src="assets/uploads/hotel_image/'.$get_hotel_image_value->image.'">
+                                    <input type="hidden" id="image_id_'.($get_hotel_image_key + 1).'" value="'.$get_hotel_image_value->id.'">
+                                    <input type="hidden" id="image_'.($get_hotel_image_key + 1).'" value="'.$get_hotel_image_value->image.'">
+                                    </div>
+                              </div>';
                             }
                         ?>
                       </div>
@@ -213,9 +222,8 @@ $(document).ready(function(){
   $('#state').change(function(){
     populateCity("");
   });
-  
   populateCity(cityId);
-});
+
 function populateCity(cityId)
 {
   var GetValue= $('#state').val();
@@ -236,31 +244,26 @@ function populateCity(cityId)
 			}
 		});
 }
-
+});
+var myArray = new Array();
+var myArray2 = new Array();
 $(document).ready(function() {
   document.getElementById('pro-image').addEventListener('change', readImage, false);
   $( ".preview-images-zone" ).sortable();
   $(document).on('click', '.image-cancel', function() {
       let no = $(this).data('no');
+      var cls = $(this).hasClass("loop_class");
+      if(cls===true){
+        myArray.push($('#image_'+no).val());
+        myArray2.push($('#image_id_'+no).val());
+
+        // alert($('#image_'+no).val());
+        $("input[name$='img']").val(myArray);
+        $("input[name$='img_id']").val(myArray2);
+      }
       $(".preview-image.preview-show-"+no).remove();
   });
-  var num = 1;
-  <?php
-    // if(isset($id))
-    // {
-    //   foreach ($get_hotel_image as $get_hotel_image_key => $get_hotel_image_value) {
-  ?>
-    //   console.log("php Image==",'<?=$get_hotel_image_value->image?>');
-    // if (window.File && window.FileList && window.FileReader) {
-    //   // var files = event.target.files;
-    //   var files = '<?=base_url('assets/uploads/hotel_image/'.$get_hotel_image_value->image)?>';
-    //   // var files = event.target.;
-    //   console.log("from php",event.target.files);
-    // }
-  <?php
-    //   }
-    // }
-  ?>
+  var num = <?=$get_hotel_image_key+2?>;
   function readImage() {
       if (window.File && window.FileList && window.FileReader) {
           var files = event.target.files; //FileList object
