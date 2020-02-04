@@ -19,7 +19,13 @@
             "aoColumns": [{
                 "bSortable": false,
                 "mRender": checkbox
-            }, null, null,null,null,null,{"bSortable":false}]
+            }, null, null,null,null,null,{"bSortable":false}],
+            'fnRowCallback': function (nRow, aData, iDisplayIndex) {
+                if(aData[5] == 'Deactive')
+                {
+                    $(nRow).find('li.hotel_room').remove();
+                }        
+            },
         }).fnSetFilteringDelay().dtFilter([
             {column_number: 1, filter_default_label: "[Hotel Name]", filter_type: "text", data: []},
             {column_number: 3, filter_default_label: "[Address]", filter_type: "text", data: []},

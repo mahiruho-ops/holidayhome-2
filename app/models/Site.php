@@ -359,7 +359,7 @@ class Site extends CI_Model
 
     public function getCities($stateId)
     {
-        $query = $this->db->select('DistCode as id, DistrictName as text')->get_where('district',array('StCode'=>$stateId));
+        $query = $this->db->select('DistCode as id, DistrictName as text')->get_where('city',array('StCode'=>$stateId));
         return $query->result();
     }
 }
