@@ -620,7 +620,7 @@ class Auth extends MY_Controller
             $this->data['groups'] = $this->ion_auth->groups()->result_array();
             $this->data['departments'] = $this->site->getDepartments();
             $id = $this->session->userdata('user_id');
-            $bc = array(array('link' => site_url('home'), 'page' => lang('home')), array('link' => site_url('auth/users'), 'page' => lang('users')), array('link' => '#', 'page' => lang('create_user')));
+            $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/users'), 'page' => lang('users')), array('link' => '#', 'page' => lang('create_user')));
             $meta = array('page_title' => lang('users'), 'bc' => $bc);
             $this->page_construct('auth/create_user', $meta, $this->data);
         }

@@ -186,6 +186,12 @@ class Site extends CI_Model
         return FALSE;
     }
 
+    public function getGroups()
+    {
+        $q = $this->db->get('groups');
+        return $q->result();
+    }
+
     public function getUserGroupID($user_id = false) {
         $user = $this->getUser($user_id);
         return $user->group_id;
