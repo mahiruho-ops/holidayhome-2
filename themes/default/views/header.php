@@ -93,7 +93,7 @@
                 <button class="navbar-toggle btn" type="button" data-toggle="collapse" data-target="#sidebar_menu">
                     <span class="fa fa-bars"></span>
                 </button>
-                <a href="<?= site_url('users/profile/' . $this->session->userdata('user_id')); ?>" class="btn">
+                <a href="<?= site_url('admin/users/profile/' . $this->session->userdata('user_id')); ?>" class="btn">
                     <span class="fa fa-user"></span>
                 </a>
                 <a href="<?= site_url('admin/logout'); ?>" class="btn">
@@ -154,84 +154,7 @@
                                 <span class="text"> <?= lang('dashboard'); ?></span>
                             </a>
                         </li>
-                        <!-- <li class="mm_tasks">
-                            <a href="#" class="dropmenu">
-                                <i class="fa fa-tasks"></i>
-                                <span class="text">Tasks</span>
-                                <span class="chevron closed"></span>
-                            </a>
-                            <ul>
-                                <li id="tasks_index">
-                                    <a class="submenu" href="<?=site_url('tasks')?>">
-                                        <i class="fa fa-arrow-circle-o-left"></i>
-                                        <span class="text"> <?= lang('Received_Tasks'); ?></span>
-                                    </a>
-                                </li>
-                                <?php if($this->session->userdata('create_right')==1){?>
-                                <li id="tasks_add">
-                                    <a href="<?=site_url('tasks/add')?>" class="submenu">
-                                        <i class="fa fa-plus-circle"></i>
-                                        <span class="text"> <?= lang('Add_Task'); ?></span>
-                                    </a>
-                                </li>
-                                <?php }?>
-                                <li id="tasks_forwarded">
-                                    <a href="<?=site_url('tasks/forwarded')?>" class="submenu">
-                                        <i class="fa fa-arrow-circle-o-right"></i>
-                                        <span class="text">New/Forwarded Tasks</span>
-                                    </a>
-                                </li>
-                                <li id="tasks_closed">
-                                    <a href="<?=site_url('tasks/closed')?>" class="submenu">
-                                        <i class="fa fa-check"></i>
-                                        <span class="text">Closed Task</span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </li> -->
-                        <?php //if ($Admin) { ?>
-                            <!-- <li class="mm_auth mm_customers mm_suppliers mm_billers">
-                                <a class="dropmenu" href="#">
-                                <i class="fa fa-users"></i>
-                                <span class="text"> <?= lang('people'); ?> </span> 
-                                <span class="chevron closed"></span>
-                                </a>
-                                <ul>
-                                    
-                                    <li id="auth_users">
-                                        <a class="submenu" href="<?= site_url('users'); ?>">
-                                            <i class="fa fa-users"></i><span class="text"> <?= lang('list_users'); ?></span>
-                                        </a>
-                                    </li>
-                                    <li id="auth_create_user">
-                                        <a class="submenu" href="<?= site_url('users/create_user'); ?>">
-                                            <i class="fa fa-user-plus"></i><span class="text"> <?= lang('new_user'); ?></span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </li>
-                            <li  id="reports_index">
-                                <a href="<?=site_url('reports')?>">
-                                    <i class="fa fa-bar-chart-o"></i>
-                                    <span class="text"> Reports </span> 
-                                    
-                                </a>
-                            </li>
-                            <li class="mm_setting">
-                                <a href="#" class="dropmenu">
-                                    <i class="fa fa-tasks"></i>
-                                    <span class="text">Setting</span>
-                                    <span class="chevron closed"></span>
-                                </a>
-                                <ul>
-                                    <li id="setting_backup">
-                                        <a href="<?=site_url('setting/backup')?>" class="submenu">
-                                            <i class="fa fa-plus-circle"></i>
-                                            <span class="text"> <?= lang('Backup'); ?></span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </li> -->
+                        
                             <?php
                                 if(!empty($menu))
                                 {
@@ -264,118 +187,8 @@
                                     }
                                 }
                             ?>
-                            <!-- <li class="mm_test">
-                                <a href="#" class="dropmenu">
-                                    <i class="fa fa-tasks"></i>
-                                    <span class="text">Test</span>
-                                    <span class="chevron closed"></span>
-                                </a>
-                                <ul>
-                                    <li id="test_index">
-                                        <a href="<?=site_url('test/index')?>" class="submenu">
-                                            <i class="fa fa-plus-circle"></i>
-                                            <span class="text"> <?= lang('Create Allocation'); ?></span>
-                                        </a>
-                                    </li>
-                                    <li id="test_list_allocation">
-                                        <a href="<?=site_url('test/list_allocation')?>" class="submenu">
-                                            <i class="fa fa-plus-circle"></i>
-                                            <span class="text"> <?= lang('List Allocation'); ?></span>
-                                        </a>
-                                    </li>
-                                    <li id="test_view_allocation">
-                                        <a href="<?=site_url('test/view_allocation')?>" class="submenu">
-                                            <i class="fa fa-plus-circle"></i>
-                                            <span class="text"> <?= lang('View Allocation'); ?></span>
-                                        </a>
-                                    </li>
-                                    <li id="test_issue_check">
-                                        <a href="<?=site_url('test/issue_check')?>" class="submenu">
-                                            <i class="fa fa-plus-circle"></i>
-                                            <span class="text"> <?= lang('Issue Check'); ?></span>
-                                        </a>
-                                    </li>
-                                    <li id="test_raise_bill">
-                                        <a href="<?=site_url('test/raise_bill')?>" class="submenu">
-                                            <i class="fa fa-plus-circle"></i>
-                                            <span class="text"> <?= lang('Raise Bill'); ?></span>
-                                        </a>
-                                    </li>
-                                    <li id="test_list_bill">
-                                        <a href="<?=site_url('test/list_bill')?>" class="submenu">
-                                            <i class="fa fa-plus-circle"></i>
-                                            <span class="text"> <?= lang('List Bill'); ?></span>
-                                        </a>
-                                    </li>
-                                    <li id="test_view_raise_bill">
-                                        <a href="<?=site_url('test/view_raise_bill')?>" class="submenu">
-                                            <i class="fa fa-plus-circle"></i>
-                                            <span class="text"> <?= lang('View Raise Bill'); ?></span>
-                                        </a>
-                                    </li>
-                                    <li id="test_pay_bill">
-                                        <a href="<?=site_url('test/pay_bill')?>" class="submenu">
-                                            <i class="fa fa-plus-circle"></i>
-                                            <span class="text"> <?= lang('Pay Bill'); ?></span>
-                                        </a>
-                                    </li>
-                                    <li id="test_fund_transfer">
-                                        <a href="<?=site_url('test/fund_transfer')?>" class="submenu">
-                                            <i class="fa fa-plus-circle"></i>
-                                            <span class="text"> <?= lang('Fund Transfer'); ?></span>
-                                        </a>
-                                    </li>
-                                     <li id="test_view_allotment">
-                                        <a href="<?=site_url('test/view_allotment')?>" class="submenu">
-                                            <i class="fa fa-plus-circle"></i>
-                                            <span class="text"> <?= lang('View Allotment'); ?></span>
-                                        </a>
-                                    </li>
-                                    <li id="test_list_cheque">
-                                        <a href="<?=site_url('test/list_cheque')?>" class="submenu">
-                                            <i class="fa fa-plus-circle"></i>
-                                            <span class="text"> <?= lang('List Cheque'); ?></span>
-                                        </a>
-                                    </li>
-                                    <li id="test_cheque_delivery">
-                                        <a href="<?=site_url('test/cheque_delivery')?>" class="submenu">
-                                            <i class="fa fa-plus-circle"></i>
-                                            <span class="text"> <?= lang('Cheque Delivery'); ?></span>
-                                        </a>
-                                    </li>
-                                    <li id="test_verify_bill">
-                                        <a href="<?=site_url('test/verify_bill')?>" class="submenu">
-                                            <i class="fa fa-plus-circle"></i>
-                                            <span class="text"> <?= lang('Verify Bill'); ?></span>
-                                        </a>
-                                    </li>
-                                    <li id="test_party_master">
-                                        <a href="<?=site_url('test/party_master')?>" class="submenu">
-                                            <i class="fa fa-plus-circle"></i>
-                                            <span class="text"> <?= lang('Party Master'); ?></span>
-                                        </a>
-                                    </li>
-                                    <li id="test_pay_now_bill">
-                                        <a href="<?=site_url('test/pay_now_bill')?>" class="submenu">
-                                            <i class="fa fa-plus-circle"></i>
-                                            <span class="text"> <?= lang('Pay Now Bill'); ?></span>
-                                        </a>
-                                    </li>
-                                    <li id="test_deduction_master">
-                                        <a href="<?=site_url('test/deduction_master')?>" class="submenu">
-                                            <i class="fa fa-plus-circle"></i>
-                                            <span class="text"> <?= lang('Deduction Master'); ?></span>
-                                        </a>
-                                    </li>
-                                    <li id="test_transfer_fund">
-                                        <a href="<?=site_url('test/transfer_fund')?>" class="submenu">
-                                            <i class="fa fa-plus-circle"></i>
-                                            <span class="text"> <?= lang('Transfer Fund'); ?></span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </li> -->
-                    <?php //} ?>
+                            
+                    
                     </ul>
                 </div>
                 <a href="#" id="main-menu-act" class="full visible-md visible-lg">

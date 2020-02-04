@@ -53,18 +53,18 @@ class Auth extends MY_Controller
     {
         
         if ( ! $this->loggedIn) {
-            redirect('login');
+            redirect('admin/login');
         }
         if ($this->Owner || $this->Admin) {
             
         }else{
             $this->session->set_flashdata('warning', lang('access_denied'));
-            redirect(isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : 'welcome');
+            redirect(isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : 'admin/welcome');
         }
 
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
         
-        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => lang('users')));
+        $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => '#', 'page' => lang('users')));
         $meta = array('page_title' => lang('users'), 'bc' => $bc);
         $this->page_construct('auth/index', $meta, $this->data);
     }
@@ -72,7 +72,7 @@ class Auth extends MY_Controller
             //$this->data['error'] = (validation_errors() ? validation_errors() : $this->session->flashdata('error'));
         if(empty($id)){
             $this->session->set_flashdata('warning', lang("access_denied"));
-            redirect('welcome');
+            redirect('admin/welcome');
         }
 
             $this->data['modal_js'] = $this->site->modal_js();
@@ -84,27 +84,7 @@ class Auth extends MY_Controller
     }
     function getUsers()
     {
-        // if ($this->Admin) {
-            
-        // }else{
-        //     $this->session->set_flashdata('warning', lang('access_denied'));
-        //     $this->sma->md();
-        // }
-
-        // $this->load->library('datatables');
-        // $this->datatables
-        //     ->select($this->db->dbprefix('users').".id as id , first_name, last_name, email,phone,departments.name as department_name, concat(" . $this->db->dbprefix('groups') . ".name,if(".$this->db->dbprefix('users').".id=".ROOT_ADMIN_ID.",' | Site Admin','')) as name, active")
-        //     ->from("users")
-        //     ->join('groups', 'users.group_id=groups.id', 'left')
-        //     ->join('departments','departments.id=users.department_id')
-        //     ->group_by('users.id')
-        //     ->edit_column('active', '$1__$2', 'active, id')
-        //     ->add_column("Actions", "<div><div class=\"text-center\"><a href='" . site_url('auth/profile/$1') . "' class='tip' title='" . lang("edit_user") . "'><i class=\"fa fa-edit\"></i></a></div></div>", "id,shop_id");
-
-        // if (!$this->Admin) {
-        //     $this->datatables->unset_column('id');
-        // }
-        // echo $this->datatables->generate();
+        
         if ($this->Admin) {    
         }
         else{
@@ -113,8 +93,8 @@ class Auth extends MY_Controller
         }
         $this->load->library('datatables');
 
-        $edit_link = anchor('auth/profile/$1','<i class="fa fa-edit"></i> Edit user');
-        $permission_link = anchor('user-permission/$1', '<i class="fa fa-file-text-o"></i> user Permission');
+        $edit_link = anchor('admin/users/profile/$1','<i class="fa fa-edit"></i> Edit user');
+        $permission_link = anchor('admin/user-permission/$1', '<i class="fa fa-file-text-o"></i> user Permission');
         $action = '<div class="text-center"><div class="btn-group text-left">'
         . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
         . lang('actions') . ' <span class="caret"></span></button>
@@ -122,6 +102,7 @@ class Auth extends MY_Controller
             <li>' . $edit_link . '</li>
         </ul>
         </div></div>';
+        $action = anchor('admin/users/profile/$1','<i class="fa fa-edit"></i>');
         $this->datatables
             ->select($this->db->dbprefix('users').".id as id , first_name, last_name, email,phone,departments.name as department_name, concat(" . $this->db->dbprefix('groups') . ".name,if(".$this->db->dbprefix('users').".id=".ROOT_ADMIN_ID.",' | Site Admin','')) as name, active")
             ->from("users")
@@ -140,7 +121,7 @@ class Auth extends MY_Controller
     {
         if (!$this->ion_auth->in_group(array('super-admin', 'admin'))) {
             $this->session->set_flashdata('warning', lang("access_denied"));
-            redirect('welcome');
+            redirect('admin/welcome');
         }
         $this->load->library('datatables');
         $this->datatables
@@ -180,12 +161,17 @@ class Auth extends MY_Controller
             redirect($_SERVER["HTTP_REFERER"]);
         }
         if (!$id || empty($id)) {
-            redirect('auth');
+            redirect('admin/users');
         }
 
         $this->data['title'] = lang('profile');
 
         $user = $this->ion_auth->user($id)->row();
+        if(!$user)
+        {
+            $this->session->set_flashdata('warning', "User does not exist.");
+            redirect('admin/users');
+        }
         $groups = $this->ion_auth->groups()->result_array();
         $user->d_o_b = $user->d_o_b == "0000-00-00"?"" : $this->sma->hrsd($user->d_o_b);
         $this->data['csrf'] = $this->_get_csrf_nonce();
@@ -234,7 +220,7 @@ class Auth extends MY_Controller
             'value' => $user->id,
         );
         $this->data['id'] = $id;
-        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('auth/users'), 'page' => lang('users')), array('link' => '#', 'page' => lang('profile')));
+        $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/users'), 'page' => lang('users')), array('link' => '#', 'page' => lang('profile')));
         $meta = array('page_title' => lang('profile'), 'bc' => $bc);
         $this->page_construct('auth/profile', $meta, $this->data);
     }
@@ -262,7 +248,7 @@ class Auth extends MY_Controller
     {
         if ($this->loggedIn) {
             $this->session->set_flashdata('error', $this->session->flashdata('error'));
-            redirect('welcome');
+            redirect('admin/welcome');
         }
         $this->data['title'] = lang('login');
 
@@ -279,7 +265,7 @@ class Auth extends MY_Controller
                 if ($this->Settings->mmode) {
                     if (!$this->ion_auth->in_group('owner')) {
                         $this->session->set_flashdata('error', lang('site_is_offline_plz_try_later'));
-                        redirect('auth/logout');
+                        redirect('admin/logout');
                     }
                 }
 
@@ -292,7 +278,7 @@ class Auth extends MY_Controller
                 redirect($referrer);
             } else {
                 $this->session->set_flashdata('error', $this->ion_auth->errors());
-                redirect('login');
+                redirect('admin/login');
             }
         } else {
 
@@ -388,7 +374,7 @@ class Auth extends MY_Controller
     function change_password()
     {
         if (!$this->ion_auth->logged_in()) {
-            redirect('login');
+            redirect('admin/login');
         }
         $this->form_validation->set_rules('old_password', lang('old_password'), 'required');
         $this->form_validation->set_rules('new_password', lang('new_password'), 'required|min_length[8]|max_length[25]');
