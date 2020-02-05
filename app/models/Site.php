@@ -186,6 +186,12 @@ class Site extends CI_Model
         return FALSE;
     }
 
+    public function getGroups()
+    {
+        $q = $this->db->get('groups');
+        return $q->result();
+    }
+
     public function getUserGroupID($user_id = false) {
         $user = $this->getUser($user_id);
         return $user->group_id;
@@ -353,7 +359,7 @@ class Site extends CI_Model
 
     public function getCities($stateId)
     {
-        $query = $this->db->select('DistCode as id, DistrictName as text')->get_where('district',array('StCode'=>$stateId));
+        $query = $this->db->select('DistCode as id, DistrictName as text')->get_where('city',array('StCode'=>$stateId));
         return $query->result();
     }
 }

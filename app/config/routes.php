@@ -70,7 +70,7 @@ $route['admin'] = 'welcome';
 $route['admin/welcome'] = 'welcome';
 $route['admin/users'] = 'auth/users';
 $route['admin/create_user'] = 'auth/create_user';
-$route['users/profile/(:num)'] = 'auth/profile/$1';
+$route['admin/users/profile/(:num)'] = 'auth/profile/$1';
 $route['admin/login'] = 'auth/login';
 $route['login/(:any)'] = 'auth/login/$1';
 $route['admin/logout'] = 'auth/logout';
@@ -108,11 +108,16 @@ $route['admin/category/delete-category/(:any)'] = "Category_Controller/remove_ca
 
 //  Start Hotel Master  //
 
+$route['admin/hotel/add-bed'] = "Hotel_Controller/create_bed";
+$route['admin/hotel/list-bed'] = "Hotel_Controller/list_bed";
+$route['admin/hotel/update-bed/(:any)'] = "Hotel_Controller/modify_bed/$1";
+$route['admin/hotel/delete-bed/(:any)'] = "Hotel_Controller/remove_bed/$1";
 $route['admin/hotel/add'] = "Hotel_Controller/create_hotel";
 $route['admin/hotel'] = "Hotel_Controller";
 $route['admin/hotel/update-hotel/(:any)'] = 'Hotel_Controller/modify_hotel/$1';
 $route['admin/hotel/delete-hotel/(:any)'] = "Hotel_Controller/remove_hotel/$1";
-
+$route['admin/hotel/add-room/(:any)'] = "Hotel_Controller/create_room/$1";
+$route['admin/hotel/list-room'] = "Hotel_Controller/list_room";
 //  End Hotel Master  //
 
 
@@ -129,3 +134,6 @@ $route['admin/hotel-booking'] = "Booking_Controller";
 $route['admin/hotel-booking'] = "Booking_Controller";
 // $route['admin/ajaxpro'] = 'Booking_Controller/ajaxPro';
 // End Hotel Booking //
+// Start Coupon //
+$route['admin/coupons'] = "Coupon/index";
+$route['admin/coupon/create'] = "Coupon/create";

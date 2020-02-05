@@ -14,12 +14,89 @@ class Hotel_Controller extends MY_Controller
         $this->load->library('ion_auth');
         $this->check_permission();
 	}
+    public function create_bed(){
+        if ( ! $this->loggedIn) {
+            redirect('login');
+        }
+        $this->form_validation->set_rules('bed_name', lang("Bed Name"), 'required');
+        if($this->form_validation->run() === true)
+        { 
+            $data = array(
+                'bed_name'        => $this->input->post('bed_name') ,
+                'create_date'       => date('Y-m-d H:i:s'), 
+                'create_by'         => $this->session->userdata('user_id') ,
+                'update_date'       => date('Y-m-d H:i:s'), 
+                'update_by'         => $this->session->userdata('user_id') ,
+                'client_id'         => $this->Client_id,
+            );       
+        }
+        if($this->form_validation->run() === true && $this->Hotel_Model->insert_bed($data))
+        {
+            $this->session->set_flashdata("message","Bed Inserted Successfully ");
+            redirect($_SERVER["HTTP_REFERER"]);
+        }
+        else
+        {
+            $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+            $this->data['message'] = $this->session->flashdata('message');
+            $this->data['modal_js'] = $this->site->modal_js();
+            $this->load->view($this->theme . 'hotel/create_bed', $this->data);
+        }
+    }
+    public function list_bed(){
+        if ( ! $this->loggedIn) {
+            redirect('login');
+        }
+        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => PUBLIC_URL.'hotel', 'page' => lang('Hotel Master')), array('link' => '#', 'page' => 'List'));
+        $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
+        $this->page_construct('hotel/list_bed', $meta, $this->data);
+    }
+    public function modify_bed($id){
+        if ( ! $this->loggedIn) {
+            redirect('login');
+        }
+        $this->form_validation->set_rules('bed_name', lang("Bed Name"), 'required');
+        if($this->form_validation->run() === true)
+        { 
+            $data = array(
+                'bed_name'        => $this->input->post('bed_name') ,
+                'update_date'       => date('Y-m-d H:i:s'), 
+                'update_by'         => $this->session->userdata('user_id') ,
+            );  
+        }
+        if($this->form_validation->run() === true && $this->Hotel_Model->update_bed($data,$id))
+        {
+            $this->session->set_flashdata("message","Bed Update Successfully ");
+            redirect($_SERVER["HTTP_REFERER"]);
+        }
+        else
+        {
+            $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+            $this->data['message'] = $this->session->flashdata('message');
+            $this->data['modal_js'] = $this->site->modal_js();
+            $this->data['sel_bed'] = $this->Hotel_Model->select_bed_by_id($id);
+            $this->data['id'] = $id;
+            $this->load->view($this->theme . 'hotel/update_bed', $this->data);
+        }
+    }
+    public function remove_bed($id){
+        if ( ! $this->loggedIn) {
+            redirect('login');
+        }
+        if($id!=''&& !empty($id))
+        {
+            $this->Hotel_Model->delete_bed($id);
+            $this->session->set_flashdata("message","Bed Deleted Successfully");
+            redirect($_SERVER["HTTP_REFERER"]);
+        }
+    }
     public function index(){
         if ( ! $this->loggedIn) {
             redirect('login');
         }
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('hotel'), 'page' => lang('Hotel Master')), array('link' => '#', 'page' => 'List'));
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => PUBLIC_URL.'hotel', 'page' => lang('Hotel Master')), array('link' => '#', 'page' => 'List'));
         $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
         $this->page_construct('hotel/list_hotel', $meta, $this->data);
     }
@@ -111,8 +188,6 @@ class Hotel_Controller extends MY_Controller
                     }
                 }
             }
-            // print_r($data_image);
-            // die();
         }
         if($this->form_validation->run() === true && $this->Hotel_Model->insert_hotel($data,$data_image))
         {
@@ -139,7 +214,7 @@ class Hotel_Controller extends MY_Controller
             $data = array(
                 'hotel_name'        => $this->input->post('hotel_name') , 
                 'addrs'             => $this->input->post('addrs') ,
-                'streat'            => $this->input->post('streat') ,
+                'street'            => $this->input->post('street') ,
                 'city'              => $this->input->post('city') ,
                 'state'             => $this->input->post('state') ,
                 'country'           => $this->input->post('country') ,
@@ -147,18 +222,78 @@ class Hotel_Controller extends MY_Controller
                 'latitude'          => $this->input->post('latitude') ,
                 'longitude'         => $this->input->post('longitude') ,
                 'contact'           => $this->input->post('contact') ,
-                'create_date'       => date('Y-m-d H:i:s'), 
-                'create_by'         => $this->session->userdata('user_id') ,
                 'update_date'       => date('Y-m-d H:i:s'), 
                 'update_by'         => $this->session->userdata('user_id') ,
-                'client_id'         => $this->Client_id,
                 'status'            => $this->input->post('status') ,
             );
+            $data_image = array();
+            $i=0;
+            //  Start Multiple Image Upload  //
+            foreach ($_FILES['pro_image']['name'] as $key => $value) {
+                if(!empty($value)){
+                    $_FILES['file']['name']       = $_FILES['pro_image']['name'][$key];
+                    $_FILES['file']['type']       = $_FILES['pro_image']['type'][$key];
+                    $_FILES['file']['tmp_name']   = $_FILES['pro_image']['tmp_name'][$key];
+                    $_FILES['file']['error']      = $_FILES['pro_image']['error'][$key];
+                    $_FILES['file']['size']       = $_FILES['pro_image']['size'][$key];
+
+                    // File upload configuration
+                    $config['upload_path'] = 'assets/uploads/hotel_image/';
+                    $config['allowed_types'] = 'jpg|jpeg|png|gif';
+                    $config['overwrite'] = FALSE;
+                    $config['remove_spaces'] = TRUE;
+                    $type_name = explode("/",$_FILES['pro_image']['type'][$key]);
+                    $image_name = rand(0,99999).date('YmdHis').".".$type_name[1];
+                    $config['file_name'] = $image_name;
+
+                    // Load and initialize upload library
+                    $this->load->library('upload', $config);
+                    $this->upload->initialize($config);
+
+                    // Upload file to server
+                    if (!$this->upload->do_upload('file')) {
+                        $error = array('error' => $this->upload->display_errors());
+                        $this->session->set_flashdata("error","Something went wrong ! File Type error in Image !!");
+                    } else {
+                        unset($config);
+                        //  Start Upload Multiple Thumb Image  //
+                        $config['upload_path'] = 'assets/uploads/hotel_image/thumb/';
+                        $config['allowed_types'] = 'jpg|jpeg|png|gif';
+                        $config['overwrite'] = FALSE;
+                        $config['remove_spaces'] = TRUE;
+                        $thumb = "thumb_".$image_name;
+                        $config['file_name'] = $thumb;
+                        $this->load->library('upload', $config);
+                        $this->upload->initialize($config);
+                        if($this->upload->do_upload('file')){
+                            //  start Resize Multiple Image  //
+                            $image_data =   $config['upload_path'].$thumb;
+                            $configer['image_library'] = 'gd2';
+                            $configer['source_image'] = $image_data;
+                            $configer['create_thumb']     = FALSE;
+                            $configer['maintain_ratio']   = FALSE;
+                            $configer['quality'] = '100%';
+                            $configer['width'] = 100;
+                            $configer['height'] = 100;
+                            $this->load->library('image_lib');
+                            $this->image_lib->initialize($configer);
+                            $this->image_lib->resize();
+                            //  End Resize Multiple Image  //
+                        }
+                        //  End Upload Multiple Thumb Image  //
+                        $data_image[$i]['image'] = $image_name;
+                        $data_image[$i]['create_date'] = date("Y-m-d H:i:s");
+                        $i++;
+                    }
+                }
+            }
+            $remove_image = $this->input->post('img');
+            $remove_image_id = $this->input->post('img_id');
         }
-        if($this->form_validation->run() === true && $this->Hotel_Model->update_hotel($data,$id))
+        if($this->form_validation->run() === true && $this->Hotel_Model->update_hotel($data,$data_image,$remove_image,$remove_image_id,$id))
         {
             $this->session->set_flashdata("message","Hotel Updated Successfully ");
-            redirect(site_url("hotel"));
+            redirect(PUBLIC_URL."hotel");
         }
         else
         {
@@ -173,20 +308,62 @@ class Hotel_Controller extends MY_Controller
         }
     }
     public function remove_hotel($id){
-        // echo "<pre>";
-        // print_r($id);
-        // die();
         if ( ! $this->loggedIn) {
             redirect('login');
         }
         if($id!=''&& !empty($id))
         {
-            // echo "<pre>";
-            // print_r($id);
-            // die();
             $this->Hotel_Model->delete_hotel($id);
             $this->session->set_flashdata("message","Hotel Deleted Successfully");
-            redirect(site_url("hotel"));
+            redirect(PUBLIC_URL."hotel");
         }
+    }
+    public function create_room($id){
+        if ( ! $this->loggedIn) {
+            redirect('login');
+        }
+        $this->form_validation->set_rules('hotel_name', lang("Hotel Name"), 'required');
+        $this->form_validation->set_rules('room_no', lang("Room No"), 'required');
+        if($this->form_validation->run() === true)
+        { 
+            $data = array(
+                'hotel_id'        => $this->input->post('hotel_name') , 
+                'room_no'         => $this->input->post('room_no') ,
+                'floor_no'        => $this->input->post('floor_no') ,
+                'bed_capacity'    => $this->input->post('bed_capacity') ,
+                'bed_type'        => $this->input->post('bed_type') ,
+                'client_id'       => $this->Client_id ,
+                'create_by'       => $this->session->userdata('user_id') ,
+                'create_date'     => date('Y-m-d H:i:s'), 
+                'update_date'     => date('Y-m-d H:i:s'), 
+                'update_by'       => $this->session->userdata('user_id') ,
+                'status'          => $this->input->post('status') ,
+            );
+        }
+        if($this->form_validation->run() === true && $this->Hotel_Model->insert_room($data,$id))
+        {
+            $this->session->set_flashdata("message","Room Inserted Successfully ");
+            redirect(PUBLIC_URL."hotel");
+        }
+        else
+        {
+            $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => PUBLIC_URL.'hotel', 'page' => lang('Hotel Master')), array('link' => '#', 'page' => 'List'));
+            $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
+            $this->data['id'] = $id;
+            $this->data['get_hotel'] = $this->Hotel_Model->select_hotel();
+            $this->data['get_category'] = $this->Category_Model->select_category();
+            $this->data['get_bed'] = $this->Hotel_Model->selecty_bed();
+            $this->page_construct('hotel/create_room', $meta, $this->data);
+        }
+    }
+    public function list_room(){
+        if ( ! $this->loggedIn) {
+            redirect('login');
+        }
+        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => PUBLIC_URL.'hotel/list-room', 'page' => lang('Room Master')), array('link' => '#', 'page' => 'List'));
+        $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
+        $this->page_construct('hotel/list_room', $meta, $this->data);
     }
 }

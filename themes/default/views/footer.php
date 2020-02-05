@@ -12,7 +12,7 @@
             echo ' - Page rendered in <strong>{elapsed_time}</strong> seconds';
         } ?>
 		
-		&nbsp;&nbsp;Designed and Developed by <a href="http://mahiruho.com" target="_blank">MCS</a> for <strong>Bhadreswar Municipality</strong>.
+		&nbsp;&nbsp;Designed and Developed by <a href="http://mahiruho.com" target="_blank">MCS</a>.
 	</div>	</p>
 </footer>
 <?= '</div>'; ?>

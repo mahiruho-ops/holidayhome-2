@@ -29,12 +29,12 @@ if($user_permission_id->user_permission->all_ids != ''){
             "aoColumns": [{
                 "bSortable": false,
                 "mRender": checkbox
-            }, null, null, null,null,null, null, {"mRender": user_status}, {"bSortable": false}]
+            }, null, null, null,null,null, null, {"mRender": user_status}, {"bSortable": false,"sClass":"text-center"}]
         }).fnSetFilteringDelay().dtFilter([
             {column_number: 1, filter_default_label: "[<?=lang('first_name');?>]", filter_type: "text", data: []},
             {column_number: 2, filter_default_label: "[<?=lang('last_name');?>]", filter_type: "text", data: []},
             {column_number: 3, filter_default_label: "[<?=lang('email_address');?>]", filter_type: "text", data: []},
-            {column_number: 4, filter_default_label: "[<?=lang('contact');?>]", filter_type: "text", data: []},
+            {column_number: 4, filter_default_label: "[<?=lang('Contact');?>]", filter_type: "text", data: []},
             {column_number: 5, filter_default_label: "[<?=lang('Department');?>]", filter_type: "text", data: []},
             {column_number: 6, filter_default_label: "[<?=lang('group');?>]", filter_type: "text", data: []},
             {
