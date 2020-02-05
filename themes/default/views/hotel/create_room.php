@@ -135,7 +135,7 @@ $(document).ready(function(){
 
     var counter = 1;
     $("#addrow").click(function(){
-      $("#myTable").append('<tr><td><select name="room_type[]" id="room_type_'+counter+'" class="form-control room_type"><option value="0">Select Room Type</option><?php foreach ($get_category as $key => $value) { echo'<option value="'.$value->id.'">'.$value->name.'</option>'; } ?></select></td><td><input type="text" name="room_price[]" id="room_price_'+counter+'" class="form-control" placeholder="Enter Room Price"></td><td><button type="button" class="ibtnDel btn btn-md btn-danger" id="'+counter+'" onclick="remove_row(this.id)">-</button></td></tr>');
+      $("#myTable").append('<tr id="row_'+counter+'"><td><select name="room_type[]" id="room_type_'+counter+'" class="form-control room_type"><option value="0">Select Room Type</option><?php foreach ($get_category as $key => $value) { echo'<option value="'.$value->id.'">'.$value->name.'</option>'; } ?></select></td><td><input type="text" name="room_price[]" id="room_price_'+counter+'" class="form-control" placeholder="Enter Room Price"></td><td><button type="button" class="ibtnDel btn btn-md btn-danger" id="'+counter+'" onclick="remove_row(this.id)">-</button></td></tr>');
       $("#room_type_"+counter).select2();
       counter++;
     });

@@ -119,14 +119,20 @@ class Hotel_Model extends CI_Model
         $this->db->insert("room",$data);
         $room_id = $this->db->insert_id();
         if(isset($room_id)){
-            $this->insert_room_type($data,$id,$room_id);
+            $this->insert_room_type($this->helper->decrypt_sha1($id),$room_id);
             return true;
         }
     }
-    public function insert_room_type($data,$id,$room_id){
+    public function update_room($data,$id){
+        $this->db->update('room',$data,array("id"=>$this->helper->decrypt_sha1($id)));
+        $this->db->delete('room_type',array('room_id'=>$this->helper->decrypt_sha1($id),'hotel_id'=>$data['hotel_id'],'client_id'=>$this->Client_id));
+        $this->insert_room_type($data['hotel_id'],$this->helper->decrypt_sha1($id));
+        return true;
+    }
+    public function insert_room_type($id,$room_id){
         foreach ($this->input->post('room_type') as $key => $value) {
             $data_value[$key]=array(
-                'hotel_id'      => $this->helper->decrypt_sha1($id) ,
+                'hotel_id'      => $id ,
                 'room_id'       => $room_id ,
                 'room_type'     => $this->input->post('room_type')[$key] ,
                 'price'         => $this->input->post('room_price')[$key] ,
@@ -137,5 +143,13 @@ class Hotel_Model extends CI_Model
         }
         $this->db->insert_batch("room_type",$data_value);
         return true;
+    }
+    public function select_room_by_id($id){
+        $query = $this->db->get_where('room',array("id"=>$this->helper->decrypt_sha1($id),"client_id"=>$this->Client_id))->row();
+        $query->room_type = $this->select_room_type_by_id($id,$query->hotel_id);
+        return $query;
+    }
+    public function select_room_type_by_id($id,$hotel_id){
+        return $this->db->get_where('room_type',array('room_id'=>$this->helper->decrypt_sha1($id),"hotel_id"=>$hotel_id,"client_id"=>$this->Client_id))->result();
     }
 }
