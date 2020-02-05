@@ -30,6 +30,8 @@ class Offer_Condition_Controller extends MY_Controller
         $this->form_validation->set_rules('offer_name', lang("Offer Name"), 'required');
         $this->form_validation->set_rules('offer_from', lang("Offer From"), 'required');
         $this->form_validation->set_rules('offer_to', lang("Offer To"), 'required');
+        $this->form_validation->set_rules("room_type[]", lang("Room Type"), "required");
+        $this->form_validation->set_rules("hotel[]", lang("Hotel"), "required");
         if($this->form_validation->run() === true)
         {
         	$data = array(
@@ -46,6 +48,9 @@ class Offer_Condition_Controller extends MY_Controller
         		'update_by' 			=> $this->session->userdata('user_id') , 
                 'client_id'             => $this->Client_id , 
         	);
+            // print_r("<pre>");
+            // print_r($_POST);
+            // die();
         }
         if($this->form_validation->run() === true && $this->Offer_Condition_Model->insert_condition($data))
         {
@@ -58,6 +63,7 @@ class Offer_Condition_Controller extends MY_Controller
             $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => lang('Offer Condition')));
             $meta = array('page_title' => lang('Add Offer Condition'), 'bc' => $bc);
             $this->data['sel_room_type'] = $this->Category_Model->select_category();
+            $this->data['get_hotel'] = $this->Hotel_Model->select_hotel();
             $this->page_construct('offer_condition/create_condition', $meta, $this->data);
         }
     }
@@ -84,9 +90,6 @@ class Offer_Condition_Controller extends MY_Controller
                 'update_date'           => date('Y-m-d H:i:s') , 
                 'update_by'             => $this->session->userdata('user_id') , 
             );
-            // echo "<pre>";
-            // print_r($data);
-            // die();
         }
         if($this->form_validation->run() === true && $this->Offer_Condition_Model->update_condition($data,$id))
         {
@@ -106,9 +109,6 @@ class Offer_Condition_Controller extends MY_Controller
         }
     }
     public function remove_condition($id){
-        // echo "<pre>";
-        // print_r($this->helper->decrypt_sha1($id));
-        // die();
         if ( ! $this->loggedIn) {
             redirect('login');
         }

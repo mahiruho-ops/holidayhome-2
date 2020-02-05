@@ -33,8 +33,22 @@
                 </div>
                 <div class="col-sm-4">
                     <div class="form-group">
+                        <label for="hotel">Hotel</label>
+                        <select name="hotel[]" id="hotel" class="form-control" multiple>
+                            <option value="0">All Hotel</option>
+                            <?php
+                                foreach ($get_hotel as $get_hotel_key => $get_hotel_value) {
+                                  echo '<option value="'.$get_hotel_value->id.'">'.$get_hotel_value->hotel_name.'</option>';
+                                }
+                            ?>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
                         <label for="room_type">Room Type</label>
                         <select name="room_type[]" id="room_type" class="form-control" multiple>
+                            <option value="" readonly>Select room Type</option>
                             <?php
                                 foreach ($sel_room_type as $sel_room_type_key => $sel_room_type_value) {
                                   echo '<option value="'.$sel_room_type_value->id.'">'.$sel_room_type_value->name.'</option>';
@@ -65,7 +79,7 @@
                     <div class="form-group">
                         <label for="offer_status">Offer Status</label>
                         <select name="offer_status" id="offer_status" class="form-control">
-                            <option value="0">Select Status</option>
+                            <option value="">Select Status</option>
                             <option value="Active">Active</option>
                             <option value="Deactive">Deactive</option>
                             <option value="coming_soon">Coming Soon</option>
