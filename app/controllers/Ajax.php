@@ -336,7 +336,6 @@ class Ajax extends MY_Controller
         <ul class="dropdown-menu pull-right" role="menu">
             <li>' . $edit_link . '</li>
             <li>' . $delete_link . '</li>
-            <li class="hotel_room">' . $room_link . '</li>
         </ul>
         </div></div>';
         $this->datatables
