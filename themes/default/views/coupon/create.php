@@ -1,5 +1,5 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
-echo form_open(PUBLIC_URL.'coupon/create', 'id="action-form" data-toggle = "validator"');
+echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "validator"');
 ?>
 <div class="box">
     <div class="box-header">

@@ -9,7 +9,7 @@
         </div>
         <?php
             $attrib = array('data-toggle' => 'validator', 'role' => 'form');
-            echo form_open(PUBLIC_URL."hotel/add-bed", $attrib); 
+            echo form_open(AUTHOR_URL."hotel/add-bed", $attrib); 
         ?>
         <div class="modal-body">
             <div class="row">

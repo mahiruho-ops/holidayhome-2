@@ -48,7 +48,7 @@ class Hotel_Controller extends MY_Controller
             redirect('login');
         }
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => PUBLIC_URL.'hotel', 'page' => lang('Hotel Master')), array('link' => '#', 'page' => 'List'));
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => AUTHOR_URL.'hotel', 'page' => lang('Hotel Master')), array('link' => '#', 'page' => 'List'));
         $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
         $this->page_construct('hotel/list_bed', $meta, $this->data);
     }
@@ -96,7 +96,7 @@ class Hotel_Controller extends MY_Controller
             redirect('login');
         }
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => PUBLIC_URL.'hotel', 'page' => lang('Hotel Master')), array('link' => '#', 'page' => 'List'));
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => AUTHOR_URL.'hotel', 'page' => lang('Hotel Master')), array('link' => '#', 'page' => 'List'));
         $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
         $this->page_construct('hotel/list_hotel', $meta, $this->data);
     }
@@ -192,7 +192,7 @@ class Hotel_Controller extends MY_Controller
         if($this->form_validation->run() === true && $this->Hotel_Model->insert_hotel($data,$data_image))
         {
             $this->session->set_flashdata("message","Hotel Inserted Successfully ");
-            redirect(PUBLIC_URL."hotel");
+            redirect(AUTHOR_URL."hotel");
         }
         else
         {
@@ -293,7 +293,7 @@ class Hotel_Controller extends MY_Controller
         if($this->form_validation->run() === true && $this->Hotel_Model->update_hotel($data,$data_image,$remove_image,$remove_image_id,$id))
         {
             $this->session->set_flashdata("message","Hotel Updated Successfully ");
-            redirect(PUBLIC_URL."hotel");
+            redirect(AUTHOR_URL."hotel");
         }
         else
         {
@@ -315,7 +315,7 @@ class Hotel_Controller extends MY_Controller
         {
             $this->Hotel_Model->delete_hotel($id);
             $this->session->set_flashdata("message","Hotel Deleted Successfully");
-            redirect(PUBLIC_URL."hotel");
+            redirect(AUTHOR_URL."hotel");
         }
     }
     public function create_room($id){
@@ -343,12 +343,12 @@ class Hotel_Controller extends MY_Controller
         if($this->form_validation->run() === true && $this->Hotel_Model->insert_room($data,$id))
         {
             $this->session->set_flashdata("message","Room Inserted Successfully ");
-            redirect(PUBLIC_URL."hotel");
+            redirect(AUTHOR_URL."hotel");
         }
         else
         {
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => PUBLIC_URL.'hotel', 'page' => lang('Hotel Master')), array('link' => '#', 'page' => 'List'));
+            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => AUTHOR_URL.'hotel', 'page' => lang('Hotel Master')), array('link' => '#', 'page' => 'List'));
             $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
             $this->data['id'] = $id;
             $this->data['get_hotel'] = $this->Hotel_Model->select_hotel();
@@ -362,7 +362,7 @@ class Hotel_Controller extends MY_Controller
             redirect('login');
         }
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => PUBLIC_URL.'hotel/list-room', 'page' => lang('Room Master')), array('link' => '#', 'page' => 'List'));
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => AUTHOR_URL.'hotel/list-room', 'page' => lang('Room Master')), array('link' => '#', 'page' => 'List'));
         $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
         $this->page_construct('hotel/list_room', $meta, $this->data);
     }
