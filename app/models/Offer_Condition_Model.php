@@ -12,64 +12,59 @@ class Offer_Condition_Model extends CI_Model
     public function insert_condition($data){
     	$this->db->insert('client_offer_condition',$data);
     	$condition_id = $this->db->insert_id();
+        // var_dump($condition_id);
+        // die();
     	$this->insert_condition_room_type($condition_id);
         return true;
     }
     public function insert_condition_room_type($condition_id){
+        // var_dump($condition_id);
+        // die();
     	foreach ($this->input->post('room_type') as $key => $value) {
     		$data[] = array(
     			'offer_id'	 	=> $condition_id , 
-    			'room_type' 	=> $value, 
+    			'room_type' 	=> $value,
     			'client_id' 	=> $this->Client_id, 
-    			'create_date' 	=> date("Y-m-d H:i:s"), 
+    			'create_date' 	=> date("Y-m-d H:i:s"),
     		);
     	}
     	$this->db->insert_batch('client_offer_condition_room_type',$data);
     	return true;
     }
-    // public function insert_category_facility($id){
-    //     $query_num = $this->db->get('category_facility',array('cat_id'=>$id))->num_rows();
-    //     if($query_num>0){
-    //         $this->db->delete('category_facility',array('cat_id'=>$id));
-    //     }
-    //     foreach ($this->input->post('facility_name') as $key => $value) {
-    //         if($value > 0){
-    //             $data[] = array(
-    //                 'cat_id' => $id,
-    //                 'facility_id' => $value,
-    //                 'client_id' => $this->Client_id , 
-    //                 'create_date' => date('Y-m-d H:i:s'),
-    //                 'create_by' => $this->session->userdata('user_id')
-    //             );
-    //         }
-    //     }
-    //     if (isset($data)) {
-    //         $this->db->insert_batch('category_facility',$data);
-    //         return true;
-    //     }
-    // }
-    // public function update_category($data,$id){
-    //     $this->db->update('category',$data,array('id' => $id));
-    //     $this->insert_category_facility($id);
-    //     return true;
-    // }
-    // public function select_category_by_id($id){
-    //     $query = $this->db->get_where('category',array('id'=>$id))->row();
-    //     $query->category_facility = $this->select_category_facility_by_cat_id($id);
-    //     return $query;
-    // }
-    // public function delete_category($id){
-    //     $this->db->delete('category',array('id'=>$id));
-    //     $this->db->delete('category_facility',array('cat_id'=>$id));
-    //     return true;
-    // }
-    // public function select_category_facility_by_cat_id($cat_id){
-    //     $this->db->select('category_facility.id as id,cat_id,facility_id,category_facility.client_id as client_id,category_facility.create_date as create_date,category_facility.create_by as create_by,price')
-    //     ->from('category_facility')
-    //     ->join('facility','facility_id=facility.id')
-    //     ->where('cat_id',$cat_id);
-    //     $query = $this->db->get()->result();
-    //     return $query;
-    // }
+    public function select_offer_condition_by_id($id){
+        $query = $this->db->get_where('client_offer_condition',array('id'=>$this->helper->decrypt_sha1($id)))->row();
+        return $query;
+    }
+    public function selecet_condtion_room_type_by_id($id){
+        $query = $this->db->get_where('client_offer_condition_room_type',array('offer_id'=>$this->helper->decrypt_sha1($id),"client_id"=>$this->Client_id))->result();
+        foreach ($query as $get_offer_room_type_key => $get_offer_room_type_value) {
+            $room_type_value[]=$get_offer_room_type_value->room_type;
+        }
+        return $room_type_value;
+    }
+    public function update_condition($data,$id){
+        $this->db->update('client_offer_condition',$data,array('id' => $this->helper->decrypt_sha1($id),'client_id'=>$this->Client_id));
+        if(($this->db->delete('client_offer_condition_room_type',array("offer_id"=>$this->helper->decrypt_sha1($id)))) == true)
+        {
+            $condition_id = $this->helper->decrypt_sha1($id);
+            print_r($condition_id);
+            // die();
+            $this->insert_condition_room_type($condition_id);
+        }else{
+            return false;
+        }
+        return true;
+    }
+    public function select_condition_by_id($id){
+        $query = $this->db->get_where('client_offer_condition', array('id' => $this->helper->decrypt_sha1($id)))->row();
+        return $query;
+    }
+    public function delete_condition($id){
+        if($this->db->delete('client_offer_condition',array('id'=>$this->helper->decrypt_sha1($id), 'client_id'    => $this->Client_id))){
+            $this->db->delete('client_offer_condition_room_type',array("offer_id"=>$this->helper->decrypt_sha1($id)));
+            return true;    
+        }
+        return false;
+    }
 }
 ?>

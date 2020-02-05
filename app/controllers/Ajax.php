@@ -336,7 +336,6 @@ class Ajax extends MY_Controller
         <ul class="dropdown-menu pull-right" role="menu">
             <li>' . $edit_link . '</li>
             <li>' . $delete_link . '</li>
-            <li class="hotel_room">' . $room_link . '</li>
         </ul>
         </div></div>';
         $this->datatables
@@ -456,25 +455,118 @@ class Ajax extends MY_Controller
 // End Hotel
 
 //  State Clent Offer Condition  //
-    public function get_offer_condition(){
-        $edit_link = anchor('offer-condition/update-condition/$1','<i class="fa fa-edit"></i> Edit Offer');
-        $delete_link = anchor('offer-condition/delete-condition/$1', '<i class="fa fa-file-text-o"></i> Delete Offer');
-        $action = '<div class="text-center"><div class="btn-group text-left">'
-        . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
-        . lang('actions') . ' <span class="caret"></span></button>
-        <ul class="dropdown-menu pull-right" role="menu">
-            <li>' . $edit_link . '</li>
-            <li>' . $delete_link . '</li>
-        </ul>
-        </div></div>';
-        $this->datatables
-        ->select('client_offer_condition.id as id,client_offer_condition.name as offer_name,discount_from,discount_to,rate_in_amount,rate_in_percentage,GROUP_CONCAT(mcs_category.name SEPARATOR " | ") as room_type')
-        ->from("client_offer_condition")
-        ->join('client_offer_condition_room_type','client_offer_condition.id=client_offer_condition_room_type.offer_id','left')
-        ->join('category','client_offer_condition_room_type.room_type=category.id','left')
-        ->group_by('client_offer_condition.id','asc');
-        $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)");
-        echo $this->datatables->generate();
+    public function get_offer_condition($pdf=null,$xls=null){
+        // echo $pdf;
+        // die();
+        if($pdf || $xls)
+        {
+            $this->db
+            ->select('client_offer_condition.id as id,client_offer_condition.name as offer_name,discount_from,discount_to,rate_in_amount,rate_in_percentage,GROUP_CONCAT(mcs_category.name SEPARATOR " | ") as room_type')
+            ->from("client_offer_condition")
+            ->join('client_offer_condition_room_type','client_offer_condition.id=client_offer_condition_room_type.offer_id','left')
+            ->join('category','client_offer_condition_room_type.room_type=category.id','left')
+            ->where('client_offer_condition.client_id',$this->Client_id)
+            ->group_by('client_offer_condition.id','asc');
+            $data = $this->db->get()->result();
+            // echo "<pre>";
+            // print_r($data);
+            // die();
+            if(!empty($data)){
+                // echo "string";
+                // die();
+                $this->excel->setActiveSheetIndex(0);
+                $this->excel->getActiveSheet()->setTitle(lang('Client Offer Condition'));
+                if ($pdf) {
+                    $styleArray = array(
+                        'borders' => array(
+                            'allborders' => array(
+                                'style' => PHPExcel_Style_Border::BORDER_THIN
+                            )
+                        )
+                    );
+                    $this->excel->getDefaultStyle()->applyFromArray($styleArray);
+                }
+                $this->excel->getActiveSheet()->getStyle("A1:F1")->getFont()->setBold( true );
+                $this->excel->getActiveSheet()->SetCellValue('A1', lang('Offer Name'));
+                $this->excel->getActiveSheet()->SetCellValue('B1', lang('Discount From'));
+                $this->excel->getActiveSheet()->SetCellValue('C1', lang('Discount To'));
+                $this->excel->getActiveSheet()->SetCellValue('D1', lang('Rate In Amount'));
+                $this->excel->getActiveSheet()->SetCellValue('E1', lang('Percentage'));
+                $this->excel->getActiveSheet()->SetCellValue('F1', lang('Room Type'));
+                $row = 2;
+                foreach ($data as $data_row) {
+                    $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->offer_name);
+                    $this->excel->getActiveSheet()->SetCellValue('B' . $row, $data_row->discount_from);
+                    $this->excel->getActiveSheet()->SetCellValue('C' . $row, $data_row->discount_to);
+                    $this->excel->getActiveSheet()->SetCellValue('D' . $row, $data_row->rate_in_amount);
+                    $this->excel->getActiveSheet()->SetCellValue('E' . $row, $data_row->rate_in_percentage);
+                    $this->excel->getActiveSheet()->SetCellValue('F' . $row, $data_row->room_type);
+                    $row++;
+                }
+                $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(30);
+                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(30);
+                $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(30);
+                $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(20);
+                $this->excel->getActiveSheet()->getColumnDimension('E')->setWidth(20);
+                $this->excel->getActiveSheet()->getColumnDimension('F')->setWidth(30);
+                $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
+                $filename = 'Client_offer_condition_' . date('Y_m_d_H_i_s');
+                if ($pdf) {
+                    error_reporting(E_STRICT);
+                    $this->excel->getDefaultStyle()->applyFromArray($styleArray);
+                    $this->excel->getActiveSheet()->getPageSetup()->setOrientation(PHPExcel_Worksheet_PageSetup::ORIENTATION_LANDSCAPE);
+                    require_once(APPPATH . "third_party" . DIRECTORY_SEPARATOR . "MPDF" . DIRECTORY_SEPARATOR . "mpdf.php");
+                    $rendererName = PHPExcel_Settings::PDF_RENDERER_MPDF;
+                    $rendererLibrary = 'MPDF';
+                    $rendererLibraryPath = APPPATH . 'third_party' . DIRECTORY_SEPARATOR . $rendererLibrary;
+                    if (!PHPExcel_Settings::setPdfRenderer($rendererName, $rendererLibraryPath)) {
+                        die('Please set the $rendererName: ' . $rendererName . ' and $rendererLibraryPath: ' . $rendererLibraryPath . ' values' .
+                            PHP_EOL . ' as appropriate for your directory structure');
+                    }
+
+                    header('Content-Type: application/pdf');
+                    header('Content-Disposition: attachment;filename="' . $filename . '.pdf"');
+                    header('Cache-Control: max-age=0');
+
+                    $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'PDF');
+                    $objWriter->save('php://output');
+                    exit();
+                }
+                if ($xls) {
+                    $this->excel->getActiveSheet()->getStyle('F2:F' . $row)->getAlignment()->setWrapText(true);
+                    ob_clean();
+                    header('Content-Type: application/vnd.ms-excel');
+                    header('Content-Disposition: attachment;filename="' . $filename . '.xls"');
+                    header('Cache-Control: max-age=0');
+                    ob_clean();
+                    $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'Excel5');
+                    $objWriter->save('php://output');
+                    exit();
+                }
+            }
+            $this->session->set_flashdata('error', lang('nothing_found'));
+            redirect($_SERVER["HTTP_REFERER"]);
+        }else{
+            $edit_link = anchor(PUBLIC_URL.'offer-condition/update-condition/$1','<i class="fa fa-edit"></i> Edit Offer');
+            $delete_link = anchor(PUBLIC_URL.'offer-condition/delete-condition/$1', '<i class="fa fa-file-text-o"></i> Delete Offer');
+            $action = '<div class="text-center"><div class="btn-group text-left">'
+            . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
+            . lang('actions') . ' <span class="caret"></span></button>
+            <ul class="dropdown-menu pull-right" role="menu">
+                <li>' . $edit_link . '</li>
+                <li>' . $delete_link . '</li>
+            </ul>
+            </div></div>';
+            $this->datatables
+            ->select('client_offer_condition.id as id,client_offer_condition.name as offer_name,discount_from,discount_to,rate_in_amount,rate_in_percentage,GROUP_CONCAT(mcs_category.name SEPARATOR " | ") as room_type')
+            ->from("client_offer_condition")
+            ->join('client_offer_condition_room_type','client_offer_condition.id=client_offer_condition_room_type.offer_id','left')
+            ->join('category','client_offer_condition_room_type.room_type=category.id','left')
+            ->where('client_offer_condition.client_id',$this->Client_id)
+            ->group_by('client_offer_condition.id','asc');
+            $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)");
+            echo $this->datatables->generate();
+        }
     }
 //  End Client Offer Condition  //
 
@@ -491,6 +583,33 @@ class Ajax extends MY_Controller
     }
 
 // End State and City - Common //
+
+// Start Autocomplete //
+
+    // public function autocomplete(){
+    //     // define (DB_USER, "root");
+    //     // define (DB_PASSWORD, "root");
+    //     // define (DB_DATABASE, "learn");
+    //     // define (DB_HOST, "localhost");
+    //     // $mysqli = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_DATABASE);
+
+
+    //     $sql = "SELECT items.title FROM items 
+    //             WHERE title LIKE '%".$_GET['query']."%'
+    //             LIMIT 10"; 
+    //     $result = $mysqli->query($sql);
+        
+
+    //     $json = [];
+    //     while($row = $result->fetch_assoc()){
+    //          $json[] = $row['title'];
+    //     }
+
+
+    //     echo json_encode($json);
+    // }
+
+// End Autocomplete //
     
 }
 ?>

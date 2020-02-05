@@ -16,6 +16,11 @@
     <link href="<?= $assets ?>styles/style.css?v=1.0.3" rel="stylesheet"/>
      <link href="<?= $assets ?>styles/bootstrap-treeview.css" rel="stylesheet"/>
      <link href="<?= $assets ?>styles/tree_view.css" rel="stylesheet"/>
+     <link href="<?= $assets ?>styles/jquery-ui.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="<?= $assets ?>js/jquery-3.3.1.js"></script>
+    <!-- <script type="text/javascript" src="<?= $assets ?>js/jquery-ui.js"></script>     -->
+
      <script src="https://kit.fontawesome.com/ac7edd64de.js" crossorigin="anonymous"></script>
     <!-- <base href="https://demos.telerik.com/kendo-ui/dropdowntree/templates"> -->
     <!-- <link rel="stylesheet" href="https://kendo.cdn.telerik.com/2019.2.619/styles/kendo.common-material.min.css" />

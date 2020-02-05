@@ -60,6 +60,9 @@ $route['about'] = "user/home/about";
 $route['contact'] = "user/home/contact";
 $route['hotels_list'] = "user/home/hotels_list";
 $route['tour_details'] = "user/home/tour_details";
+$route['hotels_grid'] = "user/home/hotels_grid";
+$route['login'] = "user/home/user_login";
+$route['signup'] = "user/home/user_signup";
 // $route['about'] = "user/home/about";
 //  End User  //
 
@@ -126,6 +129,11 @@ $route['admin/offer-condition/update-condition/(:any)'] = "Offer_Condition_Contr
 $route['admin/offer-condition/delete-condition/(:any)'] = "Offer_Condition_Controller/remove_condition/$1";
 //  End Offer Condition  //
 
+// Start Hotel Booking //
+$route['admin/hotel-booking'] = "Booking_Controller";
+$route['admin/hotel-booking'] = "Booking_Controller";
+// $route['admin/ajaxpro'] = 'Booking_Controller/ajaxPro';
+// End Hotel Booking //
 // Start Coupon //
 $route['admin/coupons'] = "Coupon/index";
 $route['admin/coupon/create'] = "Coupon/create";

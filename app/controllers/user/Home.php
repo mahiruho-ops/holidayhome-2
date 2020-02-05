@@ -1,8 +1,20 @@
 <?php  defined('BASEPATH') OR exit('No direct script access allowed');
 class Home extends MY_Controller
 {
+	function __construct()
+    {
+        // Initialization of class
+        parent::__construct();
+
+        // load the model
+		$this->load->model('user/Home_Model');
+    }
 	public function index(){
-        $this->page_userconstruct('welcome');
+		$data['hotel'] = $this->Home_Model->get_hotels();
+		$data['room'] = $this->Home_Model->get_room();
+		$data['room_facility'] = $this->Home_Model->get_room_facility();
+		$data['client_offer'] = $this->Home_Model->get_client_offer();
+        $this->page_userconstruct('welcome', $data);
 	}
 
 	public function about(){
@@ -19,6 +31,15 @@ class Home extends MY_Controller
 	}
 	public function tour_details(){
 		$this->page_userconstruct('tour_details');
+	}
+	public function user_login(){
+		// $data['footer']='false';
+		$this->page_userconstruct('login');
+	}
+	public function user_signup(){
+		// $data['header']=true;
+		// $data['footer']='false';
+		$this->page_userconstruct('signup');
 	}
 
 }

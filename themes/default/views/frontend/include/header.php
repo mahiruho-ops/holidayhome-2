@@ -57,7 +57,7 @@ $pageName = explode('/', $url)[2];
 
                         </button>
 
-                        <a class="navbar-brand" href="index.php">
+                        <a class="navbar-brand" href="<?=base_url('')?>">
 
                             <img src="<?=base_url('themes/default/assets/frontend/images/logo.png')?>" class="img-resposive" alt="">
 
@@ -144,11 +144,11 @@ $pageName = explode('/', $url)[2];
 
                         </ul>
 
-                       <!--  <ul class="nav navbar-nav navbar-right hidden-sm">
+                        <ul class="nav navbar-nav navbar-right hidden-sm">
 
-                            <li><a class="nav-btn" href="#"><div class="thm-btn">Let's Talk!</div></a></li>
+                            <li><a class="nav-btn" href="<?=base_url('login');?>"><div class="thm-btn">Login / Signup</div></a></li>
 
-                        </ul> -->
+                        </ul>
 
                     </div> <!-- /.navbar-collapse --> 
 

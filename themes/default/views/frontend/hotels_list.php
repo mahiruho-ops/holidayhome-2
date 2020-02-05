@@ -53,20 +53,16 @@
                                             </select>
                                         </div>
                                     </div>
+                                    
                                     <div class="col-sm-3 col-md-5 hidden-xs text-right">
-                                        <a class="filters-btn collapse" data-toggle="collapse" href="#collapseMap"  onclick="init();"><i class="flaticon-earth-globe"></i></a>
-                                        <a href="hotels-grid.html" class="filters-btn"><i class="flaticon-squares-gallery-grid-layout-interface-symbol"></i></a>
-                                        <a href="hotels-list.html" class="filters-btn"><i class="flaticon-bulleted-list"></i></a>
+                                        <a href="#hotels_list" data-toggle="tab" class="filters-btn" role="tab" aria-controls="hotels_list" aria-selected="true"><i class="flaticon-bulleted-list"></i></a>
+                                        <a href="#hotels_grid" data-toggle="tab" class="filters-btn" role="tab" aria-controls="hotels_grid" aria-selected="true"><i class="flaticon-squares-gallery-grid-layout-interface-symbol"></i></a>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <!-- collapse map -->
+
                         <div class="col-sm-12">
-                            <div class="collapse" id="collapseMap">
-                                <!-- The element that will contain Google Map. This is used in both the Javascript and CSS above. --> 
-                                <div id="map"></div>
-                            </div>
                         </div>
                         <!-- sideber -->
                         <div class="col-sm-4 col-md-3">
@@ -211,192 +207,830 @@
                             </div>
                         </div>
                         <div class="col-sm-8 col-md-9">
-                            <div class="hotel-list-content">
-                                <div class="hotel-item">
-                                    <!-- hotel Image-->
-                                    <div class="hotel-image">
-                                        <a href="#">
-                                            <div class="img"><img src="<?=base_url('themes/default/assets/frontend/images/Dolphin.jpg')?>"  alt="" class="img-responsive"></div>
-                                        </a>
-                                    </div>
-                                    <!-- hotel body-->
-                                    <div class="hotel-body">
-                                        <div class="ratting">
-                                            <i class="fa fa-star"></i>
-                                            <i class="fa fa-star"></i>
-                                            <i class="fa fa-star"></i>
-                                            <i class="fa fa-star-half-o"></i>
-                                            <i class="fa fa-star-o"></i>
+                            <div class="tab-content" id="myTabContent">
+                                <div class="tab-pane fade active in" id="hotels_list" role="tabpanel" aria-labelledby="home-tab">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <div class="hotel-list-content">
+                                                <div class="hotel-item">
+                                                    <!-- hotel Image-->
+                                                    <div class="hotel-image">
+                                                        <a href="#">
+                                                            <div class="img"><img src="<?=base_url('themes/default/assets/frontend/images/Dolphin.jpg')?>"  alt="" class="img-responsive"></div>
+                                                        </a>
+                                                    </div>
+                                                    <!-- hotel body-->
+                                                    <div class="hotel-body">
+                                                        <div class="ratting">
+                                                            <i class="fa fa-star"></i>
+                                                            <i class="fa fa-star"></i>
+                                                            <i class="fa fa-star"></i>
+                                                            <i class="fa fa-star-half-o"></i>
+                                                            <i class="fa fa-star-o"></i>
+                                                        </div>
+                                                        <!-- title-->
+                                                        <h3>Hotel Dolphin</h3>
+                                                        <!-- Text Intro-->
+                                                        <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's 
+                                                            standard dummy text ever since the 1500s, when an unknown</p>
+                                                        <div class="free-service">
+                                                            <i class="flaticon-television" data-toggle="tooltip" data-placement="top" title="" data-original-title="Plasma TV with cable chanels"></i>
+                                                            <i class="flaticon-swimmer" data-toggle="tooltip" data-placement="top" title="" data-original-title="Swimming pool"></i>
+                                                            <i class="flaticon-wifi" data-toggle="tooltip" data-placement="top" title="" data-original-title="Free wifi"></i>
+                                                            <i class="flaticon-weightlifting" data-toggle="tooltip" data-placement="top" title="" data-original-title="Fitness center"></i>
+                                                            <i class="flaticon-lemonade" data-toggle="tooltip" data-placement="top" title="" data-original-title="Restaurant"></i>
+                                                        </div>
+                                                    </div>
+                                                    <div class="hotel-right"> 
+                                                        <div class="hotel-person">from <span class="color-blue">&#8377; 1199</span> person</div>
+                                                        <a class="thm-btn" href="<?=base_url('tour_details');?>">Details</a>
+                                                    </div>
+                                                </div>
+                                                <div class="hotel-item">
+                                                    <!-- hotel Image-->
+                                                    <div class="hotel-image">
+                                                        <a href="#">
+                                                            <div class="img"><img src="<?=base_url('themes/default/assets/frontend/images/CygnettLife.jpg')?>"  alt="" class="img-responsive"></div>
+                                                        </a>
+                                                    </div>
+                                                    <!-- hotel body-->
+                                                    <div class="hotel-body">
+                                                        <div class="ratting">
+                                                            <i class="fa fa-star"></i>
+                                                            <i class="fa fa-star"></i>
+                                                            <i class="fa fa-star"></i>
+                                                            <i class="fa fa-star-half-o"></i>
+                                                            <i class="fa fa-star-o"></i>
+                                                        </div>
+                                                        <!-- title-->
+                                                        <h3>Cygnett Lite</h3>
+                                                        <!-- Text Intro-->
+                                                        <p>Etiam maximus molestie accumsan. Sed metus sapien, fermentum nec lorem ac.</p>
+                                                        <div class="free-service">
+                                                            <i class="flaticon-television" data-toggle="tooltip" data-placement="top" title="" data-original-title="Plasma TV with cable chanels"></i>
+                                                            <i class="flaticon-swimmer" data-toggle="tooltip" data-placement="top" title="" data-original-title="Swimming pool"></i>
+                                                            <i class="flaticon-wifi" data-toggle="tooltip" data-placement="top" title="" data-original-title="Free wifi"></i>
+                                                            <i class="flaticon-weightlifting" data-toggle="tooltip" data-placement="top" title="" data-original-title="Fitness center"></i>
+                                                            <i class="flaticon-lemonade" data-toggle="tooltip" data-placement="top" title="" data-original-title="Restaurant"></i>
+                                                        </div>
+                                                    </div>
+                                                    <div class="hotel-right"> 
+                                                        <div class="hotel-person">from <span class="color-blue">&#8377; 1399</span> person</div>
+                                                        <a class="thm-btn" href="tour_details.php">Details</a>
+                                                    </div>
+                                                </div>
+                                                <div class="hotel-item">
+                                                    <!-- hotel Image-->
+                                                    <div class="hotel-image">
+                                                        <a href="#">
+                                                            <div class="img"><img src="<?=base_url('themes/default/assets/frontend/images/Seagull.jpg')?>"  alt="" class="img-responsive"></div>
+                                                        </a>
+                                                    </div>
+                                                    <!-- hotel body-->
+                                                    <div class="hotel-body">
+                                                        <div class="ratting">
+                                                            <i class="fa fa-star"></i>
+                                                            <i class="fa fa-star"></i>
+                                                            <i class="fa fa-star"></i>
+                                                            <i class="fa fa-star-half-o"></i>
+                                                            <i class="fa fa-star-o"></i>
+                                                        </div>
+                                                        <!-- title-->
+                                                        <h3>Hotel Seagull</h3>
+                                                        <!-- Text Intro-->
+                                                        <p>Etiam maximus molestie accumsan. Sed metus sapien, fermentum nec lorem ac.</p>
+                                                        <div class="free-service">
+                                                            <i class="flaticon-television" data-toggle="tooltip" data-placement="top" title="" data-original-title="Plasma TV with cable chanels"></i>
+                                                            <i class="flaticon-swimmer" data-toggle="tooltip" data-placement="top" title="" data-original-title="Swimming pool"></i>
+                                                            <i class="flaticon-wifi" data-toggle="tooltip" data-placement="top" title="" data-original-title="Free wifi"></i>
+                                                            <i class="flaticon-weightlifting" data-toggle="tooltip" data-placement="top" title="" data-original-title="Fitness center"></i>
+                                                            <i class="flaticon-lemonade" data-toggle="tooltip" data-placement="top" title="" data-original-title="Restaurant"></i>
+                                                        </div>
+                                                    </div>
+                                                    <div class="hotel-right"> 
+                                                        <div class="hotel-person">from <span class="color-blue">&#8377; 1600</span> person</div>
+                                                        <a class="thm-btn" href="tour_details.php">Details</a>
+                                                    </div>
+                                                </div>
+                                                <div class="hotel-item">
+                                                    <!-- hotel Image-->
+                                                    <div class="hotel-image">
+                                                        <a href="#">
+                                                            <div class="img"><img src="<?=base_url('themes/default/assets/frontend/images/hotel-green-gate.jpg')?>"  alt="" class="img-responsive"></div>
+                                                        </a>
+                                                    </div>
+                                                    <!-- hotel body-->
+                                                    <div class="hotel-body">
+                                                        <div class="ratting">
+                                                            <i class="fa fa-star"></i>
+                                                            <i class="fa fa-star"></i>
+                                                            <i class="fa fa-star"></i>
+                                                            <i class="fa fa-star-half-o"></i>
+                                                            <i class="fa fa-star-o"></i>
+                                                        </div>
+                                                        <!-- title-->
+                                                        <h3>Hotel Greengate</h3>
+                                                        <!-- Text Intro-->
+                                                        <p>Etiam maximus molestie accumsan. Sed metus sapien, fermentum nec lorem ac.</p>
+                                                        <div class="free-service">
+                                                            <i class="flaticon-television" data-toggle="tooltip" data-placement="top" title="" data-original-title="Plasma TV with cable chanels"></i>
+                                                            <i class="flaticon-swimmer" data-toggle="tooltip" data-placement="top" title="" data-original-title="Swimming pool"></i>
+                                                            <i class="flaticon-wifi" data-toggle="tooltip" data-placement="top" title="" data-original-title="Free wifi"></i>
+                                                            <i class="flaticon-weightlifting" data-toggle="tooltip" data-placement="top" title="" data-original-title="Fitness center"></i>
+                                                            <i class="flaticon-lemonade" data-toggle="tooltip" data-placement="top" title="" data-original-title="Restaurant"></i>
+                                                        </div>
+                                                    </div>
+                                                    <div class="hotel-right"> 
+                                                        <div class="hotel-person">from <span class="color-blue">&#8377;1400</span> person</div>
+                                                        <a class="thm-btn" href="tour_details.php">Details</a>
+                                                    </div>
+                                                </div>
+                                                <div class="hotel-item">
+                                                    <!-- hotel Image-->
+                                                    <div class="hotel-image">
+                                                        <a href="#">
+                                                            <div class="img"><img src="<?=base_url('themes/default/assets/frontend/images/maa kali guest house.jpg')?>"  alt="" class="img-responsive"></div>
+                                                        </a>
+                                                    </div>
+                                                    <!-- hotel body-->
+                                                    <div class="hotel-body">
+                                                        <div class="ratting">
+                                                            <i class="fa fa-star"></i>
+                                                            <i class="fa fa-star"></i>
+                                                            <i class="fa fa-star"></i>
+                                                            <i class="fa fa-star-half-o"></i>
+                                                            <i class="fa fa-star-o"></i>
+                                                        </div>
+                                                        <!-- title-->
+                                                        <h3>Maa Kali Guest House</h3>
+                                                        <!-- Text Intro-->
+                                                        <p>Etiam maximus molestie accumsan. Sed metus sapien, fermentum nec lorem ac.</p>
+                                                        <div class="free-service">
+                                                            <i class="flaticon-television" data-toggle="tooltip" data-placement="top" title="" data-original-title="Plasma TV with cable chanels"></i>
+                                                            <i class="flaticon-swimmer" data-toggle="tooltip" data-placement="top" title="" data-original-title="Swimming pool"></i>
+                                                            <i class="flaticon-wifi" data-toggle="tooltip" data-placement="top" title="" data-original-title="Free wifi"></i>
+                                                            <i class="flaticon-weightlifting" data-toggle="tooltip" data-placement="top" title="" data-original-title="Fitness center"></i>
+                                                            <i class="flaticon-lemonade" data-toggle="tooltip" data-placement="top" title="" data-original-title="Restaurant"></i>
+                                                        </div>
+                                                    </div>
+                                                    <div class="hotel-right"> 
+                                                        <div class="hotel-person">from <span class="color-blue">&#8377; 1200</span> person</div>
+                                                        <a class="thm-btn" href="tour_details.php">Details</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- pagination -->
+                                            <div class="pagination-inner">
+                                                <!-- pager -->
+                                                <ul class="pager">
+                                                    <li class="previous"><a href="#">Previous</a></li>
+                                                    <li class="next"><a href="#">Next</a></li>
+                                                </ul>
+                                                <!-- pagination -->
+                                                <ul class="pagination">
+                                                    <li><a href="#">1</a></li>
+                                                    <li class="active"><a href="#">2</a></li>
+                                                    <li><a href="#">3</a></li>
+                                                    <li><a href="#">4</a></li>
+                                                    <li><a href="#">...</a></li>
+                                                    <li><a href="#">15</a></li>
+                                                </ul>
+                                            </div>
                                         </div>
-                                        <!-- title-->
-                                        <h3>Hotel Dolphin</h3>
-                                        <!-- Text Intro-->
-                                        <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's 
-                                            standard dummy text ever since the 1500s, when an unknown</p>
-                                        <div class="free-service">
-                                            <i class="flaticon-television" data-toggle="tooltip" data-placement="top" title="" data-original-title="Plasma TV with cable chanels"></i>
-                                            <i class="flaticon-swimmer" data-toggle="tooltip" data-placement="top" title="" data-original-title="Swimming pool"></i>
-                                            <i class="flaticon-wifi" data-toggle="tooltip" data-placement="top" title="" data-original-title="Free wifi"></i>
-                                            <i class="flaticon-weightlifting" data-toggle="tooltip" data-placement="top" title="" data-original-title="Fitness center"></i>
-                                            <i class="flaticon-lemonade" data-toggle="tooltip" data-placement="top" title="" data-original-title="Restaurant"></i>
-                                        </div>
-                                    </div>
-                                    <div class="hotel-right"> 
-                                        <div class="hotel-person">from <span class="color-blue">&#8377; 1199</span> person</div>
-                                        <a class="thm-btn" href="tour_details.php">Details</a>
                                     </div>
                                 </div>
-                                <div class="hotel-item">
-                                    <!-- hotel Image-->
-                                    <div class="hotel-image">
-                                        <a href="#">
-                                            <div class="img"><img src="<?=base_url('themes/default/assets/frontend/images/CygnettLife.jpg')?>"  alt="" class="img-responsive"></div>
-                                        </a>
-                                    </div>
-                                    <!-- hotel body-->
-                                    <div class="hotel-body">
-                                        <div class="ratting">
-                                            <i class="fa fa-star"></i>
-                                            <i class="fa fa-star"></i>
-                                            <i class="fa fa-star"></i>
-                                            <i class="fa fa-star-half-o"></i>
-                                            <i class="fa fa-star-o"></i>
-                                        </div>
-                                        <!-- title-->
-                                        <h3>Cygnett Lite</h3>
-                                        <!-- Text Intro-->
-                                        <p>Etiam maximus molestie accumsan. Sed metus sapien, fermentum nec lorem ac.</p>
-                                        <div class="free-service">
-                                            <i class="flaticon-television" data-toggle="tooltip" data-placement="top" title="" data-original-title="Plasma TV with cable chanels"></i>
-                                            <i class="flaticon-swimmer" data-toggle="tooltip" data-placement="top" title="" data-original-title="Swimming pool"></i>
-                                            <i class="flaticon-wifi" data-toggle="tooltip" data-placement="top" title="" data-original-title="Free wifi"></i>
-                                            <i class="flaticon-weightlifting" data-toggle="tooltip" data-placement="top" title="" data-original-title="Fitness center"></i>
-                                            <i class="flaticon-lemonade" data-toggle="tooltip" data-placement="top" title="" data-original-title="Restaurant"></i>
-                                        </div>
-                                    </div>
-                                    <div class="hotel-right"> 
-                                        <div class="hotel-person">from <span class="color-blue">&#8377; 1399</span> person</div>
-                                        <a class="thm-btn" href="tour_details.php">Details</a>
-                                    </div>
-                                </div>
-                                <div class="hotel-item">
-                                    <!-- hotel Image-->
-                                    <div class="hotel-image">
-                                        <a href="#">
-                                            <div class="img"><img src="<?=base_url('themes/default/assets/frontend/images/Seagull.jpg')?>"  alt="" class="img-responsive"></div>
-                                        </a>
-                                    </div>
-                                    <!-- hotel body-->
-                                    <div class="hotel-body">
-                                        <div class="ratting">
-                                            <i class="fa fa-star"></i>
-                                            <i class="fa fa-star"></i>
-                                            <i class="fa fa-star"></i>
-                                            <i class="fa fa-star-half-o"></i>
-                                            <i class="fa fa-star-o"></i>
-                                        </div>
-                                        <!-- title-->
-                                        <h3>Hotel Seagull</h3>
-                                        <!-- Text Intro-->
-                                        <p>Etiam maximus molestie accumsan. Sed metus sapien, fermentum nec lorem ac.</p>
-                                        <div class="free-service">
-                                            <i class="flaticon-television" data-toggle="tooltip" data-placement="top" title="" data-original-title="Plasma TV with cable chanels"></i>
-                                            <i class="flaticon-swimmer" data-toggle="tooltip" data-placement="top" title="" data-original-title="Swimming pool"></i>
-                                            <i class="flaticon-wifi" data-toggle="tooltip" data-placement="top" title="" data-original-title="Free wifi"></i>
-                                            <i class="flaticon-weightlifting" data-toggle="tooltip" data-placement="top" title="" data-original-title="Fitness center"></i>
-                                            <i class="flaticon-lemonade" data-toggle="tooltip" data-placement="top" title="" data-original-title="Restaurant"></i>
-                                        </div>
-                                    </div>
-                                    <div class="hotel-right"> 
-                                        <div class="hotel-person">from <span class="color-blue">&#8377; 1600</span> person</div>
-                                        <a class="thm-btn" href="tour_details.php">Details</a>
-                                    </div>
-                                </div>
-                                <div class="hotel-item">
-                                    <!-- hotel Image-->
-                                    <div class="hotel-image">
-                                        <a href="#">
-                                            <div class="img"><img src="<?=base_url('themes/default/assets/frontend/images/hotel-green-gate.jpg')?>"  alt="" class="img-responsive"></div>
-                                        </a>
-                                    </div>
-                                    <!-- hotel body-->
-                                    <div class="hotel-body">
-                                        <div class="ratting">
-                                            <i class="fa fa-star"></i>
-                                            <i class="fa fa-star"></i>
-                                            <i class="fa fa-star"></i>
-                                            <i class="fa fa-star-half-o"></i>
-                                            <i class="fa fa-star-o"></i>
-                                        </div>
-                                        <!-- title-->
-                                        <h3>Hotel Greengate</h3>
-                                        <!-- Text Intro-->
-                                        <p>Etiam maximus molestie accumsan. Sed metus sapien, fermentum nec lorem ac.</p>
-                                        <div class="free-service">
-                                            <i class="flaticon-television" data-toggle="tooltip" data-placement="top" title="" data-original-title="Plasma TV with cable chanels"></i>
-                                            <i class="flaticon-swimmer" data-toggle="tooltip" data-placement="top" title="" data-original-title="Swimming pool"></i>
-                                            <i class="flaticon-wifi" data-toggle="tooltip" data-placement="top" title="" data-original-title="Free wifi"></i>
-                                            <i class="flaticon-weightlifting" data-toggle="tooltip" data-placement="top" title="" data-original-title="Fitness center"></i>
-                                            <i class="flaticon-lemonade" data-toggle="tooltip" data-placement="top" title="" data-original-title="Restaurant"></i>
-                                        </div>
-                                    </div>
-                                    <div class="hotel-right"> 
-                                        <div class="hotel-person">from <span class="color-blue">&#8377;1400</span> person</div>
-                                        <a class="thm-btn" href="tour_details.php">Details</a>
-                                    </div>
-                                </div>
-                                <div class="hotel-item">
-                                    <!-- hotel Image-->
-                                    <div class="hotel-image">
-                                        <a href="#">
-                                            <div class="img"><img src="<?=base_url('themes/default/assets/frontend/images/maa kali guest house.jpg')?>"  alt="" class="img-responsive"></div>
-                                        </a>
-                                    </div>
-                                    <!-- hotel body-->
-                                    <div class="hotel-body">
-                                        <div class="ratting">
-                                            <i class="fa fa-star"></i>
-                                            <i class="fa fa-star"></i>
-                                            <i class="fa fa-star"></i>
-                                            <i class="fa fa-star-half-o"></i>
-                                            <i class="fa fa-star-o"></i>
-                                        </div>
-                                        <!-- title-->
-                                        <h3>Maa Kali Guest House</h3>
-                                        <!-- Text Intro-->
-                                        <p>Etiam maximus molestie accumsan. Sed metus sapien, fermentum nec lorem ac.</p>
-                                        <div class="free-service">
-                                            <i class="flaticon-television" data-toggle="tooltip" data-placement="top" title="" data-original-title="Plasma TV with cable chanels"></i>
-                                            <i class="flaticon-swimmer" data-toggle="tooltip" data-placement="top" title="" data-original-title="Swimming pool"></i>
-                                            <i class="flaticon-wifi" data-toggle="tooltip" data-placement="top" title="" data-original-title="Free wifi"></i>
-                                            <i class="flaticon-weightlifting" data-toggle="tooltip" data-placement="top" title="" data-original-title="Fitness center"></i>
-                                            <i class="flaticon-lemonade" data-toggle="tooltip" data-placement="top" title="" data-original-title="Restaurant"></i>
-                                        </div>
-                                    </div>
-                                    <div class="hotel-right"> 
-                                        <div class="hotel-person">from <span class="color-blue">&#8377; 1200</span> person</div>
-                                        <a class="thm-btn" href="tour_details.php">Details</a>
-                                    </div>
-                                </div>
+                                <div class="tab-pane fade" id="hotels_grid" role="tabpanel" aria-labelledby="profile-tab">
 
+                                    <div class="row">
+                                        <div class="col-sm-12">
 
-                            </div>
-                            <!-- pagination -->
-                            <div class="pagination-inner">
-                                <!-- pager -->
-                                <ul class="pager">
-                                    <li class="previous"><a href="#">Previous</a></li>
-                                    <li class="next"><a href="#">Next</a></li>
-                                </ul>
-                                <!-- pagination -->
-                                <ul class="pagination">
-                                    <li><a href="#">1</a></li>
-                                    <li class="active"><a href="#">2</a></li>
-                                    <li><a href="#">3</a></li>
-                                    <li><a href="#">4</a></li>
-                                    <li><a href="#">...</a></li>
-                                    <li><a href="#">15</a></li>
-                                </ul>
+                                            <div class="hotel-list-content">
+
+                                                <div class="row grid-margin">
+
+                                                    <div class="col-md-4 col-sm-6 col-xs-12 grid-item">
+
+                                                        <div class="grid-item-inner">
+
+                                                            <div class="grid-img-thumb">
+
+                                                                <a href="#"><img src="<?=base_url('themes/default/assets/frontend/images/hotel-370x370-1.jpg')?>" alt="1" class="img-responsive" /></a>
+
+                                                            </div>
+
+                                                            <div class="grid-content">
+
+                                                                <div class="grid-price text-right">
+
+                                                                    Only <span><sub>$</sub>785</span>
+
+                                                                </div>
+
+                                                                <div class="grid-text">
+
+                                                                    <div class="place-name">Mariott Hotel</div>
+
+                                                                    <div class="travel-times">
+
+                                                                        <h4 class="pull-left">3 days 2 nights </h4>
+
+                                                                        <span class="pull-right">
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                        </span>
+
+                                                                    </div>
+
+                                                                </div>
+
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div> <!-- ../grid item -->
+
+                                                    <div class="col-md-4 col-sm-6 col-xs-12 grid-item">
+
+                                                        <div class="grid-item-inner">
+
+                                                            <div class="grid-img-thumb">
+
+                                                                <a href="#"><img src="<?=base_url('themes/default/assets/frontend/images/hotel-370x370-2.jpg')?>" alt="1" class="img-responsive" /></a>
+
+                                                            </div>
+
+                                                            <div class="grid-content">
+
+                                                                <div class="grid-price text-right">
+
+                                                                    Only <span><sub>$</sub>785</span>
+
+                                                                </div>
+
+                                                                <div class="grid-text">
+
+                                                                    <div class="place-name">Mariott Hotel</div>
+
+                                                                    <div class="travel-times">
+
+                                                                        <h4 class="pull-left">3 days 2 nights </h4>
+
+                                                                        <span class="pull-right">
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                        </span>
+
+                                                                    </div>
+
+                                                                </div>
+
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div> <!-- ../grid item -->
+
+                                                    <div class="col-md-4 col-sm-6 col-xs-12 grid-item">
+
+                                                        <div class="grid-item-inner">
+
+                                                            <div class="grid-img-thumb">
+
+                                                                <a href="#"><img src="<?=base_url('themes/default/assets/frontend/images/hotel-370x370-3.jpg')?>" alt="1" class="img-responsive" /></a>
+
+                                                            </div>
+
+                                                            <div class="grid-content">
+
+                                                                <div class="grid-price text-right">
+
+                                                                    Only <span><sub>$</sub>785</span>
+
+                                                                </div>
+
+                                                                <div class="grid-text">
+
+                                                                    <div class="place-name">Mariott Hotel</div>
+
+                                                                    <div class="travel-times">
+
+                                                                        <h4 class="pull-left">3 days 2 nights </h4>
+
+                                                                        <span class="pull-right">
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                        </span>
+
+                                                                    </div>
+
+                                                                </div>
+
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div> <!-- ../grid item -->
+
+                                                    <div class="col-md-4 col-sm-6 col-xs-12 grid-item">
+
+                                                        <div class="grid-item-inner">
+
+                                                            <div class="grid-img-thumb">
+
+                                                                <a href="#"><img src="<?=base_url('themes/default/assets/frontend/images/hotel-370x370-4.jpg')?>" alt="1" class="img-responsive" /></a>
+
+                                                            </div>
+
+                                                            <div class="grid-content">
+
+                                                                <div class="grid-price text-right">
+
+                                                                    Only <span><sub>$</sub>785</span>
+
+                                                                </div>
+
+                                                                <div class="grid-text">
+
+                                                                    <div class="place-name">Mariott Hotel</div>
+
+                                                                    <div class="travel-times">
+
+                                                                        <h4 class="pull-left">3 days 2 nights </h4>
+
+                                                                        <span class="pull-right">
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                        </span>
+
+                                                                    </div>
+
+                                                                </div>
+
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div> <!-- ../grid item -->
+
+                                                    <div class="col-md-4 col-sm-6 col-xs-12 grid-item">
+
+                                                        <div class="grid-item-inner">
+
+                                                            <div class="grid-img-thumb">
+
+                                                                <a href="#"><img src="<?=base_url('themes/default/assets/frontend/images/hotel-370x370-5.jpg')?>" alt="1" class="img-responsive" /></a>
+
+                                                            </div>
+
+                                                            <div class="grid-content">
+
+                                                                <div class="grid-price text-right">
+
+                                                                    Only <span><sub>$</sub>785</span>
+
+                                                                </div>
+
+                                                                <div class="grid-text">
+
+                                                                    <div class="place-name">Mariott Hotel</div>
+
+                                                                    <div class="travel-times">
+
+                                                                        <h4 class="pull-left">3 days 2 nights </h4>
+
+                                                                        <span class="pull-right">
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                        </span>
+
+                                                                    </div>
+
+                                                                </div>
+
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div> <!-- ../grid item -->
+
+                                                    <div class="col-md-4 col-sm-6 col-xs-12 grid-item">
+
+                                                        <div class="grid-item-inner">
+
+                                                            <div class="grid-img-thumb">
+
+                                                                <a href="#"><img src="<?=base_url('themes/default/assets/frontend/images/hotel-370x370-6.jpg')?>" alt="1" class="img-responsive" /></a>
+
+                                                            </div>
+
+                                                            <div class="grid-content">
+
+                                                                <div class="grid-price text-right">
+
+                                                                    Only <span><sub>$</sub>785</span>
+
+                                                                </div>
+
+                                                                <div class="grid-text">
+
+                                                                    <div class="place-name">Mariott Hotel</div>
+
+                                                                    <div class="travel-times">
+
+                                                                        <h4 class="pull-left">3 days 2 nights </h4>
+
+                                                                        <span class="pull-right">
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                        </span>
+
+                                                                    </div>
+
+                                                                </div>
+
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div> <!-- ../grid item -->
+
+                                                    <div class="col-md-4 col-sm-6 col-xs-12 grid-item">
+
+                                                        <div class="grid-item-inner">
+
+                                                            <div class="grid-img-thumb">
+
+                                                                <a href="#"><img src="<?=base_url('themes/default/assets/frontend/images/hotel-370x370-7.jpg')?>" alt="1" class="img-responsive" /></a>
+
+                                                            </div>
+
+                                                            <div class="grid-content">
+
+                                                                <div class="grid-price text-right">
+
+                                                                    Only <span><sub>$</sub>785</span>
+
+                                                                </div>
+
+                                                                <div class="grid-text">
+
+                                                                    <div class="place-name">Mariott Hotel</div>
+
+                                                                    <div class="travel-times">
+
+                                                                        <h4 class="pull-left">3 days 2 nights </h4>
+
+                                                                        <span class="pull-right">
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                        </span>
+
+                                                                    </div>
+
+                                                                </div>
+
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div> <!-- ../grid item -->
+
+                                                    <div class="col-md-4 col-sm-6 col-xs-12 grid-item">
+
+                                                        <div class="grid-item-inner">
+
+                                                            <div class="grid-img-thumb">
+
+                                                                <a href="#"><img src="<?=base_url('themes/default/assets/frontend/images/hotel-370x370-8.jpg')?>" alt="1" class="img-responsive" /></a>
+
+                                                            </div>
+
+                                                            <div class="grid-content">
+
+                                                                <div class="grid-price text-right">
+
+                                                                    Only <span><sub>$</sub>785</span>
+
+                                                                </div>
+
+                                                                <div class="grid-text">
+
+                                                                    <div class="place-name">Mariott Hotel</div>
+
+                                                                    <div class="travel-times">
+
+                                                                        <h4 class="pull-left">3 days 2 nights </h4>
+
+                                                                        <span class="pull-right">
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                        </span>
+
+                                                                    </div>
+
+                                                                </div>
+
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div> <!-- ../grid item -->
+
+                                                    <div class="col-md-4 col-sm-6 col-xs-12 grid-item">
+
+                                                        <div class="grid-item-inner">
+
+                                                            <div class="grid-img-thumb">
+
+                                                                <a href="#"><img src="<?=base_url('themes/default/assets/frontend/images/hotel-370x370-9.jpg')?>" alt="1" class="img-responsive" /></a>
+
+                                                            </div>
+
+                                                            <div class="grid-content">
+
+                                                                <div class="grid-price text-right">
+
+                                                                    Only <span><sub>$</sub>785</span>
+
+                                                                </div>
+
+                                                                <div class="grid-text">
+
+                                                                    <div class="place-name">Mariott Hotel</div>
+
+                                                                    <div class="travel-times">
+
+                                                                        <h4 class="pull-left">3 days 2 nights </h4>
+
+                                                                        <span class="pull-right">
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                        </span>
+
+                                                                    </div>
+
+                                                                </div>
+
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div> <!-- ../grid item -->
+
+                                                    <div class="col-md-4 col-sm-6 col-xs-12 grid-item">
+
+                                                        <div class="grid-item-inner">
+
+                                                            <div class="grid-img-thumb">
+
+                                                                <a href="#"><img src="<?=base_url('themes/default/assets/frontend/images/hotel-370x370-10.jpg')?>" alt="1" class="img-responsive" /></a>
+
+                                                            </div>
+
+                                                            <div class="grid-content">
+
+                                                                <div class="grid-price text-right">
+
+                                                                    Only <span><sub>$</sub>785</span>
+
+                                                                </div>
+
+                                                                <div class="grid-text">
+
+                                                                    <div class="place-name">Mariott Hotel</div>
+
+                                                                    <div class="travel-times">
+
+                                                                        <h4 class="pull-left">3 days 2 nights </h4>
+
+                                                                        <span class="pull-right">
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                        </span>
+
+                                                                    </div>
+
+                                                                </div>
+
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div> <!-- ../grid item -->
+
+                                                    <div class="col-md-4 col-sm-6 col-xs-12 grid-item">
+
+                                                        <div class="grid-item-inner">
+
+                                                            <div class="grid-img-thumb">
+
+                                                                <a href="#"><img src="<?=base_url('themes/default/assets/frontend/images/hotel-370x370-11.jpg')?>" alt="1" class="img-responsive" /></a>
+
+                                                            </div>
+
+                                                            <div class="grid-content">
+
+                                                                <div class="grid-price text-right">
+
+                                                                    Only <span><sub>$</sub>785</span>
+
+                                                                </div>
+
+                                                                <div class="grid-text">
+
+                                                                    <div class="place-name">Mariott Hotel</div>
+
+                                                                    <div class="travel-times">
+
+                                                                        <h4 class="pull-left">3 days 2 nights </h4>
+
+                                                                        <span class="pull-right">
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                        </span>
+
+                                                                    </div>
+
+                                                                </div>
+
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div> <!-- ../grid item -->
+
+                                                    <div class="col-md-4 col-sm-6 col-xs-12 grid-item">
+
+                                                        <div class="grid-item-inner">
+
+                                                            <div class="grid-img-thumb">
+
+                                                                <a href="#"><img src="<?=base_url('themes/default/assets/frontend/images/hotel-370x370-12.jpg')?>" alt="1" class="img-responsive" /></a>
+
+                                                            </div>
+
+                                                            <div class="grid-content">
+
+                                                                <div class="grid-price text-right">
+
+                                                                    Only <span><sub>$</sub>785</span>
+
+                                                                </div>
+
+                                                                <div class="grid-text">
+
+                                                                    <div class="place-name">Mariott Hotel</div>
+
+                                                                    <div class="travel-times">
+
+                                                                        <h4 class="pull-left">3 days 2 nights </h4>
+
+                                                                        <span class="pull-right">
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                            <i class="fa fa-star"></i>
+
+                                                                        </span>
+
+                                                                    </div>
+
+                                                                </div>
+
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div> <!-- ../grid item -->
+
+                                                </div>
+
+                                            </div>
+                                            <!-- pagination -->
+                                            <div class="pagination-inner">
+                                                <!-- pager -->
+                                                <ul class="pager">
+                                                    <li class="previous"><a href="#">Previous</a></li>
+                                                    <li class="next"><a href="#">Next</a></li>
+                                                </ul>
+                                                <!-- pagination -->
+                                                <ul class="pagination">
+                                                    <li><a href="#">1</a></li>
+                                                    <li class="active"><a href="#">2</a></li>
+                                                    <li><a href="#">3</a></li>
+                                                    <li><a href="#">4</a></li>
+                                                    <li><a href="#">...</a></li>
+                                                    <li><a href="#">15</a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -423,6 +1057,3 @@
             </section>
         </div>
 
-        <?php
-include("include/footer.php");
-?>
