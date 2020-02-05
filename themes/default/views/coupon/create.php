@@ -20,7 +20,7 @@ echo form_open(PUBLIC_URL.'coupon/create', 'id="action-form" data-toggle = "vali
                     <div class="col-sm-4">
                         <div class="form-group">
                             <label for="effectiveDate">Effective Date</label>
-                            <input type="text" name="effectiveDate" id="effectiveDate" class="form-control datetime" value="<?=set_value('effectiveDate')?>">
+                            <input type="text" name="effectiveDate" id="effectiveDate" class="form-control datetime required" value="<?=set_value('effectiveDate')?>">
                         </div>
                     </div>
                     <div class="col-sm-4">
@@ -43,17 +43,36 @@ echo form_open(PUBLIC_URL.'coupon/create', 'id="action-form" data-toggle = "vali
                     <div class="col-sm-4">
                         <div class="form-group">
                             <label for="departments">Departments</label>
-                            <?= form_dropdown("departments",$departments,"",'id="departments" class="form-control" placeholder="Select Departments" multiple ');?>
+                            <?= form_dropdown("departments",$departments,"",'id="departments" class="form-control" placeholder="Select Departments" multiple disabled');?>
                         </div>
                     </div>
                     <div class="col-sm-12">
                         <h4>Discount Condition &amp; Amount</h4>
                         <hr class="seperator">
                     </div>
-                    <div class="col-sm-4">
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <label for="minimumBillingAmount">Minimum Bill Amount</label>
+                            <?= form_input("minimumBillingAmount",'','class="form-control text-right" id="minimumBillingAmount" required')?>
+                        </div>
+                    </div>
+                    
+                    <div class="col-sm-3">
                         <div class="form-group">
                             <label for="discountType">Calucation Type</label>
-                            
+                            <?= form_dropdown("discountType",array("percentage"=>"Percentage","flat"=>"Flat Amount"),"percentage",'class="form-control" id="discountType" required')?>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <label for="discountValue">Percentage or Amount</label>
+                            <?= form_input("discountValue",'','class="form-control text-right" id="discountValue" required')?>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <label for="maximumDiscount">Maximum Discount</label>
+                            <?= form_input("maximumDiscount",'','class="form-control text-right" id="maximumDiscount" disabled')?>
                         </div>
                     </div>
                 </div>
