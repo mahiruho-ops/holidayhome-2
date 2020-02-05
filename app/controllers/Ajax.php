@@ -440,6 +440,16 @@ class Ajax extends MY_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
+            $edit_link = anchor(AUTHOR_URL.'hotel/update-room/$1', '<i class="fa fa-edit"></i> Edit Room');
+            // $delete_link = anchor(AUTHOR_URL.'hotel/delete-bed/$1', '<i class="fa fa-file-text-o"></i> Delete Bed');
+            $action = '<div class="text-center"><div class="btn-group text-left">'
+            . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
+            . lang('actions') . ' <span class="caret"></span></button>
+            <ul class="dropdown-menu pull-right" role="menu">
+                <li>' . $edit_link . '</li>
+                <li>' . $delete_link . '</li>
+            </ul>
+            </div></div>';
             $this->datatables->select('room.id as id,hotel_name,room_no,floor_no,bed_capacity,bed_name,GROUP_CONCAT(name," = ",mcs_room_type.price SEPARATOR " | ") as room_price,room.status as status ')
             ->from('room')
             ->join('hotel_master','room.hotel_id=hotel_master.id','left')
