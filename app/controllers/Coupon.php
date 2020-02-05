@@ -14,20 +14,44 @@
             $this->load->library('form_validation');
             $this->load->library('datatables');
             $this->load->model('Site');
+            $this->load->model('Coupon_model');
         }
 
         public function create()
         {
-            $this->form_validation->set_rules('couponCode', 'Coupon Code', 'required');
+            $this->form_validation->set_rules('coupon_id', 'Coupon Code', 'required|max_length[10]');
+            $this->form_validation->set_rules('effectiveDate', 'Effective Date', 'required');
+            $this->form_validation->set_rules('expiryDate', 'Expiry Date', 'required');
+            $this->form_validation->set_rules('minimumBillingAmount', 'Minimum Bill Amount', 'required');
+            $this->form_validation->set_rules('discountType', 'Discount Type', 'required');
+            $this->form_validation->set_rules('discountValue', 'Discount Amount', 'required');
             if($this->form_validation->run() == true)
             {
                 $data = array(
-                        'couponCode' => $this->input->post('couponCode') , 
-                    );   
+                    'couponCode' => $this->input->post('coupon_id') , 
+                    'effectiveDate' => $this->sma->fld($this->input->post('effectiveDate')) , 
+                    'expiryDate' => $this->sma->fld($this->input->post('expiryDate')) , 
+                    'discountType' => $this->input->post('discountType') , 
+                    'discountValue' => $this->input->post('discountValue') , 
+                    'maximumDiscount' => $this->input->post('maximumDiscount') , 
+                    'minimumBillingAmount' => $this->input->post('minimumBillingAmount') , 
+                    'visibleToUser' => $this->input->post('visible_to_user') , 
+                    'allowedPerUser' => $this->input->post('allowed_per_user') , 
+                    'forNewUser' => $this->input->post('for_new_user') , 
+                    'createdBy' => $this->session->userdata('user_id') , 
+                    'createdOn' =>  date('Y-m-d H:i:s'), 
+                    'updatedBy' => $this->session->userdata('user_id') , 
+                    'updatedOn' =>  date('Y-m-d H:i:s'), 
+                    'description' => $this->input->post('description') , 
+                ); 
+                // echo "<pre>";
+                // print_r($data);
+                // print_r($_POST);
+                // die();  
             }
-            if($this->form_validation->run() == true && $this->Bank_Model->insert_bank($data))
+            if($this->form_validation->run() == true && $this->Coupon_model->insert_coupon($data))
             {
-                $this->session->set_flashdata('message', "Bank Inserted Successfully ! ");
+                $this->session->set_flashdata('message', "Coupon Inserted Successfully ! ");
                 redirect($_SERVER["HTTP_REFERER"]);
             }
             else
@@ -38,7 +62,8 @@
                 $group_array = array();
                 foreach($groups as $group)
                 {
-                    $group_array[$group->name] = $group->description;
+                    $group_array[$group->id] = $group->description;
+                    
                 }
                 $this->data['groups'] = $group_array;
                 $departments = $this->site->getDepartments();
