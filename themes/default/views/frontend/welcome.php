@@ -1,3 +1,8 @@
+<?php
+// echo "<pre>";
+// print_r($client_offer);
+// die();
+?>
 <div class="slider-wrapper">
                 <div class="responisve-container">
                     <div class="slider">
@@ -376,7 +381,7 @@
                                 </div>
                                 <!-- Bottom Carousel Indicators -->
                                 <ol class="carousel-indicators">
-                                    <li data-target="#quote-carousel" data-slide-to="0" class=""><img class="img-responsive " src="<?=base_url('themes/default/assets/frontend/images/avtar-1.jpg');?>themes/default/assets/frontend/images/avtar-1.jpg" alt=""></li>
+                                    <li data-target="#quote-carousel" data-slide-to="0" class=""><img class="img-responsive " src="<?=base_url('themes/default/assets/frontend/images/avtar-1.jpg');?>" alt=""></li>
                                     <li data-target="#quote-carousel" data-slide-to="1" class=""><img class="img-responsive" src="<?=base_url('themes/default/assets/frontend/images/avtar-2.jpg');?>" alt=""></li>
                                     <li data-target="#quote-carousel" data-slide-to="2" class="active"><img class="img-responsive" src="<?=base_url('themes/default/assets/frontend/images/avtar-3.jpg');?>" alt=""></li>
                                 </ol>

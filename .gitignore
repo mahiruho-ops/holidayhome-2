@@ -1,2 +1,3 @@
 app/temp/
 app/logs/
+.vscode/launch.json
