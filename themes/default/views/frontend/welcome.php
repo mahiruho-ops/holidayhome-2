@@ -43,68 +43,63 @@
                                 <div class="tab-content">
                                 
                                     <div class="tab-pane fade in active" id="tab2default">
-<form>
-                                        <div class="row">
-                                            <div class="col-xs-12 col-sm-9 col-md-10">
-                                                <div class="row panel-margin">
-                                                    <div class="col-xs-6 col-sm-4 col-md-2 panel-padding">
-                                                        <label>Arrival</label>
-                                                        <div class="icon-addon">
-                                                            <input type="text" placeholder="Date" class="form-control" id="datepicker3" required/>
-                                                            <label class="glyphicon fa fa-calendar"  title="email"></label>
+                                        <?php echo form_open('destination', 'id="action-form" data-toggle = "validator"'); ?>
+                                            <div class="row">
+                                                <div class="col-xs-12 col-sm-9 col-md-10">
+                                                    <div class="row panel-margin">
+                                                        <div class="col-xs-6 col-sm-4 col-md-4 panel-padding">
+                                                            <label>Search </label>
+                                                            <div class="icon-addon">
+                                                                <input type="text" name="location" class="form-control" id="location" placeholder="Search Location">
+                                                                <label class="glyphicon fa fa-search"  title="email"></label>
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="col-xs-6 col-sm-4 col-md-2 panel-padding">
-                                                        <label>Going</label>
-                                                        <div class="icon-addon">
-                                                            <input type="text" placeholder="Date" class="form-control" id="datepicker4" required/>
-                                                            <label class="glyphicon fa fa-calendar"  title="email"></label>
+                                                        <div class="col-xs-6 col-sm-4 col-md-2 panel-padding">
+                                                            <label>Arrival</label>
+                                                            <div class="icon-addon">
+                                                                <input type="text" placeholder="Date" class="form-control" id="datepicker3" required/>
+                                                                <label class="glyphicon fa fa-calendar"  title="email"></label>
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="col-xs-6 col-sm-4 col-md-2 hidden-sm panel-padding">
-                                                        <label>Room</label>
-                                                        <!-- filters select -->
-                                                        <div class="select-filters">
-                                                            <select name="room" id="room2">
-                                                                <option value="1" selected="" required>1</option>
-                                                                <option value="2">2</option>
-                                                                <option value="3">3</option>
-                                                                <option value="4">4</option>
-                                                            </select>
+                                                        <div class="col-xs-6 col-sm-4 col-md-2 panel-padding">
+                                                            <label>Going</label>
+                                                            <div class="icon-addon">
+                                                                <input type="text" placeholder="Date" class="form-control" id="datepicker4" required/>
+                                                                <label class="glyphicon fa fa-calendar"  title="email"></label>
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="col-xs-6 col-sm-4 col-md-2 hidden-sm panel-padding">
-                                                        <label>Person</label>
-                                                        <!-- filters select -->
-                                                        <div class="select-filters">
-                                                            <select name="person" id="person2" required>
-                                                                <option value="1" selected="">1</option>
-                                                                <option value="2">2</option>
-                                                                <option value="3">3</option>
-                                                                <option value="4">4</option>
-                                                            </select>
+                                                        <div class="col-xs-6 col-sm-4 col-md-2 hidden-sm panel-padding">
+                                                            <label>Person</label>
+                                                            <!-- filters select -->
+                                                            <div class="select-filters">
+                                                                <select name="person" id="person2" required>
+                                                                    <option value="1" selected="">1</option>
+                                                                    <option value="2">2</option>
+                                                                    <option value="3">3</option>
+                                                                    <option value="4">4</option>
+                                                                </select>
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="col-xs-6 col-sm-4 col-md-2 hidden-sm panel-padding">
-                                                        <label>Child</label>
-                                                        <!-- filters select -->
-                                                        <div class="select-filters">
-                                                            <select name="child" id="child2" required>
-                                                                <option value="1" selected="">1</option>
-                                                                <option value="2">2</option>
-                                                                <option value="3">3</option>
-                                                                <option value="4">4</option>
-                                                            </select>
+                                                        <div class="col-xs-6 col-sm-4 col-md-2 hidden-sm panel-padding">
+                                                            <label>Child</label>
+                                                            <!-- filters select -->
+                                                            <div class="select-filters">
+                                                                <select name="child" id="child2" required>
+                                                                    <option value="1" selected="">1</option>
+                                                                    <option value="2">2</option>
+                                                                    <option value="3">3</option>
+                                                                    <option value="4">4</option>
+                                                                </select>
+                                                            </div>
                                                         </div>
+                                                        
                                                     </div>
-                                                    
+                                                </div>
+                                                <div class="col-xs-12 col-sm-3 col-md-2">
+                                                    <button type="submit" form-action="hotels-list.php" role="button" class="thm-btn">Search book</button>
                                                 </div>
                                             </div>
-                                            <div class="col-xs-12 col-sm-3 col-md-2">
-                                                <button type="submit" form-action="hotels-list.php" role="button" class="thm-btn">Search book</button>
-                                            </div>
-                                        </div>
-                                    </form>
+                                        <?= form_close() ?>
                                     </div>
                                 </div>
                             </div>
@@ -453,3 +448,17 @@
                 </div>
             </section>
         </div>
+
+
+<script type="text/javascript">
+    $(document).ready(function(){
+        $('#location').autocomplete({
+            method : 'POST',
+            source: "<?php echo site_url('Home/get_autocomplete');?>",
+            select: function (event, ui) {
+                $('[name="location"]').val(ui.item.label);
+            }
+        });
+
+    });
+</script>

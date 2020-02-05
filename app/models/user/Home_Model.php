@@ -34,6 +34,18 @@ class Home_Model extends CI_Model
 		$get = $this->db->get();
 		return $get->result();
 	}
+
+	// Start Autocomplete search bar //
+	public function search_location($location){
+		$this->db->select('concat(hotel_name ,"," ,DistrictName,"," ,StateName,"," ,country) as address');
+        $this->db->from('hotel_master');
+        $this->db->join('state', 'hotel_master.state=state.StCode');
+        $this->db->join('city', 'hotel_master.city=city.DistCode');
+        $this->db->like('concat(hotel_name ,"," ,DistrictName,"," ,StateName,"," ,country)', $location , 'match');
+        $this->db->limit(10);
+        return $this->db->get()->result();
+	}
+	// End Autocomplete search bar //
 }
 
 ?>

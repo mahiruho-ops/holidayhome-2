@@ -41,5 +41,19 @@ class Home extends MY_Controller
 		// $data['footer']='false';
 		$this->page_userconstruct('signup');
 	}
+	public function get_autocomplete(){
+		if (isset($_GET['term'])) {
+			  $result = $this->Home_Model->search_location($_GET['term']);
+			  print_r($result);
+			  die();
+		   	if (count($result) > 0) {
+		    foreach ($result as $row)
+		     	$arr_result[] = array(
+					'label'			=> $row->address,
+				);
+		     	echo json_encode($arr_result);
+		   	}
+		}
+	}
 
 }

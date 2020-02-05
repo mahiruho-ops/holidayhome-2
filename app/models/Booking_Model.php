@@ -6,10 +6,13 @@ class Booking_Model extends CI_Model
         parent::__construct();
     }
 
-    function search_blog($title){
-        $this->db->like('DistrictName', $title , 'both');
-        $this->db->order_by('DistrictName', 'ASC');
+    function search_location($title){
+        $this->db->select('concat(hotel_name ,"," ,DistrictName,"," ,StateName,"," ,country) as address');
+        $this->db->from('hotel_master');
+        $this->db->join('state', 'hotel_master.state=state.StCode','left');
+        $this->db->join('city', 'hotel_master.city=city.DistCode', 'left');
+        $this->db->like('concat(hotel_name ,"," ,DistrictName,"," ,StateName,"," ,country)', $title , 'match');
         $this->db->limit(10);
-        return $this->db->get('city')->result();
+        return $this->db->get()->result();
     }
 }
