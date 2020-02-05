@@ -5,7 +5,7 @@
 // die();
 ?>
     <?php
-    echo form_open(PUBLIC_URL.'offer-condition/update-condition/'.$id, 'id="action-form" data-toggle = "validator"');
+    echo form_open(AUTHOR_URL.'offer-condition/update-condition/'.$id, 'id="action-form" data-toggle = "validator"');
     echo form_hidden('id',$id);
     // print_r($get_offer_room_type);
     

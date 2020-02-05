@@ -92,8 +92,8 @@ class Ajax extends MY_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor(PUBLIC_URL.'facility/update-facility/$1','<i class="fa fa-edit"></i> Edit Facility');
-            $delete_link = anchor(PUBLIC_URL.'facility/delete-facility/$1', '<i class="fa fa-file-text-o"></i> Delete Facility');
+            $edit_link = anchor(AUTHOR_URL.'facility/update-facility/$1','<i class="fa fa-edit"></i> Edit Facility');
+            $delete_link = anchor(AUTHOR_URL.'facility/delete-facility/$1', '<i class="fa fa-file-text-o"></i> Delete Facility');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
             . lang('actions') . ' <span class="caret"></span></button>
@@ -191,8 +191,8 @@ class Ajax extends MY_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor(PUBLIC_URL.'category/update-category/$1','<i class="fa fa-edit"></i> Edit Category');
-            $delete_link = anchor(PUBLIC_URL.'category/delete-category/$1', '<i class="fa fa-file-text-o"></i> Delete Category');
+            $edit_link = anchor(AUTHOR_URL.'category/update-category/$1','<i class="fa fa-edit"></i> Edit Category');
+            $delete_link = anchor(AUTHOR_URL.'category/delete-category/$1', '<i class="fa fa-file-text-o"></i> Delete Category');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
             . lang('actions') . ' <span class="caret"></span></button>
@@ -294,9 +294,9 @@ class Ajax extends MY_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor(PUBLIC_URL.'hotel/update-hotel/$1','<i class="fa fa-edit"></i> Edit Hotel');
-            $delete_link = anchor(PUBLIC_URL.'hotel/delete-hotel/$1', '<i class="fa fa-file-text-o"></i> Delete Hotel');
-            $room_link = anchor(PUBLIC_URL.'hotel/add-room/$1', '<i class="fa fa-file-text-o"></i> Add Room');
+            $edit_link = anchor(AUTHOR_URL.'hotel/update-hotel/$1','<i class="fa fa-edit"></i> Edit Hotel');
+            $delete_link = anchor(AUTHOR_URL.'hotel/delete-hotel/$1', '<i class="fa fa-file-text-o"></i> Delete Hotel');
+            $room_link = anchor(AUTHOR_URL.'hotel/add-room/$1', '<i class="fa fa-file-text-o"></i> Add Room');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
             . lang('actions') . ' <span class="caret"></span></button>
@@ -328,8 +328,8 @@ class Ajax extends MY_Controller
 		}
 	}
     public function get_bed(){
-        $edit_link = anchor(PUBLIC_URL.'hotel/update-bed/$1', '<i class="fa fa-edit"></i> Edit Bed', 'data-toggle="modal" data-target="#myModal"');
-        $delete_link = anchor(PUBLIC_URL.'hotel/delete-bed/$1', '<i class="fa fa-file-text-o"></i> Delete Bed');
+        $edit_link = anchor(AUTHOR_URL.'hotel/update-bed/$1', '<i class="fa fa-edit"></i> Edit Bed', 'data-toggle="modal" data-target="#myModal"');
+        $delete_link = anchor(AUTHOR_URL.'hotel/delete-bed/$1', '<i class="fa fa-file-text-o"></i> Delete Bed');
         $action = '<div class="text-center"><div class="btn-group text-left">'
         . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
         . lang('actions') . ' <span class="caret"></span></button>
@@ -456,8 +456,6 @@ class Ajax extends MY_Controller
 
 //  State Clent Offer Condition  //
     public function get_offer_condition($pdf=null,$xls=null){
-        // echo $pdf;
-        // die();
         if($pdf || $xls)
         {
             $this->db
@@ -468,12 +466,7 @@ class Ajax extends MY_Controller
             ->where('client_offer_condition.client_id',$this->Client_id)
             ->group_by('client_offer_condition.id','asc');
             $data = $this->db->get()->result();
-            // echo "<pre>";
-            // print_r($data);
-            // die();
             if(!empty($data)){
-                // echo "string";
-                // die();
                 $this->excel->setActiveSheetIndex(0);
                 $this->excel->getActiveSheet()->setTitle(lang('Client Offer Condition'));
                 if ($pdf) {
@@ -547,8 +540,8 @@ class Ajax extends MY_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor(PUBLIC_URL.'offer-condition/update-condition/$1','<i class="fa fa-edit"></i> Edit Offer');
-            $delete_link = anchor(PUBLIC_URL.'offer-condition/delete-condition/$1', '<i class="fa fa-file-text-o"></i> Delete Offer');
+            $edit_link = anchor(AUTHOR_URL.'offer-condition/update-condition/$1','<i class="fa fa-edit"></i> Edit Offer');
+            $delete_link = anchor(AUTHOR_URL.'offer-condition/delete-condition/$1', '<i class="fa fa-file-text-o"></i> Delete Offer');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
             . lang('actions') . ' <span class="caret"></span></button>

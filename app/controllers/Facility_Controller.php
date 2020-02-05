@@ -44,7 +44,7 @@ class Facility_Controller extends MY_Controller
         if($this->form_validation->run() === true && $this->Facility_Model->insert_facility($data))
         {
             $this->session->set_flashdata("message","Facility Inserted Successfully ");
-            redirect(PUBLIC_URL."facility");
+            redirect(AUTHOR_URL."facility");
         }
         else
         {
@@ -72,7 +72,7 @@ class Facility_Controller extends MY_Controller
         if($this->form_validation->run() === true && $this->Facility_Model->update_facility($data,$id))
         {
             $this->session->set_flashdata("message","Facility Updated Successfully ");
-            redirect(PUBLIC_URL."facility");
+            redirect(AUTHOR_URL."facility");
         }
         else
         {
@@ -92,7 +92,7 @@ class Facility_Controller extends MY_Controller
         {
             $this->Facility_Model->delete_facility($id);
             $this->session->set_flashdata("message","Facility Deleted Successfully !");
-            redirect(PUBLIC_URL."facility");            
+            redirect(AUTHOR_URL."facility");            
         }
     }
 }

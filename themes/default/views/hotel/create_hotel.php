@@ -1,7 +1,7 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 ?>
     <?php
-    echo form_open_multipart(PUBLIC_URL.'hotel/add', 'id="action-form" data-toggle = "validator"');
+    echo form_open_multipart(AUTHOR_URL.'hotel/add', 'id="action-form" data-toggle = "validator"');
 ?>
 
 <style type="text/css">
@@ -76,9 +76,7 @@
     height: 20% !important;
 }
 
-.container {
-    padding-top: 50px;
-}
+
 </style>
 
 

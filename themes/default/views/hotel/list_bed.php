@@ -78,21 +78,7 @@
     </div>
 </div>
 <div style="display: none;">
-        <input type="hidden" name="form_action" value="" id="form_action"/>
-        <?= form_submit('performAction', 'performAction', 'id="action-form-submit"') ?>
-    </div>
-    <?= form_close() ?>
-<script type="text/javascript">
-$(document).ready(function () {
-    $('#pdf').click(function (event) {
-        event.preventDefault();
-        window.location.href = "<?=site_url('Ajax/get_hotel/pdf/?v=1')?>";
-        return false;
-    });
-    $('#xls').click(function (event) {
-        event.preventDefault();
-        window.location.href = "<?=site_url('Ajax/get_hotel/0/xls/?v=1')?>";
-        return false;
-    });
-});
-</script>
+    <input type="hidden" name="form_action" value="" id="form_action"/>
+    <?= form_submit('performAction', 'performAction', 'id="action-form-submit"') ?>
+</div>
+<?= form_close() ?>
