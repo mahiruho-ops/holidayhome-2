@@ -53,6 +53,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 $route['404_override'] = 'errors/error_404';
 $route['translate_uri_dashes'] = FALSE;
+
 //  Start User  //
 $route['default_controller'] = "user/Home";
 $route['destination'] = "user/Home/destination";
@@ -64,6 +65,7 @@ $route['hotels_grid'] = "user/home/hotels_grid";
 $route['login'] = "user/home/user_login";
 $route['signup'] = "user/home/user_signup";
 // $route['about'] = "user/home/about";
+
 //  End User  //
 
 $route['admin'] = 'welcome';
@@ -130,8 +132,7 @@ $route['admin/offer-condition/delete-condition/(:any)'] = "Offer_Condition_Contr
 //  End Offer Condition  //
 
 // Start Hotel Booking //
-$route['admin/hotel-booking'] = "Booking_Controller";
-$route['admin/hotel-booking'] = "Booking_Controller";
+$route['admin/hotel-booking/search'] = "Booking_Controller";
 // $route['admin/ajaxpro'] = 'Booking_Controller/ajaxPro';
 // End Hotel Booking //
 // Start Coupon //
