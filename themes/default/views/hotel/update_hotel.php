@@ -1,7 +1,7 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 ?>
     <?php
-    echo form_open_multipart(PUBLIC_URL.'hotel/update-hotel/'.$id, 'id="action-form" data-toggle = "validator"');
+    echo form_open_multipart(AUTHOR_URL.'hotel/update-hotel/'.$id, 'id="action-form" data-toggle = "validator"');
     echo form_hidden('id',$id);
     echo form_hidden("img");
     echo form_hidden('img_id');
@@ -79,10 +79,6 @@
 .ui-sortable-helper {
     width: 20% !important;
     height: 20% !important;
-}
-
-.container {
-    padding-top: 50px;
 }
 </style>
 <div class="box">
