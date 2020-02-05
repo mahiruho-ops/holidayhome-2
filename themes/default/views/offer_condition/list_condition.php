@@ -109,12 +109,12 @@
 $(document).ready(function () {
     $('#pdf').click(function (event) {
         event.preventDefault();
-        window.location.href = "<?=site_url('Ajax/get_category/pdf/?v=1')?>";
+        window.location.href = "<?=site_url('Ajax/get_offer_condition/pdf/?v=1')?>";
         return false;
     });
     $('#xls').click(function (event) {
         event.preventDefault();
-        window.location.href = "<?=site_url('Ajax/get_category/0/xls/?v=1')?>";
+        window.location.href = "<?=site_url('Ajax/get_offer_condition/0/xls/?v=1')?>";
         return false;
     });
 });

@@ -39,18 +39,18 @@ class Offer_Condition_Controller extends MY_Controller
         		'condition' 			=> $this->input->post('offer_condition') , 
         		'rate_in_amount' 		=> $this->input->post('offer_rate_amount') , 
         		'rate_in_percentage' 	=> $this->input->post('offer_rate_percentage') , 
-        		'client_id' 			=> $this->Client_id , 
         		'status' 				=> $this->input->post('offer_status') , 
         		'create_date' 			=> date("Y-m-d H:i:s") , 
         		'create_by' 			=> $this->session->userdata('user_id') , 
         		'update_date' 			=> date('Y-m-d H:i:s') , 
         		'update_by' 			=> $this->session->userdata('user_id') , 
+                'client_id'             => $this->Client_id , 
         	);
         }
         if($this->form_validation->run() === true && $this->Offer_Condition_Model->insert_condition($data))
         {
             $this->session->set_flashdata("message","Offer Inserted Successfully ");
-            redirect(site_url("offer-condition"));
+            redirect(site_url("admin/offer-condition"));
         }
         else
         {
@@ -62,8 +62,6 @@ class Offer_Condition_Controller extends MY_Controller
         }
     }
     public function modify_condition($id){
-        // print_r($this->helper->decrypt_sha1($id));
-        // die();
         if ( ! $this->loggedIn) {
             redirect('login');
         }
@@ -86,11 +84,14 @@ class Offer_Condition_Controller extends MY_Controller
                 'update_date'           => date('Y-m-d H:i:s') , 
                 'update_by'             => $this->session->userdata('user_id') , 
             );
+            // echo "<pre>";
+            // print_r($data);
+            // die();
         }
         if($this->form_validation->run() === true && $this->Offer_Condition_Model->update_condition($data,$id))
         {
-            $this->session->set_flashdata("message","Category Updated Successfully ");
-            redirect(site_url("category"));
+            $this->session->set_flashdata("message","Client Offer Condition Updated Successfully ");
+            redirect(site_url("admin/offer-condition"));
         }
         else
         {
@@ -98,21 +99,25 @@ class Offer_Condition_Controller extends MY_Controller
             $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => lang('Category')));
             $meta = array('page_title' => lang('Add Category'), 'bc' => $bc);
             $this->data['id'] = $id;
-            // $this->data['sel_category'] = $this->Category_Model->select_category_by_id($id);
-            // $this->data['sel_facility'] = $this->Facility_Model->select_facility();
+            $this->data['sel_room_type'] = $this->Category_Model->select_category();
+            $this->data['get_offer_condition'] = $this->Offer_Condition_Model->select_condition_by_id($id);
+            $this->data['get_offer_room_type'] = $this->Offer_Condition_Model->selecet_condtion_room_type_by_id($id);
             $this->page_construct('offer_condition/update_condition', $meta, $this->data);
         }
     }
- //    public function remove_category($id){
- //        if ( ! $this->loggedIn) {
- //            redirect('login');
- //        }
- //        if($id!='' && !empty($id))
- //        {
- //            $this->Category_Model->delete_category($id);
- //            $this->session->set_flashdata("message","Category Deleted Successfully ".$id." !");
- //            redirect(site_url("category"));            
- //        }
- //    }
+    public function remove_condition($id){
+        // echo "<pre>";
+        // print_r($this->helper->decrypt_sha1($id));
+        // die();
+        if ( ! $this->loggedIn) {
+            redirect('login');
+        }
+        if($id!='' && !empty($id))
+        {
+            $this->Offer_Condition_Model->delete_condition($id);
+            $this->session->set_flashdata("message","Client Offer Condition Deleted Successfully ");
+            redirect(site_url("admin/offer-condition"));
+        }
+    }
 }
 ?>

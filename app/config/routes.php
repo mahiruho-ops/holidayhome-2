@@ -124,3 +124,8 @@ $route['admin/offer-condition/update-condition/(:any)'] = "Offer_Condition_Contr
 $route['admin/offer-condition/delete-condition/(:any)'] = "Offer_Condition_Controller/remove_condition/$1";
 //  End Offer Condition  //
 
+// Start Hotel Booking //
+$route['admin/hotel-booking'] = "Booking_Controller";
+$route['admin/hotel-booking'] = "Booking_Controller";
+// $route['admin/ajaxpro'] = 'Booking_Controller/ajaxPro';
+// End Hotel Booking //
