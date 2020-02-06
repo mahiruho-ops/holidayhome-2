@@ -43,14 +43,14 @@
                                 <div class="tab-content">
                                 
                                     <div class="tab-pane fade in active" id="tab2default">
-                                        <?php echo form_open('destination', 'id="action-form" data-toggle = "validator"'); ?>
+                                        <?php echo form_open('hotels_list', 'id="action-form" data-toggle = "validator"'); ?>
                                             <div class="row">
                                                 <div class="col-xs-12 col-sm-9 col-md-10">
                                                     <div class="row panel-margin">
                                                         <div class="col-xs-6 col-sm-4 col-md-4 panel-padding">
                                                             <label>Search </label>
                                                             <div class="icon-addon">
-                                                                <input type="text" name="location" class="form-control" id="location" placeholder="Search Location">
+                                                                <input type="text" name="location" class="form-control" id="location" placeholder="Search Location" value="" required>
                                                                 <label class="glyphicon fa fa-search"  title="email"></label>
                                                             </div>
                                                         </div>
@@ -451,14 +451,17 @@
 
 
 <script type="text/javascript">
+
+    // $( ".ui-menu-item .ui-menu-item-wrapper" ).append( $( "<i></i>" ) );
+    // $( ".ui-menu-item-wrapper" ).append( "<p id='new'>new paragraph</p>" )
+
     $(document).ready(function(){
         $('#location').autocomplete({
             method : 'POST',
-            source: "<?php echo site_url('Home/get_autocomplete');?>",
+            source: "<?php echo site_url('user/Home/get_autocomplete');?>",
             select: function (event, ui) {
                 $('[name="location"]').val(ui.item.label);
             }
         });
-
     });
 </script>
