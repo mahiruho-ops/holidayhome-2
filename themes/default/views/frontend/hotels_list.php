@@ -1,4 +1,8 @@
-
+<?php
+// echo "<pre>";
+// print_r($get_hotel);
+// die();
+?>
             <!-- page header -->
             <section class="header header-bg-4">
                 <div class="container">
@@ -16,6 +20,80 @@
                     </div>
                 </div>
             </section>
+
+            <!-- booking -->
+            <div class="container boking-inner">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="panel panel_hotels_search">
+                            <div class="panel-body">
+                                <div class="tab-content">
+                                
+                                    <div class="tab-pane fade in active" id="tab2default">
+                                        <?php echo form_open('hotels_list'.$id, 'id="action-form" data-toggle = "validator"'); ?>
+                                            <div class="row">
+                                                <div class="col-xs-12 col-sm-9 col-md-10">
+                                                    <div class="row panel-margin">
+                                                        <div class="col-xs-6 col-sm-4 col-md-4 panel-padding">
+                                                            <label>Search </label>
+                                                            <div class="icon-addon">
+                                                                <input type="text" name="location" class="form-control" id="location" placeholder="Search Location" value="">
+                                                                <label class="glyphicon fa fa-search"  title="email"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-xs-6 col-sm-4 col-md-2 panel-padding">
+                                                            <label>Arrival</label>
+                                                            <div class="icon-addon">
+                                                                <input type="text" placeholder="Date" class="form-control" id="datepicker3" required/>
+                                                                <label class="glyphicon fa fa-calendar"  title="email"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-xs-6 col-sm-4 col-md-2 panel-padding">
+                                                            <label>Going</label>
+                                                            <div class="icon-addon">
+                                                                <input type="text" placeholder="Date" class="form-control" id="datepicker4" required/>
+                                                                <label class="glyphicon fa fa-calendar"  title="email"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-xs-6 col-sm-4 col-md-2 hidden-sm panel-padding">
+                                                            <label>Person</label>
+                                                            <!-- filters select -->
+                                                            <div class="select-filters">
+                                                                <select name="person" id="person2" required>
+                                                                    <option value="1" selected="">1</option>
+                                                                    <option value="2">2</option>
+                                                                    <option value="3">3</option>
+                                                                    <option value="4">4</option>
+                                                                </select>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-xs-6 col-sm-4 col-md-2 hidden-sm panel-padding">
+                                                            <label>Child</label>
+                                                            <!-- filters select -->
+                                                            <div class="select-filters">
+                                                                <select name="child" id="child2" required>
+                                                                    <option value="1" selected="">1</option>
+                                                                    <option value="2">2</option>
+                                                                    <option value="3">3</option>
+                                                                    <option value="4">4</option>
+                                                                </select>
+                                                            </div>
+                                                        </div>
+                                                        
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-12 col-sm-3 col-md-2">
+                                                    <button type="submit" form-action="hotels-list.php" role="button" class="thm-btn">Search book</button>
+                                                </div>
+                                            </div>
+                                        <?= form_close() ?>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
             <!-- hotel -->
             <section class="hotel-inner">
                 <div class="container">
@@ -56,7 +134,7 @@
                                     
                                     <div class="col-sm-3 col-md-5 hidden-xs text-right">
                                         <a href="#hotels_list" data-toggle="tab" class="filters-btn" role="tab" aria-controls="hotels_list" aria-selected="true"><i class="flaticon-bulleted-list"></i></a>
-                                        <a href="#hotels_grid" data-toggle="tab" class="filters-btn" role="tab" aria-controls="hotels_grid" aria-selected="true"><i class="flaticon-squares-gallery-grid-layout-interface-symbol"></i></a>
+                                        <!-- <a href="#hotels_grid" data-toggle="tab" class="filters-btn" role="tab" aria-controls="hotels_grid" aria-selected="true"><i class="flaticon-squares-gallery-grid-layout-interface-symbol"></i></a> -->
                                     </div>
                                 </div>
                             </div>
@@ -212,172 +290,46 @@
                                     <div class="row">
                                         <div class="col-sm-12">
                                             <div class="hotel-list-content">
-                                                <div class="hotel-item">
-                                                    <!-- hotel Image-->
-                                                    <div class="hotel-image">
-                                                        <a href="#">
-                                                            <div class="img"><img src="<?=base_url('themes/default/assets/frontend/images/Dolphin.jpg')?>"  alt="" class="img-responsive"></div>
-                                                        </a>
-                                                    </div>
-                                                    <!-- hotel body-->
-                                                    <div class="hotel-body">
-                                                        <div class="ratting">
-                                                            <i class="fa fa-star"></i>
-                                                            <i class="fa fa-star"></i>
-                                                            <i class="fa fa-star"></i>
-                                                            <i class="fa fa-star-half-o"></i>
-                                                            <i class="fa fa-star-o"></i>
+                                                <?php
+                                                    foreach ($get_hotel as $key => $row) {
+                                                       ?>
+                                                        <div class="hotel-item">
+                                                            <!-- hotel Image-->
+                                                            <div class="hotel-image">
+                                                                <a href="#">
+                                                                    <div class="img"><img src="<?=base_url('themes/default/assets/frontend/images/Dolphin.jpg')?>"  alt="" class="img-responsive"></div>
+                                                                </a>
+                                                            </div>
+                                                            <!-- hotel body-->
+                                                            <div class="hotel-body">
+                                                                <div class="ratting">
+                                                                    <i class="fa fa-star"></i>
+                                                                    <i class="fa fa-star"></i>
+                                                                    <i class="fa fa-star"></i>
+                                                                    <i class="fa fa-star-half-o"></i>
+                                                                    <i class="fa fa-star-o"></i>
+                                                                </div>
+                                                                <!-- title-->
+                                                                <h3><?=$row->hotel_name;?></h3>
+                                                                <!-- Text Intro-->
+                                                                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's 
+                                                                    standard dummy text ever since the 1500s, when an unknown</p>
+                                                                <div class="free-service">
+                                                                    <i class="flaticon-television" data-toggle="tooltip" data-placement="top" title="" data-original-title="Plasma TV with cable chanels"></i>
+                                                                    <i class="flaticon-swimmer" data-toggle="tooltip" data-placement="top" title="" data-original-title="Swimming pool"></i>
+                                                                    <i class="flaticon-wifi" data-toggle="tooltip" data-placement="top" title="" data-original-title="Free wifi"></i>
+                                                                    <i class="flaticon-weightlifting" data-toggle="tooltip" data-placement="top" title="" data-original-title="Fitness center"></i>
+                                                                    <i class="flaticon-lemonade" data-toggle="tooltip" data-placement="top" title="" data-original-title="Restaurant"></i>
+                                                                </div>
+                                                            </div>
+                                                            <div class="hotel-right"> 
+                                                                <div class="hotel-person">from <span class="color-blue">&#8377; 1199</span> person</div>
+                                                                <a class="thm-btn" href="<?=base_url('tour_details');?>">Details</a>
+                                                            </div>
                                                         </div>
-                                                        <!-- title-->
-                                                        <h3>Hotel Dolphin</h3>
-                                                        <!-- Text Intro-->
-                                                        <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's 
-                                                            standard dummy text ever since the 1500s, when an unknown</p>
-                                                        <div class="free-service">
-                                                            <i class="flaticon-television" data-toggle="tooltip" data-placement="top" title="" data-original-title="Plasma TV with cable chanels"></i>
-                                                            <i class="flaticon-swimmer" data-toggle="tooltip" data-placement="top" title="" data-original-title="Swimming pool"></i>
-                                                            <i class="flaticon-wifi" data-toggle="tooltip" data-placement="top" title="" data-original-title="Free wifi"></i>
-                                                            <i class="flaticon-weightlifting" data-toggle="tooltip" data-placement="top" title="" data-original-title="Fitness center"></i>
-                                                            <i class="flaticon-lemonade" data-toggle="tooltip" data-placement="top" title="" data-original-title="Restaurant"></i>
-                                                        </div>
-                                                    </div>
-                                                    <div class="hotel-right"> 
-                                                        <div class="hotel-person">from <span class="color-blue">&#8377; 1199</span> person</div>
-                                                        <a class="thm-btn" href="<?=base_url('tour_details');?>">Details</a>
-                                                    </div>
-                                                </div>
-                                                <div class="hotel-item">
-                                                    <!-- hotel Image-->
-                                                    <div class="hotel-image">
-                                                        <a href="#">
-                                                            <div class="img"><img src="<?=base_url('themes/default/assets/frontend/images/CygnettLife.jpg')?>"  alt="" class="img-responsive"></div>
-                                                        </a>
-                                                    </div>
-                                                    <!-- hotel body-->
-                                                    <div class="hotel-body">
-                                                        <div class="ratting">
-                                                            <i class="fa fa-star"></i>
-                                                            <i class="fa fa-star"></i>
-                                                            <i class="fa fa-star"></i>
-                                                            <i class="fa fa-star-half-o"></i>
-                                                            <i class="fa fa-star-o"></i>
-                                                        </div>
-                                                        <!-- title-->
-                                                        <h3>Cygnett Lite</h3>
-                                                        <!-- Text Intro-->
-                                                        <p>Etiam maximus molestie accumsan. Sed metus sapien, fermentum nec lorem ac.</p>
-                                                        <div class="free-service">
-                                                            <i class="flaticon-television" data-toggle="tooltip" data-placement="top" title="" data-original-title="Plasma TV with cable chanels"></i>
-                                                            <i class="flaticon-swimmer" data-toggle="tooltip" data-placement="top" title="" data-original-title="Swimming pool"></i>
-                                                            <i class="flaticon-wifi" data-toggle="tooltip" data-placement="top" title="" data-original-title="Free wifi"></i>
-                                                            <i class="flaticon-weightlifting" data-toggle="tooltip" data-placement="top" title="" data-original-title="Fitness center"></i>
-                                                            <i class="flaticon-lemonade" data-toggle="tooltip" data-placement="top" title="" data-original-title="Restaurant"></i>
-                                                        </div>
-                                                    </div>
-                                                    <div class="hotel-right"> 
-                                                        <div class="hotel-person">from <span class="color-blue">&#8377; 1399</span> person</div>
-                                                        <a class="thm-btn" href="tour_details.php">Details</a>
-                                                    </div>
-                                                </div>
-                                                <div class="hotel-item">
-                                                    <!-- hotel Image-->
-                                                    <div class="hotel-image">
-                                                        <a href="#">
-                                                            <div class="img"><img src="<?=base_url('themes/default/assets/frontend/images/Seagull.jpg')?>"  alt="" class="img-responsive"></div>
-                                                        </a>
-                                                    </div>
-                                                    <!-- hotel body-->
-                                                    <div class="hotel-body">
-                                                        <div class="ratting">
-                                                            <i class="fa fa-star"></i>
-                                                            <i class="fa fa-star"></i>
-                                                            <i class="fa fa-star"></i>
-                                                            <i class="fa fa-star-half-o"></i>
-                                                            <i class="fa fa-star-o"></i>
-                                                        </div>
-                                                        <!-- title-->
-                                                        <h3>Hotel Seagull</h3>
-                                                        <!-- Text Intro-->
-                                                        <p>Etiam maximus molestie accumsan. Sed metus sapien, fermentum nec lorem ac.</p>
-                                                        <div class="free-service">
-                                                            <i class="flaticon-television" data-toggle="tooltip" data-placement="top" title="" data-original-title="Plasma TV with cable chanels"></i>
-                                                            <i class="flaticon-swimmer" data-toggle="tooltip" data-placement="top" title="" data-original-title="Swimming pool"></i>
-                                                            <i class="flaticon-wifi" data-toggle="tooltip" data-placement="top" title="" data-original-title="Free wifi"></i>
-                                                            <i class="flaticon-weightlifting" data-toggle="tooltip" data-placement="top" title="" data-original-title="Fitness center"></i>
-                                                            <i class="flaticon-lemonade" data-toggle="tooltip" data-placement="top" title="" data-original-title="Restaurant"></i>
-                                                        </div>
-                                                    </div>
-                                                    <div class="hotel-right"> 
-                                                        <div class="hotel-person">from <span class="color-blue">&#8377; 1600</span> person</div>
-                                                        <a class="thm-btn" href="tour_details.php">Details</a>
-                                                    </div>
-                                                </div>
-                                                <div class="hotel-item">
-                                                    <!-- hotel Image-->
-                                                    <div class="hotel-image">
-                                                        <a href="#">
-                                                            <div class="img"><img src="<?=base_url('themes/default/assets/frontend/images/hotel-green-gate.jpg')?>"  alt="" class="img-responsive"></div>
-                                                        </a>
-                                                    </div>
-                                                    <!-- hotel body-->
-                                                    <div class="hotel-body">
-                                                        <div class="ratting">
-                                                            <i class="fa fa-star"></i>
-                                                            <i class="fa fa-star"></i>
-                                                            <i class="fa fa-star"></i>
-                                                            <i class="fa fa-star-half-o"></i>
-                                                            <i class="fa fa-star-o"></i>
-                                                        </div>
-                                                        <!-- title-->
-                                                        <h3>Hotel Greengate</h3>
-                                                        <!-- Text Intro-->
-                                                        <p>Etiam maximus molestie accumsan. Sed metus sapien, fermentum nec lorem ac.</p>
-                                                        <div class="free-service">
-                                                            <i class="flaticon-television" data-toggle="tooltip" data-placement="top" title="" data-original-title="Plasma TV with cable chanels"></i>
-                                                            <i class="flaticon-swimmer" data-toggle="tooltip" data-placement="top" title="" data-original-title="Swimming pool"></i>
-                                                            <i class="flaticon-wifi" data-toggle="tooltip" data-placement="top" title="" data-original-title="Free wifi"></i>
-                                                            <i class="flaticon-weightlifting" data-toggle="tooltip" data-placement="top" title="" data-original-title="Fitness center"></i>
-                                                            <i class="flaticon-lemonade" data-toggle="tooltip" data-placement="top" title="" data-original-title="Restaurant"></i>
-                                                        </div>
-                                                    </div>
-                                                    <div class="hotel-right"> 
-                                                        <div class="hotel-person">from <span class="color-blue">&#8377;1400</span> person</div>
-                                                        <a class="thm-btn" href="tour_details.php">Details</a>
-                                                    </div>
-                                                </div>
-                                                <div class="hotel-item">
-                                                    <!-- hotel Image-->
-                                                    <div class="hotel-image">
-                                                        <a href="#">
-                                                            <div class="img"><img src="<?=base_url('themes/default/assets/frontend/images/maa kali guest house.jpg')?>"  alt="" class="img-responsive"></div>
-                                                        </a>
-                                                    </div>
-                                                    <!-- hotel body-->
-                                                    <div class="hotel-body">
-                                                        <div class="ratting">
-                                                            <i class="fa fa-star"></i>
-                                                            <i class="fa fa-star"></i>
-                                                            <i class="fa fa-star"></i>
-                                                            <i class="fa fa-star-half-o"></i>
-                                                            <i class="fa fa-star-o"></i>
-                                                        </div>
-                                                        <!-- title-->
-                                                        <h3>Maa Kali Guest House</h3>
-                                                        <!-- Text Intro-->
-                                                        <p>Etiam maximus molestie accumsan. Sed metus sapien, fermentum nec lorem ac.</p>
-                                                        <div class="free-service">
-                                                            <i class="flaticon-television" data-toggle="tooltip" data-placement="top" title="" data-original-title="Plasma TV with cable chanels"></i>
-                                                            <i class="flaticon-swimmer" data-toggle="tooltip" data-placement="top" title="" data-original-title="Swimming pool"></i>
-                                                            <i class="flaticon-wifi" data-toggle="tooltip" data-placement="top" title="" data-original-title="Free wifi"></i>
-                                                            <i class="flaticon-weightlifting" data-toggle="tooltip" data-placement="top" title="" data-original-title="Fitness center"></i>
-                                                            <i class="flaticon-lemonade" data-toggle="tooltip" data-placement="top" title="" data-original-title="Restaurant"></i>
-                                                        </div>
-                                                    </div>
-                                                    <div class="hotel-right"> 
-                                                        <div class="hotel-person">from <span class="color-blue">&#8377; 1200</span> person</div>
-                                                        <a class="thm-btn" href="tour_details.php">Details</a>
-                                                    </div>
-                                                </div>
+                                                       <?php 
+                                                    }
+                                                ?>
                                             </div>
                                             <!-- pagination -->
                                             <div class="pagination-inner">
@@ -1057,3 +1009,16 @@
             </section>
         </div>
 
+
+<script type="text/javascript">
+
+    $(document).ready(function(){
+        $('#location').autocomplete({
+            method : 'POST',
+            source: "<?php echo site_url('user/Home/get_autocomplete');?>",
+            select: function (event, ui) {
+                $('[name="location"]').val(ui.item.label);
+            }
+        });
+    });
+</script>

@@ -862,7 +862,7 @@ blockquote .author,
     height: 40px;
 }
 .panel-body .thm-btn {
-    margin-top: 23px;
+    margin-top: 20px;
     background-color: rgb(249, 65, 65) !important;
     color: #fff;
 }
@@ -3735,4 +3735,32 @@ footer {
     100% {
         margin-top: 15%;
     }
+}
+
+/*=========== New Custom Style ==============*/
+
+.ui-widget.ui-widget-content{
+    padding: 5px 10px;
+}
+.ui-menu .ui-menu-item-wrapper {
+    position: relative;
+    padding: 3px 1em 3px .4em;
+    line-height: 35px;
+}
+.ui-state-active,
+.ui-widget-content .ui-state-active,
+.ui-widget-header .ui-state-active,
+a.ui-button:active,
+.ui-button:active,
+.ui-button.ui-state-active:hover {
+    border: 1px solid #F3F5F7;
+    background: #F3F5F7;
+    font-weight: normal;
+    color: #313131;
+}
+.ui-menu-item-wrapper{
+    position: relative;
+}
+.panel.panel_hotels_search{
+    margin-top: -80px;
 }

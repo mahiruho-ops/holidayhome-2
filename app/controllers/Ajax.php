@@ -587,32 +587,21 @@ class Ajax extends MY_Controller
 
 // End State and City - Common //
 
-// Start Autocomplete //
+// Start Booking //
 
-    // public function autocomplete(){
-    //     // define (DB_USER, "root");
-    //     // define (DB_PASSWORD, "root");
-    //     // define (DB_DATABASE, "learn");
-    //     // define (DB_HOST, "localhost");
-    //     // $mysqli = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_DATABASE);
+public function search_hotel(){
+    $this->datatables
+    ->select('id,hotel_name, concat(addrs ,"," ,street, "," ,StateName) as address, contact, DistrictName,replace(status,"_"," ")')
+    ->from("hotel_master")
+    ->join('state','hotel_master.state=state.StCode','left')
+    ->join('city','city.DistCode=hotel_master.city','left')
+    ->where('client_id',$this->Client_id)
+    ->order_by('id');
+    $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)");
+    echo $this->datatables->generate();
+}
+// End Booking //
 
-
-    //     $sql = "SELECT items.title FROM items 
-    //             WHERE title LIKE '%".$_GET['query']."%'
-    //             LIMIT 10"; 
-    //     $result = $mysqli->query($sql);
-        
-
-    //     $json = [];
-    //     while($row = $result->fetch_assoc()){
-    //          $json[] = $row['title'];
-    //     }
-
-
-    //     echo json_encode($json);
-    // }
-
-// End Autocomplete //
 
 // start Coupon Master //
 
@@ -639,6 +628,7 @@ public function get_coupon(){
 }
 
 // end Coupon Master //
+
     
 }
 ?>
