@@ -12,21 +12,31 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
                     <?= lang('enter_info'); ?>
                 </p>
                 
-                <div class="form-row">
+                <div class="row">
                     <div class="col-sm-12">
                         <h4>Coupon Validity</h4>
                         <hr class="seperator">
                     </div>
-                    <div class="col-sm-4">
+                    <div class="col-sm-5">
                         <div class="form-group">
-                            <label for="effectiveDate">Effective Date</label>
-                            <input type="text" name="effectiveDate" id="effectiveDate" class="form-control datetime required" value="<?=set_value('effectiveDate')?>">
+                            <label for="coupon_id">Coupopn Code</label>
+                            <input id="coupon_id" class="form-control" type="text" name="coupon_id" pattern="^[a-zA-Z0-9]{10}$" value="<?=set_value('effectiveDate')?>" required>
+                            
                         </div>
                     </div>
-                    <div class="col-sm-4">
+                    <div class="col-sm-1">
+                    <button type="button" id="generate_button" class="btn btn-primary" style="margin-top:30px;">Generate</button>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <label for="effectiveDate">Effective Date</label>
+                            <input type="text" name="effectiveDate" id="effectiveDate" class="form-control datetime required" value="<?=set_value('effectiveDate')?>" required>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
                         <div class="form-group">
                             <label for="expiryDate">Expiry Date</label>
-                            <input type="text" name="expiryDate" id="expiryDate" class="form-control datetime" value="<?=set_value('expiryDate')?>">
+                            <input type="text" name="expiryDate" id="expiryDate" class="form-control datetime" value="<?=set_value('expiryDate')?>" required>
                         </div>
                     </div>
                     <div class="col-sm-12">
@@ -36,14 +46,14 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
                     <div class="col-sm-4">
                         <div class="form-group">
                             <label for="groups">Groups</label>
-                            <?= form_dropdown("groups",$groups,"",'id="groups" class="form-control" placeholder="Select Groups" multiple');?>
+                            <?= form_dropdown("groups[]",$groups,"",'id="groups" class="form-control" placeholder="Select Groups" multiple ');?>
 
                         </div>
                     </div>
                     <div class="col-sm-4">
                         <div class="form-group">
                             <label for="departments">Departments</label>
-                            <?= form_dropdown("departments",$departments,"",'id="departments" class="form-control" placeholder="Select Departments" multiple disabled');?>
+                            <?= form_dropdown("departments[]",$departments,"",'id="departments" class="form-control" placeholder="Select Departments" multiple disabled');?>
                         </div>
                     </div>
                     <div class="col-sm-12">
@@ -59,20 +69,48 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
                     
                     <div class="col-sm-3">
                         <div class="form-group">
-                            <label for="discountType">Calucation Type</label>
+                            <label for="discountType">Discount Type</label>
                             <?= form_dropdown("discountType",array("percentage"=>"Percentage","flat"=>"Flat Amount"),"percentage",'class="form-control" id="discountType" required')?>
                         </div>
                     </div>
                     <div class="col-sm-3">
                         <div class="form-group">
                             <label for="discountValue">Percentage or Amount</label>
-                            <?= form_input("discountValue",'','class="form-control text-right" id="discountValue" required')?>
+                            <?= form_input("discountValue",'0','class="form-control text-right" id="discountValue" required')?>
                         </div>
                     </div>
                     <div class="col-sm-3">
                         <div class="form-group">
                             <label for="maximumDiscount">Maximum Discount</label>
-                            <?= form_input("maximumDiscount",'','class="form-control text-right" id="maximumDiscount" disabled')?>
+                            <?= form_input("maximumDiscount",'0','class="form-control text-right" id="maximumDiscount" required')?>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <label for="allowed_per_user">Allowed Per User</label>
+                            <?= form_input("allowed_per_user",'','class="form-control text-right" id="allowed_per_user"')?>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <label for="visible_to_user">Visible To User</label>
+                            <input type="checkbox" name="visible_to_user" id="visible_to_user" value="1">
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <label for="for_new_user">For New user</label>
+                            <input type="checkbox" name="for_new_user" id="for_new_user" value="1">
+                        </div>
+                    </div>
+                    <div class="col-sm-12">
+                        <h4>Terms And Condition</h4>
+                        <hr class="seperator">
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="description">Description</label>
+                            <textarea name="description" id="description" ></textarea>
                         </div>
                     </div>
                 </div>
@@ -84,3 +122,41 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
     </div>
 </div>
 <?= form_close() ?>
+<script>
+    // alert();
+
+    function makeid(length) {
+        var result           = '';
+        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var charactersLength = characters.length;
+        for ( var i = 0; i < length; i++ ) {
+            result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        }
+        return result;
+    }
+    $('#generate_button').click(function(){
+        var generate_id = makeid(10);
+        // alert(generate_id);
+        $('#coupon_id').val(generate_id);
+    });
+
+    $('#groups').change(function(){
+        // alert($(this).val());
+        var val=$(this).val();
+        if(val.indexOf('3')!= -1){
+            // alert('hi');
+            $('#departments').removeAttr('disabled');
+        }
+
+    });
+
+    $('#discountType').change(function(){
+        if($(this).val()=='flat'){
+            $('#maximumDiscount').val('0');
+            $('#maximumDiscount').attr('readonly',true);
+        }
+        else{
+            $('#maximumDiscount').removeAttr('readonly');
+        }
+    });
+</script>
