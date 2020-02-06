@@ -136,5 +136,6 @@ $route['admin/hotel-booking/search'] = "Booking_Controller";
 // End Hotel Booking //
 
 // Start Coupon //
-$route['admin/coupons'] = "Coupon/index";
+$route['admin/coupon/list'] = "Coupon/index";
 $route['admin/coupon/create'] = "Coupon/create";
+$route['admin/coupon/edit/(:any)'] = "Coupon/edit/$1";

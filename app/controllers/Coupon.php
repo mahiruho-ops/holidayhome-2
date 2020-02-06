@@ -16,15 +16,20 @@
             $this->load->model('Site');
             $this->load->model('Coupon_model');
         }
-
+        public function index(){
+            $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => 'List'));
+            $meta = array('page_title' => 'Coupon List', 'bc' => $bc);
+            $this->page_construct('coupon/list', $meta, $this->data);
+        }
         public function create()
         {
             $this->form_validation->set_rules('coupon_id', 'Coupon Code', 'required|max_length[10]');
             $this->form_validation->set_rules('effectiveDate', 'Effective Date', 'required');
             $this->form_validation->set_rules('expiryDate', 'Expiry Date', 'required');
-            $this->form_validation->set_rules('minimumBillingAmount', 'Minimum Bill Amount', 'required');
+            $this->form_validation->set_rules('minimumBillingAmount', 'Minimum Bill Amount', 'required|numeric');
             $this->form_validation->set_rules('discountType', 'Discount Type', 'required');
-            $this->form_validation->set_rules('discountValue', 'Discount Amount', 'required');
+            $this->form_validation->set_rules('discountValue', 'Discount Amount', 'required|numeric');
             if($this->form_validation->run() == true)
             {
                 $data = array(
@@ -35,14 +40,15 @@
                     'discountValue' => $this->input->post('discountValue') , 
                     'maximumDiscount' => $this->input->post('maximumDiscount') , 
                     'minimumBillingAmount' => $this->input->post('minimumBillingAmount') , 
-                    'visibleToUser' => $this->input->post('visible_to_user') , 
+                    'visibleToUser' => empty($this->input->post('visible_to_user'))?'0':$this->input->post('visible_to_user') , 
                     'allowedPerUser' => $this->input->post('allowed_per_user') , 
-                    'forNewUser' => $this->input->post('for_new_user') , 
+                    'forNewUser' => empty($this->input->post('for_new_user'))?'0':$this->input->post('for_new_user') , 
                     'createdBy' => $this->session->userdata('user_id') , 
                     'createdOn' =>  date('Y-m-d H:i:s'), 
                     'updatedBy' => $this->session->userdata('user_id') , 
                     'updatedOn' =>  date('Y-m-d H:i:s'), 
-                    'description' => $this->input->post('description') , 
+                    'description' => $this->input->post('description'), 
+                    'client_id' => $this->Client_id, 
                 ); 
                 // echo "<pre>";
                 // print_r($data);
@@ -52,7 +58,7 @@
             if($this->form_validation->run() == true && $this->Coupon_model->insert_coupon($data))
             {
                 $this->session->set_flashdata('message', "Coupon Inserted Successfully ! ");
-                redirect($_SERVER["HTTP_REFERER"]);
+                redirect(AUTHOR_URL.'coupon/list');
             }
             else
             {
@@ -76,6 +82,72 @@
                 $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/coupons'), 'page' => lang('Coupons')), array('link' => '#', 'page' => lang('Create_Coupon')));
                 $meta = array('page_title' => lang('Coupons'), 'bc' => $bc);
                 $this->page_construct('coupon/create', $meta, $this->data);
+            }
+        }
+        public function edit($id)
+        {
+            $this->form_validation->set_rules('coupon_id', 'Coupon Code', 'required|max_length[10]');
+            $this->form_validation->set_rules('effectiveDate', 'Effective Date', 'required');
+            $this->form_validation->set_rules('expiryDate', 'Expiry Date', 'required');
+            $this->form_validation->set_rules('minimumBillingAmount', 'Minimum Bill Amount', 'required|numeric');
+            $this->form_validation->set_rules('discountType', 'Discount Type', 'required');
+            $this->form_validation->set_rules('discountValue', 'Discount Amount', 'required|numeric');
+            if($this->form_validation->run() == true)
+            {
+                $data = array(
+                    'couponCode' => $this->input->post('coupon_id') , 
+                    'effectiveDate' => $this->sma->fld($this->input->post('effectiveDate')) , 
+                    'expiryDate' => $this->sma->fld($this->input->post('expiryDate')) , 
+                    'discountType' => $this->input->post('discountType') , 
+                    'discountValue' => $this->input->post('discountValue') , 
+                    'maximumDiscount' => $this->input->post('maximumDiscount') , 
+                    'minimumBillingAmount' => $this->input->post('minimumBillingAmount') , 
+                    'visibleToUser' => empty($this->input->post('visible_to_user'))?'0':$this->input->post('visible_to_user') , 
+                    'allowedPerUser' => $this->input->post('allowed_per_user') , 
+                    'forNewUser' => empty($this->input->post('for_new_user'))?'0':$this->input->post('for_new_user') , 
+                    // 'createdBy' => $this->session->userdata('user_id') , 
+                    // 'createdOn' =>  date('Y-m-d H:i:s'), 
+                    'updatedBy' => $this->session->userdata('user_id') , 
+                    'updatedOn' =>  date('Y-m-d H:i:s'), 
+                    'description' => $this->input->post('description'), 
+                    // 'client_id' => $this->Client_id, 
+                ); 
+                // echo "<pre>";
+                // print_r($data);
+                // print_r($_POST);
+                // die();  
+            }
+            if($this->form_validation->run() == true && $this->Coupon_model->update_coupon($data,$id))
+            {
+                $this->session->set_flashdata('message', "Coupon Updated Successfully ! ");
+                // redirect($_SERVER["HTTP_REFERER"]);
+                redirect(AUTHOR_URL.'coupon/list');
+            }
+            else
+            {
+                $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+                $this->data['message'] = $this->session->flashdata('message');
+                $groups = $this->site->getGroups();
+                $group_array = array();
+                foreach($groups as $group)
+                {
+                    $group_array[$group->id] = $group->description;
+                    
+                }
+                $this->data['groups'] = $group_array;
+                $departments = $this->site->getDepartments();
+                $department_array = array();
+                foreach($departments as $department)
+                {
+                    $department_array[$department->id] = $department->name;
+                }
+                $this->data['departments'] = $department_array;
+                $this->data['coupon_dtl'] = $this->Coupon_model->get_coupon_detail($id);
+                $this->data['coupon_group'] = $this->Coupon_model->get_coupon_group($id);
+                $this->data['coupon_dept'] = $this->Coupon_model->get_coupon_dept($id);
+                $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => '#', 'page' => lang('Update_Coupon')));
+                $meta = array('page_title' => lang('Coupons'), 'bc' => $bc);
+                $this->page_construct('coupon/edit', $meta, $this->data);
             }
         }
     }
