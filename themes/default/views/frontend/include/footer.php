@@ -213,12 +213,15 @@
 
         <!-- jQuery -->
 
-        <script data-cfasync="false" src="../cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
-        <script src="<?=base_url('themes/default/assets/frontend/js/jquery.min.js')?>" type="text/javascript"></script>
+        
+       <!--  <script src="<?=base_url('themes/default/assets/frontend/js/jquery.min.js')?>" type="text/javascript"></script> -->
+        
+      
 
         <!-- jquery ui js -->
 
         <script src="<?=base_url('themes/default/assets/frontend/js/jquery-ui.min.js')?>" type="text/javascript"></script>
+        <!-- <script src="<?=base_url('themes/default/assets/frontend/js/jquery-ui.js')?>" type="text/javascript"></script> -->
 
         <!-- bootstrap js -->
 

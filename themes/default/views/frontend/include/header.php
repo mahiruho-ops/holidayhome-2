@@ -26,6 +26,9 @@
         <!-- Base Css -->
 
         <link href="<?=base_url('themes/default/assets/frontend/css/base.css')?>" rel="stylesheet" type="text/css"/>
+         <!-- <link href="<?=base_url('themes/default/assets/frontend/css/jquery-ui.css')?>" 
+            rel="stylesheet" type="text/css"/> -->
+              <script src="<?=base_url('themes/default/assets/frontend/js/jquery-3.3.1.js')?>" type="text/javascript"></script>
 
     </head>
 

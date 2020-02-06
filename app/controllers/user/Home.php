@@ -27,7 +27,11 @@ class Home extends MY_Controller
 		$this->page_userconstruct('destination');
 	}
 	public function hotels_list(){
-		$this->page_userconstruct('hotels_list');
+		$this->data['get_hotel'] = $this->Home_Model->get_hotels();
+		// echo "<pre>";
+		// print_r($this->data['get_hotel']);
+		// die();
+		$this->page_userconstruct('hotels_list' , $this->data);
 	}
 	public function tour_details(){
 		$this->page_userconstruct('tour_details');
@@ -40,6 +44,20 @@ class Home extends MY_Controller
 		// $data['header']=true;
 		// $data['footer']='false';
 		$this->page_userconstruct('signup');
+	}
+	public function get_autocomplete(){
+		if (isset($_GET['term'])) {
+			  $result = $this->Home_Model->search_location($_POST['term']);
+			  // print_r($result);
+			  // die();
+		   	if (count($result) > 0) {
+		    foreach ($result as $row)
+		     	$arr_result[] = array(
+					'label'			=> $row->address,
+				);
+		     	echo json_encode($arr_result);
+		   	}
+		}
 	}
 
 }
