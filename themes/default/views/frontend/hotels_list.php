@@ -1,6 +1,6 @@
 <?php
 // echo "<pre>";
-// print_r($get_hotel);
+// print_r($get_facilities);
 // die();
 ?>
             <!-- page header -->
@@ -134,7 +134,7 @@
                                     
                                     <div class="col-sm-3 col-md-5 hidden-xs text-right">
                                         <a href="#hotels_list" data-toggle="tab" class="filters-btn" role="tab" aria-controls="hotels_list" aria-selected="true"><i class="flaticon-bulleted-list"></i></a>
-                                        <!-- <a href="#hotels_grid" data-toggle="tab" class="filters-btn" role="tab" aria-controls="hotels_grid" aria-selected="true"><i class="flaticon-squares-gallery-grid-layout-interface-symbol"></i></a> -->
+                                        <a href="#hotels_grid" data-toggle="tab" class="filters-btn" role="tab" aria-controls="hotels_grid" aria-selected="true"><i class="flaticon-squares-gallery-grid-layout-interface-symbol"></i></a>
                                     </div>
                                 </div>
                             </div>
@@ -297,7 +297,7 @@
                                                             <!-- hotel Image-->
                                                             <div class="hotel-image">
                                                                 <a href="#">
-                                                                    <div class="img"><img src="<?=base_url('themes/default/assets/frontend/images/Dolphin.jpg')?>"  alt="" class="img-responsive"></div>
+                                                                    <div class="img"><img src="<?=base_url('assets/uploads/hotel_image/').$row->image?>"  alt="" class="img-responsive"></div>
                                                                 </a>
                                                             </div>
                                                             <!-- hotel body-->
@@ -312,19 +312,20 @@
                                                                 <!-- title-->
                                                                 <h3><?=$row->hotel_name;?></h3>
                                                                 <!-- Text Intro-->
-                                                                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's 
-                                                                    standard dummy text ever since the 1500s, when an unknown</p>
-                                                                <div class="free-service">
-                                                                    <i class="flaticon-television" data-toggle="tooltip" data-placement="top" title="" data-original-title="Plasma TV with cable chanels"></i>
-                                                                    <i class="flaticon-swimmer" data-toggle="tooltip" data-placement="top" title="" data-original-title="Swimming pool"></i>
-                                                                    <i class="flaticon-wifi" data-toggle="tooltip" data-placement="top" title="" data-original-title="Free wifi"></i>
-                                                                    <i class="flaticon-weightlifting" data-toggle="tooltip" data-placement="top" title="" data-original-title="Fitness center"></i>
-                                                                    <i class="flaticon-lemonade" data-toggle="tooltip" data-placement="top" title="" data-original-title="Restaurant"></i>
-                                                                </div>
+                                                                <p class="addrs"><?=$row->adress;?></p>
+                                                                <ul class="facilities">
+                                                                    <li>TV</li>
+                                                                    <li>AC</li>
+                                                                    <li>Frezze</li>
+                                                                </ul>
+                                                                <p class="client_view"><?=$row->client_name;?></p>
                                                             </div>
                                                             <div class="hotel-right"> 
-                                                                <div class="hotel-person">from <span class="color-blue">&#8377; 1199</span> person</div>
-                                                                <a class="thm-btn" href="<?=base_url('tour_details');?>">Details</a>
+                                                                <div class="hotel-person">from 
+
+                                                                    <span class="color-blue">&#8377; <?=$row->price?></span> 
+                                                                person</div>
+                                                                <a class="thm-btn" href="<?=base_url('hotel-detail/').$row->hotel_id;?>">Details</a>
                                                             </div>
                                                         </div>
                                                        <?php 

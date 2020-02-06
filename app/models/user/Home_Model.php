@@ -9,13 +9,38 @@ class Home_Model extends CI_Model
 
 	public function get_hotels(){
 		$this->db->select('*')
-		->from('hotel_master');
-		$this->db->join('hotel_image', 'hotel_master.id=hotel_image.hotel_id');
+		->select('concat(DistrictName,",",StateName,",",country) as adress, hotel_master.id as hotel_id') //MIN(price) as minPrice
+		// ->select_min('price')
+		->from('hotel_master')
+		->join('state', 'hotel_master.state=state.StCode')
+		->join('city', 'hotel_master.city=city.DistCode')
+		->join('client','hotel_master.client_id=client.id')
+		->join('room_type','hotel_master.id=room_type.hotel_id')
+		->join('hotel_image', 'hotel_master.id=hotel_image.hotel_id');
 		$get = $this->db->get();
 		// echo "<pre>";
 		// print_r($get->result());
 		// die();
 		return $get->result();
+	}
+	public function get_hotel_by_id($id){
+		// print_r($id);
+		// die();
+		$this->db->select('*')
+		->select('concat(DistrictName,",",StateName,",",country) as adress, hotel_master.id as hotel_id') //MIN(price) as minPrice
+		// ->select_min('price')
+		->from('hotel_master')
+		->join('state', 'hotel_master.state=state.StCode')
+		->join('city', 'hotel_master.city=city.DistCode')
+		->join('client','hotel_master.client_id=client.id')
+		->join('room_type','hotel_master.id=room_type.hotel_id')
+		->join('hotel_image', 'hotel_master.id=hotel_image.hotel_id');
+		// ->where('hotel_id='=> $id);
+		$get = $this->db->get();
+		// echo "<pre>";
+		// print_r($get->result());
+		// die();
+		return $get->row();
 	}
 	public function get_room(){
 		$this->db->select('*')
@@ -26,6 +51,12 @@ class Home_Model extends CI_Model
 	public function get_room_facility(){
 		$this->db->select('*')
 		->from('facility');
+		$get = $this->db->get();
+		return $get->result();
+	}
+	public function get_category(){
+		$this->db->select('*')
+		->from('category');
 		$get = $this->db->get();
 		return $get->result();
 	}

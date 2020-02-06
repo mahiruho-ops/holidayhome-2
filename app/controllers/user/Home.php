@@ -28,13 +28,21 @@ class Home extends MY_Controller
 	}
 	public function hotels_list(){
 		$this->data['get_hotel'] = $this->Home_Model->get_hotels();
+		$this->data['get_facilities'] = $this->Home_Model->get_room_facility();
+		$this->data['get_room'] = $this->Home_Model->get_room();
+		$this->data['get_category'] = $this->Home_Model->get_category();
 		// echo "<pre>";
 		// print_r($this->data['get_hotel']);
 		// die();
 		$this->page_userconstruct('hotels_list' , $this->data);
 	}
-	public function tour_details(){
-		$this->page_userconstruct('tour_details');
+	public function tour_details($id){
+		// $id = $id;
+		$this->data['get_hotel_by_id'] = $this->Home_Model->get_hotel_by_id($id);
+		$this->data['get_facilities'] = $this->Home_Model->get_room_facility();
+		$this->data['get_room'] = $this->Home_Model->get_room();
+		$this->data['get_category'] = $this->Home_Model->get_category();
+		$this->page_userconstruct('tour_details', $this->data);
 	}
 	public function user_login(){
 		// $data['footer']='false';

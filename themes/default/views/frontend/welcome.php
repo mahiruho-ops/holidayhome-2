@@ -57,14 +57,14 @@
                                                         <div class="col-xs-6 col-sm-4 col-md-2 panel-padding">
                                                             <label>Arrival</label>
                                                             <div class="icon-addon">
-                                                                <input type="text" placeholder="Date" class="form-control" id="datepicker3" required/>
+                                                                <input type="text" placeholder="Date" class="form-control" id="datepicker3" required autocomplete="off" />
                                                                 <label class="glyphicon fa fa-calendar"  title="email"></label>
                                                             </div>
                                                         </div>
                                                         <div class="col-xs-6 col-sm-4 col-md-2 panel-padding">
                                                             <label>Going</label>
                                                             <div class="icon-addon">
-                                                                <input type="text" placeholder="Date" class="form-control" id="datepicker4" required/>
+                                                                <input type="text" placeholder="Date" class="form-control" id="datepicker4" required autocomplete="off" />
                                                                 <label class="glyphicon fa fa-calendar"  title="email"></label>
                                                             </div>
                                                         </div>
