@@ -615,7 +615,7 @@ $(document).ready(function() {
         $('#product-search-form').submit();
     });
     //feedbackIcons:{valid: 'fa fa-check',invalid: 'fa fa-times',validating: 'fa fa-refresh'},
-    $('form[data-toggle="validator"]').bootstrapValidator({ message: 'Please enter/select a value', submitButtons: 'input[type="submit"],button[type="submit"]' });
+    $('form[data-toggle="validator"]').bootstrapValidator({ feedbackIcons:{valid: 'fa fa-check',invalid: 'fa fa-times',validating: 'fa fa-refresh'}, excluded: [':disabled'] });
     fields = $('.form-control');
     $.each(fields, function() {
         var id = $(this).attr('id');

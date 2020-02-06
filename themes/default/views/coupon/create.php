@@ -20,7 +20,7 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
                     <div class="col-sm-5">
                         <div class="form-group">
                             <label for="coupon_id">Coupopn Code</label>
-                            <input id="coupon_id" class="form-control" type="text" name="coupon_id" pattern="^[a-zA-Z0-9]{10}$" value="<?=set_value('effectiveDate')?>" required>
+                            <input id="coupon_id" class="form-control" type="text" name="coupon_id" pattern="^[a-zA-Z0-9]{10}$" value="<?=set_value('coupon_id')?>" required>
                             
                         </div>
                     </div>
@@ -63,7 +63,7 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
                     <div class="col-sm-3">
                         <div class="form-group">
                             <label for="minimumBillingAmount">Minimum Bill Amount</label>
-                            <?= form_input("minimumBillingAmount",'','class="form-control text-right" id="minimumBillingAmount" required')?>
+                            <?= form_input("minimumBillingAmount",set_value('minimumBillingAmount'),'class="form-control text-right" id="minimumBillingAmount" required')?>
                         </div>
                     </div>
                     
@@ -76,31 +76,31 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
                     <div class="col-sm-3">
                         <div class="form-group">
                             <label for="discountValue">Percentage or Amount</label>
-                            <?= form_input("discountValue",'0','class="form-control text-right" id="discountValue" required')?>
+                            <?= form_input("discountValue",set_value('discountValue')?set_value('discountValue'):'0','class="form-control text-right" id="discountValue" required')?>
                         </div>
                     </div>
                     <div class="col-sm-3">
                         <div class="form-group">
                             <label for="maximumDiscount">Maximum Discount</label>
-                            <?= form_input("maximumDiscount",'0','class="form-control text-right" id="maximumDiscount" required')?>
+                            <?= form_input("maximumDiscount",set_value('maximumDiscount')?set_value('maximumDiscount'):'0','class="form-control text-right" id="maximumDiscount" required')?>
                         </div>
                     </div>
                     <div class="col-sm-3">
                         <div class="form-group">
                             <label for="allowed_per_user">Allowed Per User</label>
-                            <?= form_input("allowed_per_user",'','class="form-control text-right" id="allowed_per_user"')?>
+                            <?= form_input("allowed_per_user",set_value('allowed_per_user'),'class="form-control text-right" id="allowed_per_user"')?>
                         </div>
                     </div>
                     <div class="col-sm-3">
                         <div class="form-group">
                             <label for="visible_to_user">Visible To User</label>
-                            <input type="checkbox" name="visible_to_user" id="visible_to_user" value="1">
+                            <input type="checkbox" name="visible_to_user" id="visible_to_user" value="1" <?=$this->input->post('visible_to_user')==1?'checked':''?>>
                         </div>
                     </div>
                     <div class="col-sm-3">
                         <div class="form-group">
                             <label for="for_new_user">For New user</label>
-                            <input type="checkbox" name="for_new_user" id="for_new_user" value="1">
+                            <input type="checkbox" name="for_new_user" id="for_new_user" value="1" <?=$this->input->post('for_new_user')==1?'checked':''?>>
                         </div>
                     </div>
                     <div class="col-sm-12">
@@ -110,7 +110,7 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
                     <div class="col-sm-6">
                         <div class="form-group">
                             <label for="description">Description</label>
-                            <textarea name="description" id="description" ></textarea>
+                            <textarea name="description" id="description" ><?=set_value('description')?></textarea>
                         </div>
                     </div>
                 </div>
@@ -147,7 +147,10 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
             // alert('hi');
             $('#departments').removeAttr('disabled');
         }
-
+        else{
+            $('#departments').select2('val','');
+            $('#departments').attr('disabled',true);
+        }
     });
 
     $('#discountType').change(function(){
