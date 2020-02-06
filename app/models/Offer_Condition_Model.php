@@ -12,22 +12,23 @@ class Offer_Condition_Model extends CI_Model
     public function insert_condition($data){
     	$this->db->insert('client_offer_condition',$data);
     	$condition_id = $this->db->insert_id();
-        // var_dump($condition_id);
-        // die();
     	$this->insert_condition_room_type($condition_id);
         return true;
     }
     public function insert_condition_room_type($condition_id){
-        // var_dump($condition_id);
-        // die();
-    	foreach ($this->input->post('room_type') as $key => $value) {
-    		$data[] = array(
-    			'offer_id'	 	=> $condition_id , 
-    			'room_type' 	=> $value,
-    			'client_id' 	=> $this->Client_id, 
-    			'create_date' 	=> date("Y-m-d H:i:s"),
-    		);
-    	}
+        for ($i=0; $i <=$this->input->post('total_row_id') ; $i++) { 
+            print_r($this->input->post('hotel_name_'.$i));
+            foreach ($this->input->post('room_type_'.$i) as $key => $value) {
+
+                $data[] = array(
+                    'hotel_id'    => $this->input->post('hotel_name_'.$i),
+                    'offer_id'    => $condition_id , 
+                    'room_type'   => $value,
+                    'client_id'   => $this->Client_id, 
+                    'create_date' => date("Y-m-d H:i:s"),
+                );
+            }
+        }
     	$this->db->insert_batch('client_offer_condition_room_type',$data);
     	return true;
     }
@@ -36,19 +37,24 @@ class Offer_Condition_Model extends CI_Model
         return $query;
     }
     public function selecet_condtion_room_type_by_id($id){
-        $query = $this->db->get_where('client_offer_condition_room_type',array('offer_id'=>$this->helper->decrypt_sha1($id),"client_id"=>$this->Client_id))->result();
-        foreach ($query as $get_offer_room_type_key => $get_offer_room_type_value) {
-            $room_type_value[]=$get_offer_room_type_value->room_type;
+        $this->db->select('id,offer_id,hotel_id')
+        ->from('client_offer_condition_room_type')
+        ->where(array('offer_id'=>$this->helper->decrypt_sha1($id),"client_id"=>$this->Client_id))
+        ->group_by('hotel_id');
+        $query = $this->db->get()->result();
+        foreach ($query as $key => $value) {
+            $room = $this->db->get_where('client_offer_condition_room_type',array('offer_id'=>$this->helper->decrypt_sha1($id),'hotel_id'=>$value->hotel_id))->result();
+            foreach ($room as $get_offer_room_type_key => $get_offer_room_type_value) {
+                $value->room[]=$get_offer_room_type_value->room_type;
+            }
         }
-        return $room_type_value;
+        return $query;
     }
     public function update_condition($data,$id){
         $this->db->update('client_offer_condition',$data,array('id' => $this->helper->decrypt_sha1($id),'client_id'=>$this->Client_id));
         if(($this->db->delete('client_offer_condition_room_type',array("offer_id"=>$this->helper->decrypt_sha1($id)))) == true)
         {
             $condition_id = $this->helper->decrypt_sha1($id);
-            print_r($condition_id);
-            // die();
             $this->insert_condition_room_type($condition_id);
         }else{
             return false;
