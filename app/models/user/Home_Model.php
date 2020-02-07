@@ -80,6 +80,29 @@ class Home_Model extends CI_Model
         return $this->db->get()->result();
 	}
 	// End Autocomplete search bar //
+
+	// Start search hotel //
+	public function search_hotels(){
+		echo "<pre>";
+		print_r($_POST);
+		die();
+		$this->db->select('*')
+		->select('concat(DistrictName,",",StateName,",",country) as adress, hotel_master.id as hotel_id') //MIN(price) as minPrice
+		// ->select_min('price')
+		->from('hotel_master')
+		->join('state', 'hotel_master.state=state.StCode')
+		->join('city', 'hotel_master.city=city.DistCode')
+		->join('client','hotel_master.client_id=client.id')
+		->join('room_type','hotel_master.id=room_type.hotel_id')
+		->join('hotel_image', 'hotel_master.id=hotel_image.hotel_id')
+		->where(array('child.is_active' => 1, 'child.is_delete' => 0));
+		$get = $this->db->get();
+		// echo "<pre>";
+		// print_r($get->result());
+		// die();
+		return $get->result();
+	}
+	// End search hotel //
 }
 
 ?>

@@ -59,6 +59,7 @@ $route['destination'] = "user/Home/destination";
 $route['about'] = "user/home/about";
 $route['contact'] = "user/home/contact";
 $route['hotels_list'] = "user/home/hotels_list";
+$route['hotels-listing/(:any)'] = "user/home/hotels_list/$1";
 $route['tour_details'] = "user/home/tour_details";
 $route['hotel-detail/(:num)'] = "user/home/tour_details/$1";
 $route['hotels_grid'] = "user/home/hotels_grid";
