@@ -19,7 +19,7 @@
             "aoColumns": [{
                 "bSortable": false,
                 "mRender": checkbox
-            },null,null,null,null,null,null,null,null,{"bSortable":false}],
+            },null,null,null,null,null,null,null,{"bSortable":false}],
             'fnRowCallback': function (nRow, aData, iDisplayIndex) {
                 // if(aData[5] == 'Deactive')
                 // {
@@ -28,13 +28,13 @@
             },
         }).fnSetFilteringDelay().dtFilter([
             {column_number: 1, filter_default_label: "[Coupon Code]", filter_type: "text", data: []},
-            {column_number: 3, filter_default_label: "[YYYY-MM-DD]", filter_type: "text", data: []},
-            {column_number: 2, filter_default_label: "[YYYY-MM-DD]", filter_type: "text", data: []},
+            {column_number: 3, filter_default_label: "[DD-MM-YYYY]", filter_type: "text", data: []},
+            {column_number: 2, filter_default_label: "[DD-MM-YYYY]", filter_type: "text", data: []},
             {column_number: 4, filter_default_label: "[Discount Type]", filter_type: "text", data: []},
             {column_number: 5, filter_default_label: "[Discount Value]", filter_type: "text", data: []},
             {column_number: 6, filter_default_label: "[Amount]", filter_type: "text", data: []},
             {column_number: 7, filter_default_label: "[Allowed Per User]", filter_type: "text", data: []},
-            {column_number: 8, filter_default_label: "[Description]", filter_type: "text", data: []},
+            // {column_number: 8, filter_default_label: "[Description]", filter_type: "text", data: []},
         ], "footer");
     });
 </script>
@@ -79,7 +79,7 @@
                             <th class="col-xs-2">Discount Value</th>
                             <th class="col-xs-2">Minimum Billing Amount</th>
                             <th class="col-xs-2">Allowed Per User</th>
-                            <th class="col-xs-3">Description</th>
+                            <!-- <th class="col-xs-3">Description</th> -->
                             <th style="width:80px;" class="col-xs-2"><?php echo lang('actions'); ?></th>
                         </tr>
                         </thead>
@@ -101,7 +101,7 @@
                             <th></th>
                             <th></th>
                             <th></th>
-                            <th></th>
+                            <!-- <th></th> -->
                             <th style="width:85px;"><?= lang("actions"); ?></th>
                         </tr>
                         </tfoot>

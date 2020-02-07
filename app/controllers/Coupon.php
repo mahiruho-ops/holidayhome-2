@@ -24,7 +24,7 @@
         }
         public function create()
         {
-            $this->form_validation->set_rules('coupon_id', 'Coupon Code', 'required|max_length[10]');
+            $this->form_validation->set_rules('coupon_id', 'Coupon Code', 'required|max_length[10]|is_unique[coupon.couponCode]');
             $this->form_validation->set_rules('effectiveDate', 'Effective Date', 'required');
             $this->form_validation->set_rules('expiryDate', 'Expiry Date', 'required');
             $this->form_validation->set_rules('minimumBillingAmount', 'Minimum Bill Amount', 'required|numeric');
@@ -33,7 +33,7 @@
             if($this->form_validation->run() == true)
             {
                 $data = array(
-                    'couponCode' => $this->input->post('coupon_id') , 
+                    'couponCode' => strtoupper($this->input->post('coupon_id')) , 
                     'effectiveDate' => $this->sma->fld($this->input->post('effectiveDate')) , 
                     'expiryDate' => $this->sma->fld($this->input->post('expiryDate')) , 
                     'discountType' => $this->input->post('discountType') , 
@@ -69,7 +69,6 @@
                 foreach($groups as $group)
                 {
                     $group_array[$group->id] = $group->description;
-                    
                 }
                 $this->data['groups'] = $group_array;
                 $departments = $this->site->getDepartments();
@@ -86,7 +85,14 @@
         }
         public function edit($id)
         {
-            $this->form_validation->set_rules('coupon_id', 'Coupon Code', 'required|max_length[10]');
+            $unique='';
+            if(!empty($this->input->post('coupon_id'))){
+                // $unique
+                if($this->input->post('coupon_id')!=$this->input->post('old_coupon_code')){
+                    $unique='|is_unique[coupon.couponCode]';
+                }
+            }
+            $this->form_validation->set_rules('coupon_id', 'Coupon Code', 'required|max_length[10]'.$unique);
             $this->form_validation->set_rules('effectiveDate', 'Effective Date', 'required');
             $this->form_validation->set_rules('expiryDate', 'Expiry Date', 'required');
             $this->form_validation->set_rules('minimumBillingAmount', 'Minimum Bill Amount', 'required|numeric');
@@ -95,7 +101,7 @@
             if($this->form_validation->run() == true)
             {
                 $data = array(
-                    'couponCode' => $this->input->post('coupon_id') , 
+                    'couponCode' => strtoupper($this->input->post('coupon_id')) , 
                     'effectiveDate' => $this->sma->fld($this->input->post('effectiveDate')) , 
                     'expiryDate' => $this->sma->fld($this->input->post('expiryDate')) , 
                     'discountType' => $this->input->post('discountType') , 

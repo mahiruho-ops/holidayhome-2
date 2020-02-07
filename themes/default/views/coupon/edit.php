@@ -1,10 +1,5 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 echo form_open('', 'id="action-form" data-toggle = "validator"');
-// echo "<pre>";
-// print_r($coupon_dtl);
-// print_r($coupon_group);
-// print_r($coupon_dept);
-// die();  
 $c_group=array();
 $c_dept=array();
 foreach($coupon_group as $value){
@@ -13,8 +8,9 @@ foreach($coupon_group as $value){
 foreach($coupon_dept as $value){
     array_push($c_dept,$value->dept_id);
 }
-// print_r($c_group);
-// die();
+
+echo form_hidden('old_coupon_code', $coupon_dtl->couponCode);
+
 ?>
 <div class="box">
     <div class="box-header">
@@ -142,7 +138,7 @@ foreach($coupon_dept as $value){
 
     function makeid(length) {
         var result           = '';
-        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
         var charactersLength = characters.length;
         for ( var i = 0; i < length; i++ ) {
             result += characters.charAt(Math.floor(Math.random() * charactersLength));
@@ -153,11 +149,16 @@ foreach($coupon_dept as $value){
         var generate_id = makeid(10);
         // alert(generate_id);
         $('#coupon_id').val(generate_id);
+        $('form[data-toggle="validator"]').bootstrapValidator('revalidateField', "coupon_id");
     });
 
     $('#groups').change(function(){
         // alert($(this).val());
         var val=$(this).val();
+        if(val==null){
+            $('#departments').select2('val','');
+            $('#departments').attr('disabled',true);
+        }
         if(val.indexOf('3')!= -1){
             // alert('hi');
             $('#departments').removeAttr('disabled');
@@ -175,6 +176,15 @@ foreach($coupon_dept as $value){
         }
         else{
             $('#maximumDiscount').removeAttr('readonly');
+            $('#discountValue').keyup();
+        }
+    });
+    $('#discountValue').keyup(function(){
+        var val=parseFloat(this.value);
+        if($('#discountType').val()=='percentage' && val>100){
+            toastr.error('The Value Must Not Exceed more than 100');
+            $(this).focus();
+            $(this).val('0');
         }
     });
     $(document).ready(function(){
@@ -196,5 +206,20 @@ foreach($coupon_dept as $value){
             }
         }
         $('#discountType').change();
+        if($('#for_new_user').val()=='1'){
+            $('#allowed_per_user').attr('readonly',true);
+        }
+    });
+    $('#for_new_user').on('ifChecked', function(event){
+        // $(".hide").toggle();
+        // alert('ck');
+        $('#allowed_per_user').val('1');
+        $('#allowed_per_user').attr('readonly',true);
+    });
+    $('#for_new_user').on('ifUnchecked', function(event){
+        // $(".hide").toggle();
+        // alert();
+        $('#allowed_per_user').attr('readonly',false);
+
     });
 </script>
