@@ -27,14 +27,35 @@ class Home extends MY_Controller
 		$this->page_userconstruct('destination');
 	}
 	public function hotels_list(){
-		$this->data['get_hotel'] = $this->Home_Model->get_hotels();
-		$this->data['get_facilities'] = $this->Home_Model->get_room_facility();
-		$this->data['get_room'] = $this->Home_Model->get_room();
-		$this->data['get_category'] = $this->Home_Model->get_category();
 		// echo "<pre>";
-		// print_r($this->data['get_hotel']);
+		// print_r($_POST);
 		// die();
-		$this->page_userconstruct('hotels_list' , $this->data);
+		if (!empty($this->input->post('submit'))) {
+			$data = array(
+				'location' => $this->input->post('location'),
+				'arrival' => $this->input->post('arrival'),
+				'departure' => $this->input->post('departure'),
+				'person' => $this->input->post('person'),
+				'child' => $this->input->post('child'),
+            );
+		// echo "<pre>";
+		// print_r($data);
+		// die();
+		} else {
+			// echo "pages";
+			// die();
+			$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+			$this->data['get_hotel'] = $this->Home_Model->get_hotels();
+			$this->data['get_facilities'] = $this->Home_Model->get_room_facility();
+			$this->data['get_room'] = $this->Home_Model->get_room();
+			$this->data['get_category'] = $this->Home_Model->get_category();
+			// echo "<pre>";
+			// print_r($this->data['get_hotel']);
+			// die();
+			$this->page_userconstruct('hotels_list' , $this->data);
+		}
+		
+		
 	}
 	public function tour_details($id){
 		// $id = $id;
