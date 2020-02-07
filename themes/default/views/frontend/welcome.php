@@ -57,14 +57,14 @@
                                                         <div class="col-xs-6 col-sm-4 col-md-2 panel-padding">
                                                             <label>Arrival</label>
                                                             <div class="icon-addon">
-                                                                <input type="text" placeholder="Date" class="form-control" id="datepicker3" required/>
+                                                                <input type="text" placeholder="Date" class="form-control" name="arrival" id="datepicker3" required autocomplete="off" />
                                                                 <label class="glyphicon fa fa-calendar"  title="email"></label>
                                                             </div>
                                                         </div>
                                                         <div class="col-xs-6 col-sm-4 col-md-2 panel-padding">
-                                                            <label>Going</label>
+                                                            <label>Departure</label>
                                                             <div class="icon-addon">
-                                                                <input type="text" placeholder="Date" class="form-control" id="datepicker4" required/>
+                                                                <input type="text" placeholder="Date" class="form-control" name="departure" id="datepicker4" required autocomplete="off" />
                                                                 <label class="glyphicon fa fa-calendar"  title="email"></label>
                                                             </div>
                                                         </div>
@@ -96,7 +96,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="col-xs-12 col-sm-3 col-md-2">
-                                                    <button type="submit" form-action="hotels-list.php" role="button" class="thm-btn">Search book</button>
+                                                    <button type="submit" value="submit" name="submit" role="button" class="thm-btn">Search book</button>
                                                 </div>
                                             </div>
                                         <?= form_close() ?>

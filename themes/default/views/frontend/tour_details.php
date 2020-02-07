@@ -1,7 +1,11 @@
-
+<?php
+    // echo "<pre>";
+    // print_r($get_hotel_by_id);
+    // die();
+?>
             <!-- page header -->
 
-            <section class="header header-bg-6">
+            <section class="header" style="background-image: url(<?=base_url('assets/uploads/hotel_image/').$get_hotel_by_id->image?>);">
 
                 <div class="container">
 
@@ -13,7 +17,7 @@
 
                                 <div class="header-content-inner">
 
-                                    <h1>Tour Details</h1>
+                                    <h1><?=$get_hotel_by_id->hotel_name;?></h1>
 
                                     <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's
 
@@ -81,50 +85,17 @@
 
                             <div class="row">
 
-                                <div class="col-md-4 col-sm-4">
+                                <div class="col-md-12 col-sm-12">
 
                                     <ul class="list-ok">
-
-                                        <li>Coffee machine</li>
-
-                                        <li>Wifi</li>
-
-                                        <li> Microwave</li>
-
-                                        <li>Oven</li>
-
-                                    </ul>
-
-                                </div>
-
-                                <div class="col-md-4 col-sm-4">
-
-                                    <ul class="list-ok">
-
-                                        <li>Fridge</li>
-
-                                        <li>Hairdryer</li>
-
-                                        <li>Towels</li>
-
-                                        <li>Toiletries</li>
-
-                                    </ul>
-
-                                </div>
-
-                                <div class="col-md-4 col-sm-4">
-
-                                    <ul class="list-ok">
-
-                                        <li>DVD player</li>
-
-                                        <li>Air-conditioning</li>
-
-                                        <li>Tv</li>
-
-                                        <li>Freezer</li>
-
+                                        <?php
+                                        foreach ($variable as $key => $value) {
+                                            ?>
+                                                <li>Coffee machine</li>
+                                            <?php
+                                        }
+                                        
+                                        ?>
                                     </ul>
 
                                 </div>

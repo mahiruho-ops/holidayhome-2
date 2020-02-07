@@ -1398,6 +1398,11 @@ figure.effect-milo:hover .effect-block,
     position: relative;
     z-index: 1;
 }
+.hotel-item .hotel-image .img img{
+    display: block;
+    max-width: 290px;
+    height: 200px;
+}
 .hotel-item .hotel-image .img:before,
 .hotel-item .hotel-image .img:after {
     content: '';
@@ -1444,7 +1449,7 @@ figure.effect-milo:hover .effect-block,
 .hotel-item .hotel-body h3 {
     margin: 5px 0;
     font-weight: 600;
-    font-size: 14px;
+    font-size: 18px;
     text-transform: uppercase;
     letter-spacing: 1px;
 }
@@ -2343,6 +2348,8 @@ ul.list-ok li {
     padding-left: 25px;
     line-height: 25px;
     color: #7d7d7d;
+    width: 33.33%;
+    float: left;
 }
 ul.list-ok li::before {
     font-style: normal;
@@ -3763,4 +3770,35 @@ a.ui-button:active,
 }
 .panel.panel_hotels_search{
     margin-top: -80px;
+}
+.hotel-item ul.facilities{
+    width: 100%;
+    float: left;
+}
+.hotel-item ul.facilities li{
+    float: left;
+    border: 1px solid #fec105;
+    border-left: 4px solid #ffc205;
+    border-radius: 4px;
+    margin-right: 6px;
+    min-width: 50px;
+    padding: 0px 10px 0px 10px;
+    line-height: 25px;
+}
+.hotel-item .hotel-body p.addrs{
+    color: #a7a7a7;
+    font-size: 15px;
+    line-height: 25px;
+}
+.hotel-item .hotel-body p.client_view{
+    font-size: 15px;
+    line-height: 25px;
+    float: left;
+    border: 1px solid #fec105;
+    margin-top: 14px;
+    display: inline-block;
+    padding: 0px 20px;
+    border-radius: 100px;
+    color: #c1c1c1;
+    text-align: center;
 }
