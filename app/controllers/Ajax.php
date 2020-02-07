@@ -587,45 +587,48 @@ class Ajax extends MY_Controller
 
 // End State and City - Common //
 
-// Start Booking //
+// Start Hotel Booking //
 
-public function search_hotel(){
-    $this->datatables
-    ->select('id,hotel_name, concat(addrs ,"," ,street, "," ,StateName) as address, contact, DistrictName,replace(status,"_"," ")')
-    ->from("hotel_master")
-    ->join('state','hotel_master.state=state.StCode','left')
-    ->join('city','city.DistCode=hotel_master.city','left')
-    ->where('client_id',$this->Client_id)
-    ->order_by('id');
-    $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)");
-    echo $this->datatables->generate();
-}
-// End Booking //
+    public function search_hotel(){
+        // $state = $this->input->post('state');
+        // $city = $this->input->post('city');
+        $state = 36;
+        $city = 641;
+        // $from_date = '07/02/2020';
+        $from_date = '2020-02-19';
+        $to_date = '2020-02-29';
+        // $to_date = '29/02/2020';
+        // print_r("<pre>");
+        // print_r($state);
+        // print_r($city);
+        $this->Booking_Model->search_hotel($state,$city,$from_date,$to_date);
+    }
+// End Hotel Booking //
 
 
 // start Coupon Master //
 
-public function get_coupon(){
-    $edit_link = anchor(AUTHOR_URL.'coupon/edit/$1','<i class="fa fa-edit"></i> Edit');
-    $delete_link = anchor(AUTHOR_URL.'offer-condition/delete-condition/$1', '<i class="fa fa-file-text-o"></i> Delete');
-    $action = '<div class="text-center"><div class="btn-group text-left">'
-    . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
-    . lang('actions') . ' <span class="caret"></span></button>
-    <ul class="dropdown-menu pull-right" role="menu">
-        <li>' . $edit_link . '</li>
-        <li>' . $delete_link . '</li>
-    </ul>
-    </div></div>';
-    $this->datatables
-    ->select('couponId,couponCode,effectiveDate,expiryDate,discountType,discountValue,minimumBillingAmount,allowedPerUser,description')
-    ->from("coupon")
-    // ->join('client_offer_condition_room_type','client_offer_condition.id=client_offer_condition_room_type.offer_id','left')
-    // ->join('category','client_offer_condition_room_type.room_type=category.id','left')
-    ->where('client_id',$this->Client_id);
-    // ->group_by('client_offer_condition.id','asc');
-    $this->datatables->add_column("Actions", $action, "encrypt_sha1(couponId)");
-    echo $this->datatables->generate();
-}
+    public function get_coupon(){
+        $edit_link = anchor(AUTHOR_URL.'coupon/edit/$1','<i class="fa fa-edit"></i> Edit');
+        $delete_link = anchor(AUTHOR_URL.'offer-condition/delete-condition/$1', '<i class="fa fa-file-text-o"></i> Delete');
+        $action = '<div class="text-center"><div class="btn-group text-left">'
+        . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
+        . lang('actions') . ' <span class="caret"></span></button>
+        <ul class="dropdown-menu pull-right" role="menu">
+            <li>' . $edit_link . '</li>
+            <li>' . $delete_link . '</li>
+        </ul>
+        </div></div>';
+        $this->datatables
+        ->select('couponId,couponCode,effectiveDate,expiryDate,discountType,discountValue,minimumBillingAmount,allowedPerUser,description')
+        ->from("coupon")
+        // ->join('client_offer_condition_room_type','client_offer_condition.id=client_offer_condition_room_type.offer_id','left')
+        // ->join('category','client_offer_condition_room_type.room_type=category.id','left')
+        ->where('client_id',$this->Client_id);
+        // ->group_by('client_offer_condition.id','asc');
+        $this->datatables->add_column("Actions", $action, "encrypt_sha1(couponId)");
+        echo $this->datatables->generate();
+    }
 
 // end Coupon Master //
 

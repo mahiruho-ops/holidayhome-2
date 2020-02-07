@@ -14,29 +14,40 @@ class Booking_Controller extends MY_Controller
         $this->check_permission();
 	}
 
-	public function index(){
-        if ( ! $this->loggedIn) {
+	public function search_hotel(){
+		if ( ! $this->loggedIn) {
             redirect('login');
         }
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('Booking'), 'page' => lang('Hotel Booking')));
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/search'), 'page' => lang('Hotel Booking')));
         $meta = array('page_title' => 'Hotel Booking', 'bc' => $bc);
+        $this->data['state']=$this->Hotel_Model->getStatedata();
         $this->page_construct('booking/booking', $meta, $this->data);
 	}
+
+	// public function index(){
+ //        if ( ! $this->loggedIn) {
+ //            redirect('login');
+ //        }
+ //        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+ //        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('Booking'), 'page' => lang('Hotel Booking')));
+ //        $meta = array('page_title' => 'Hotel Booking', 'bc' => $bc);
+ //        $this->page_construct('booking/booking', $meta, $this->data);
+	// }
 	
-	function get_autocomplete(){
-		if (isset($_GET['term'])) {
-			  $result = $this->Home_Model->search_location($_GET['term']);
-			//   print_r($result);
-			//   die();
-		   	if (count($result) > 0) {
-		    foreach ($result as $row)
-		     	$arr_result[] = array(
-					'label'			=> $row->address,
-					// 'description'	=> $row->blog_description,
-				);
-		     	echo json_encode($arr_result);
-		   	}
-		}
-	}
+	// function get_autocomplete(){
+	// 	if (isset($_GET['term'])) {
+	// 		  $result = $this->Home_Model->search_location($_GET['term']);
+	// 		//   print_r($result);
+	// 		//   die();
+	// 	   	if (count($result) > 0) {
+	// 	    foreach ($result as $row)
+	// 	     	$arr_result[] = array(
+	// 				'label'			=> $row->address,
+	// 				// 'description'	=> $row->blog_description,
+	// 			);
+	// 	     	echo json_encode($arr_result);
+	// 	   	}
+	// 	}
+	// }
 }
