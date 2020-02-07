@@ -30,7 +30,9 @@
                                 <div class="tab-content">
                                 
                                     <div class="tab-pane fade in active" id="tab2default">
-                                        <?php echo form_open('hotels_list'.$id, 'id="action-form" data-toggle = "validator"'); ?>
+                                        <?php echo form_open('hotels_list', 'id="action-form" data-toggle = "validator"'); 
+                                        form_hidden('hotelid', 'hotelid');
+                                        ?>
                                             <div class="row">
                                                 <div class="col-xs-12 col-sm-9 col-md-10">
                                                     <div class="row panel-margin">
@@ -41,7 +43,14 @@
                                                                 <label class="glyphicon fa fa-search"  title="email"></label>
                                                             </div>
                                                         </div>
-                                                        <div class="col-xs-6 col-sm-4 col-md-2 panel-padding">
+                                                        <div class="col-xs-6 col-sm-4 col-md-4 panel-padding">
+                                                            <label>Arrival</label>
+                                                            <div class="icon-addon">
+                                                                <input type="text" name="daterange" placeholder="DD-MM-YYYY" class="form-control" required/>
+                                                                <label class="glyphicon fa fa-calendar"  title="email"></label>
+                                                            </div>
+                                                        </div>
+                                                        <!-- <div class="col-xs-6 col-sm-4 col-md-2 panel-padding">
                                                             <label>Arrival</label>
                                                             <div class="icon-addon">
                                                                 <input type="text" placeholder="Date" class="form-control" id="datepicker3" required/>
@@ -54,7 +63,7 @@
                                                                 <input type="text" placeholder="Date" class="form-control" id="datepicker4" required/>
                                                                 <label class="glyphicon fa fa-calendar"  title="email"></label>
                                                             </div>
-                                                        </div>
+                                                        </div> -->
                                                         <div class="col-xs-6 col-sm-4 col-md-2 hidden-sm panel-padding">
                                                             <label>Person</label>
                                                             <!-- filters select -->
@@ -83,7 +92,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="col-xs-12 col-sm-3 col-md-2">
-                                                    <button type="submit" form-action="hotels-list.php" role="button" class="thm-btn">Search book</button>
+                                                    <button type="submit" name="submit" value="submit" role="button" class="thm-btn">Search book</button>
                                                 </div>
                                             </div>
                                         <?= form_close() ?>
@@ -1012,13 +1021,23 @@
 
 
 <script type="text/javascript">
+  $('input[name="daterange"]').daterangepicker();
 
     $(document).ready(function(){
         $('#location').autocomplete({
-            method : 'POST',
             source: "<?php echo site_url('user/Home/get_autocomplete');?>",
             select: function (event, ui) {
                 $('[name="location"]').val(ui.item.label);
+                $('[name="hotelid"]').val(ui.item.id);
+                console.log(ui.item);
+            }
+        });
+    });
+    $("submit").click(function(){
+      $.ajax({
+        url: "<?php echo site_url('user/Home/get_autocomplete');?>", 
+        success: function(result){
+                $("#hotel_list").html(result);
             }
         });
     });

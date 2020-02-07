@@ -22,6 +22,8 @@
     <!-- <script type="text/javascript" src="<?= $assets ?>js/jquery-ui.js"></script>     -->
 
      <script src="https://kit.fontawesome.com/ac7edd64de.js" crossorigin="anonymous"></script>
+
+     
     <!-- <base href="https://demos.telerik.com/kendo-ui/dropdowntree/templates"> -->
     <!-- <link rel="stylesheet" href="https://kendo.cdn.telerik.com/2019.2.619/styles/kendo.common-material.min.css" />
     <link rel="stylesheet" href="https://kendo.cdn.telerik.com/2019.2.619/styles/kendo.material.min.css" />
