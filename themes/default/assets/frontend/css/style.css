@@ -1398,6 +1398,11 @@ figure.effect-milo:hover .effect-block,
     position: relative;
     z-index: 1;
 }
+.hotel-item .hotel-image .img img{
+    display: block;
+    max-width: 290px;
+    height: 200px;
+}
 .hotel-item .hotel-image .img:before,
 .hotel-item .hotel-image .img:after {
     content: '';

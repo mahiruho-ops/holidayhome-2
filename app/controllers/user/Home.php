@@ -41,7 +41,12 @@ class Home extends MY_Controller
 		// echo "<pre>";
 		// print_r($data);
 		// die();
-		} else {
+		} 
+		if(!empty($this->input->post('submit')) && $this->Home_Model->search_hotels()){
+			echo "dgzdsgvz";
+			die();
+			redirect('hotels_list');
+		}else {
 			// echo "pages";
 			// die();
 			$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
