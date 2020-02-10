@@ -115,7 +115,7 @@ $(document).on("change",'#city',function(){
         $.ajax({
             url : '<?=base_url("Ajax/search_hotel")?>',
             type : 'POST',
-            data : {state:state,city:city,<?= $this->security->get_csrf_token_name() ?>:"<?= $this->security->get_csrf_hash() ?>"},
+            data : {state:state,city:city,from:from,to:to,<?= $this->security->get_csrf_token_name() ?>:"<?= $this->security->get_csrf_hash() ?>"},
             success: function(res){
                 $("#row").html(res);
             }

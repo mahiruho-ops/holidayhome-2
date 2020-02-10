@@ -17,7 +17,6 @@ class Offer_Condition_Model extends CI_Model
     }
     public function insert_condition_room_type($condition_id){
         for ($i=0; $i <=$this->input->post('total_row_id') ; $i++) { 
-            print_r($this->input->post('hotel_name_'.$i));
             foreach ($this->input->post('room_type_'.$i) as $key => $value) {
 
                 $data[] = array(
