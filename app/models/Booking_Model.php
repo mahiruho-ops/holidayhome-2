@@ -31,9 +31,6 @@ class Booking_Model extends CI_Model
         ->or_where($where_condition)
         ->group_by('hotel_master.id');
         $query = $this->db->get();
-        // print_r($this->db->last_query());
-        // die();
-        // print_r($query->result());
         return $query->result() ; 
     }
 }

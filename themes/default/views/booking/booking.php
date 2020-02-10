@@ -109,7 +109,7 @@ $(document).on("change",'#city',function(){
     var city = $(this).val();
     var from = $("#from").val();
     var to = $("#to").val();
-    console.log("Staye = "+state+"/ City = "+city+"/ from date = "+from+"/ To date="+to);
+    // console.log("Staye = "+state+"/ City = "+city+"/ from date = "+from+"/ To date="+to);
     if(state!='' && city!=''){
         // alert("if");
         $.ajax({
