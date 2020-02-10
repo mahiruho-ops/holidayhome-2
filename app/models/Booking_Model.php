@@ -16,28 +16,21 @@ class Booking_Model extends CI_Model
         return $this->db->get()->result();
     }
     public function search_hotel($state,$city,$from_date,$to_date){
-        print_r("<pre>");
-        print_r($state."<br>");
-        print_r($city."<br>");
-        print_r($from_date."<br>");
-        print_r($to_date."<br>");
-        $this->db->select('id,hotel_name')
-        ->from('hotel_master')
-        ->where(array('status'=>"Active",'state'=>$state,'city'=>$city,'client_id'=>$this->Client_id));
-        $query = $this->db->get()->result();
-        foreach ($query as $key => $value) {
-            $query[$key]=$value;
-            // $this->db->select('room.id as id,room.hotel_id as hotel_id,room.room_no,status,(select min(price) from mcs_room_type where room_id=mcs_room.id group by room_id) as room_price,')
-            // ->from('room')
-            // ->join('booking_room','room.id=booking_room.room_id','left')
-            // // ->where('room.hotel_id',$value->id)
-            // // ->where('room.client_id',$this->Client_id)
-            // // ->where('status!=','Blocked');
-            // ->where(array('room.hotel_id'=>$value->id,'status!='=>'Blocked','room.client_id'=>$this->Client_id));
-            // $query[$key]->room = $this->db->get()->result();
-        }
-        print_r($query);
-        // print_r("hello");
-        die();
+        $where_condition = '(booking_date <= "'.$from_date.'" OR leaving_date >= "'.$to_date.'") AND (booking_date >= "'.$to_date.'" OR leaving_date <= "'.$from_date.'")';
+        $this->db->select('room.hotel_id as hotel_id,hotel_name,(select min(price) from mcs_room_type where hotel_id=mcs_hotel_master.id and client_id='.$this->Client_id.') as min_price,(select room_id from mcs_room_type WHERE hotel_id=mcs_hotel_master.id AND mcs_room_type.price=min_price) as room_ide,(select room_no from mcs_room WHERE hotel_id=mcs_hotel_master.id and id= room_ide) as room_no,(select room_type from mcs_room_type WHERE hotel_id=mcs_hotel_master.id AND room_id = room_ide AND price = min_price and client_id = 1) as room_types,(select name from mcs_category WHERE mcs_category.id = room_types) as room_category_name,room.status,booking.booking_date as booking_date,booking.leaving_date as leaving_date')
+        ->from('room')
+        ->join('hotel_master','room.hotel_id=hotel_master.id','left')
+        ->join('room_type','room.id=room_type.room_id','left')
+        ->join('booking_room','booking_room.room_id=room.id','left')
+        ->join('booking','booking_room.booking_id=booking.id','left')
+        ->where(array('room.client_id' => $this->Client_id))
+        ->where('booking.booking_date')
+        ->where('booking.leaving_date')
+        ->where('room.status!=',"Blocked")
+        ->where(array('hotel_master.state'=>$state,'hotel_master.city'=>$city))
+        ->or_where($where_condition)
+        ->group_by('hotel_master.id');
+        $query = $this->db->get();
+        return $query->result() ; 
     }
 }

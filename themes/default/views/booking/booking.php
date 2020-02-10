@@ -109,13 +109,13 @@ $(document).on("change",'#city',function(){
     var city = $(this).val();
     var from = $("#from").val();
     var to = $("#to").val();
-    console.log("Staye = "+state+"/ City = "+city+"/ from date = "+from+"/ To date="+to);
+    // console.log("Staye = "+state+"/ City = "+city+"/ from date = "+from+"/ To date="+to);
     if(state!='' && city!=''){
         // alert("if");
         $.ajax({
             url : '<?=base_url("Ajax/search_hotel")?>',
             type : 'POST',
-            data : {state:state,city:city,<?= $this->security->get_csrf_token_name() ?>:"<?= $this->security->get_csrf_hash() ?>"},
+            data : {state:state,city:city,from:from,to:to,<?= $this->security->get_csrf_token_name() ?>:"<?= $this->security->get_csrf_hash() ?>"},
             success: function(res){
                 $("#row").html(res);
             }
