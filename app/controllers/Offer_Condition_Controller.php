@@ -27,9 +27,10 @@ class Offer_Condition_Controller extends MY_Controller
         if ( ! $this->loggedIn) {
             redirect('login');
         }
-        $this->form_validation->set_rules('offer_name', lang("Offer Name"), 'required');
-        $this->form_validation->set_rules('offer_from', lang("Offer From"), 'required');
-        $this->form_validation->set_rules('offer_to', lang("Offer To"), 'required');
+        
+        $this->form_validation->set_rules('offer_name', "Name", 'required');
+        $this->form_validation->set_rules('offer_from', "Effective Date", 'required');
+        $this->form_validation->set_rules('offer_to', "Expiry Date", 'required');
         // $this->form_validation->set_rules("room_type[]", lang("Room Type"), "required");
         // $this->form_validation->set_rules("hotel[]", lang("Hotel"), "required");
         if($this->form_validation->run() === true)
@@ -38,29 +39,36 @@ class Offer_Condition_Controller extends MY_Controller
         		'name' 					=> $this->input->post('offer_name') , 
         		'discount_from' 		=> $this->sma->fld($this->input->post('offer_from')) , 
         		'discount_to' 			=> $this->sma->fld($this->input->post('offer_to')) , 
-        		'condition' 			=> $this->input->post('offer_condition') , 
+        		'description' 			=> $this->input->post('offer_condition') , 
         		'rate_in_amount' 		=> $this->input->post('offer_rate_amount') , 
         		'rate_in_percentage' 	=> $this->input->post('offer_rate_percentage') , 
-        		'status' 				=> $this->input->post('offer_status') , 
+                'status' 				=> $this->input->post('offer_status') , 
+                'add_discount'          => $this->input->post('add_discount'),
         		'create_date' 			=> date("Y-m-d H:i:s") , 
         		'create_by' 			=> $this->session->userdata('user_id') , 
         		'update_date' 			=> date('Y-m-d H:i:s') , 
         		'update_by' 			=> $this->session->userdata('user_id') , 
                 'client_id'             => $this->Client_id , 
-        	);
+            );
+
+            $hotels = $this->input->post('hotel_name');
+            $room_types = $this->input->post('room_type');
+            $hotel_room_types = array_combine($hotels,$room_types);
+            
+
         }
-        if($this->form_validation->run() === true && $this->Offer_Condition_Model->insert_condition($data))
+        if($this->form_validation->run() === true && $this->Offer_Condition_Model->insert_condition($data,$hotel_room_types))
         {
-            $this->session->set_flashdata("message","Offer Inserted Successfully ");
+            $this->session->set_flashdata("message","New rule created successfully");
             redirect(site_url("admin/offer-condition"));
         }
         else
         {
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => lang('Offer Condition')));
-            $meta = array('page_title' => lang('Add Offer Condition'), 'bc' => $bc);
+            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => lang('Price Rules')));
+            $meta = array('page_title' => lang('Add New Rule'), 'bc' => $bc);
             $this->data['sel_room_type'] = $this->Category_Model->select_category();
-            $this->data['get_hotel'] = $this->Hotel_Model->select_hotel();
+            $this->data['hotels'] = $this->Hotel_Model->hotelsLocationWise();
             $this->page_construct('offer_condition/create_condition', $meta, $this->data);
         }
     }
@@ -117,5 +125,11 @@ class Offer_Condition_Controller extends MY_Controller
             redirect(site_url("admin/offer-condition"));
         }
     }
+
+    public function getRoomsPriceWithOffer($hotelId,$roomId,$categoryId)
+    {
+        $this->Offer_Condition_Model->getRoomsPriceWithOffer($hotelId,$roomId,$categoryId);
+    }
+    //http://localhost/HolidayHome/Offer_Condition_Controller/getRoomsPriceWithOffer?hotelId=39&roomId=0&categoryId=20
 }
 ?>

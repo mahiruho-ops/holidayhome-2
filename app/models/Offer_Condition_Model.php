@@ -9,27 +9,57 @@ class Offer_Condition_Model extends CI_Model
     //     parent::__construct();
     // }
 
-    public function insert_condition($data){
+    public function insert_condition($data,$hotel_room_types){
     	$this->db->insert('client_offer_condition',$data);
-    	$condition_id = $this->db->insert_id();
-    	$this->insert_condition_room_type($condition_id);
-        return true;
+        $condition_id = $this->db->insert_id();
+        if($condition_id){
+            $this->insert_condition_room_type($condition_id,$hotel_room_types);
+            return true;
+        }
+        return false;
     }
-    public function insert_condition_room_type($condition_id){
-        for ($i=0; $i <=$this->input->post('total_row_id') ; $i++) { 
-            print_r($this->input->post('hotel_name_'.$i));
-            foreach ($this->input->post('room_type_'.$i) as $key => $value) {
+    public function insert_condition_room_type($condition_id,$hotel_room_types){
+        $hotel_roomType_data = array();
 
-                $data[] = array(
-                    'hotel_id'    => $this->input->post('hotel_name_'.$i),
-                    'offer_id'    => $condition_id , 
-                    'room_type'   => $value,
+        foreach($hotel_room_types as $hotel=>$room_types)
+        {
+            if(count($room_types) > 0)
+            {
+                foreach($room_types as $room_type)
+                {
+                    $hotel_roomType_data[] = array(
+                        'hotel_id'    => $hotel,
+                        'offer_id'    => $condition_id,
+                        'room_type'   => $room_type,
+                        'client_id'   => $this->Client_id, 
+                        'create_date' => date("Y-m-d H:i:s"),
+                    );
+                }
+            }
+            else{
+                $hotel_roomType_data[] = array(
+                    'hotel_id'    => $hotel,
+                    'offer_id'    =>$condition_id,
+                    'room_type'   => 0,
                     'client_id'   => $this->Client_id, 
                     'create_date' => date("Y-m-d H:i:s"),
                 );
             }
         }
-    	$this->db->insert_batch('client_offer_condition_room_type',$data);
+        // for ($i=0; $i <=$this->input->post('total_row_id') ; $i++) { 
+        //     print_r($this->input->post('hotel_name_'.$i));
+        //     foreach ($this->input->post('room_type_'.$i) as $key => $value) {
+
+        //         $data[] = array(
+        //             'hotel_id'    => $this->input->post('hotel_name_'.$i),
+        //             'offer_id'    => $condition_id , 
+        //             'room_type'   => $value,
+        //             'client_id'   => $this->Client_id, 
+        //             'create_date' => date("Y-m-d H:i:s"),
+        //         );
+        //     }
+        // }
+    	$this->db->insert_batch('client_offer_condition_room_type',$hotel_roomType_data);
     	return true;
     }
     public function select_offer_condition_by_id($id){
@@ -71,6 +101,32 @@ class Offer_Condition_Model extends CI_Model
             return true;    
         }
         return false;
+    }
+
+    public function getRoomsPriceWithOffer($hotelId,$roomId,$categoryId)
+    {
+//         SELECT rule.* FROM `mcs_client_offer_condition` rule
+// join mcs_client_offer_condition_room_type ruleCategory on(ruleCategory.offer_id=rule.id)
+// where ruleCategory.hotel_id = 39 and ruleCategory.room_type=20
+// and CURRENT_TIMESTAMP() BETWEEN rule.discount_from and discount_to
+// and rule.status="Active"
+// ORDER by rule.update_date DESC
+// LIMIT 1
+        $where = array(
+            'ruleCategory.hotel_id'=>$hotelId,
+            'ruleCategory.room_type'=>$categoryId,
+            'rule.status'=>'Active'
+        );
+        $this->db->select('rule.*')
+        ->from('client_offer_condition rule')
+        ->join('mcs_client_offer_condition_room_type ruleCategory','ruleCategory.offer_id=rule.id')
+        ->where($where)
+        ->where('CURRENT_TIMESTAMP() BETWEEN rule.discount_from and discount_to')
+        ->order_by('rule.update_date','Desc')
+        ->limit(1);
+        $query = $this->db->get();
+        echo $this->db->last_query();
+        var_dump($query->result());die();
     }
 }
 ?>
