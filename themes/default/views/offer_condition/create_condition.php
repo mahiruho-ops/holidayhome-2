@@ -46,7 +46,7 @@
                     <label>Status</label>
                     <div class="radio">
                         <label><input type="radio" name="offer_status" value="Active" checked/> Active</label>
-                        <label><input type="radio" name="offer_status" value="Deactive"/> Deactive</label>
+                        <label><input type="radio" name="offer_status" value="Inactive"/> Inactive</label>
                     </div>
                 </div>
             </div>
@@ -87,13 +87,13 @@
                     <tbody>
                         <tr>
                             <td class="col-sm-6">
-                                <label for="hotel">Hotel</label>
+                                Hotel
                             </td>
                             <td class="col-sm-6">
-                                <label for="room_type">Room Type</label>
+                                Room Type
                             </td>
                             <td>
-                                <label>Action</label>
+                                Action
                             </td>
                         </tr>
                         <tr>
@@ -102,8 +102,8 @@
                                 
                             </td>
                             <td>
-                                <select name="room_type[0][]" class="form-control" multiple>
-                                    <option value="" readonly>Select room Type</option>
+                                <select name="room_type[0][]" class="form-control" placeholder="Select Room Type" multiple>
+                                    
                                     <?php
                                         foreach ($sel_room_type as $sel_room_type_key => $sel_room_type_value) {
                                             echo '<option value="'.$sel_room_type_value->id.'">'.$sel_room_type_value->name.'</option>';
@@ -126,17 +126,7 @@
     </div>
 </div>
 <?= form_close() ?>
-<style type="text/css">
-    .display{
-      display: block;
-    }
-    .mar-top{
-      margin-top: 30px;
-    }
-    .col-sm-12 table tbody td{
-      text-align: left !important;
-    }
-</style> 
+
 <script type="text/javascript">
 $(document).ready(function(){
     if($("#offer_rate_amount").val()!=''){
