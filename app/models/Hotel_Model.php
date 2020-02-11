@@ -101,11 +101,34 @@ class Hotel_Model extends CI_Model
         return $this->db->get_where('hotel_image',array('hotel_id'=>$this->helper->decrypt_sha1($id)))->result();
     }
     public function select_hotel(){
-        $this->db->select('id,hotel_name')
-        ->from("hotel_master")
-        ->where('client_id',$this->Client_id);
-        $query = $this->db->get();
+        $this->db->where('client_id',$this->Client_id);
+        $query = $this->db->get('hotel_master');
         return $query->result();
+    }
+    public function hotelsLocationWise(){
+        $this->db->select('hotel_master.*,city.DistrictName,state.StateName,concat(DistrictName,", ",StateName) as location')->where('client_id',$this->Client_id)
+        ->join('city','city.DistCode=hotel_master.city')
+        ->join('state','state.StCode=hotel_master.state');
+        $query = $this->db->get('hotel_master');
+        $hotels= $query->result_array();
+        $locationWiseHotels = array();
+        $locationWiseHotels['India'][0]="All Hotels";
+        $locations = array_unique(array_column($hotels, 'location'));
+        foreach($locations as $location)
+        {
+            $locationWiseHotels[$location] = array();
+            foreach($hotels as $hotel)
+            {
+                if($hotel['location']==$location)
+                {
+                    $locationWiseHotels[$location][$hotel['id']] =$hotel['hotel_name'];
+                }
+            }
+           
+        }
+        //var_dump($locationWiseHotels);die();
+
+        return $locationWiseHotels;
     }
     public function get_price_by_room_type($id){
         $this->db->select('price')

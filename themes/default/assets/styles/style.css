@@ -2353,9 +2353,9 @@ width: 100.5%;
 .table>tbody>tr.warning>td, {
     background-color: #fff;
 }
-#s2id_autogen1 a , #s2id_autogen5 a, #s2id_autogen3 a , #s2id_autogen2 a , #s2id_autogen4 a{
+/* #s2id_autogen1 a , #s2id_autogen5 a, #s2id_autogen3 a , #s2id_autogen2 a , #s2id_autogen4 a{
     width: 55px;
-}
+} */
 
 @media screen and (max-width: 2000px){
     .table-responsive{
@@ -2450,9 +2450,9 @@ tr.canceled-row td{color: red !important;}
 
 /*table*/
 
-.col-sm-12 table tbody td{
+/* .col-sm-12 table tbody td{
 	text-align: center !important;
-}
+} */
 
 
 /*Timeline*/
