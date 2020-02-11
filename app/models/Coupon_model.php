@@ -125,11 +125,14 @@ class Coupon_model extends CI_Model
         return $q->row()->client_id;
     }
     function get_availableCoupon($user_dtl,$client_id,$amount,$new_user){
+        $where_condition = '(group_id = "'.$user_dtl->group_id.'" OR group_id="0")';
+
+        // for normal user and allowed per user is limited
+
         $this->db->select('*')
-        // ->select('select * from mcs_booking where mcs_booking.id=1 as book')
         ->from('coupon')
         ->join('groupdepartmentcoupon','groupdepartmentcoupon.coupon_id=coupon.couponId','left')
-        ->where('group_id',$user_dtl->group_id)
+        ->or_where($where_condition)    
         ->where('dept_id',$user_dtl->department_id)
         ->where('minimumBillingAmount<=',$amount)
         ->where('visibleToUser',1)
@@ -137,41 +140,43 @@ class Coupon_model extends CI_Model
         ->where('expiryDate>=',date("Y-m-d H:i:s"))
         ->where('allowedPerUser!=',0)
         ->where('forNewUser!=',1)
-        ->where('allowedPerUser > (select count(*) from mcs_booking where mcs_booking.coupon_id=mcs_coupon.couponId)', NULL, FALSE)
+        ->where('allowedPerUser > (select count(*) from mcs_booking where mcs_booking.coupon_id=mcs_coupon.couponId and mcs_booking.user_id="'.$user_dtl->id.'")', NULL, FALSE)
         ->where('coupon.client_id',$client_id);
         $q1=$this->db->get()->result();
+
+        // only for new user
+
         $q2=array();
         if($new_user){
             $this->db->select('*')
-            // ->select('select * from mcs_booking where mcs_booking.id=1 as book')
             ->from('coupon')
             ->join('groupdepartmentcoupon','groupdepartmentcoupon.coupon_id=coupon.couponId','left')
-            ->where('group_id',$user_dtl->group_id)
+            ->or_where($where_condition)
             ->where('dept_id',$user_dtl->department_id)
             ->where('minimumBillingAmount<=',$amount)
             ->where('visibleToUser',1)
             ->where('effectiveDate<=',date("Y-m-d H:i:s"))
             ->where('expiryDate>=',date("Y-m-d H:i:s"))
-            // ->where('allowedPerUser!=',0)
+            ->where('allowedPerUser!=',0)
             ->where('forNewUser',1)
-            // ->where('allowedPerUser > (select count(*) from mcs_booking where mcs_booking.coupon_id=mcs_coupon.couponId)', NULL, FALSE)
             ->where('coupon.client_id',$client_id);
             $q2=$this->db->get()->result();
         }
+
+        // for normal user and allowed per user is unlimited
+        
         $q3=array();
         $this->db->select('*')
-        // ->select('select * from mcs_booking where mcs_booking.id=1 as book')
         ->from('coupon')
         ->join('groupdepartmentcoupon','groupdepartmentcoupon.coupon_id=coupon.couponId','left')
-        ->where('group_id',$user_dtl->group_id)
+        ->or_where($where_condition)
         ->where('dept_id',$user_dtl->department_id)
         ->where('minimumBillingAmount<=',$amount)
         ->where('visibleToUser',1)
         ->where('effectiveDate<=',date("Y-m-d H:i:s"))
         ->where('expiryDate>=',date("Y-m-d H:i:s"))
         ->where('allowedPerUser',0)
-        // ->where('forNewUser',1)
-        // ->where('allowedPerUser > (select count(*) from mcs_booking where mcs_booking.coupon_id=mcs_coupon.couponId)', NULL, FALSE)
+        ->where('forNewUser!=',1)
         ->where('coupon.client_id',$client_id);
         $q3=$this->db->get()->result();
         $res=array_merge( $q1, $q2,$q3 );

@@ -165,10 +165,10 @@
             $user_dtl=$this->Coupon_model->get_user_info($user_id);
             $client_id=$this->Coupon_model->get_client_byHotel($hotel_id);
             $available_coupon=$this->Coupon_model->get_availableCoupon($user_dtl,$client_id,$amount,$new_user);
-            echo "<pre>";
-            print_r($available_coupon);
-            // print_r($client_id);
-            die();
+            // echo "<pre>";
+            // print_r($available_coupon);
+            // // print_r($client_id);
+            // die();
             return $available_coupon;
 
         }
