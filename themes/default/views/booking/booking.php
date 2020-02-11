@@ -15,6 +15,18 @@
                 </p>
                 <div class="col-sm-12">
                     <div class="form-group">
+                        <label for="from">CheckIn Date</label>
+                        <input type="text" name="from" id="from" class="form-control date" autocomplete="off"  placeholder="Please select room check in date">
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <label for="to">CheckOut Date</label>
+                        <input type="text" name="to" id="to" class="form-control date" autocomplete="off" placeholder="Please select room check out date">
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="form-group">
                         <label for="state">State</label>
                         <select name="state" id="state" class="form-control">
                             <option value="">Select State</option>
@@ -32,18 +44,6 @@
                         <select name="city" id="city" class="form-control">
                             <option value="">Select City</option>
                         </select>
-                    </div>
-                </div>
-                <div class="col-sm-12">
-                    <div class="form-group">
-                        <label for="from">CheckIn Date</label>
-                        <input type="text" name="from" id="from" class="form-control date" autocomplete="off"  placeholder="Please select room check in date">
-                    </div>
-                </div>
-                <div class="col-sm-12">
-                    <div class="form-group">
-                        <label for="to">CheckOut Date</label>
-                        <input type="text" name="to" id="to" class="form-control date" autocomplete="off" placeholder="Please select room check out date">
                     </div>
                 </div>
                 <div id="row">
@@ -90,28 +90,41 @@
 </style>
 <script type="text/javascript">
 $(document).ready(function(){
-    $('#state').change(function(){
-        var GetValue=this.value;
+$(".date").datetimepicker({
+    startDate: new Date(),
+    format: 'dd/mm/yyyy',
+    todayBtn: 1,
+    autoclose: 1,
+    minView: 2
+});
+$("#city").prop('readonly',true);
+$('#state').change(function(){
+    var from = $("#from").val();
+    var to = $("#to").val(); 
+    var GetValue=this.value;
+    if(from!='' && to!=''){
         $.ajax({
             url : '<?=base_url('Ajax/get_state_by_city')?>',
             type : 'post',
             data : {newstatevalue : GetValue,<?= $this->security->get_csrf_token_name() ?>:"<?= $this->security->get_csrf_hash() ?>"},
             success : function(result) {
+                $("#city").prop('readonly',false);
                 $("#city").html(result);
                 $("#city").select2();
             }
         });
-
-    });
+    }else{
+        alert("Please select CheckIn and CheckOut Date !");
+        $("#state").select2('val','');
+    }
+});
 });
 $(document).on("change",'#city',function(){
     var state = $("#state").val();
     var city = $(this).val();
     var from = $("#from").val();
     var to = $("#to").val();
-    // console.log("Staye = "+state+"/ City = "+city+"/ from date = "+from+"/ To date="+to);
     if(state!='' && city!=''){
-        // alert("if");
         $.ajax({
             url : '<?=base_url("Ajax/search_hotel")?>',
             type : 'POST',
