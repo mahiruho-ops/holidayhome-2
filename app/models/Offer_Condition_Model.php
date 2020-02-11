@@ -102,7 +102,34 @@ class Offer_Condition_Model extends CI_Model
         }
         return false;
     }
-
+/*
+*
+ * Undocumented function
+ *
+ * @param [int] $hotelId
+ * @param [int] $roomId
+ * @param [int] $categoryId
+ * @return object
+ * [id] => 17
+ *   [name] => Basant Utsav Offer
+    [discount_from] => 2020-02-01 00:00:00
+    [discount_to] => 2020-03-31 23:55:00
+    [description] => 
+    [add_discount] => discount
+    [rate_in_amount] => 0.00
+    [rate_in_percentage] => 7.00
+    [client_id] => 1
+    [status] => Active
+    [create_date] => 2020-02-07 14:01:40
+    [create_by] => 1
+    [update_date] => 2020-02-10 18:17:42
+    [update_by] => 1
+    [hotel_id] => 39
+    [room_id] => 20
+    [room_type] => 20
+    [price] => 1130.00
+    [new_price] => 1051 
+ */
     public function getRoomsPriceWithOffer($hotelId,$roomId,$categoryId)
     {
 //         SELECT rule.* FROM `mcs_client_offer_condition` rule
@@ -124,9 +151,41 @@ class Offer_Condition_Model extends CI_Model
         ->where('CURRENT_TIMESTAMP() BETWEEN rule.discount_from and discount_to')
         ->order_by('rule.update_date','Desc')
         ->limit(1);
-        $query = $this->db->get();
-        echo $this->db->last_query();
-        var_dump($query->result());die();
+        $query = $this->db->get()->row();
+        echo "<pre>";
+        // echo $this->db->last_query();
+        //  print_r($query);//die();
+
+        $this->db->select('*')
+        ->from('room_type')
+        ->where('hotel_id',$hotelId)
+        ->where('room_id',$roomId)
+        ->where('room_type',$categoryId);
+        $q=$this->db->get()->row();
+        if($query->add_discount=='discount'){
+            // $q->new_price=5;
+            if($query->rate_in_percentage=='0.00'){
+                $q->new_price = round($q->price - $query->rate_in_amount);
+            }
+            else{
+                $q->new_price = round($q->price - ($q->price * $query->rate_in_percentage)/100);
+            }
+        }
+        else{
+            if($query->rate_in_percentage=='0.00'){
+                $q->new_price = round($q->price + $query->rate_in_amount);
+            }
+            else{
+                $q->new_price = round($q->price + ($q->price * $query->rate_in_percentage)/100);
+            }
+        }
+        // echo "<pre>";
+        //  print_r($q);
+        // die();
+        $res = (object) array_merge((array) $query, (array) $q);
+        // print_r($res);
+        // die();
+        return $res;
     }
 }
 ?>
