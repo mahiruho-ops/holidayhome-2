@@ -80,12 +80,12 @@ class Offer_Condition_Model extends CI_Model
         }
         return $query;
     }
-    public function update_condition($data,$id){
+    public function update_condition($data,$id,$hotel_room_types){
         $this->db->update('client_offer_condition',$data,array('id' => $this->helper->decrypt_sha1($id),'client_id'=>$this->Client_id));
         if(($this->db->delete('client_offer_condition_room_type',array("offer_id"=>$this->helper->decrypt_sha1($id)))) == true)
         {
             $condition_id = $this->helper->decrypt_sha1($id);
-            $this->insert_condition_room_type($condition_id);
+            $this->insert_condition_room_type($condition_id,$hotel_room_types);
         }else{
             return false;
         }

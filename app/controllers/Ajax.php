@@ -590,10 +590,14 @@ class Ajax extends MY_Controller
 // Start Hotel Booking //
 
     public function search_hotel(){
-        $state = $this->input->post('state');
-        $city = $this->input->post('city');
-        $from_date = $this->sma->fsd($this->input->post('from'));
-        $to_date = $this->sma->fsd($this->input->post('to'));
+        // $state = $this->input->post('state');
+        // $city = $this->input->post('city');
+        // $from_date = $this->sma->fsd($this->input->post('from'));
+        // $to_date = $this->sma->fsd($this->input->post('to'));
+        $state = '36';
+        $city ='641';
+        $from_date ="2020-02-19" ;
+        $to_date = "2020-02-29";
         $data = $this->Booking_Model->search_hotel($state,$city,$from_date,$to_date);
         print_r($data);
     }
