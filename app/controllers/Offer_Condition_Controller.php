@@ -131,27 +131,19 @@ class Offer_Condition_Controller extends MY_Controller
         }
     }
 
-    public function getRoomsPriceWithOffer($hotelId=39,$roomId=20,$categoryId=20)
+    public function getRoomsPriceWithOffer($hotelId=39,$categoryId=20)
     {
-        return $this->Offer_Condition_Model->getRoomsPriceWithOffer($hotelId,$roomId,$categoryId);
-        // echo "<pre>";
-        // print_r($price);
-        // die();
+        return $this->Offer_Condition_Model->getRoomsPriceWithOffer($hotelId,$categoryId);
     }
 
     public function get_offer_price_by_hotel($hotel_id=39){
-        $this->db->select('*')
-        ->from('room_type')
-        ->where('hotel_id',$hotel_id);
-        $q=$this->db->get()->result();
+        $q=$this->Offer_Condition_Model->get_hotel_category($hotel_id);
         $res=array();
         foreach ($q as $key => $value) {
-            $res[$key]=$this->Offer_Condition_Model->getRoomsPriceWithOffer($value->hotel_id,$value->room_id,$value->room_type);
-            
+            $res[$key]=$this->Offer_Condition_Model->getRoomsPriceWithOffer($value->hotel_id,$value->cat_id);   
         }
-        print_r("<pre>");
-        print_r($res);
-        die();
+        
+        return $res;
 
     }
     //http://localhost/HolidayHome/Offer_Condition_Controller/getRoomsPriceWithOffer?hotelId=39&roomId=0&categoryId=20
