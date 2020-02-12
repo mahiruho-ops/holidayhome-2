@@ -15,6 +15,34 @@ class Booking_Model extends CI_Model
         $this->db->limit(10);
         return $this->db->get()->result();
     }
+    public function get_hotel_details($hotel_id){
+        // die('hi');
+        $this->db->select('*')
+        ->from('hotel_master')
+        ->where('id',$hotel_id)
+        ->where('status','Active');
+        $q=$this->db->get();
+        // print_r($q->row());
+        // die();
+        return $q->row();
+    } 
+    public function get_facility_byCat($cat_id){
+        $this->db->select('*')
+        ->from('category_facility')
+        ->join('facility','facility.id = category_facility.cat_id','left')
+        ->where('cat_id',$cat_id);
+        $q=$this->db->get();
+        return $q->result();
+    }
+    public function search_room_by_hotle_and_room_type($hotel_id,$room_type,$checkInDate,$checkOutDate){
+        $room = $this->search_room($checkInDate,$checkOutDate,$hotel_id);
+        $this->db->select()
+        ->from('room_type')
+        ->where_in('room_id',explode(",",$room->room_ide))
+        ->where('room_type',$room_type);
+        $query = $this->db->get()->result();
+        return $query;
+    }
     public function search_hotel($state,$city,$from_date,$to_date){
         
         print_r("State = ".$state."<br>");
