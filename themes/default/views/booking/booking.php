@@ -122,15 +122,22 @@ $('#state').change(function(){
 $(document).on("change",'#city',function(){
     var state = $("#state").val();
     var city = $(this).val();
-    var from = $("#from").val();
-    var to = $("#to").val();
+    var CheckIn = $("#from").val();
+    var CheckOut = $("#to").val();
     if(state!='' && city!=''){
+        // alert("state="+state+" City="+city+" CheckInDate="+CheckIn+" CheckOutDate="+CheckOut);
         $.ajax({
             url : '<?=base_url("Ajax/search_hotel")?>',
             type : 'POST',
-            data : {state:state,city:city,from:from,to:to,<?= $this->security->get_csrf_token_name() ?>:"<?= $this->security->get_csrf_hash() ?>"},
+            data : {state:state,city:city,CheckIn:CheckIn,CheckOut:CheckOut,<?= $this->security->get_csrf_token_name() ?>:"<?= $this->security->get_csrf_hash() ?>"},
+            // dataType:"json",
             success: function(res){
-                $("#row").html(res);
+                // $("#row").html(res);
+                console.log(res);
+                // console.log(res);
+            },
+            error:function(dt){
+                console.log(dt);
             }
 
         });

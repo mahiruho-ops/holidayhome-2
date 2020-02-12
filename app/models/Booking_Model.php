@@ -15,7 +15,7 @@ class Booking_Model extends CI_Model
         $this->db->limit(10);
         return $this->db->get()->result();
     }
-    public function search_hotel($state,$city,$from_date,$to_date){
+    public function search_hotel($state,$city,$CheckIn,$CheckOut){
         $status_condition = 1;
         $this->db->select('id,hotel_name')
         ->from('hotel_master')
@@ -23,15 +23,15 @@ class Booking_Model extends CI_Model
         $query = $this->db->get()->result();
 
         foreach ($query as $key => $value) {
-            $room=$this->search_room($from_date,$to_date,$value->id,$status_condition);
+            $room=$this->search_room($CheckIn,$CheckOut,$value->id,$status_condition);
             $query[$key]->room_ide = $room->room_ide;
             $query[$key]->cat_id = $room->price->cat_id;
             $query[$key]->price = $room->price->price;
         }
         return $query;
     }
-    public function search_room($from_date,$to_date,$hotel_id,$status_condition=NULL){
-        $where_condition = '(booking_date <= "'.$from_date.'" OR leaving_date >= "'.$to_date.'") AND (booking_date >= "'.$to_date.'" OR leaving_date <= "'.$from_date.'") AND booking.hotel_id = "'.$hotel_id.'"';
+    public function search_room($CheckIn,$to_date,$hotel_id,$status_condition=NULL){
+        $where_condition = '(booking_date <= "'.$CheckIn.'" OR leaving_date >= "'.$CheckOut.'") AND (booking_date >= "'.$CheckOut.'" OR leaving_date <= "'.$CheckIn.'") AND booking.hotel_id = "'.$hotel_id.'"';
         $this->db->select('GROUP_CONCAT(mcs_room.id SEPARATOR ",") as room_ide,room.hotel_id as hotel_id,room.client_id as client_id,booking.booking_date as booking_date,booking.leaving_date as leaving_date')
         ->from('room')
         ->join('booking_room','room.id=booking_room.room_id','left')

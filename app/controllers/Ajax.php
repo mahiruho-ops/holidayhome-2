@@ -590,25 +590,23 @@ class Ajax extends MY_Controller
 // Start Hotel Booking //
 
     public function search_hotel(){
-        // $state = $this->input->post('state');
-        // $city = $this->input->post('city');
-        // $from_date = $this->sma->fsd($this->input->post('from'));
-        // $to_date = $this->sma->fsd($this->input->post('to'));
-        print_r("<pre>");
-        $state = '36';
-        $city ='641';
-        $from_date ="2020-02-19" ;
-        $to_date = "2020-02-29";
-        $data = $this->Booking_Model->search_hotel($state,$city,$from_date,$to_date);
+        $state = $this->input->post('state');
+        $city = $this->input->post('city');
+        $CheckIn = $this->sma->fsd($this->input->post('CheckIn'));
+        $CheckOut = $this->sma->fsd($this->input->post('CheckOut'));
+        //print_r("<pre>");
+        // $state = '36';
+        // $city ='641';
+        // $CheckIn ="2020-02-19" ;
+        // $CheckOut = "2020-02-29";
+        $data = $this->Booking_Model->search_hotel($state,$city,$CheckIn,$CheckOut);
         foreach ($data as $key => $value) {
-            // print_r($value);
-            $result[] = $this->Offer_Condition_Model->getRoomsPriceWithOffer($value->id,$value->cat_id);
+            $result[$key] = $this->Offer_Condition_Model->getRoomsPriceWithOffer($value->id,$value->cat_id);
             $result[$key]->hotel_name = $value->hotel_name;
         }
-        // $result = $this->Offer_Condition_Model->getRoomsPriceWithOffer($hotelId,$categoryId);
-        print_r("<pre>");
-        print_r($result);
-        print_r($data);
+        //print_r($result);
+        echo json_encode($result);
+        // echo "State".$state." City".$city." CheckIn".$CheckIn." CheckOut".$CheckOut;
     }
 
 // End Hotel Booking //
