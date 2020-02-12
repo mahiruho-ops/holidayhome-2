@@ -99,5 +99,18 @@ class Booking_Model extends CI_Model
 
 
     }
-    
+    public function get_hotel_detail($hotel_id){
+        $this->db->select('*')
+        ->from('hotel_master')
+        ->where('status','Active');
+        $q = $this->db->get();
+        return $q->row();
+    }
+    public function get_total_room_count($hotel_id){
+        $this->db->select('*')
+        ->from('room')
+        ->where('hotel_id',$hotel_id);
+        $q=$this->db->get();
+        return count($q->result());
+    }
 }
