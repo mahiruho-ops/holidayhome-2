@@ -30,38 +30,36 @@ class Booking_Model extends CI_Model
         $query = $this->db->get()->result();
 
         foreach ($query as $key => $value) {
-            $where_condition = '(booking_date <= "'.$from_date.'" OR leaving_date >= "'.$to_date.'") AND (booking_date >= "'.$to_date.'" OR leaving_date <= "'.$from_date.'") AND booking.hotel_id = "'.$value->id.'"';
-            $this->db->select('GROUP_CONCAT(mcs_room.id SEPARATOR ",") as room_ide,room.hotel_id as hotel_id,room.client_id as client_id,booking.booking_date as booking_date,booking.leaving_date as leaving_date')
-            ->from('room')
-            ->join('booking_room','room.id=booking_room.room_id','left')
-            ->join('booking','booking_room.booking_id=booking.id','left')
-            ->where(array('room.hotel_id'=>$value->id));
-            if ($status_condition == 1) {
-                $this->db->where(array('room.status!='=>"Blocked"));
-            }
-            $this->db->where('booking.booking_date')
-            ->where('booking.leaving_date')
-            ->or_where($where_condition);
-            $room_query = $this->db->get()->row();
-            // print_r($room_query);
-            $query[$key] = $value;
-            // $query[$key]->room = $room_query;
-            $query[$key]->room_ide = $room_query->room_ide;
-            // // print_r($query[$key]->room->room_ide);
-            $this->db->select_min('price');
-            $this->db->from('room_type');
-            $this->db->where_in('room_type.room_id',explode(",", $room_query->room_ide));
-            $room_price_condition = $this->db->get()->row();
-            $price = $this->db->get_where("room_type",array('price'=>$room_price_condition->price))->row();
-            // print_r($this->db->last_query()."<br><br>");
+            $query[$key]->room=$this->search_room($from_date,$to_date,$value->id,$status_condition);
+            // $this->db->select('GROUP_CONCAT(mcs_room.id SEPARATOR ",") as room_ide,room.hotel_id as hotel_id,room.client_id as client_id,booking.booking_date as booking_date,booking.leaving_date as leaving_date')
+            // ->from('room')
+            // ->join('booking_room','room.id=booking_room.room_id','left')
+            // ->join('booking','booking_room.booking_id=booking.id','left')
+            // ->where(array('room.hotel_id'=>$value->id));
+            // if ($status_condition == 1) {
+            //     $this->db->where(array('room.status!='=>"Blocked"));
+            // }
+            // $this->db->where('booking.booking_date')
+            // ->where('booking.leaving_date')
+            // ->or_where($where_condition);
+            // $room_query = $this->db->get()->row();
+            // $query[$key] = $value;
+            // $query[$key]->room_ide = $room_query->room_ide;
+            // print_r($room_query->room_ide."<br>");
+            // // $this->db->select_min('price');
+            // // $this->db->from('room_type');
+            // // $this->db->where_in('room_type.room_id',explode(",", $room_query->room_ide));
+            // // $room_price_condition = $this->db->get()->row();
+            // // $price = $this->db->get_where("room_type",array('price'=>$room_price_condition->price))->row();
+            // // print_r($this->db->last_query()."<br><br>");
             // print_r($price);
             
-            $query[$key]->room_id = $price->room_id;
-            $query[$key]->room_type = $price->room_type;
-            $query[$key]->room_min_price = $price->price;
-            // $query[$key]->room_query->min_price=$price->price;
-            // $query[$key]->room_query->room_type=$price->room_type;
-            // // $query[$key]->room[0]->room_ide
+            // $query[$key]->room_id = $price->room_id;
+            // $query[$key]->room_type = $price->room_type;
+            // $query[$key]->room_min_price = $price->price;
+            // // $query[$key]->room_query->min_price=$price->price;
+            // // $query[$key]->room_query->room_type=$price->room_type;
+            // // // $query[$key]->room[0]->room_ide
         }
         print_r($query);
         die();
@@ -85,5 +83,43 @@ class Booking_Model extends CI_Model
         //     $query[$key]->image = $this->db->get_where('hotel_image',array('hotel_id'=>$value->hotel_id))->result();
         // }
         // return $query ; 
+    }
+    public function search_room($from_date,$to_date,$hotel_id,$status_condition){
+        // print_r($hotel_details);
+        $where_condition = '(booking_date <= "'.$from_date.'" OR leaving_date >= "'.$to_date.'") AND (booking_date >= "'.$to_date.'" OR leaving_date <= "'.$from_date.'") AND booking.hotel_id = "'.$hotel_id.'"';
+        $this->db->select('GROUP_CONCAT(mcs_room.id SEPARATOR ",") as room_ide,room.hotel_id as hotel_id,room.client_id as client_id,booking.booking_date as booking_date,booking.leaving_date as leaving_date')
+        ->from('room')
+        ->join('booking_room','room.id=booking_room.room_id','left')
+        ->join('booking','booking_room.booking_id=booking.id','left')
+        ->where(array('room.hotel_id'=>$hotel_id));
+        if ($status_condition == 1) {
+            $this->db->where(array('room.status!='=>"Blocked"));
+        }
+        $this->db->where('booking.booking_date')
+        ->where('booking.leaving_date')
+        ->or_where($where_condition);
+        $room_query = $this->db->get()->row();
+        // print_r($this->db->last_query()."<br>");
+        print_r($room_query);
+        // $query[$key] = $value;
+        // $query[$key]->room_ide = $room_query->room_ide;
+        // print_r($room_query->room_ide."<br>");
+        // // $this->db->select_min('price');
+        // // $this->db->from('room_type');
+        // // $this->db->where_in('room_type.room_id',explode(",", $room_query->room_ide));
+        // // $room_price_condition = $this->db->get()->row();
+        // // $price = $this->db->get_where("room_type",array('price'=>$room_price_condition->price))->row();
+        // // print_r($this->db->last_query()."<br><br>");
+        // print_r($price);
+        
+        // $query[$key]->room_id = $price->room_id;
+        // $query[$key]->room_type = $price->room_type;
+        // $query[$key]->room_min_price = $price->price;
+        // $query[$key]->room_query->min_price=$price->price;
+        // $query[$key]->room_query->room_type=$price->room_type;
+        // // $query[$key]->room[0]->room_ide
+        die();
+        return $room_query;
+
     }
 }
