@@ -23,7 +23,10 @@ class Booking_Model extends CI_Model
         $query = $this->db->get()->result();
 
         foreach ($query as $key => $value) {
-            $query[$key]->room=$this->search_room($from_date,$to_date,$value->id,$status_condition);
+            $room=$this->search_room($from_date,$to_date,$value->id,$status_condition);
+            $query[$key]->room_ide = $room->room_ide;
+            $query[$key]->cat_id = $room->price->cat_id;
+            $query[$key]->price = $room->price->price;
         }
         return $query;
     }
@@ -51,8 +54,6 @@ class Booking_Model extends CI_Model
         ->from('room_type')
         ->where_in('room_id',explode(",", $room_ides));
         $room = $this->db->get()->row();
-
-
         $this->db->select('min(price) as price')
         ->from('hotel_category')
         ->where('hotel_id',$room->hotel_id)
