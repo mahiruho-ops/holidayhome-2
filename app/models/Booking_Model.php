@@ -84,7 +84,7 @@ class Booking_Model extends CI_Model
         // }
         // return $query ; 
     }
-    public function search_room($from_date,$to_date,$hotel_id,$status_condition){
+    public function search_room($from_date,$to_date,$hotel_id,$status_condition=0){
         // print_r($hotel_details);
         $where_condition = '(booking_date <= "'.$from_date.'" OR leaving_date >= "'.$to_date.'") AND (booking_date >= "'.$to_date.'" OR leaving_date <= "'.$from_date.'") AND booking.hotel_id = "'.$hotel_id.'"';
         $this->db->select('GROUP_CONCAT(mcs_room.id SEPARATOR ",") as room_ide,room.hotel_id as hotel_id,room.client_id as client_id,booking.booking_date as booking_date,booking.leaving_date as leaving_date')
@@ -121,5 +121,20 @@ class Booking_Model extends CI_Model
         die();
         return $room_query;
 
+    }
+
+    public function get_hotel_detail($hotel_id){
+        $this->db->select('*')
+        ->from('hotel_master')
+        ->where('status','Active');
+        $q = $this->db->get();
+        return $q->row();
+    }
+    public function get_total_room_count($hotel_id){
+        $this->db->select('*')
+        ->from('room')
+        ->where('hotel_id',$hotel_id);
+        $q=$this->db->get();
+        return count($q->result());
     }
 }
