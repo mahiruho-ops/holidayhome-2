@@ -100,7 +100,7 @@ class Booking_Model extends CI_Model
         ->or_where($where_condition);
         $room_query = $this->db->get()->row();
         // print_r($this->db->last_query()."<br>");
-        print_r($room_query);
+        // print_r($room_query);
         // $query[$key] = $value;
         // $query[$key]->room_ide = $room_query->room_ide;
         // print_r($room_query->room_ide."<br>");
@@ -110,7 +110,12 @@ class Booking_Model extends CI_Model
         // // $room_price_condition = $this->db->get()->row();
         // // $price = $this->db->get_where("room_type",array('price'=>$room_price_condition->price))->row();
         // // print_r($this->db->last_query()."<br><br>");
+        // print_r($room_query);
+        // print_r($room_query->room_ide);
+        $price = $this->search_room_price($room_query->room_ide);
         // print_r($price);
+        // die();
+        $room_query->price = $price;
         
         // $query[$key]->room_id = $price->room_id;
         // $query[$key]->room_type = $price->room_type;
@@ -118,23 +123,39 @@ class Booking_Model extends CI_Model
         // $query[$key]->room_query->min_price=$price->price;
         // $query[$key]->room_query->room_type=$price->room_type;
         // // $query[$key]->room[0]->room_ide
-        die();
+        // die();
         return $room_query;
 
     }
+    public function search_room_price($room_ides){
+        $this->db->select('id,hotel_id,room_id,room_type,GROUP_CONCAT(mcs_room_type.room_type SEPARATOR ",") as room_types')
+        ->from('room_type')
+        ->where_in('room_id',explode(",", $room_ides));
+        $room = $this->db->get()->row();
 
-    public function get_hotel_detail($hotel_id){
-        $this->db->select('*')
-        ->from('hotel_master')
-        ->where('status','Active');
-        $q = $this->db->get();
-        return $q->row();
-    }
-    public function get_total_room_count($hotel_id){
-        $this->db->select('*')
-        ->from('room')
-        ->where('hotel_id',$hotel_id);
-        $q=$this->db->get();
-        return count($q->result());
+
+        $this->db->select('min(price) as price')
+        ->from('hotel_category')
+        ->where('hotel_id',$room->hotel_id)
+        ->where_in('cat_id',explode(",", $room->room_types));
+        $min_price = $this->db->get()->row();
+        // print_r($min_price->price);
+        // die();
+        $this->db->select('id,hotel_id,cat_id,price,create_date,created_by,update_date,updated_by,client_id')
+        ->from("hotel_category")
+        ->where('hotel_id',$room->hotel_id)
+        ->where_in('cat_id',explode(",", $room->room_types))
+        ->where('price',$min_price->price);
+        $room_min_price = $this->db->get()->row();
+
+
+
+        // print_r($this->db->last_query());
+        // print_r($room_min_price);
+        // // print_r($this->db->last_query());
+        // print_r($room);
+        // die();
+        // print_r($room_ides);
+        return $room_min_price;
     }
 }
