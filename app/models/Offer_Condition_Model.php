@@ -159,7 +159,7 @@ class Offer_Condition_Model extends CI_Model
         ->order_by('rule.update_date','Desc')
         ->limit(1);
         $query = $this->db->get()->row();
-        echo "<pre>";
+        // echo "<pre>";
         // echo $this->db->last_query();
         //  print_r($query);//die();
 
