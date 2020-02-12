@@ -102,6 +102,13 @@ class Offer_Condition_Model extends CI_Model
         }
         return false;
     }
+    public function get_hotel_category($hotel_id){
+        $this->db->select('*')
+        ->from('hotel_category')
+        ->where('hotel_id',$hotel_id);
+        $q=$this->db->get()->result();
+        return $q;
+    }
 /*
 *
  * Undocumented function
@@ -130,7 +137,7 @@ class Offer_Condition_Model extends CI_Model
     [price] => 1130.00
     [new_price] => 1051 
  */
-    public function getRoomsPriceWithOffer($hotelId,$roomId,$categoryId)
+    public function getRoomsPriceWithOffer($hotelId,$categoryId)
     {
 //         SELECT rule.* FROM `mcs_client_offer_condition` rule
 // join mcs_client_offer_condition_room_type ruleCategory on(ruleCategory.offer_id=rule.id)
@@ -144,7 +151,7 @@ class Offer_Condition_Model extends CI_Model
             'ruleCategory.room_type'=>$categoryId,
             'rule.status'=>'Active'
         );
-        $this->db->select('rule.*')
+        $this->db->select('rule.*,rule.create_date as offer_create_date, rule.create_by as offer_create_by, rule.update_date as offer_update_date, rule.update_by as offer_updated_by')
         ->from('client_offer_condition rule')
         ->join('mcs_client_offer_condition_room_type ruleCategory','ruleCategory.offer_id=rule.id')
         ->where($where)
@@ -157,10 +164,10 @@ class Offer_Condition_Model extends CI_Model
         //  print_r($query);//die();
 
         $this->db->select('*')
-        ->from('room_type')
+        ->from('hotel_category')
         ->where('hotel_id',$hotelId)
-        ->where('room_id',$roomId)
-        ->where('room_type',$categoryId);
+        // ->where('room_id',$roomId)
+        ->where('cat_id',$categoryId);
         $q=$this->db->get()->row();
         if($query->add_discount=='discount'){
             // $q->new_price=5;
