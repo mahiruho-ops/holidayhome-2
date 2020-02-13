@@ -101,11 +101,34 @@ class Hotel_Model extends CI_Model
         return $this->db->get_where('hotel_image',array('hotel_id'=>$this->helper->decrypt_sha1($id)))->result();
     }
     public function select_hotel(){
-        $this->db->select('id,hotel_name')
-        ->from("hotel_master")
-        ->where('client_id',$this->Client_id);
-        $query = $this->db->get();
+        $this->db->where('client_id',$this->Client_id);
+        $query = $this->db->get('hotel_master');
         return $query->result();
+    }
+    public function hotelsLocationWise(){
+        $this->db->select('hotel_master.*,city.DistrictName,state.StateName,concat(DistrictName,", ",StateName) as location')->where('client_id',$this->Client_id)
+        ->join('city','city.DistCode=hotel_master.city')
+        ->join('state','state.StCode=hotel_master.state');
+        $query = $this->db->get('hotel_master');
+        $hotels= $query->result_array();
+        $locationWiseHotels = array();
+        $locationWiseHotels['India'][0]="All Hotels";
+        $locations = array_unique(array_column($hotels, 'location'));
+        foreach($locations as $location)
+        {
+            $locationWiseHotels[$location] = array();
+            foreach($hotels as $hotel)
+            {
+                if($hotel['location']==$location)
+                {
+                    $locationWiseHotels[$location][$hotel['id']] =$hotel['hotel_name'];
+                }
+            }
+           
+        }
+        //var_dump($locationWiseHotels);die();
+
+        return $locationWiseHotels;
     }
     public function get_price_by_room_type($id){
         $this->db->select('price')
@@ -151,5 +174,28 @@ class Hotel_Model extends CI_Model
     }
     public function select_room_type_by_id($id,$hotel_id){
         return $this->db->get_where('room_type',array('room_id'=>$this->helper->decrypt_sha1($id),"hotel_id"=>$hotel_id,"client_id"=>$this->Client_id))->result();
+    }
+
+    public function allRoomTypesForHotel($hotelId=0)
+    {
+        // SELECT mcs_category.*,mcs_hotel_category.price FROM `mcs_category` 
+        // left join mcs_hotel_category on(mcs_hotel_category.cat_id=mcs_category.id and mcs_hotel_category.hotel_id = 39)
+        // where  mcs_category.client_id=1
+        $this->db->select('category.*,hotel_category.price as categoryPrice')
+        ->from('category')
+        ->join('hotel_category',"hotel_category.cat_id=category.id and hotel_category.hotel_id=$hotelId",'left')
+        ->where('category.client_id',$this->Client_id);
+        $query = $this->db->get();
+        return $query->result();
+    }
+
+    public function allAminitiesForHotel($hotelId=0)
+    {
+        $this->db->select('amenities.*,hotel_amenities.description as amenityDescription')
+        ->from('amenities')
+        ->join('hotel_amenities',"hotel_amenities.amenity_id=amenities.id and hotel_amenities.hotel_id=$hotelId",'left')
+        ->where('amenities.client_id',$this->Client_id);
+        $query = $this->db->get();
+        return $query->result();
     }
 }

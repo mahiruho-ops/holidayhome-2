@@ -83,120 +83,164 @@
 
 <div class="box">
     <div class="box-header">
-        <h2 class="blue"><i class="fa-fw fa fa-download"></i>Add Hotel</h2>
+        <h2 class="blue"><i class="fa-fw fa fa-building"></i>New Hotel</h2>
     </div>
     <div class="box-content">
-        <div class="row">
-            <div class="col-lg-12">
-                <p class="introtext">
-                    <?= lang('enter_info'); ?>
-                </p>
-                <div class="col-sm-4">
-                  <div class="form-group">
-                    <label for="hotel_name">Hotel Name</label>
-                    <input type="text" name="hotel_name" id="hotel_name" class="form-control" value="<?=set_value('hotel_name')?>" placeholder="Enter Hotel Name">
-                  </div>
-                </div>
-                <div class="col-sm-4">
-                  <div class="form-group">
-                    <label for="addrs	">Address</label>
-                    <input type="text" name="addrs" id="addrs" class="form-control" value="<?=set_value('addrs')?>" placeholder="Address">
-                  </div>
-                </div> 
-                <div class="col-sm-4">
-                  <div class="form-group">
-                    <label for="country">Country</label>
-                    <input type="text" name="country" id="country" class="form-control" placeholder="Country name">
-                  </div>
-                </div>
-                <div class="col-sm-4">
-                  <div class="form-group">
-                    <label for="state">State</label>
-                    <select name="state" class="form-control" id="state" >
-                      <option value="">Select State</option>
-                      <?php 
-                        if (count($state) > 0) {
-                          foreach ($state as $row) {
-                            ?>
-                            <option value="<?php echo $row->StCode; ?>"><?php echo $row->StateName; ?></option>
-                            <?php
-                          }
-                        } else {
-                          ?>
-                          <option value="0">No Data</option>
-                          <?php
-                        }
-                      ?>
-                    </select>
-                  </div>
-                </div>
-                <div class="col-sm-4">
-                  <div class="form-group">
-                    <label for="city">City</label>
-                    <select name="city" class="form-control" id="city" >
-                        <option value="0">Select City</option>
-                    </select>
-                  </div>
-                </div> 
-                <div class="col-sm-4">
-                  <div class="form-group">
-                    <label for="street">Street</label>
-                    <input type="text" name="street" id="street" class="form-control" value="<?=set_value('street')?>" placeholder="Address">
-                  </div>
-                </div> 
-                <div class="col-sm-4">
-                  <div class="form-group">
-                    <label for="pin_code">Pin Code</label>
-                    <input type="text" name="pin_code" id="pin_code" class="form-control" value="<?=set_value('pin_code')?>" placeholder="Pin Code">
-                  </div>
-                </div>
-                <div class="col-sm-4">
-                  <div class="form-group">
-                    <label for="latitude">Latitude</label>
-                    <input type="text" name="latitude" id="latitude" class="form-control" value="<?=set_value('latitude')?>" placeholder="Latitude">
-                  </div>
-                </div>
-                <div class="col-sm-4">
-                  <div class="form-group">
-                    <label for="longitude">Longitude</label>
-                    <input type="text" name="longitude" id="longitude" class="form-control" value="<?=set_value('longitude')?>" placeholder="Longitude">
-                  </div>
-                </div>
-                <div class="col-sm-4">
-                  <div class="form-group">
-                    <label for="contact">Contact</label>
-                    <input type="text" name="contact" id="contact" class="form-control" value="<?=set_value('contact')?>" placeholder="Contact">
-                  </div>
-                </div>
-                <div class="col-sm-4">
-                  <div class="form-group">
-                    <label>Status</label>
-                    <select name="status" class="form-control" id="status" >
-                      <option value="0">Select Status</option>
-                      <option value="Active">Active</option>
-                      <option value="Deactive">Deactive</option>
-                      <option value="Comming_Soon">Comming Soon</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div class="col-sm-12">
-                  <div class="form-group">
-                      <fieldset class="form-group">
-                        <a class="btn btn-primary" href="javascript:void(0)" onclick="$('#pro-image').click()"><i class="fa fa-folder"></i>Upload Image</a>
-                        <input type="file" id="pro-image" name="pro_image[]" style="display: none;" class="form-control" multiple>
-                      </fieldset>
-                      <div class="preview-images-zone">
-
-                      </div>
-                    </div>
-                  </div>
-                
-                <div class="col-lg-12">
-                  <button type="submit" class="btn btn-primary">Sumbit</button>
-                </div>
-            </div>
+      <p class="introtext">
+          <?= lang('enter_info'); ?>
+      </p>
+      <div class="row">
+        <div class="col-sm-12">
+          <div class="form-group">
+            <label for="hotel_name">Name</label>
+            <input type="text" name="hotel_name" id="hotel_name" class="form-control" value="<?=set_value('hotel_name')?>" placeholder="Hotel Name">
+          </div>
         </div>
+        <div class="col-sm-12">
+          <h4>Address, Contact Detail &amp; Status</h4>
+          <hr class="seperator">
+        </div>
+        <div class="col-sm-12">
+          <div class="form-group">
+            <label for="addrs	">Address</label>
+            <input type="text" name="addrs" id="addrs" class="form-control" value="<?=set_value('addrs')?>" placeholder="Address">
+          </div>
+        </div> 
+        <div class="col-sm-4">
+          <div class="form-group">
+            <label for="state">State</label>
+            <input type="text" class="form-control select2State" id="state" name="state" value="<?=set_value('state')?>"/> 
+          </div>
+        </div>
+        <div class="col-sm-4">
+          <div class="form-group">
+            <label for="city">City</label>
+            <input type="text" class="form-control select2City" name="city" value="<?=set_value('city')?>"/>
+          </div>
+        </div> 
+        <div class="col-sm-4">
+          <div class="form-group">
+            <label for="pin_code">Pin Code</label>
+            <input type="text" name="pin_code" id="pin_code" class="form-control" value="<?=set_value('pin_code')?>" placeholder="Pin Code">
+          </div>
+        </div>
+        <div class="col-sm-4">
+          <div class="form-group">
+            <label for="contact">Contact</label>
+            <input type="text" name="contact" id="contact" class="form-control" value="<?=set_value('contact')?>" placeholder="Contact">
+          </div>
+        </div>
+        <div class="col-sm-4">
+          <div class="form-group">
+            <label>Status</label>
+            <div class="radio">
+              <label><input type="radio" name="status" value='Active' <?= set_value('status') =="Active" || empty(set_value('status')) ? "checked":""?>/> Active</label>
+              <label><input type="radio" name="status" value='Inctive' <?= set_value('status') =="Inactive" ? "checked":""?>/> Inactive</label>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-12">
+          <h4>Position on Google Map</h4>
+          <hr class="seperator">
+        </div>
+        <div class="col-sm-4">
+          <div class="form-group">
+            <label for="latitude">Latitude</label>
+            <input type="text" name="latitude" id="latitude" class="form-control" value="<?=set_value('latitude')?>" placeholder="Latitude">
+          </div>
+        </div>
+        <div class="col-sm-4">
+          <div class="form-group">
+            <label for="longitude">Longitude</label>
+            <input type="text" name="longitude" id="longitude" class="form-control" value="<?=set_value('longitude')?>" placeholder="Longitude">
+          </div>
+        </div>
+        <div class="col-sm-12">
+          <div class="form-group">
+            <fieldset class="form-group">
+              <a class="btn btn-primary" href="javascript:void(0)" onclick="$('#pro-image').click()"><i class="fa fa-folder"></i>Upload Image</a>
+              <input type="file" id="pro-image" name="pro_image[]" style="display: none;" class="form-control" multiple>
+            </fieldset>
+            <div class="preview-images-zone">
+
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-12">
+          <h4>Room Types &amp; Amenities</h4>
+          <hr class="seperator"/>
+        </div>
+        <div class="col-md-6">
+          <table class="table table-bordered table-condensed">
+            <thead>
+              <tr>
+                <th>Room Type</th>
+                <th>Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php
+                if(count($categories) > 0)
+                {
+                  foreach($categories as $category)
+                  {
+                  ?>
+                  <tr>
+                    <td><label><input type="checkbox" data-gcheck="#category<?=$category->id?>"/> <?=$category->name?></label></td>
+                    <td><input type="text" id="category<?=$category->id?>" name="hotel_category[<?=$category->id?>]" value="<?=set_value('hotel_category[' . $category->id . ']')?>" class="form-control roomType" required disabled></td>
+                  </tr>
+                  <?php
+                  }
+                }
+                else{
+                  ?>
+                  <tr>
+                    <td colspan="2">Please create some category first.</td>
+                  </tr>
+                  <?php
+                }
+              ?>
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-6">
+        <table class="table table-bordered table-condensed">
+            <thead>
+              <tr>
+                <th>Amenities</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php
+                if(count($amenities) > 0)
+                {
+                  foreach($amenities as $amenity)
+                  {
+                  ?>
+                  <tr>
+                    <td><label><input type="checkbox" data-gcheck="#amenity<?=$amenity->id?>"/> <?=$amenity->amenity_name?></label></td>
+                    <td><input type="text" id="amenity<?=$amenity->id?>" name="amenity_description[<?=$amenity->id?>]" value="<?=set_value('amenity_description[' . $amenity->id . ']')?>" class="form-control" disabled></td>
+                  </tr>
+                  <?php
+                  }
+                }
+                else{
+                  ?>
+                  <tr>
+                    <td colspan="2">Please create some Amenities first.</td>
+                  </tr>
+                  <?php
+                }
+              ?>
+            </tbody>
+          </table>
+        </div>
+        <div class="col-lg-12">
+          <button type="submit" class="btn btn-primary">Sumbit</button>
+        </div>
+    
+      </div>
     </div>
 </div>
 <?= form_close() ?>
@@ -204,21 +248,7 @@
 <!-- <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
 <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script> -->
 <script>
-$(document).ready(function(){
-	$('#state').change(function(){
-		var GetValue=this.value;
-		$.ajax({
-			url : '<?=base_url('Ajax/get_state_by_city')?>',
-			type : 'post',
-			data : {newstatevalue : GetValue,<?= $this->security->get_csrf_token_name() ?>:"<?= $this->security->get_csrf_hash() ?>"},
-			success : function(result) {
-        $("#city").html(result);
-        $("#city").select2();
-			}
-		});
 
-	});
-});
 
 
 $(document).ready(function() {
@@ -229,7 +259,15 @@ $(document).ready(function() {
       let no = $(this).data('no');
       $(".preview-image.preview-show-"+no).remove();
   });
-
+  // $(".enableRoomType").change(function(){
+  //   var ele = $(this);
+  //   ele.closest('tr').find('.roomType').prop('disabled',ele.is(':checked'));
+  // });
+  $(".enableRoomType").on("ifToggled",function(){
+    // alert();
+    var ele = $(this);
+    ele.closest('tr').find('.roomType').prop('disabled',!ele.is(':checked')).focus();
+  });
 
 
   var num = 1;

@@ -104,6 +104,8 @@ class Hotel_Controller extends MY_Controller
         if ( ! $this->loggedIn) {
             redirect('login');
         }
+        $categories = $this->input->post('hotel_category');
+        $amenities = $this->input->post('amenity_description');
         $this->form_validation->set_rules('hotel_name', lang("Hotel Name"), 'required');
         $this->form_validation->set_rules('addrs', lang("Address"), 'required');
         $this->form_validation->set_rules('contact', lang('Contact'),'numeric|max_length[10]');
@@ -199,7 +201,8 @@ class Hotel_Controller extends MY_Controller
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
             $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => lang('Hotel')));
             $meta = array('page_title' => lang('Add Hotel'), 'bc' => $bc);
-            $this->data['state']=$this->Hotel_Model->getStatedata();
+            $this->data['categories'] = $this->Hotel_Model->allRoomTypesForHotel();
+            $this->data['amenities'] = $this->Hotel_Model->allAminitiesForHotel();
             $this->page_construct('hotel/create_hotel', $meta, $this->data);
         }
     }

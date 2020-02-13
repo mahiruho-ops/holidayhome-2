@@ -5,156 +5,128 @@
 ?>
 <div class="box">
     <div class="box-header">
-        <h2 class="blue"><i class="fa-fw fa fa-download"></i>Add Offer Condition</h2>
+        <h2 class="blue"><i class="fa-fw fa fa-download"></i>Add New Rule</h2>
     </div>
     <div class="box-content">
+        <p class="introtext">
+            <?= lang('enter_info'); ?>
+        </p>
         <div class="row">
-            <div class="col-lg-12">
-                <p class="introtext">
-                    <?= lang('enter_info'); ?>
-                </p>
-                <div class="col-sm-4">
-                    <div class="form-group">
-                        <label for="offer_name">Offer Name</label>
-                        <input type="text" name="offer_name" id="offer_name" class="form-control" value="<?=set_value('offer_name')?>" placeholder="Enter Offer Name">
+            <div class="col-sm-12">
+                <div class="form-group">
+                    <label for="offer_name">Name</label>
+                    <input type="text" name="offer_name" id="offer_name" class="form-control" value="<?=set_value('offer_name')?>" placeholder="Name" required>
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="form-group">
+                    <label for="offer_condition">Description</label>
+                    <textarea maxlength="100" class="form-control" id="offer_condition" name="offer_condition" value="<?=set_value('offer_condition')?>" placeholder="Short Description"></textarea>
+                    <!-- // <input type="text" name="offer_condition" id="offer_condition" class="form-control" value="<?=set_value('offer_condition')?>" autocomplete="off" placeholder="Enter Offer Condition"> -->
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <h4>Rule Validity</h4>
+                <hr class="seperator">
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="offer_from">Effective Date</label>
+                    <input type="text" name="offer_from" placeholder="Effective Date" id="offer_from" class="form-control datetime" value="<?=set_value('offer_from')?>" autocomplete="off" required>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="offer_to">Expiry Date</label>
+                    <input type="text" name="offer_to" placeholder="Expiry Date" id="offer_to" class="form-control datetime" value="<?=set_value('offer_to')?>" autocomplete="off" required>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label>Status</label>
+                    <div class="radio">
+                        <label><input type="radio" name="offer_status" value="Active" checked/> Active</label>
+                        <label><input type="radio" name="offer_status" value="Inactive"/> Inactive</label>
                     </div>
                 </div>
-                <div class="col-sm-4">
-                    <div class="form-group">
-                        <label for="offer_from">Offer From</label>
-                        <input type="text" name="offer_from" placeholder="Enter Start Offer Date " id="offer_from" class="form-control datetime" value="<?=set_value('offer_from')?>" autocomplete="off">
+            </div>
+            
+            <div class="col-sm-12">
+                <h4>Amount or Percentange</h4>
+                <hr class="seperator">
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label>Type</label>
+                    <div class="radio">
+                        <label><input type="radio" name="add_discount" value="discount" checked/> Discount</label>
+                        <label><input type="radio" name="add_discount" value="add"/> Add</label>
                     </div>
                 </div>
-                <div class="col-sm-4">
-                    <div class="form-group">
-                        <label for="offer_to">Offer To</label>
-                        <input type="text" name="offer_to" placeholder="Enter End Offer Date" id="offer_to" class="form-control datetime" value="<?=set_value('offer_to')?>" autocomplete="off">
-                    </div>
+                
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="offer_rate_amount">Amount</label>
+                    <input type="text" name="offer_rate_amount" id="offer_rate_amount" class="form-control" value="<?=set_value('offer_rate_amount')?>" autocomplete="off" placeholder="Value as Amount" onkeyup="chek_number(this.id)";>
                 </div>
-                <!-- <div class="col-sm-4">
-                    <div class="form-group">
-                        <label for="hotel">Hotel</label>
-                        <select name="hotel[]" id="hotel" class="form-control">
-                            <option value="">Select Hotel</option>
-                            <option value="0">All Hotel</option>
-                            <?php
-                                // foreach ($get_hotel as $get_hotel_key => $get_hotel_value) {
-                                  // echo '<option value="'.$get_hotel_value->id.'">'.$get_hotel_value->hotel_name.'</option>';
-                                // }
-                            ?>
-                        </select>
-                    </div>
-                </div> -->
-                <!-- <div class="col-sm-4">
-                    <div class="form-group">
-                        <label for="room_type">Room Type</label>
-                        <select name="room_type[]" id="room_type" class="form-control" multiple>
-                            <option value="" readonly>Select room Type</option>
-                            <?php
-                                // foreach ($sel_room_type as $sel_room_type_key => $sel_room_type_value) {
-                                  // echo '<option value="'.$sel_room_type_value->id.'">'.$sel_room_type_value->name.'</option>';
-                                // }
-                            ?>
-                        </select>
-                    </div>
-                </div> -->
-                <div class="col-sm-4">
-                    <div class="form-group">
-                        <label for="offer_condition">Condition</label>
-                        <input type="text" name="offer_condition" id="offer_condition" class="form-control" value="<?=set_value('offer_condition')?>" autocomplete="off" placeholder="Enter Offer Condition">
-                    </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="offer_rate_percentage">Percentage</label>
+                    <input type="text" name="offer_rate_percentage" id="offer_rate_percentage" class="form-control" value="<?=set_value('offer_rate_percentage')?>" autocomplete="off" placeholder="Value as Percentage" onkeyup="chek_number(this.id)";>
                 </div>
-                <div class="col-sm-4">
-                    <div class="form-group">
-                        <label for="offer_rate_amount">Amount</label>
-                        <input type="text" name="offer_rate_amount" id="offer_rate_amount" class="form-control" value="<?=set_value('offer_rate_amount')?>" autocomplete="off" placeholder="Enter Discount Rate in Amount" onkeyup="chek_number(this.id)";>
-                    </div>
-                </div>
-                <div class="col-sm-4">
-                    <div class="form-group">
-                        <label for="offer_rate_percentage">Percentage</label>
-                        <input type="text" name="offer_rate_percentage" id="offer_rate_percentage" class="form-control" value="<?=set_value('offer_rate_percentage')?>" autocomplete="off" placeholder="Enter Discoutn Rate in Percentage" onkeyup="chek_number(this.id)";>
-                    </div>
-                </div>
-                <div class="col-sm-4">
-                    <div class="form-group">
-                        <label for="offer_status">Offer Status</label>
-                        <select name="offer_status" id="offer_status" class="form-control">
-                            <option value="">Select Status</option>
-                            <option value="Active">Active</option>
-                            <option value="Deactive">Deactive</option>
-                            <option value="coming_soon">Coming Soon</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="col-sm-12">
-                    <div class="panel panel-default">
-                        <div class="panel-heading mainbg">Hotel List</div>
-                        <div class="panel-body">
-                            <table id="myTable" class="table">
-                                <tbody>
-                                    <tr>
-                                        <td class="col-sm-6">
-                                            <label for="hotel">Hotel</label>
-                                        </td>
-                                        <td class="col-sm-6">
-                                            <label for="room_type">Room Type</label>
-                                        </td>
-                                        <td>
-                                            <label>Action</label>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <select name="hotel_name_0" id="hotel_0" class="form-control">
-                                                <option value="">Select Hotel</option>
-                                                <option value="0">All Hotel</option>
-                                                <?php
-                                                    foreach ($get_hotel as $get_hotel_key => $get_hotel_value) {
-                                                      echo '<option value="'.$get_hotel_value->id.'">'.$get_hotel_value->hotel_name.'</option>';
-                                                    }
-                                                ?>
-                                            </select>
-                                        </td>
-                                        <td>
-                                            <select name="room_type_0[]" id="room_type_0" class="form-control" multiple>
-                                                <option value="" readonly>Select room Type</option>
-                                                <?php
-                                                    foreach ($sel_room_type as $sel_room_type_key => $sel_room_type_value) {
-                                                      echo '<option value="'.$sel_room_type_value->id.'">'.$sel_room_type_value->name.'</option>';
-                                                    }
-                                                ?>
-                                            </select>
-                                        </td>
-                                        <td>
-                                            <button type="button" id="addrow" class="btn btn-default btn-add">+</button>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-12">
-                    <input type="hidden" name="total_row_id" id="total_row_id" value="0">
-                  <button type="submit" class="btn btn-primary">sumbit</button>
-                </div>
+            </div>
+            
+            <div class="col-sm-12">
+                <h4>Select Hotel and Room Type</h4>
+                <hr class="seperator">
+            </div>
+            <div class="col-sm-12">
+                <table id="myTable" class="table table-condensed">
+                    <tbody>
+                        <tr>
+                            <td class="col-sm-6">
+                                Hotel
+                            </td>
+                            <td class="col-sm-6">
+                                Room Type
+                            </td>
+                            <td>
+                                Action
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <?= form_dropdown("hotel_name[]",$hotels,'0','class="form-control" ');?>
+                                
+                            </td>
+                            <td>
+                                <select name="room_type[0][]" class="form-control" placeholder="Select Room Type" multiple>
+                                    
+                                    <?php
+                                        foreach ($sel_room_type as $sel_room_type_key => $sel_room_type_value) {
+                                            echo '<option value="'.$sel_room_type_value->id.'">'.$sel_room_type_value->name.'</option>';
+                                        }
+                                    ?>
+                                </select>
+                            </td>
+                            <td>
+                                <button type="button" id="addrow" class="btn btn-default btn-add">+</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-sm-12">
+                <input type="hidden" name="total_row_id" id="total_row_id" value="0">
+                <button type="submit" class="btn btn-primary">Sumbit</button>
             </div>
         </div>
     </div>
 </div>
 <?= form_close() ?>
-<style type="text/css">
-    .display{
-      display: block;
-    }
-    .mar-top{
-      margin-top: 30px;
-    }
-    .col-sm-12 table tbody td{
-      text-align: left !important;
-    }
-</style> 
+
 <script type="text/javascript">
 $(document).ready(function(){
     if($("#offer_rate_amount").val()!=''){
@@ -165,8 +137,10 @@ $(document).ready(function(){
     }
     var counter = 1;
     $("#addrow").click(function(){
-        $("#myTable").append('<tr id="row_'+counter+'"><td><select name="hotel_name_'+counter+'" id="hotel_'+counter+'" class="form-control"><option value="">Select Hotel</option><option value="0">All Hotel</option><?php foreach ($get_hotel as $get_hotel_key => $get_hotel_value) { echo '<option value="'.$get_hotel_value->id.'">'.$get_hotel_value->hotel_name.'</option>'; } ?></select></td><td><select name="room_type_'+counter+'[]" id="room_type_'+counter+'" class="form-control" multiple><option value="" readonly>Select room Type</option><?php foreach ($sel_room_type as $sel_room_type_key => $sel_room_type_value) { echo '<option value="'.$sel_room_type_value->id.'">'.$sel_room_type_value->name.'</option>'; } ?></select></td><td><button type="button" class="ibtnDel btn btn-md btn-danger" id="'+counter+'" onclick="remove_row(this.id)">-</button></td></tr>');
-        $("#hotel_"+counter).select2();
+        // $("#myTable").append('<tr id="row_'+counter+'"><td><select name="hotel_name_'+counter+'" id="hotel_'+counter+'" class="form-control"><option value="">Select Hotel</option><option value="0">All Hotel</option><?php foreach ($get_hotel as $get_hotel_key => $get_hotel_value) { echo '<option value="'.$get_hotel_value->id.'">'.$get_hotel_value->hotel_name.'</option>'; } ?></select></td><td><select name="room_type_'+counter+'[]" id="room_type_'+counter+'" class="form-control" multiple><option value="" readonly>Select room Type</option><?php foreach ($sel_room_type as $sel_room_type_key => $sel_room_type_value) { echo '<option value="'.$sel_room_type_value->id.'">'.$sel_room_type_value->name.'</option>'; } ?></select></td><td><button type="button" class="ibtnDel btn btn-md btn-danger" id="'+counter+'" onclick="remove_row(this.id)">-</button></td></tr>');
+        var selectEle = `<?= form_dropdown("hotel_name[]",$hotels,'0','class="form-control select"');?>`;
+        $("#myTable").append('<tr id="row_'+counter+'"><td>'+selectEle+'</td><td><select name="room_type['+counter+'][]" class="form-control" multiple><option value="" readonly>Select room Type</option><?php foreach ($sel_room_type as $sel_room_type_key => $sel_room_type_value) { echo '<option value="'.$sel_room_type_value->id.'">'.$sel_room_type_value->name.'</option>'; } ?></select></td><td><button type="button" class="ibtnDel btn btn-md btn-danger" id="'+counter+'" onclick="remove_row(this.id)">-</button></td></tr>');
+        $("select").select2();
         $("#room_type_"+counter).select2();
         $("#total_row_id").val(counter);
         counter++;
