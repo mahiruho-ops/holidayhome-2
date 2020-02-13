@@ -491,6 +491,7 @@ $(document).ready(function() {
             if($(editor).attr('required')){
                 $('form[data-toggle="validator"]').bootstrapValidator('revalidateField', $(editor).attr('name'));
             }
+            
         }
     });
     $(document).on('click', '.file-caption', function(){
@@ -611,6 +612,26 @@ $(document).ready(function() {
 });
 
 $(document).ready(function() {
+
+    toastr.options = {
+        "closeButton": true,
+        "debug": false,
+        "newestOnTop": false,
+        "progressBar": true,
+        "positionClass": "toast-bottom-right",
+        "preventDuplicates": false,
+        "onclick": null,
+        "showDuration": "300",
+        "hideDuration": "1000",
+        "timeOut": "5000",
+        "extendedTimeOut": "1000",
+        "showEasing": "swing",
+        "hideEasing": "linear",
+        "showMethod": "fadeIn",
+        "hideMethod": "fadeOut"
+        };
+
+
     $('#product-search').click(function() {
         $('#product-search-form').submit();
     });

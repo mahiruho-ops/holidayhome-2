@@ -46,7 +46,7 @@
 $(document).on('keyup','#facility_price',function(){
   if($(this).val()!=''){
     if(!$.isNumeric($(this).val())){
-      alert("Please Enter only numeric value");
+      toastr.error("Please Enter only numeric value");
       $(this).val('');
     }
   }

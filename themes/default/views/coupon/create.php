@@ -124,30 +124,40 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
 <?= form_close() ?>
 <script>
     // alert();
-
+    $(document).ready(function(){
+        
+    });
     function makeid(length) {
         var result           = '';
-        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
         var charactersLength = characters.length;
         for ( var i = 0; i < length; i++ ) {
             result += characters.charAt(Math.floor(Math.random() * charactersLength));
         }
+        // $.Toast("Toast title","Toast message here");
+        // toastr.error("hi");
         return result;
     }
     $('#generate_button').click(function(){
         var generate_id = makeid(10);
         // alert(generate_id);
         $('#coupon_id').val(generate_id);
+        $('form[data-toggle="validator"]').bootstrapValidator('revalidateField', "coupon_id");
     });
 
     $('#groups').change(function(){
         // alert($(this).val());
         var val=$(this).val();
+        if(val==null){
+            $('#departments').select2('val','');
+            $('#departments').attr('disabled',true);
+        }
         if(val.indexOf('3')!= -1){
             // alert('hi');
             $('#departments').removeAttr('disabled');
         }
         else{
+            // alert('else');
             $('#departments').select2('val','');
             $('#departments').attr('disabled',true);
         }
@@ -160,6 +170,27 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
         }
         else{
             $('#maximumDiscount').removeAttr('readonly');
+            $('#discountValue').keyup();
         }
+    });
+    $('#discountValue').keyup(function(){
+        var val=parseFloat(this.value);
+        if($('#discountType').val()=='percentage' && val>100){
+            toastr.error('The Value Must Not Exceed more than 100');
+            $(this).focus();
+            $(this).val('0');
+        }
+    });
+    $('#for_new_user').on('ifChecked', function(event){
+        // $(".hide").toggle();
+        // alert('ck');
+        $('#allowed_per_user').val('1');
+        $('#allowed_per_user').attr('readonly',true);
+    });
+    $('#for_new_user').on('ifUnchecked', function(event){
+        // $(".hide").toggle();
+        // alert();
+        $('#allowed_per_user').attr('readonly',false);
+
     });
 </script>

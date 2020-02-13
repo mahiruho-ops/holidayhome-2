@@ -17,40 +17,27 @@
      <link href="<?= $assets ?>styles/bootstrap-treeview.css" rel="stylesheet"/>
      <link href="<?= $assets ?>styles/tree_view.css" rel="stylesheet"/>
      <link href="<?= $assets ?>styles/jquery-ui.css" rel="stylesheet"/>
+     
+     <!-- <link href="<?= $assets ?>styles/toast.style.min.css" rel="stylesheet"/> -->
+     <link href="<?= $assets ?>styles/toastr.min.css" rel="stylesheet"/>
 
-    <script type="text/javascript" src="<?= $assets ?>js/jquery-3.3.1.js"></script>
-    <!-- <script type="text/javascript" src="<?= $assets ?>js/jquery-ui.js"></script>     -->
+
+    <!-- <script type="text/javascript" src="<?= $assets ?>js/jquery-3.3.1.js"></script> -->
 
      <script src="https://kit.fontawesome.com/ac7edd64de.js" crossorigin="anonymous"></script>
-
-     
-    <!-- <base href="https://demos.telerik.com/kendo-ui/dropdowntree/templates"> -->
-    <!-- <link rel="stylesheet" href="https://kendo.cdn.telerik.com/2019.2.619/styles/kendo.common-material.min.css" />
-    <link rel="stylesheet" href="https://kendo.cdn.telerik.com/2019.2.619/styles/kendo.material.min.css" />
-    <link rel="stylesheet" href="https://kendo.cdn.telerik.com/2019.2.619/styles/kendo.material.mobile.min.css" />
- -->
-    <!-- <script src="https://kendo.cdn.telerik.com/2019.2.619/js/jquery.min.js"></script> -->
-    <!-- <script src="https://kendo.cdn.telerik.com/2019.2.619/js/kendo.all.min.js"></script> -->
     
 
-    <?php
-
-        if($m=='tasks' && $v=='view')
-        {
-        ?>
-        <link href="<?= $assets ?>styles/task-detail.css?v=1.3.3" rel="stylesheet"/>
-        <!-- <link href="<?= $assets ?>styles/task-detail.scss?v=1.0.0" rel="stylesheet"/> -->
-        <?php
-        }
-    ?>
+    
    <?php /* <script type="text/javascript" src="<?= $assets ?>js/jquery-3.2.1.min.js"></script>*/?>
     <script type="text/javascript" src="<?= $assets ?>js/jquery-2.0.3.min.js"></script>
-    <!-- <script
-  src="https://code.jquery.com/jquery-3.2.1.min.js"
-  integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
-  crossorigin="anonymous"></script> -->
+    
+
+  
     <script type="text/javascript" src="<?= $assets ?>js/jquery-migrate-1.2.1.min.js"></script>
-    <!-- <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery-migrate/3.0.0/jquery-migrate.min.js"></script> -->
+    <script type="text/javascript" src="<?= $assets ?>js/toastr.min.js"></script>    
+    <!-- <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>     -->
+
+    
     <!--[if lt IE 9]>
     <script src="<?= $assets ?>js/jquery.js"></script>
     <![endif]-->
@@ -63,24 +50,10 @@
             $(document).ready(function () { $('.pull-right, .pull-left').addClass('flip'); });
         </script>
     <?php } ?>
-   <script type="text/javascript">
-        // $(window).load(function () 
-        //     $("#loading").fadeOut("slow");
-        // });
-        // $(document).ready(function(){
-        //     $(".date").datetimepicker({
-        //         endDate: new Date(),
-        //         format: 'dd/mm/yyyy',
-        //         // todayBtn: 1,
-        //         autoclose: 1,
-        //         minView: 2
-        //     });
-        // });
-        
-    </script>
+   
    <meta name="google-site-verification" content="ivyXnniRqce37NQ-jcS9Vmht1JDmJpwxLC7c4CI0wxI" />
-<script type="text/javascript">                                                                                                                                                                                                                                                                                                                                                                                                                                               </script></head>
-
+                                                                                                                                                                                                                                                                                                                                                                                                                                         </script></head>
+        </head>
 <body>
 <noscript>
     <div class="global-site-notice noscript">

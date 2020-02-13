@@ -182,11 +182,11 @@ $("#offer_to").change(function(){
     var to_date =  $(this).val();
     if(from_date!=''){
         if(process(from_date+':00')>process(to_date+':00')){
-            alert("Offer End Date can't before Offer Start Date !");
+            toastr.error("Offer End Date can't before Offer Start Date !");
             $(this).val('');
         }
     }else{
-        alert("Please Select Offer Start Date !");
+        toastr.error("Please Select Offer Start Date !");
         $(this).val('');
         $("#offer_from").focus();
     }
@@ -195,7 +195,7 @@ var chek_number= function(id){
     if(id=="offer_rate_amount"){
         if($("#"+id).val()!=''){
             if(!$.isNumeric($("#"+id).val())){
-                alert("Please Enter only numeric value");
+                toastr.error("Please Enter only numeric value");
                 $("#"+id).val('');
                 $("#offer_rate_percentage").attr('readonly',false);
             }else{
@@ -207,7 +207,7 @@ var chek_number= function(id){
     }else{
         if($("#"+id).val()!=''){
             if(!$.isNumeric($("#"+id).val())){
-                alert("Please Enter only numeric value");
+                toastr.error("Please Enter only numeric value");
                 $("#"+id).val('');
                 $("#offer_rate_amount").attr('readonly',false);
             }else{
