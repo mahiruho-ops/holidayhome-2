@@ -7,8 +7,7 @@ class Booking_Model extends CI_Model
         parent::__construct();
     }
 
-    public function search_location($title)
-    {
+    public function search_location($title){
         $this->db->select('concat(hotel_name ,"," ,DistrictName,"," ,StateName,"," ,country) as address');
         $this->db->from('hotel_master');
         $this->db->join('state', 'hotel_master.state=state.StCode', 'left');
@@ -17,8 +16,7 @@ class Booking_Model extends CI_Model
         $this->db->limit(10);
         return $this->db->get()->result();
     }
-    public function get_hotel_details($hotel_id)
-    {
+    public function get_hotel_details($hotel_id){
         $this->db->select('*')
             ->from('hotel_master')
             ->where('id', $hotel_id)
@@ -27,8 +25,7 @@ class Booking_Model extends CI_Model
         return $q->row();
     }
 
-    public function get_facility_byCat($cat_id)
-    {
+    public function get_facility_byCat($cat_id){
         $this->db->select('*')
             ->from('category_facility')
             ->join('facility', 'facility.id = category_facility.facility_id', 'left')
@@ -37,8 +34,7 @@ class Booking_Model extends CI_Model
         return $q->result();
     }
 
-    public function search_hotel($state, $city, $CheckIn, $CheckOut)
-    {
+    public function search_hotel($state, $city, $CheckIn, $CheckOut){
         $status_condition = 1;
         $this->db->select('id,hotel_name')
             ->from('hotel_master')
@@ -53,9 +49,8 @@ class Booking_Model extends CI_Model
         }
         return $query;
     }
-    public function search_room($CheckIn, $CheckOut, $hotel_id, $status_condition = null)
-    {
-        $where_condition = '(booking_date <= "' . $CheckIn . '" OR leaving_date >= "' . $CheckOut . '") AND (booking_date >= "' . $CheckOut . '" OR leaving_date <= "' . $CheckIn . '") AND booking.hotel_id = "' . $hotel_id . '"';
+    public function search_room($CheckIn,$CheckOut,$hotel_id,$status_condition=NULL){
+        $where_condition = '(booking_date <= "'.$CheckIn.'" OR leaving_date >= "'.$CheckOut.'") AND (booking_date >= "'.$CheckOut.'" OR leaving_date <= "'.$CheckIn.'") AND booking.hotel_id = "'.$hotel_id.'"';
         $this->db->select('GROUP_CONCAT(mcs_room.id SEPARATOR ",") as room_ide,room.hotel_id as hotel_id,room.client_id as client_id,booking.booking_date as booking_date,booking.leaving_date as leaving_date')
             ->from('room')
             ->join('booking_room', 'room.id=booking_room.room_id', 'left')
@@ -73,8 +68,7 @@ class Booking_Model extends CI_Model
         return $room_query;
 
     }
-    public function search_room_price($room_ides)
-    {
+    public function search_room_price($room_ides){
         $this->db->select('id,hotel_id,room_id,room_type,GROUP_CONCAT(mcs_room_type.room_type SEPARATOR ",") as room_types')
             ->from('room_type')
             ->where_in('room_id', explode(",", $room_ides));
@@ -92,8 +86,7 @@ class Booking_Model extends CI_Model
         $room_min_price = $this->db->get()->row();
         return $room_min_price;
     }
-    public function search_room_by_hotle_and_room_type($hotel_id, $room_type, $checkInDate, $checkOutDate)
-    {
+    public function search_room_by_hotle_and_room_type($hotel_id, $room_type, $checkInDate, $checkOutDate){
         $room = $this->search_room($checkInDate, $checkOutDate, $hotel_id);
         $this->db->select()
             ->from('room_type')
@@ -103,24 +96,21 @@ class Booking_Model extends CI_Model
         return $query;
 
     }
-    public function get_hotel_detail($hotel_id)
-    {
+    public function get_hotel_detail($hotel_id){
         $this->db->select('*')
             ->from('hotel_master')
             ->where('status', 'Active');
         $q = $this->db->get();
         return $q->row();
     }
-    public function get_total_room_count($hotel_id)
-    {
+    public function get_total_room_count($hotel_id){
         $this->db->select('*')
             ->from('room')
             ->where('hotel_id', $hotel_id);
         $q = $this->db->get();
         return count($q->result());
     }
-    public function get_hotel_amenities($hotel_id)
-    {
+    public function get_hotel_amenities($hotel_id){
         $this->db->select('*')
             ->from('hotel_amenities')
             ->join('amenities', 'amenities.id=hotel_amenities.amenity_id', 'left')
