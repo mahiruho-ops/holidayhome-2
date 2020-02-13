@@ -24,37 +24,65 @@ class Booking_Controller extends MY_Controller
         $this->data['state']=$this->Hotel_Model->getStatedata();
         $this->page_construct('booking/booking', $meta, $this->data);
 	}
-	public function check_hotel_details_availibility($hotel_id=39, $checkin_date='2020-02-19', $checkOut_date='2020-02-29'){
-		$hotel_dtl= $this->Booking_Model->get_hotel_details($hotel_id);
-		$result=array();
-		if(!empty($hotel_dtl)){
-			$amenities=$this->Booking_Model->get_hotel_amenities($hotel_id);
-			$hotel_cat = $this->Offer_Condition_Model->get_hotel_category($hotel_id);
-			$room_count= $this->Booking_Model->get_total_room_count($hotel_id);
-			$res=array();
-			foreach ($hotel_cat as $key => $value) {
-				$avail_room=$this->Booking_Model->search_room_by_hotle_and_room_type($hotel_id,$value->id,$checkin_date,$checkOut_date);
-				if(!empty($avail_room)){
-					$price_offer=$this->Offer_Condition_Model->getRoomsPriceWithOffer($hotel_id,$value->id);
-					$facility=$this->Booking_Model->get_facility_byCat($value->id);
-					$res[$key]->room_type_price_dtl=$price_offer;
-					$res[$key]->available_room=$avail_room;
-					$res[$key]->faclity=$facility;
-				}
-			}
-			$result['hotel_dtl']=$hotel_dtl;
-			$result['amenities']=$amenities;
-			$result['room_count']=$room_count;
-			$result['available_detail']=$res;
-			echo "<pre>";
-			print_r($result);
-			die();
-			return $result;
-		}
-		else{
-			return array('msg' => 'oops ! This Hotel Is Not Active');
-		}
+	public function get_hotel_detail(){
+		echo "<pre>";
+		print_r($this->Hotel_details());
+		die();
 	}
+
+	public function hotel_details(){
+		if ( ! $this->loggedIn) {
+            redirect('login');
+        }
+        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/details'), 'page' => lang('Hotel Details')));
+        $meta = array('page_title' => 'Hotel Details', 'bc' => $bc);
+        $this->data['state']=$this->Hotel_Model->getStatedata();
+        $this->page_construct('booking/hotel_details', $meta, $this->data);
+	}
+	public function booked_hotel($id,$CheckIn,$CheckOut){
+		print_r("Hotel Id = ".$this->helper->decrypt_sha1($id)."<br>");
+		print_r("CheckIn Date = ".$this->helper->decrypt_sha1($CheckIn)."<br>");
+		print_r("CheckOut Date = ".$this->helper->decrypt_sha1($CheckOut)."<br>");
+
+	}
+	// public function Hotel_details($hotel_id=39, $checkin_date='2020-02-19', $checkOut_date='2020-02-29'){
+	// 	$hotel_dtl= $this->Booking_Model->get_hotel_details($hotel_id);
+	// 	$result=array();
+	// 	if(!empty($hotel_dtl)){
+	// 		$amenities=$this->Booking_Model->get_hotel_amenities($hotel_id);
+	// 		$hotel_cat = $this->Offer_Condition_Model->get_hotel_category($hotel_id);
+	// 		$hotel_img = $this->Booking_Model->hotel_images($hotel_id);
+	// 		// print_r($amenities);
+	// 		// die();
+	// 		$room_count= $this->Booking_Model->get_total_room_count($hotel_id);
+	// 		$res=array();
+	// 		foreach ($hotel_cat as $key => $value) {
+	// 			$avail_room=$this->Booking_Model->search_room_by_hotle_and_room_type($hotel_id,$value->cat_id,$checkin_date,$checkOut_date);
+	// 			if(!empty($avail_room)){
+	// 				$price_offer=$this->Offer_Condition_Model->getRoomsPriceWithOffer($hotel_id,$value->cat_id);
+	// 				$facility=$this->Booking_Model->get_facility_byCat($value->cat_id);
+	// 				$room_cat_dtl=$this->Booking_Model->get_cat_dtl($value->cat_id);
+	// 				$res[$key]->price_rule_detail=$price_offer;
+	// 				$res[$key]->category_detail=$room_cat_dtl;
+	// 				$res[$key]->available_room=$avail_room;
+	// 				$res[$key]->faclity=$facility;
+	// 			}
+	// 		}
+	// 		$result['hotel_detail']=$hotel_dtl;
+	// 		$result['hotel_images']=$hotel_img;
+	// 		$result['amenities']=$amenities;
+	// 		$result['room_count']=$room_count;
+	// 		$result['available_detail']=$res;
+	// 		// echo "<pre>";
+	// 		// print_r($result);
+	// 		// die();
+	// 		return $result;
+	// 	}
+	// 	else{
+	// 		return array('msg' => 'oops ! This Hotel Is Not Active');
+	// 	}
+	// }
 	
 	// public function index(){
  //        if ( ! $this->loggedIn) {

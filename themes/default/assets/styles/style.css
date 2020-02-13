@@ -2651,6 +2651,71 @@ h2.panel_header{
     width: 100%;
 }
 
+.box-content .hotel_details h3.hotel_name{
+    font-size: 22px;
+    color: #3c3c3c;
+    margin: 0 0 20px;
+}
+.box-content .hotel_details p.hotel_desc{
+    font-size: 14px;
+    color: #989898;
+    margin: 0 0 20px;
+    font-family: sans-serif;
+}
+.box-content .hotel_details h3.hotel_price{
+    font-size: 18px;
+    color: #989898;
+    margin: 30px 0 20px;
+    width: 100%;
+    float: left;
+}
+.box-content .hotel_details h3.hotel_price b{
+    color: #337ab7;
+    font-size: 26px;
+}
+.box-content .hotel_details ul.facilities{
+    width: 100%;
+    float: left;
+    padding: 0;
+    margin: 0 0 20px 0;
+}
+.box-content .hotel_details ul.facilities li{
+    float: left;
+    margin-right: 25px;
+    line-height: 25px;
+    list-style-type: none;
+    background: #ccc;
+    display: inline;
+    border-radius: 3px;
+    padding: 0 15px;
+    position: relative;
+}
+.box-content .hotel_details ul.facilities li::after{
+    content: '';
+    position: absolute;
+    top: 3px;
+    right: -10px;
+    width: 19px;
+    height: 19px;
+    background: #ccc;
+    border-radius: 3px;
+    transform: rotate(45deg);
+}
+.box-content .hotel_item{
+    width: 100%;
+    float: left;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+}
+.box-content .hotel_item:last-child{
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+.box-content .panel .pull-right{
+    
+}
 /* Gaurav Start */
     hr.seperator{margin-top:5px;margin-bottom: 5px;border-top: 1px solid #dadada;}
 /* Gaurav End */

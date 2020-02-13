@@ -603,10 +603,13 @@ class Ajax extends MY_Controller
         foreach ($data as $key => $value) {
             $result[$key] = $this->Offer_Condition_Model->getRoomsPriceWithOffer($value->id,$value->cat_id);
             $result[$key]->hotel_name = $value->hotel_name;
+            $result[$key]->hotel_images = $this->Booking_Model->hotel_images($value->id);
+            $result[$key]->amenities = $this->Booking_Model->get_hotel_amenities($value->id);
         }
-        //print_r($result);
-        echo json_encode($result);
-        // echo "State".$state." City".$city." CheckIn".$CheckIn." CheckOut".$CheckOut;
+        $this->data['result'] = $result;
+        $this->data['CheckIn'] = $CheckIn;
+        $this->data['CheckOut'] = $CheckOut;
+        echo $this->load->view($this->theme ."/booking/search_hotel_view",$this->data);
     }
 
 // End Hotel Booking //

@@ -69,12 +69,26 @@ class Home_Model extends CI_Model
 
 	// Start Autocomplete search bar //
 	public function search_location($location){
-		$this->db->select('concat(hotel_name ,"," ,DistrictName,"," ,StateName,"," ,country) as address, hotel_name, DistrictName, StateName');
+		// print_r($location);
+		// $data = $arrayName = array('' => , );
+		$this->db->select('concat(hotel_name ,"," ,DistrictName,"," ,StateName,"," ,country) as address, hotel_name, DistrictName, StateName, hotel_master.id as hotel_id,state.StCode as stateID, city.DistCode as cityID');
         $this->db->from('hotel_master');
         $this->db->join('state', 'hotel_master.state=state.StCode');
         $this->db->join('city', 'hotel_master.city=city.DistCode');
-        $this->db->like('concat(hotel_name ,"," ,DistrictName,"," ,StateName,"," ,country)', $location , 'match');
-        $this->db->or_like('hotel_name', $location , 'match');
+        $this->db->like('hotel_name', $location , 'match');
+        // $this->db->like('hotel_master.hotel_name', $location , 'match');
+        $this->db->limit(10);
+        return $this->db->get()->result();
+	}
+	public function search_state_city($location){
+		// $data = $arrayName = array('' => , );
+		// print_r($location);
+		// die();
+		$this->db->select('concat(DistrictName,"," ,StateName,"," ,"India") as address, DistrictName, StateName, state.StCode as stateID, city.DistCode as cityID');
+        $this->db->from('state');
+        // $this->db->join('state', 'hotel_master.state=state.StCode');
+        $this->db->join('city', 'state.StCode=city.StCode');
+        $this->db->like('concat(DistrictName,"," ,StateName,"," ,"India")', $location , 'match');
         // $this->db->like('hotel_master.hotel_name', $location , 'match');
         $this->db->limit(10);
         return $this->db->get()->result();
@@ -82,10 +96,12 @@ class Home_Model extends CI_Model
 	// End Autocomplete search bar //
 
 	// Start search hotel //
-	public function search_hotels(){
+	public function search_hotels($data){
 		echo "<pre>";
-		print_r($_POST);
+		print_r($data);
 		die();
+		$loc=explode(',',$data->location);
+
 		$this->db->select('*')
 		->select('concat(DistrictName,",",StateName,",",country) as adress, hotel_master.id as hotel_id') //MIN(price) as minPrice
 		// ->select_min('price')
@@ -95,11 +111,13 @@ class Home_Model extends CI_Model
 		->join('client','hotel_master.client_id=client.id')
 		->join('room_type','hotel_master.id=room_type.hotel_id')
 		->join('hotel_image', 'hotel_master.id=hotel_image.hotel_id')
-		->where(array('child.is_active' => 1, 'child.is_delete' => 0));
+		->where('');
+		
+		// ->where(array('child.is_active' => 1, 'child.is_delete' => 0));
 		$get = $this->db->get();
-		// echo "<pre>";
-		// print_r($get->result());
-		// die();
+		echo "<pre>";
+		print_r($get->result());
+		die();
 		return $get->result();
 	}
 	// End search hotel //
