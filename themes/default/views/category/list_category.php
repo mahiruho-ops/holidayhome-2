@@ -19,10 +19,10 @@
             "aoColumns": [{
                 "bSortable": false,
                 "mRender": checkbox
-            }, null, null,{"bSortable":false}]
+            }, null,{"bSortable":false}]
         }).fnSetFilteringDelay().dtFilter([
             {column_number: 1, filter_default_label: "[Category Name]", filter_type: "text", data: []},
-            {column_number: 2, filter_default_label: "[Price]", filter_type: "text", data: []},
+            
         ], "footer");
     });
 </script>
@@ -61,7 +61,7 @@
                                 <input class="checkbox checkth" type="checkbox" name="check"/>
                             </th>
                             <th class="col-xs-5">Category Name</th>
-                            <th class="col-xs-5">Price</th>
+                            
                             <th style="width:80px;"><?php echo lang('actions'); ?></th>
                         </tr>
                         </thead>
@@ -77,7 +77,7 @@
                                 <input class="checkbox checkft" type="checkbox" name="check"/>
                             </th>
                             <th></th>
-                            <th></th>
+                            
                             <th style="width:85px;"><?= lang("actions"); ?></th>
                         </tr>
                         </tfoot>

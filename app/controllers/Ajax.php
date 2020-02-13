@@ -119,13 +119,13 @@ class Ajax extends MY_Controller
 //  Start Category  //
     public function get_category($pdf = NULL, $xls = NULL){
         if ($pdf || $xls) {
-            $this->db->select('id,name,price')
+            $this->db->select('id,name')
             ->from('category')
             ->where('client_id',$this->Client_id);
             $data = $this->db->get()->result();
             if(!empty($data)){
                 $this->excel->setActiveSheetIndex(0);
-                $this->excel->getActiveSheet()->setTitle(lang('Category List'));
+                $this->excel->getActiveSheet()->setTitle(lang('Room Type List'));
                 if ($pdf) {
                     $styleArray = array(
                         'borders' => array(
@@ -137,24 +137,24 @@ class Ajax extends MY_Controller
                     $this->excel->getDefaultStyle()->applyFromArray($styleArray);
                 }
                 $this->excel->getActiveSheet()->getStyle("A1:B1")->getFont()->setBold( true );
-                $this->excel->getActiveSheet()->SetCellValue('A1', lang('Category Name'));
-                $this->excel->getActiveSheet()->SetCellValue('B1', lang('Price'));
+                $this->excel->getActiveSheet()->SetCellValue('A1', lang('Room Type'));
+                // $this->excel->getActiveSheet()->SetCellValue('B1', lang('Price'));
                 $row = 2;
                     foreach ($data as $data_row) {
                         $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->name);
-                        $this->excel->getActiveSheet()->SetCellValue('B' . $row, $data_row->price);
+                        // $this->excel->getActiveSheet()->SetCellValue('B' . $row, $data_row->price);
                         $row++;
                     }
                 if ($pdf) {
                     $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(70);
-                    $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(70);
+                    // $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(70);
                 }else{
                     $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(20);
-                    $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(20);
+                    // $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(20);
                 }
                 
                 $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
-                $filename = 'Category_List_' . date('Y_m_d_H_i_s');
+                $filename = 'Room_Type_List_' . date('Y_m_d_H_i_s');
                 if ($pdf) {
                     error_reporting(E_STRICT);
                     $this->excel->getDefaultStyle()->applyFromArray($styleArray);
@@ -201,7 +201,7 @@ class Ajax extends MY_Controller
                 <li>' . $delete_link . '</li>
             </ul>
             </div></div>';
-           $this->datatables->select('id,name,price')
+           $this->datatables->select('id,name')
             ->from('category')
             ->where('client_id',$this->Client_id);
             $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)");
