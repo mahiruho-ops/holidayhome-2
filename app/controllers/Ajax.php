@@ -607,22 +607,44 @@ class Ajax extends MY_Controller
             $result[$key]->amenities = $this->Booking_Model->get_hotel_amenities($value->id);
         }
         foreach ($result as $result_key => $result_value) {
-            echo'<div class="col-sm-12">
-                    <div class="panel panel-default">
-                        <div class="panel-heading">
-                            <p>'.$result_value->hotel_name.'</p>
+            // echo'<div class="col-sm-12">
+            //         <div class="panel panel-default">
+            //             <div class="panel-heading">
+            //                 <p>'.$result_value->hotel_name.'</p>
+            //             </div>
+            //             <div class="panel-body">
+            //                 <div class="row">
+            //                     <div class="col-sm-3">
+            //                         <img width="100%" src="'.base_url().'assets/uploads/hotel_image/'.$result_value->hotel_images[0]->image.'">
+            //                     </div>
+            //                     <div class="col-sm-7">
+            //                     </div>
+            //                     <div class="col-sm-2">
+            //                         <a class="btn btn-success" href="'.AUTHOR_URL.("booked/hotel_id/cat_id").'">Booked</a>
+            //                     </div>
+            //                 </div>
+            //             </div>
+            //         </div>
+            //     </div>';
+            echo'<div class="hotel_item">
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <img width="100%" src="'.base_url().'assets/uploads/hotel_image/'.$result_value->hotel_images[0]->image.'">
                         </div>
-                        <div class="panel-body">
-                            <div class="row">
-                                <div class="col-sm-3">
-                                    <img width="100%" src="'.base_url().'assets/uploads/hotel_image/'.$result_value->hotel_images[0]->image.'">
-                                </div>
-                                <div class="col-sm-7">
-                                </div>
-                                <div class="col-sm-2">
-                                    <a class="btn btn-success" href="'.AUTHOR_URL.("booked/hotel_id/cat_id").'">Booked</a>
-                                </div>
+                        <div class="col-sm-7">
+                            <div class="hotel_details">
+                                <h3 class="hotel_name">'.$result_value->hotel_name.'</h3>
+                                <p class="hotel_desc"><b>Hotel Description : </b> Please fill in the information below. The field labels marked with are required input fields.</p>
+                                <ul class="facilities">
+                                    <li>Swiming</li>
+                                    <li>Car Parking</li>
+                                    <li>Table Tanis</li>
+                                </ul>
+                                <h3 class="hotel_price"><b>₹ 1200 &nbsp;</b> <strike>₹ 12000</strike></h3>
                             </div>
+                        </div>
+                        <div class="col-sm-2 text-center">
+                            <button class="btn btn-primary">Booked</button>
                         </div>
                     </div>
                 </div>';

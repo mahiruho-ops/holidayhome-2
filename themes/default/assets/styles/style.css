@@ -2701,6 +2701,18 @@ h2.panel_header{
     border-radius: 3px;
     transform: rotate(45deg);
 }
+.box-content .hotel_item{
+    width: 100%;
+    float: left;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+}
+.box-content .hotel_item:last-child{
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
 .box-content .panel .pull-right{
     
 }

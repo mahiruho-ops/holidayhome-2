@@ -48,8 +48,17 @@
                         </div>
                     </div>
                 </div>
-                <div id="row" class="row">
+                <div class="row">
                     <div class="col-sm-12">
+                        <div class="panel panel-default">
+                            <div class="panel-heading text-center">
+                                <p>Hotel List</p>
+                            </div>
+                            <div class="panel-body" id="row">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <div class="col-sm-12">
                         <div class="panel panel-default">
                             <div class="panel-heading">
                                 <p>this is rahul</p>
@@ -77,7 +86,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </div> -->
                 </div>
                 <div class="col-lg-12">
                     <!-- <input type="hidden" name="total_row_id" id="total_row_id" value="0"> -->
