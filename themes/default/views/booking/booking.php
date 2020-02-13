@@ -47,7 +47,7 @@
                     </div>
                 </div>
                 <div id="row">
-                    <div class="col-sm-12">
+                    <!-- <div class="col-sm-12">
                         <div class="panel panel-default">
                             <div class="panel-heading">
                                 <p>this is rahul</p>
@@ -66,7 +66,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </div> -->
                 </div>
                 <div class="col-lg-12">
                     <!-- <input type="hidden" name="total_row_id" id="total_row_id" value="0"> -->
@@ -125,16 +125,18 @@ $(document).on("change",'#city',function(){
     var CheckIn = $("#from").val();
     var CheckOut = $("#to").val();
     if(state!='' && city!=''){
-        // alert("state="+state+" City="+city+" CheckInDate="+CheckIn+" CheckOutDate="+CheckOut);
         $.ajax({
             url : '<?=base_url("Ajax/search_hotel")?>',
             type : 'POST',
             data : {state:state,city:city,CheckIn:CheckIn,CheckOut:CheckOut,<?= $this->security->get_csrf_token_name() ?>:"<?= $this->security->get_csrf_hash() ?>"},
-            // dataType:"json",
             success: function(res){
-                // $("#row").html(res);
-                console.log(res);
-                // console.log(res);
+                if (!$.trim(res)){   
+                    $("#row").html('');
+                    $("#row").html('<div class="row"><div class="col-sm-12"><h1>No Hotel Found......</h1></div></div>');
+                }
+                else{   
+                    $("#row").html(res);
+                }
             },
             error:function(dt){
                 console.log(dt);
@@ -142,7 +144,7 @@ $(document).on("change",'#city',function(){
 
         });
     }else{
-        alert("else");
+        alert("Please Selce State and City");
     }
 
 });

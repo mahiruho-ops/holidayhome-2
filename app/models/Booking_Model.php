@@ -30,7 +30,7 @@ class Booking_Model extends CI_Model
         }
         return $query;
     }
-    public function search_room($CheckIn,$to_date,$hotel_id,$status_condition=NULL){
+    public function search_room($CheckIn,$CheckOut,$hotel_id,$status_condition=NULL){
         $where_condition = '(booking_date <= "'.$CheckIn.'" OR leaving_date >= "'.$CheckOut.'") AND (booking_date >= "'.$CheckOut.'" OR leaving_date <= "'.$CheckIn.'") AND booking.hotel_id = "'.$hotel_id.'"';
         $this->db->select('GROUP_CONCAT(mcs_room.id SEPARATOR ",") as room_ide,room.hotel_id as hotel_id,room.client_id as client_id,booking.booking_date as booking_date,booking.leaving_date as leaving_date')
         ->from('room')
@@ -75,7 +75,8 @@ class Booking_Model extends CI_Model
         ->where('room_type',$room_type);
         $query = $this->db->get()->result();
         return $query;
-
-
+    }
+    public function hotel_images($hotel_id){
+        return $this->db->get_where('hotel_image',array('hotel_id'=>$hotel_id))->result();
     }
 }
