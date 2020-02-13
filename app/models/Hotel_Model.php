@@ -175,4 +175,27 @@ class Hotel_Model extends CI_Model
     public function select_room_type_by_id($id,$hotel_id){
         return $this->db->get_where('room_type',array('room_id'=>$this->helper->decrypt_sha1($id),"hotel_id"=>$hotel_id,"client_id"=>$this->Client_id))->result();
     }
+
+    public function allRoomTypesForHotel($hotelId=0)
+    {
+        // SELECT mcs_category.*,mcs_hotel_category.price FROM `mcs_category` 
+        // left join mcs_hotel_category on(mcs_hotel_category.cat_id=mcs_category.id and mcs_hotel_category.hotel_id = 39)
+        // where  mcs_category.client_id=1
+        $this->db->select('category.*,hotel_category.price as categoryPrice')
+        ->from('category')
+        ->join('hotel_category',"hotel_category.cat_id=category.id and hotel_category.hotel_id=$hotelId",'left')
+        ->where('category.client_id',$this->Client_id);
+        $query = $this->db->get();
+        return $query->result();
+    }
+
+    public function allAminitiesForHotel($hotelId=0)
+    {
+        $this->db->select('amenities.*,hotel_amenities.description as amenityDescription')
+        ->from('amenities')
+        ->join('hotel_amenities',"hotel_amenities.amenity_id=amenities.id and hotel_amenities.hotel_id=$hotelId",'left')
+        ->where('amenities.client_id',$this->Client_id);
+        $query = $this->db->get();
+        return $query->result();
+    }
 }

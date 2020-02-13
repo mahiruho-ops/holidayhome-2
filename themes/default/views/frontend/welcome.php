@@ -54,7 +54,15 @@
                                                                 <label class="glyphicon fa fa-search"  title="email"></label>
                                                             </div>
                                                         </div>
-                                                        <div class="col-xs-6 col-sm-4 col-md-2 panel-padding">
+                                                        
+                                                        <div class="col-xs-6 col-sm-4 col-md-4 panel-padding">
+                                                            <label>Arrival</label>
+                                                            <div class="icon-addon">
+                                                                <input type="text" name="daterange" placeholder="DD-MM-YYYY" class="form-control" required/>
+                                                                <label class="glyphicon fa fa-calendar"  title="email"></label>
+                                                            </div>
+                                                        </div>
+                                                        <!-- <div class="col-xs-6 col-sm-4 col-md-2 panel-padding">
                                                             <label>Arrival</label>
                                                             <div class="icon-addon">
                                                                 <input type="text" placeholder="Date" class="form-control" name="arrival" id="datepicker3" required autocomplete="off" />
@@ -67,10 +75,9 @@
                                                                 <input type="text" placeholder="Date" class="form-control" name="departure" id="datepicker4" required autocomplete="off" />
                                                                 <label class="glyphicon fa fa-calendar"  title="email"></label>
                                                             </div>
-                                                        </div>
+                                                        </div> -->
                                                         <div class="col-xs-6 col-sm-4 col-md-2 hidden-sm panel-padding">
                                                             <label>Person</label>
-                                                            <!-- filters select -->
                                                             <div class="select-filters">
                                                                 <select name="person" id="person2" required>
                                                                     <option value="1" selected="">1</option>
@@ -452,8 +459,7 @@
 
 <script type="text/javascript">
 
-    // $( ".ui-menu-item .ui-menu-item-wrapper" ).append( $( "<i></i>" ) );
-    // $( ".ui-menu-item-wrapper" ).append( "<p id='new'>new paragraph</p>" )
+  $('input[name="daterange"]').daterangepicker();
 
     $(document).ready(function(){
         $('#location').autocomplete({

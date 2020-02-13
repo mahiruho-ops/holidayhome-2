@@ -477,6 +477,11 @@ $(document).ajaxStart(function(){
 });
 
 $(document).ready(function() {
+    $('input[type="checkbox"][data-gcheck]').on('ifToggled',function(){
+        var ele = $(this);
+        var targetEle = $(ele.data('gcheck'));
+        targetEle.prop('disabled',!ele.is(':checked')).focus();
+    });
     $('input[type="checkbox"],[type="radio"]').not('.skip').iCheck({
         checkboxClass: 'icheckbox_square-blue',
         radioClass: 'iradio_square-blue',
