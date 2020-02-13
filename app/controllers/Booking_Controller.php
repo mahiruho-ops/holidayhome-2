@@ -55,6 +55,17 @@ class Booking_Controller extends MY_Controller
 			return array('msg' => 'oops ! This Hotel Is Not Active');
 		}
 	}
+
+	public function hotel_details(){
+		if ( ! $this->loggedIn) {
+            redirect('login');
+        }
+        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/details'), 'page' => lang('Hotel Details')));
+        $meta = array('page_title' => 'Hotel Details', 'bc' => $bc);
+        $this->data['state']=$this->Hotel_Model->getStatedata();
+        $this->page_construct('booking/hotel_details', $meta, $this->data);
+	}
 	
 	// public function index(){
  //        if ( ! $this->loggedIn) {
