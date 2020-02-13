@@ -604,6 +604,7 @@ class Ajax extends MY_Controller
             $result[$key] = $this->Offer_Condition_Model->getRoomsPriceWithOffer($value->id,$value->cat_id);
             $result[$key]->hotel_name = $value->hotel_name;
             $result[$key]->hotel_images = $this->Booking_Model->hotel_images($value->id);
+            $result[$key]->amenities = $this->Booking_Model->get_hotel_amenities($value->id);
         }
         foreach ($result as $result_key => $result_value) {
             echo'<div class="col-sm-12">
@@ -613,10 +614,10 @@ class Ajax extends MY_Controller
                         </div>
                         <div class="panel-body">
                             <div class="row">
-                                <div class="col-sm-4">
-                                    <img src="'.base_url().'assets/uploads/hotel_image/'.$result_value->hotel_images[0]->image.'">
+                                <div class="col-sm-3">
+                                    <img width="100%" src="'.base_url().'assets/uploads/hotel_image/'.$result_value->hotel_images[0]->image.'">
                                 </div>
-                                <div class="col-sm-6">
+                                <div class="col-sm-7">
                                 </div>
                                 <div class="col-sm-2">
                                     <a class="btn btn-success" href="'.AUTHOR_URL.("booked/hotel_id/cat_id").'">Booked</a>
