@@ -29,6 +29,21 @@ class Booking_Controller extends MY_Controller
 		print_r($this->Hotel_details());
 		die();
 	}
+	public function add_user($aditional_data){
+		$aditional_data=array(
+			'first_name'=>'joy',
+			'last_name'=>'saha',
+			'address'=>'kolkata',
+			'phone'=>'9876543234',
+			'gender'=>'male',
+			'state'=>36,
+			'city'=>641,
+			'pincode'=>34567845,
+			'email'=>'hello@gmail.com',
+		);
+		print_r($this->Booking_Model->add_user($aditional_data));
+		die();
+	}
 	// public function Hotel_details($hotel_id=39, $checkin_date='2020-02-19', $checkOut_date='2020-02-29'){
 	// 	$hotel_dtl= $this->Booking_Model->get_hotel_details($hotel_id);
 	// 	$result=array();
