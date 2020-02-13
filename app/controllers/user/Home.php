@@ -30,11 +30,13 @@ class Home extends MY_Controller
 		// echo "<pre>";
 		// print_r($_POST);
 		// die();
-		if (!empty($this->input->post('submit'))) {
+		if ($this->input->post('submit')!='') {
+			// die("HI");
+			$date=explode('-',$this->input->post('daterange'));
 			$data = array(
 				'location' => $this->input->post('location'),
-				'arrival' => $this->input->post('arrival'),
-				'departure' => $this->input->post('departure'),
+				'startdate' => $date[0],
+				'enddate' => $date[1],
 				'person' => $this->input->post('person'),
 				'child' => $this->input->post('child'),
             );
@@ -42,7 +44,7 @@ class Home extends MY_Controller
 		// print_r($data);
 		// die();
 		} 
-		if(!empty($this->input->post('submit')) && $this->Home_Model->search_hotels()){
+		if(!empty($this->input->post('submit')) && $this->Home_Model->search_hotels($data)){
 			echo "dgzdsgvz";
 			die();
 			redirect('hotels_list');
@@ -81,16 +83,30 @@ class Home extends MY_Controller
 	}
 	public function get_autocomplete(){
 		if (isset($_GET['term'])) {
-			  $result = $this->Home_Model->search_location($_POST['term']);
-			  // print_r($result);
+			
+			  $result = $this->Home_Model->search_location($_GET['term']);
+			  $res = $this->Home_Model->search_state_city($_GET['term']);
+			  $final_res=array_merge($result,$res);
+			  // echo "<pre>";
+			  // print_r($res);
 			  // die();
-		   	if (count($result) > 0) {
-		    foreach ($result as $row)
+		   	if (count($final_res) > 0) {
+		    foreach ($final_res as $row)
 		     	$arr_result[] = array(
 					'label'			=> $row->address,
+					'id'			=> array('hotel_id'=>$row->hotel_id,'state_id'=>$row->stateID,'city_id'=>$row->cityID),
 				);
 		     	echo json_encode($arr_result);
 		   	}
+		  //  	foreach ($res as $row)
+		  //    	$arr_res[] = array(
+				// 	'label'			=> $row->address,
+				// 	'id'			=> array('hotel_id'=>'','state_id'=>$row->stateID,'city_id'=>$row->cityID),
+				// );
+		  //    	echo json_encode($arr_res);
+		  //  	}
+		  //  	$final_res=array_merge($arr_result,$arr_res);
+		  //  	echo json_encode($final_res);
 		}
 	}
 
