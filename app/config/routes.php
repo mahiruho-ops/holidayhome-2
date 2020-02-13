@@ -135,6 +135,7 @@ $route['admin/offer-condition/delete-condition/(:any)'] = "Offer_Condition_Contr
 // Start Hotel Booking //
 $route['admin/booking/search'] = "Booking_Controller/search_hotel";
 $route['admin/booking/details'] = "Booking_Controller/hotel_details";
+$route['admin/booking/book-hotel/(:any)/(:any)/(:any)'] = "Booking_Controller/booked_hotel/$1/$2/$3";
 // End Hotel Booking //
 
 // Start Coupon //
