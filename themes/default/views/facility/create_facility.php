@@ -6,7 +6,7 @@
 ?>
 <div class="box">
     <div class="box-header">
-        <h2 class="blue"><i class="fa-fw fa fa-download"></i>Add Facility</h2>
+        <h2 class="blue"><i class="fa-fw fa fa-plus"></i>New Facility</h2>
     </div>
     <div class="box-content">
         <div class="row">
@@ -17,17 +17,17 @@
                 <div class="col-sm-4">
                   <div class="form-group">
                     <label for="facility_name">Facility Name</label>
-                    <input type="text" name="facility_name" id="facility_name" class="form-control" value="<?=set_value('facility_name')?>">
+                    <input type="text" name="facility_name" id="facility_name" class="form-control" value="<?=set_value('facility_name')?>" placeholder="Facility Name" required>
                   </div>
                 </div>
                 <div class="col-sm-4">
                   <div class="form-group">
                     <label for="facility_price">Price</label>
-                    <input type="text" name="facility_price" id="facility_price" class="form-control" value="<?=set_value('facility_price')?>">
+                    <input type="text" name="facility_price" id="facility_price" class="form-control text-right" value="<?=set_value('facility_price',"0.00")?>" required>
                   </div>
                 </div> 
                 <div class="col-lg-12">
-                  <button type="submit" class="btn btn-primary">sumbit</button>
+                  <button type="submit" class="btn btn-primary">Sumbit</button>
                 </div>
             </div>
         </div>

@@ -119,13 +119,13 @@ class Ajax extends MY_Controller
 //  Start Category  //
     public function get_category($pdf = NULL, $xls = NULL){
         if ($pdf || $xls) {
-            $this->db->select('id,name,price')
+            $this->db->select('id,name')
             ->from('category')
             ->where('client_id',$this->Client_id);
             $data = $this->db->get()->result();
             if(!empty($data)){
                 $this->excel->setActiveSheetIndex(0);
-                $this->excel->getActiveSheet()->setTitle(lang('Category List'));
+                $this->excel->getActiveSheet()->setTitle(lang('Room Type List'));
                 if ($pdf) {
                     $styleArray = array(
                         'borders' => array(
@@ -137,24 +137,24 @@ class Ajax extends MY_Controller
                     $this->excel->getDefaultStyle()->applyFromArray($styleArray);
                 }
                 $this->excel->getActiveSheet()->getStyle("A1:B1")->getFont()->setBold( true );
-                $this->excel->getActiveSheet()->SetCellValue('A1', lang('Category Name'));
-                $this->excel->getActiveSheet()->SetCellValue('B1', lang('Price'));
+                $this->excel->getActiveSheet()->SetCellValue('A1', lang('Room Type'));
+                // $this->excel->getActiveSheet()->SetCellValue('B1', lang('Price'));
                 $row = 2;
                     foreach ($data as $data_row) {
                         $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->name);
-                        $this->excel->getActiveSheet()->SetCellValue('B' . $row, $data_row->price);
+                        // $this->excel->getActiveSheet()->SetCellValue('B' . $row, $data_row->price);
                         $row++;
                     }
                 if ($pdf) {
                     $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(70);
-                    $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(70);
+                    // $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(70);
                 }else{
                     $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(20);
-                    $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(20);
+                    // $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(20);
                 }
                 
                 $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
-                $filename = 'Category_List_' . date('Y_m_d_H_i_s');
+                $filename = 'Room_Type_List_' . date('Y_m_d_H_i_s');
                 if ($pdf) {
                     error_reporting(E_STRICT);
                     $this->excel->getDefaultStyle()->applyFromArray($styleArray);
@@ -201,7 +201,7 @@ class Ajax extends MY_Controller
                 <li>' . $delete_link . '</li>
             </ul>
             </div></div>';
-           $this->datatables->select('id,name,price')
+           $this->datatables->select('id,name')
             ->from('category')
             ->where('client_id',$this->Client_id);
             $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)");
@@ -606,55 +606,10 @@ class Ajax extends MY_Controller
             $result[$key]->hotel_images = $this->Booking_Model->hotel_images($value->id);
             $result[$key]->amenities = $this->Booking_Model->get_hotel_amenities($value->id);
         }
-        foreach ($result as $result_key => $result_value) {
-            // echo'<div class="col-sm-12">
-            //         <div class="panel panel-default">
-            //             <div class="panel-heading">
-            //                 <p>'.$result_value->hotel_name.'</p>
-            //             </div>
-            //             <div class="panel-body">
-            //                 <div class="row">
-            //                     <div class="col-sm-3">
-            //                         <img width="100%" src="'.base_url().'assets/uploads/hotel_image/'.$result_value->hotel_images[0]->image.'">
-            //                     </div>
-            //                     <div class="col-sm-7">
-            //                     </div>
-            //                     <div class="col-sm-2">
-            //                         <a class="btn btn-success" href="'.AUTHOR_URL.("booked/hotel_id/cat_id").'">Booked</a>
-            //                     </div>
-            //                 </div>
-            //             </div>
-            //         </div>
-            //     </div>';
-            echo'<div class="hotel_item">
-                    <div class="row">
-                        <div class="col-sm-3">
-                            <img width="100%" src="'.base_url().'assets/uploads/hotel_image/'.$result_value->hotel_images[0]->image.'">
-                        </div>
-                        <div class="col-sm-7">
-                            <div class="hotel_details">
-                                <h3 class="hotel_name">'.$result_value->hotel_name.'</h3>
-                                <p class="hotel_desc"><b>Hotel Description : </b> Please fill in the information below. The field labels marked with are required input fields.</p>
-                                <ul class="facilities">
-                                    <li>Swiming</li>
-                                    <li>Car Parking</li>
-                                    <li>Table Tanis</li>
-                                </ul>
-                                <h3 class="hotel_price"><b>₹ 1200 &nbsp;</b> <strike>₹ 12000</strike></h3>
-                            </div>
-                        </div>
-                        <div class="col-sm-2 text-center">
-                            <button class="btn btn-primary">Booked</button>
-                        </div>
-                    </div>
-                </div>';
-        }
-
-
-// [{"id":"2","hotel_id":"39","cat_id":"19","price":"100","create_date":"0000-00-00 00:00:00","created_by":"1","update_date":"0000-00-00 00:00:00","updated_by":"1","client_id":"1","new_price":100,"hotel_name":"Night Vila","hotel_images":[{"id":"103","hotel_id":"39","image":"9903520200206140434.jpeg","create_date":"2020-02-06 14:04:34"},{"id":"104","hotel_id":"39","image":"7630920200206140434.jpeg","create_date":"2020-02-06 14:04:34"}]},{"id":"5","name":"Basant Utsav Offer","discount_from":"2020-02-01 00:00:00","discount_to":"2020-03-31 23:55:00","description":"","add_discount":"discount","rate_in_amount":"0.00","rate_in_percentage":"7.00","client_id":"1","status":"Active","create_date":"0000-00-00 00:00:00","create_by":"1","update_date":"0000-00-00 00:00:00","update_by":"1","offer_create_date":"2020-02-11 17:22:38","offer_create_by":"1","offer_update_date":"2020-02-11 17:22:38","offer_updated_by":"1","hotel_id":"41","cat_id":"19","price":"900","created_by":"1","updated_by":"1","new_price":837,"hotel_name":"Hotel 1","hotel_images":[{"id":"105","hotel_id":"41","image":"6321720200207132045.jpeg","create_date":"2020-02-07 13:20:46"}]}]
-        //print_r($result);
-        // echo json_encode($result);
-        // echo "State".$state." City".$city." CheckIn".$CheckIn." CheckOut".$CheckOut;
+        $this->data['result'] = $result;
+        $this->data['CheckIn'] = $CheckIn;
+        $this->data['CheckOut'] = $CheckOut;
+        echo $this->load->view($this->theme ."/booking/search_hotel_view",$this->data);
     }
 
 // End Hotel Booking //

@@ -27,9 +27,9 @@ class Booking_Model extends CI_Model
 
     public function get_facility_byCat($cat_id){
         $this->db->select('*')
-        ->from('category_facility')
-        ->join('facility', 'facility.id = category_facility.facility_id', 'left')
-        ->where('cat_id', $cat_id);
+            ->from('category_facility')
+            ->join('facility', 'facility.id = category_facility.facility_id', 'left')
+            ->where('cat_id', $cat_id);
         $q = $this->db->get();
         return $q->result();
     }
@@ -112,20 +112,81 @@ class Booking_Model extends CI_Model
     }
     public function get_hotel_amenities($hotel_id){
         $this->db->select('*')
-        ->from('hotel_amenities')
-        ->join('amenities','amenities.id=hotel_amenities.amenity_id','left')
-        ->where('hotel_id',$hotel_id);
-        $q=$this->db->get();
+            ->from('hotel_amenities')
+            ->join('amenities', 'amenities.id=hotel_amenities.amenity_id', 'left')
+            ->where('hotel_id', $hotel_id);
+        $q = $this->db->get();
         return $q->result();
     }
-    public function get_cat_dtl($cat_id){
+    public function get_cat_dtl($cat_id)
+    {
         $this->db->select('*')
-        ->from('category')
-        ->where('id',$cat_id);
-        $q=$this->db->get();
+            ->from('category')
+            ->where('id', $cat_id);
+        $q = $this->db->get();
         return $q->row();
     }
-    public function hotel_images($hotel_id){
-        return $this->db->get_where('hotel_image',array('hotel_id'=>$hotel_id))->result();
+    public function hotel_images($hotel_id)
+    {
+        return $this->db->get_where('hotel_image', array('hotel_id' => $hotel_id))->result();
+    }
+    public function add_user($additional_data)
+    {
+        $username = strtolower($this->input->post('first_name')) . rand(1000, 9999);
+        $email = $additional_data['email'];
+        $password = $this->random_strings(8);
+        $notify = FALSE;
+            
+        // $additional_data = array(
+        //     'first_name' => $this->input->post('first_name'),
+        //     'last_name' => $this->input->post('last_name'),
+        //     'address' => $this->input->post('address'),
+        //     'phone' => $this->input->post('phone'),
+        //     'gender' => $this->input->post('gender'),
+        //     'group_id' => 5,
+        //     'department_id' => 0,
+        //     'client_id' => $this->helper->decrypt_sha1($this->session->userdata('client_id')),
+        //     'state' => $this->input->post('state'),
+        //     'city' => $this->input->post('city'),
+        //     'pincode' => $this->input->post('pincode'),
+        //     'd_o_b' => ($this->input->post('d_o_b') ? $this->sma->fsd($this->input->post('d_o_b')) : ''),
+        // );
+        $additional_data['group_id'] = 5;
+        $additional_data['department_id']=0;
+        $additional_data['client_id'] = $this->helper->decrypt_sha1($this->session->userdata('client_id'));
+       
+        $active = 1;
+        if($this->check_userName($username)){
+            if($this->ion_auth->register($username, $password, $email, $additional_data, $active, $notify)){
+                $res= array('error' => 0,'msg'=>'User Created Successfully');
+            }
+        }
+        else{
+            $res=array('error'=>1,'msg' => 'Username Field must be unique');
+            return $res;
+        }
+    }
+    function check_userName($username){
+        $this->db->select('*')
+        ->from('users')
+        ->where('username',$username);
+        $q=$this->db->get()->row();
+        if(count($q)>0){
+            return 0;
+        }
+        else{
+            return 1;
+        }
+    }
+    public function random_strings($length_of_string)
+    {
+
+        // String of all alphanumeric character
+        $str_result = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+
+        // Shufle the $str_result and returns substring
+        // of specified length
+        return substr(str_shuffle($str_result),
+            0, $length_of_string);
     }
 }

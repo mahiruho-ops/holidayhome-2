@@ -150,13 +150,7 @@ $(document).on("change",'#city',function(){
             type : 'POST',
             data : {state:state,city:city,CheckIn:CheckIn,CheckOut:CheckOut,<?= $this->security->get_csrf_token_name() ?>:"<?= $this->security->get_csrf_hash() ?>"},
             success: function(res){
-                if (!$.trim(res)){   
-                    $("#row").html('');
-                    $("#row").html('<div class="row"><div class="col-sm-12"><h1>No Hotel Found......</h1></div></div>');
-                }
-                else{   
-                    $("#row").html(res);
-                }
+                $("#row").html(res);
             },
             error:function(dt){
                 console.log(dt);

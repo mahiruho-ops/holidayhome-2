@@ -23,16 +23,60 @@ class Hotel_Model extends CI_Model
     public function selecty_bed(){
         return $this->db->get_where("bed",array("client_id"=>$this->Client_id))->result();
     }
-    public function insert_hotel($data,$data_image){
+    public function insert_hotel($data,$data_image,$categories,$amenities){
         $this->db->insert('hotel_master',$data);
         $id = $this->db->insert_id();
         if(isset($id)){
             if(!empty($data_image)){
                 $this->insert_hotel_image($id,$data_image);    
             }
+            $this->insert_hotel_category($id,$categories);
+            $this->insert_hotel_ammenities($id,$amenities);
             return true;
         }
         return true;
+    }
+    public function insert_hotel_category($hotel_id,$categories)
+    {
+        if(count($categories) > 0)
+        {
+            foreach($categories as $cat_id=>$category)
+            {
+                $data[] = array(
+                    'hotel_id'=>$hotel_id,
+                    'cat_id'=> $cat_id,
+                    'price'=>$category['price'],
+                    'adult_capacity'=>$category['adult_capacity'],
+                    'child_capacity'=>$category['child_capacity'],
+                    'create_date'=>date('Y-m-d H:i:s'),
+                    'create_by'         => $this->session->userdata('user_id') ,
+                    'update_date'       => date('Y-m-d H:i:s'), 
+                    'update_by'         => $this->session->userdata('user_id') ,
+                    'client_id'         => $this->Client_id,
+                );
+            }
+            $this->db->insert_batch('hotel_category', $data);
+        }
+    }
+    public function insert_hotel_ammenities($hotel_id,$amenities)
+    {
+        if(count($amenities) > 0)
+        {
+            foreach($amenities as $amenity_id=>$description)
+            {
+                $data[] = array(
+                    'hotel_id'=>$hotel_id,
+                    'amenity_id'=> $amenity_id,
+                    'description'=>$description,
+                    'create_date'=>date('Y-m-d H:i:s'),
+                    'create_by'         => $this->session->userdata('user_id') ,
+                    'update_date'       => date('Y-m-d H:i:s'), 
+                    'update_by'         => $this->session->userdata('user_id') ,
+                    'client_id'         => $this->Client_id,
+                );
+            }
+            $this->db->insert_batch('hotel_amenities', $data);
+        }
     }
     public function insert_hotel_image($id,$data_image){
         foreach ($data_image as $key => $value) {
