@@ -218,7 +218,8 @@ class Hotel_Controller extends MY_Controller
             $data = array(
                 'hotel_name'        => $this->input->post('hotel_name') , 
                 'addrs'             => $this->input->post('addrs') ,
-                'street'            => $this->input->post('street') ,
+                'description'       => $this->input->post("discription"),
+                // 'street'            => $this->input->post('street') ,
                 'city'              => $this->input->post('city') ,
                 'state'             => $this->input->post('state') ,
                 'country'           => $this->input->post('country') ,
@@ -230,6 +231,9 @@ class Hotel_Controller extends MY_Controller
                 'update_by'         => $this->session->userdata('user_id') ,
                 'status'            => $this->input->post('status') ,
             );
+            print_r($_POST);
+            print_r($data);
+            die();
             $data_image = array();
             $i=0;
             //  Start Multiple Image Upload  //
@@ -308,6 +312,8 @@ class Hotel_Controller extends MY_Controller
             $this->data['get_hotel'] = $this->Hotel_Model->select_hotel_by_id($id);
             $this->data['get_hotel_image'] = $this->Hotel_Model->select_hotel_image_by_hotel_id($id);
             $this->data['state']=$this->Hotel_Model->getStatedata();
+            $this->data['categories'] = $this->Hotel_Model->allRoomTypesForHotel($this->helper->decrypt_sha1($id));
+            $this->data['amenities'] = $this->Hotel_Model->allAminitiesForHotel($this->helper->decrypt_sha1($id));
             $this->page_construct('hotel/update_hotel', $meta, $this->data);
         }
     }

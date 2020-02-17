@@ -92,7 +92,9 @@ class Hotel_Model extends CI_Model
         if(!empty($data_image)){
             $this->insert_hotel_image($this->helper->decrypt_sha1($id),$data_image);
         }
-        $this->remove_image($id,$remove_image,$remove_image_id);
+        if(!empty($remove_image) && !empty($remove_image_id)){
+            $this->remove_image($id,$remove_image,$remove_image_id);
+        }
         return true;
     }
     public function remove_image($id,$remove_image,$remove_image_id){
@@ -225,7 +227,7 @@ class Hotel_Model extends CI_Model
         // SELECT mcs_category.*,mcs_hotel_category.price FROM `mcs_category` 
         // left join mcs_hotel_category on(mcs_hotel_category.cat_id=mcs_category.id and mcs_hotel_category.hotel_id = 39)
         // where  mcs_category.client_id=1
-        $this->db->select('category.*,hotel_category.price as categoryPrice')
+        $this->db->select('category.*,hotel_category.price as categoryPrice,hotel_category.adult_capacity as adult_capacity, hotel_category.child_capacity as child_capacity,hotel_category.id as hotel_category_id')
         ->from('category')
         ->join('hotel_category',"hotel_category.cat_id=category.id and hotel_category.hotel_id=$hotelId",'left')
         ->where('category.client_id',$this->Client_id);
@@ -235,7 +237,7 @@ class Hotel_Model extends CI_Model
 
     public function allAminitiesForHotel($hotelId=0)
     {
-        $this->db->select('amenities.*,hotel_amenities.description as amenityDescription')
+        $this->db->select('amenities.*,hotel_amenities.description as amenityDescription,hotel_amenities.id as hotel_amenities_id')
         ->from('amenities')
         ->join('hotel_amenities',"hotel_amenities.amenity_id=amenities.id and hotel_amenities.hotel_id=$hotelId",'left')
         ->where('amenities.client_id',$this->Client_id);
