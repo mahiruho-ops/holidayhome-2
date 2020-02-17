@@ -5,11 +5,6 @@
     echo form_hidden('id',$id);
     echo form_hidden("img");
     echo form_hidden('img_id');
-    // echo "<pre>";
-    // print_r($get_hotel);
-    print_r($categories);
-    // print_r($amenities);
-    // print_r($get_hotel_image);
 ?>
 <style type="text/css">
   .preview-images-zone {
@@ -200,7 +195,6 @@
                         <div class="preview-images-zone">
                         <?php
                             foreach ($get_hotel_image as $get_hotel_image_key => $get_hotel_image_value) {
-                              // print_r($get_hotel_image_value);
                               echo '<div class="preview-image preview-show-'.($get_hotel_image_key + 1).'">
                                     <div class="image-cancel loop_class" data-no="'.($get_hotel_image_key + 1).'">x</div>
                                     <div class="image-zone"><img id="pro-img-'.($get_hotel_image_key + 1).'" src="assets/uploads/hotel_image/'.$get_hotel_image_value->image.'">
