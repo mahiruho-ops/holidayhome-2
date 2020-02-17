@@ -2665,7 +2665,7 @@ h2.panel_header{
 .box-content .hotel_details h3.hotel_price{
     font-size: 18px;
     color: #989898;
-    margin: 30px 0 20px;
+    margin: 0 10px;
     width: 100%;
     float: left;
 }
@@ -2680,8 +2680,8 @@ h2.panel_header{
     margin: 0 0 20px 0;
 }
 .box-content .hotel_details ul.facilities li{
-    float: left;
-    margin-right: 25px;
+    float:left;
+    margin: 0 25px 15px 0;
     line-height: 25px;
     list-style-type: none;
     background: #ccc;
@@ -2713,8 +2713,54 @@ h2.panel_header{
     margin-bottom: 0;
     padding-bottom: 0;
 }
-.box-content .panel .pull-right{
-    
+.box-content .gray_box{
+    width: 100%;
+    float: left;
+    background-color: #f1f1f1;
+    border-radius: 2px;
+    margin-bottom: 20px;
+    padding: 15px;
+}
+.box-content .gray_box .hotel_name{
+    margin: 0;
+    color: #333;
+    font-size: 18px;
+    margin: 0 0 20px;
+    font-weight: bold;
+}
+.box-content .gray_box .addrs{
+    font-size: 16px;
+    color: #989898;
+    margin: 0 0 20px;
+    font-family: sans-serif;
+}
+.box-content .gray_box .total_room{
+    font-size: 16px;
+    color: #989898;
+    margin: 0 0 20px;
+    font-family: sans-serif;
+}
+.box-content .panel .clickable{
+    margin-top: -18px;
+}
+.hotel_slider .carousel-inner>.item>a>img,
+.hotel_slider .carousel-inner>.item>img {
+    line-height: inherit;
+    height: 200px;
+}
+.amenities .amenitie_item{
+    list-style-type: none;
+    line-height: 25px;
+    background: #f1f1f1;
+    float: left;
+    display: block;
+    padding: 10px;
+    width: 100%;
+    border-radius: 2px;
+    margin-bottom: 20px;
+}
+.amenities .amenitie_item span{
+    font-weight: bold;
 }
 /* Gaurav Start */
     hr.seperator{margin-top:5px;margin-bottom: 5px;border-top: 1px solid #dadada;}
