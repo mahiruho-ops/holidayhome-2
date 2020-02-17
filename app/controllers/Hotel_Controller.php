@@ -219,7 +219,6 @@ class Hotel_Controller extends MY_Controller
                 'hotel_name'        => $this->input->post('hotel_name') , 
                 'addrs'             => $this->input->post('addrs') ,
                 'description'       => $this->input->post("discription"),
-                // 'street'            => $this->input->post('street') ,
                 'city'              => $this->input->post('city') ,
                 'state'             => $this->input->post('state') ,
                 'country'           => $this->input->post('country') ,
@@ -231,9 +230,6 @@ class Hotel_Controller extends MY_Controller
                 'update_by'         => $this->session->userdata('user_id') ,
                 'status'            => $this->input->post('status') ,
             );
-            print_r($_POST);
-            print_r($data);
-            die();
             $data_image = array();
             $i=0;
             //  Start Multiple Image Upload  //
@@ -297,8 +293,10 @@ class Hotel_Controller extends MY_Controller
             }
             $remove_image = $this->input->post('img');
             $remove_image_id = $this->input->post('img_id');
+            $categories = $this->input->post('hotel_category');
+            $amenities = $this->input->post('amenity_description');
         }
-        if($this->form_validation->run() === true && $this->Hotel_Model->update_hotel($data,$data_image,$remove_image,$remove_image_id,$id))
+        if($this->form_validation->run() === true && $this->Hotel_Model->update_hotel($data,$data_image,$remove_image,$remove_image_id,$id,$categories,$amenities))
         {
             $this->session->set_flashdata("message","Hotel Updated Successfully ");
             redirect(AUTHOR_URL."hotel");
@@ -332,16 +330,17 @@ class Hotel_Controller extends MY_Controller
         if ( ! $this->loggedIn) {
             redirect('login');
         }
-        $this->form_validation->set_rules('hotel_name', lang("Hotel Name"), 'required');
+        // $this->form_validation->set_rules('hotel_name', lang("Hotel Name"), 'required');
         $this->form_validation->set_rules('room_no', lang("Room No"), 'required');
         if($this->form_validation->run() === true)
         { 
+            
             $data = array(
                 'hotel_id'        => $this->input->post('hotel_name') , 
                 'room_no'         => $this->input->post('room_no') ,
                 'floor_no'        => $this->input->post('floor_no') ,
-                'bed_capacity'    => $this->input->post('bed_capacity') ,
-                'bed_type'        => $this->input->post('bed_type') ,
+                // 'bed_capacity'    => $this->input->post('bed_capacity') ,
+                // 'bed_type'        => $this->input->post('bed_type') ,
                 'client_id'       => $this->Client_id ,
                 'create_by'       => $this->session->userdata('user_id') ,
                 'create_date'     => date('Y-m-d H:i:s'), 
@@ -358,7 +357,7 @@ class Hotel_Controller extends MY_Controller
         else
         {
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => AUTHOR_URL.'hotel', 'page' => lang('Hotel Master')), array('link' => '#', 'page' => 'List'));
+            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => AUTHOR_URL.'hotel', 'page' => lang('Hotel Master')));
             $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
             $this->data['id'] = $id;
             $this->data['get_hotel'] = $this->Hotel_Model->select_hotel();
