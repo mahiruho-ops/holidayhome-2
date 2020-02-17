@@ -357,6 +357,7 @@ class Hotel_Controller extends MY_Controller
             $this->data['id'] = $id;
             $this->data['get_hotel'] = $this->Hotel_Model->select_hotel();
             $this->data['get_category'] = $this->Category_Model->select_category();
+            $this->data['get_hotelcategory'] = $this->Category_Model->select_hotel_category($id);
             $this->data['get_bed'] = $this->Hotel_Model->selecty_bed();
             $this->page_construct('hotel/create_room', $meta, $this->data);
         }

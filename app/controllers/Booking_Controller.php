@@ -24,11 +24,7 @@ class Booking_Controller extends MY_Controller
         $this->data['state']=$this->Hotel_Model->getStatedata();
         $this->page_construct('booking/booking', $meta, $this->data);
 	}
-	public function get_hotel_detail(){
-		echo "<pre>";
-		print_r($this->Hotel_details());
-		die();
-	}
+	
 	public function add_user($aditional_data){
 		$aditional_data=array(
 			'first_name'=>'joy',
@@ -60,7 +56,7 @@ class Booking_Controller extends MY_Controller
 		print_r("CheckOut Date = ".$this->helper->decrypt_sha1($CheckOut)."<br>");
 
 	}
-	// public function Hotel_details($hotel_id=39, $checkin_date='2020-02-19', $checkOut_date='2020-02-29'){
+	// public function h_details($hotel_id=39, $checkin_date='2020-02-19', $checkOut_date='2020-02-29'){
 	// 	$hotel_dtl= $this->Booking_Model->get_hotel_details($hotel_id);
 	// 	$result=array();
 	// 	if(!empty($hotel_dtl)){
@@ -88,9 +84,9 @@ class Booking_Controller extends MY_Controller
 	// 		$result['amenities']=$amenities;
 	// 		$result['room_count']=$room_count;
 	// 		$result['available_detail']=$res;
-	// 		// echo "<pre>";
-	// 		// print_r($result);
-	// 		// die();
+	// 		echo "<pre>";
+	// 		print_r($result);
+	// 		die();
 	// 		return $result;
 	// 	}
 	// 	else{
