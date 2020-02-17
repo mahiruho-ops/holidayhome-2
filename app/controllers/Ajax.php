@@ -605,10 +605,10 @@ class Ajax extends MY_Controller
         $CheckIn = $this->sma->fsd($this->input->post('CheckIn'));
         $CheckOut = $this->sma->fsd($this->input->post('CheckOut'));
         //print_r("<pre>");
-        // $state = '36';
-        // $city ='641';
-        // $CheckIn ="2020-02-19" ;
-        // $CheckOut = "2020-02-29";
+        $state = '36';
+        $city ='641';
+        $CheckIn ="2020-02-19" ;
+        $CheckOut = "2020-02-29";
         $data = $this->Booking_Model->search_hotel($state,$city,$CheckIn,$CheckOut);
         foreach ($data as $key => $value) {
             $result[$key] = $this->Offer_Condition_Model->getRoomsPriceWithOffer($value->id,$value->cat_id);
@@ -619,7 +619,7 @@ class Ajax extends MY_Controller
         $this->data['result'] = $result;
         $this->data['CheckIn'] = $CheckIn;
         $this->data['CheckOut'] = $CheckOut;
-        echo $this->load->view($this->theme ."/booking/search_hotel_view",$this->data);
+        // echo $this->load->view($this->theme ."/booking/search_hotel_view",$this->data);
     }
 
 // End Hotel Booking //

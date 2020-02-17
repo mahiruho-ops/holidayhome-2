@@ -47,6 +47,24 @@
                             </select>
                         </div>
                     </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="room">Room</label>
+                            <input type="text" name="room" id="room" class="form-control" placeholder="Enter No of Room You need !">
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="adult">Adult</label>
+                            <input type="text" name="adult" id="adult" class="form-control" placeholder="Enter No of Adult !">
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="child">Child</label>
+                            <input type="text" name="child" id="child" class="form-control" placeholder="Enter No of Child !">
+                        </div>
+                    </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
@@ -144,6 +162,9 @@ $(document).on("change",'#city',function(){
     var city = $(this).val();
     var CheckIn = $("#from").val();
     var CheckOut = $("#to").val();
+    var room = $("#room").val();
+    var adult = $("#adult").val();
+    var child = $("#child").val();
     if(state!='' && city!=''){
         $.ajax({
             url : '<?=base_url("Ajax/search_hotel")?>',

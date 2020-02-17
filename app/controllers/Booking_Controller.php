@@ -41,20 +41,28 @@ class Booking_Controller extends MY_Controller
 		die();
 	}
 	
-	public function booked_hotel($id,$CheckIn,$CheckOut){
+	public function hotel($id,$CheckIn,$CheckOut){
 		
-		$this->data['Hotel_id'] = $this->helper->decrypt_sha1($id);
-		$this->data['CheckIn_date'] = $this->helper->decrypt_sha1($CheckIn);
-		$this->data['CheckOut_date'] = $this->helper->decrypt_sha1($CheckOut);
-		// echo "<pre>";
-		$this->data['hotel_content'] = $this->Hotel_details($this->data['Hotel_id'], $this->data['CheckIn_date'], $this->data['CheckOut_date']);
-		// die();
+		$hotelId = $this->helper->decrypt_sha1($id);
+		$checkInDate = $this->helper->decrypt_sha1($CheckIn);
+		$checkOutDate = $this->helper->decrypt_sha1($CheckOut);
+
+		//for testing only
+		$hotelId = empty($hotelId)?$id:$hotelId;
+		$checkInDate = empty($checkInDate)?$CheckIn:$checkInDate;
+		$checkOutDate = empty($checkOutDate)?$CheckOut:$checkOutDate;
+		// end tesing part
+		
+		$this->data['checkInDate'] = $this->sma->hrsd($checkInDate);
+		$this->data['checkOutDate'] = $this->sma->hrsd($checkOutDate);
+		$this->data['hotel'] = $this->Hotel_details($hotelId, $checkInDate, $checkOutDate);
+		
 		
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
         $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/details'), 'page' => lang('Hotel Details')));
 		$meta = array('page_title' => 'Hotel Details', 'bc' => $bc);
 		
-        $this->page_construct('booking/hotel_details', $meta, $this->data);
+        $this->page_construct('booking/hotel', $meta, $this->data);
 
 	}
 	// public function Hotel_detail($hotel_id=39, $checkin_date='2020-02-19', $checkOut_date='2020-02-29'){
