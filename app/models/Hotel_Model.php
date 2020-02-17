@@ -187,10 +187,13 @@ class Hotel_Model extends CI_Model
     public function insert_room($data,$id){
         $this->db->insert("room",$data);
         $room_id = $this->db->insert_id();
-        if(isset($room_id)){
-            $this->insert_room_type($this->helper->decrypt_sha1($id),$room_id);
-            return true;
-        }
+        // if(isset($room_id)){
+        //     $this->insert_room_type($this->helper->decrypt_sha1($id),$room_id);
+        //     return true;
+        // }
+        // if($room_id){
+
+        // }
     }
     public function update_room($data,$id){
         $this->db->update('room',$data,array("id"=>$this->helper->decrypt_sha1($id)));

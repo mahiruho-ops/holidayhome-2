@@ -332,16 +332,17 @@ class Hotel_Controller extends MY_Controller
         if ( ! $this->loggedIn) {
             redirect('login');
         }
-        $this->form_validation->set_rules('hotel_name', lang("Hotel Name"), 'required');
+        // $this->form_validation->set_rules('hotel_name', lang("Hotel Name"), 'required');
         $this->form_validation->set_rules('room_no', lang("Room No"), 'required');
         if($this->form_validation->run() === true)
         { 
+            
             $data = array(
                 'hotel_id'        => $this->input->post('hotel_name') , 
                 'room_no'         => $this->input->post('room_no') ,
                 'floor_no'        => $this->input->post('floor_no') ,
-                'bed_capacity'    => $this->input->post('bed_capacity') ,
-                'bed_type'        => $this->input->post('bed_type') ,
+                // 'bed_capacity'    => $this->input->post('bed_capacity') ,
+                // 'bed_type'        => $this->input->post('bed_type') ,
                 'client_id'       => $this->Client_id ,
                 'create_by'       => $this->session->userdata('user_id') ,
                 'create_date'     => date('Y-m-d H:i:s'), 
@@ -358,7 +359,7 @@ class Hotel_Controller extends MY_Controller
         else
         {
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => AUTHOR_URL.'hotel', 'page' => lang('Hotel Master')), array('link' => '#', 'page' => 'List'));
+            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => AUTHOR_URL.'hotel', 'page' => lang('Hotel Master')));
             $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
             $this->data['id'] = $id;
             $this->data['get_hotel'] = $this->Hotel_Model->select_hotel();
