@@ -178,8 +178,11 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                     }
                                 ?>
                             </div>
-                            <div class="row">
-                                
+                            <div class="form-inline">
+                                <div class="form-group">
+                                    <label>No. of Room</label>
+                                    <input id="email" type="number" class="form-control" name="email" placeholder="Email">
+                                </div>
                             </div>
                         </div>
                     </div>
