@@ -24,11 +24,7 @@ class Booking_Controller extends MY_Controller
         $this->data['state']=$this->Hotel_Model->getStatedata();
         $this->page_construct('booking/booking', $meta, $this->data);
 	}
-	public function get_hotel_detail(){
-		echo "<pre>";
-		print_r($this->Hotel_details());
-		die();
-	}
+	
 	public function add_user($aditional_data){
 		$aditional_data=array(
 			'first_name'=>'joy',
@@ -89,9 +85,9 @@ class Booking_Controller extends MY_Controller
 	// 		$result['amenities']=$amenities;
 	// 		$result['room_count']=$room_count;
 	// 		$result['available_detail']=$res;
-	// 		// echo "<pre>";
-	// 		// print_r($result);
-	// 		// die();
+	// 		echo "<pre>";
+	// 		print_r($result);
+	// 		die();
 	// 		return $result;
 	// 	}
 	// 	else{

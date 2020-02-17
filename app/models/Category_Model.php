@@ -59,4 +59,13 @@ class Category_Model extends CI_Model
     public function select_category(){
         return $this->db->get_where('category',array("client_id"=>$this->Client_id))->result();
     }
+    public function select_hotel_category($id){
+        $this->db->select('*')
+        ->from('hotel_category')
+        ->join('category','category.id=hotel_category.cat_id','left')
+        ->where('hotel_id',$this->helper->decrypt_sha1($id));
+        $q=$this->db->get();
+        return $q->result();
+        // return $this->db->get()->result();
+    }
 }
