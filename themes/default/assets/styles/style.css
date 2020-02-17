@@ -35,7 +35,7 @@ h3 {
 }
 h4 {
     font-size: 14px;
-    line-height: 14px;
+    /* line-height: 14px; */
 }
 h5 {
     font-size: 13px;
@@ -257,7 +257,7 @@ h6 {
     float: none;
 }
 .box .box-content {
-    padding: 20px;
+    padding: 15px;
     background: white;
 }
 .box .box-content p.introtext{
@@ -397,7 +397,7 @@ label.checkbox {
 .panel-heading {
     border-radius: 0;
     font-weight: bold;
-    /*margin-bottom: 15px;*/
+    /* margin-bottom: 15px; */
 }
 .form-inline label.checkbox div {
     margin-top: -5px;
@@ -2175,7 +2175,7 @@ animation: blink 1s steps(2, start) infinite;
     color:#000;
 }
 .pull-right{
-    margin-top: 0px;
+    /* margin-top: 0px; */
 }
 .from-control span{
     color:#fff;
@@ -2228,9 +2228,9 @@ animation: blink 1s steps(2, start) infinite;
     padding-left:9px
 }
 .panel-collapse{
-    background: #dddede;
-    margin-top: -21px;
-    padding-top: 7px;
+    /* background: #dddede; */
+    /* margin-top: -21px; */
+    /* padding-top: 7px; */
 }
  .ko{
         padding-right:10px;
@@ -2740,7 +2740,7 @@ h2.panel_header{
     margin: 0 0 20px;
     font-family: sans-serif;
 }
-.box-content .panel .clickable{
+.panel .clickable{
     margin-top: -18px;
 }
 .hotel_slider .carousel-inner>.item>a>img,
@@ -2764,4 +2764,7 @@ h2.panel_header{
 }
 /* Gaurav Start */
     hr.seperator{margin-top:5px;margin-bottom: 5px;border-top: 1px solid #dadada;}
+    .price{padding:10px 5px;}
+    .priceWithOffer del {display: block;}
+    .priceWithOffer {font-size: 14px;padding: 2px 5px;text-align: right;}
 /* Gaurav End */

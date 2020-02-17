@@ -17,8 +17,10 @@ class Booking_Model extends CI_Model
         return $this->db->get()->result();
     }
     public function get_hotel_details($hotel_id){
-        $this->db->select('*')
+        $this->db->select('hotel_master.*,state.stateName,city.DistrictName as cityName')
             ->from('hotel_master')
+            ->join('city','city.DistCode=hotel_master.city','left')
+            ->join('state','state.StCode=hotel_master.state','left')
             ->where('id', $hotel_id)
             ->where('status', 'Active');
         $q = $this->db->get();
@@ -26,7 +28,7 @@ class Booking_Model extends CI_Model
     }
 
     public function get_facility_byCat($cat_id){
-        $this->db->select('*')
+        $this->db->select('category_facility.*, facility.name, facility.price')
             ->from('category_facility')
             ->join('facility', 'facility.id = category_facility.facility_id', 'left')
             ->where('cat_id', $cat_id);
@@ -78,7 +80,7 @@ class Booking_Model extends CI_Model
             ->where('hotel_id', $room->hotel_id)
             ->where_in('cat_id', explode(",", $room->room_types));
         $min_price = $this->db->get()->row();
-        $this->db->select('id,hotel_id,cat_id,price,create_date,created_by,update_date,updated_by,client_id')
+        $this->db->select('id,hotel_id,cat_id,price,create_date,create_by,update_date,update_by,client_id')
             ->from("hotel_category")
             ->where('hotel_id', $room->hotel_id)
             ->where_in('cat_id', explode(",", $room->room_types))
@@ -111,18 +113,22 @@ class Booking_Model extends CI_Model
         return count($q->result());
     }
     public function get_hotel_amenities($hotel_id){
-        $this->db->select('*')
+        $this->db->select('hotel_amenities.*,amenities.amenity_name')
             ->from('hotel_amenities')
             ->join('amenities', 'amenities.id=hotel_amenities.amenity_id', 'left')
             ->where('hotel_id', $hotel_id);
         $q = $this->db->get();
         return $q->result();
     }
-    public function get_cat_dtl($cat_id)
+    public function get_cat_dtl($cat_id,$hotel_id=0)
     {
-        $this->db->select('*')
-            ->from('category')
-            ->where('id', $cat_id);
+        $this->db->from('category')
+            ->where('category.id', $cat_id);
+        if($hotel_id!=0)
+        {
+            $this->db->join("hotel_category","hotel_category.cat_id=category.id and hotel_category.hotel_id=$hotel_id",'left')
+            ->select('category.*,hotel_category.id as hotel_category_id,hotel_category.price,adult_capacity,child_capacity');
+        }
         $q = $this->db->get();
         return $q->row();
     }
