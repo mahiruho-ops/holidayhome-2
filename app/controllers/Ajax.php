@@ -297,6 +297,7 @@ class Ajax extends MY_Controller
             $edit_link = anchor(AUTHOR_URL.'hotel/update-hotel/$1','<i class="fa fa-edit"></i> Edit Hotel');
             $delete_link = anchor(AUTHOR_URL.'hotel/delete-hotel/$1', '<i class="fa fa-file-text-o"></i> Delete Hotel');
             $room_link = anchor(AUTHOR_URL.'hotel/add-room/$1', '<i class="fa fa-file-text-o"></i> Add Room');
+            $list_room_link = anchor(AUTHOR_URL.'hotel/list-room/$1', '<i class="fa fa-file-text-o"></i> List Room');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
             . lang('actions') . ' <span class="caret"></span></button>
@@ -304,6 +305,7 @@ class Ajax extends MY_Controller
                 <li>' . $edit_link . '</li>
                 <li>' . $delete_link . '</li>
                 <li class="hotel_room">' . $room_link . '</li>
+                <li class="list_room">' . $list_room_link . '</li>
             </ul>
             </div></div>';
             $this->datatables
@@ -352,6 +354,9 @@ class Ajax extends MY_Controller
         echo $data->price;
     }
     public function get_hotel_room($pdf=null,$xls=null){
+        // print_r($this->input->post('hotel_id'));
+        // echo "hhh";
+        // die();
         if($pdf || $xls)
         {
             $this->db->select('room.id as id,hotel_name,room_no,floor_no,bed_capacity,bed_name,GROUP_CONCAT(name," = ",mcs_room_type.price SEPARATOR " | ") as room_price,room.status as status ')
@@ -440,7 +445,7 @@ class Ajax extends MY_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor(AUTHOR_URL.'hotel/update-room/$1', '<i class="fa fa-edit"></i> Edit Room');
+            $edit_link = anchor(AUTHOR_URL.'hotel/update-room/$1/$2', '<i class="fa fa-edit"></i> Edit Room');
             // $delete_link = anchor(AUTHOR_URL.'hotel/delete-bed/$1', '<i class="fa fa-file-text-o"></i> Delete Bed');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
@@ -450,15 +455,20 @@ class Ajax extends MY_Controller
                 <li>' . $delete_link . '</li>
             </ul>
             </div></div>';
-            $this->datatables->select('room.id as id,hotel_name,room_no,floor_no,bed_capacity,bed_name,GROUP_CONCAT(name," = ",mcs_room_type.price SEPARATOR " | ") as room_price,room.status as status ')
+            $this->datatables->select('room.id as id,room.hotel_id as h_id,room_no,floor_no,GROUP_CONCAT(mcs_category.name," (Rs- ",mcs_hotel_category.price ,", ",mcs_hotel_category.child_capacity, ",", mcs_hotel_category.adult_capacity, ")" SEPARATOR " </br> ") as room_price,room.status as status ')
             ->from('room')
-            ->join('hotel_master','room.hotel_id=hotel_master.id','left')
-            ->join('bed','room.bed_type=bed.id','left')
-            ->join('room_type','room.hotel_id=room_type.hotel_id AND room.id=room_type.room_id','left')
+            // ->join('hotel_master','room.hotel_id=hotel_master.id','left')
+            // ->join('bed','room.bed_type=bed.id','left')
+            // ->join('room_type','room.hotel_id=room_type.hotel_id AND room.id=room_type.room_id','left')
+            // ->join('category','room_type.room_type=category.id','left')
+            
+            ->join('room_type','room_type.room_id=room.id','left')
+            ->join('hotel_category','hotel_category.hotel_id=room_type.hotel_id AND hotel_category.cat_id=room_type.room_type','left')
             ->join('category','room_type.room_type=category.id','left')
             ->where('room.client_id',$this->Client_id)
+            ->where('room.hotel_id',$this->helper->decrypt_sha1($this->input->post('hotel_id')))
             ->group_by('room.id','asc');
-            $this->datatables->add_column("Actions",$action,'encrypt_sha1(id)');
+            $this->datatables->add_column("Actions",$action,'encrypt_sha1(id),encrypt_sha1(h_id)');
             echo $this->datatables->generate();
         }
     }
