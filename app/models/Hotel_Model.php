@@ -108,7 +108,7 @@ class Hotel_Model extends CI_Model
         {
             foreach($categories as $cat_id=>$category)
             {
-                $this->db->delete('hotel_category',array('hotel_id'=>$this->helper->decrypt_sha1($hotel_id),'cat_id'=>$cat_id));
+                $this->db->delete('hotel_category',array('hotel_id'=>$this->helper->decrypt_sha1($hotel_id)));
                 $data[] = array(
                     'hotel_id'=>$this->helper->decrypt_sha1($hotel_id),
                     'cat_id'=> $cat_id,
@@ -127,12 +127,12 @@ class Hotel_Model extends CI_Model
         return true;
     }
     public function update_hotel_ammenities($hotel_id,$amenities)
-    {        
+    {  
         if(count($amenities) > 0)
         {
             foreach($amenities as $amenity_id=>$description)
             {
-                $this->db->delete("hotel_amenities",array("hotel_id"=>$this->helper->decrypt_sha1($hotel_id),'amenity_id'=> $amenity_id));
+                $this->db->delete("hotel_amenities",array("hotel_id"=>$this->helper->decrypt_sha1($hotel_id)));
                 $data[] = array(
                     'hotel_id'=>$this->helper->decrypt_sha1($hotel_id),
                     'amenity_id'=> $amenity_id,
