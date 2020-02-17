@@ -87,15 +87,66 @@ class Hotel_Model extends CI_Model
         $this->db->insert_batch('hotel_image', $data);
         return true;
     }
-    public function update_hotel($data,$data_image,$remove_image,$remove_image_id,$id){
+    public function update_hotel($data,$data_image,$remove_image,$remove_image_id,$id,$categories,$amenities){
         $this->db->update('hotel_master',$data,array('id'=>$this->helper->decrypt_sha1($id),'client_id'=>$this->Client_id));
-        if(!empty($data_image)){
-            $this->insert_hotel_image($this->helper->decrypt_sha1($id),$data_image);
+        $affected_rows = $this->db->affected_rows();
+        if($affected_rows>=1 && $affected_rows!=''){
+            if(!empty($data_image)){
+                $this->insert_hotel_image($this->helper->decrypt_sha1($id),$data_image);
+            }
+            if(!empty($remove_image) && !empty($remove_image_id)){
+                $this->remove_image($id,$remove_image,$remove_image_id);
+            }
+            $this->update_hotel_category($id,$categories);
+            $this->update_hotel_ammenities($id,$amenities);
+            return true;
         }
-        if(!empty($remove_image) && !empty($remove_image_id)){
-            $this->remove_image($id,$remove_image,$remove_image_id);
+    }
+    public function update_hotel_category($hotel_id,$categories)
+    {
+        if(count($categories) > 0)
+        {
+            foreach($categories as $cat_id=>$category)
+            {
+                $this->db->delete('hotel_category',array('hotel_id'=>$this->helper->decrypt_sha1($hotel_id),'cat_id'=>$cat_id));
+                $data[] = array(
+                    'hotel_id'=>$this->helper->decrypt_sha1($hotel_id),
+                    'cat_id'=> $cat_id,
+                    'price'=>$category['price'],
+                    'adult_capacity'=>$category['adult_capacity'],
+                    'child_capacity'=>$category['child_capacity'],
+                    'create_date'=>date('Y-m-d H:i:s'),
+                    'created_by'         => $this->session->userdata('user_id') ,
+                    'update_date'       => date('Y-m-d H:i:s'), 
+                    'updated_by'         => $this->session->userdata('user_id') ,
+                    'client_id'         => $this->Client_id,
+                );
+            }
+            $this->db->insert_batch('hotel_category', $data);
         }
         return true;
+    }
+    public function update_hotel_ammenities($hotel_id,$amenities)
+    {        
+        if(count($amenities) > 0)
+        {
+            foreach($amenities as $amenity_id=>$description)
+            {
+                $this->db->delete("hotel_amenities",array("hotel_id"=>$this->helper->decrypt_sha1($hotel_id),'amenity_id'=> $amenity_id));
+                $data[] = array(
+                    'hotel_id'=>$this->helper->decrypt_sha1($hotel_id),
+                    'amenity_id'=> $amenity_id,
+                    'description'=>$description,
+                    'create_date'=>date('Y-m-d H:i:s'),
+                    'created_by'         => $this->session->userdata('user_id') ,
+                    'update_date'       => date('Y-m-d H:i:s'), 
+                    'updated_by'         => $this->session->userdata('user_id') ,
+                    'clientid'         => $this->Client_id,
+                );
+            }
+            $this->db->insert_batch('hotel_amenities', $data);
+            return true;
+        }
     }
     public function remove_image($id,$remove_image,$remove_image_id){
         //  Start Remove Image from Folder  //

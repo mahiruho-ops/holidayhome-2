@@ -219,7 +219,6 @@ class Hotel_Controller extends MY_Controller
                 'hotel_name'        => $this->input->post('hotel_name') , 
                 'addrs'             => $this->input->post('addrs') ,
                 'description'       => $this->input->post("discription"),
-                // 'street'            => $this->input->post('street') ,
                 'city'              => $this->input->post('city') ,
                 'state'             => $this->input->post('state') ,
                 'country'           => $this->input->post('country') ,
@@ -231,9 +230,6 @@ class Hotel_Controller extends MY_Controller
                 'update_by'         => $this->session->userdata('user_id') ,
                 'status'            => $this->input->post('status') ,
             );
-            print_r($_POST);
-            print_r($data);
-            die();
             $data_image = array();
             $i=0;
             //  Start Multiple Image Upload  //
@@ -297,8 +293,10 @@ class Hotel_Controller extends MY_Controller
             }
             $remove_image = $this->input->post('img');
             $remove_image_id = $this->input->post('img_id');
+            $categories = $this->input->post('hotel_category');
+            $amenities = $this->input->post('amenity_description');
         }
-        if($this->form_validation->run() === true && $this->Hotel_Model->update_hotel($data,$data_image,$remove_image,$remove_image_id,$id))
+        if($this->form_validation->run() === true && $this->Hotel_Model->update_hotel($data,$data_image,$remove_image,$remove_image_id,$id,$categories,$amenities))
         {
             $this->session->set_flashdata("message","Hotel Updated Successfully ");
             redirect(AUTHOR_URL."hotel");
