@@ -363,6 +363,9 @@ class Hotel_Controller extends MY_Controller
             $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
             $this->data['id'] = $id;
             $this->data['get_hotel'] = $this->Hotel_Model->select_hotel();
+            $this->data['hotel_name'] = $this->Hotel_Model->get_hotel_name($id);
+            // print_r( $this->data['hotel_name'] );
+            // die();
             $this->data['get_category'] = $this->Category_Model->select_category();
             $this->data['get_hotelcategory'] = $this->Category_Model->select_hotel_category($id);
             $this->data['get_bed'] = $this->Hotel_Model->selecty_bed();
@@ -375,6 +378,7 @@ class Hotel_Controller extends MY_Controller
         }
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
         $this->data['hotel_id']=$hotel_id;
+        $this->data['hotel_name'] = $this->Hotel_Model->get_hotel_name($hotel_id);
         $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => AUTHOR_URL.'hotel/list-room', 'page' => lang('Room Master')), array('link' => '#', 'page' => 'List'));
         $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
         $this->page_construct('hotel/list_room', $meta, $this->data);
@@ -456,6 +460,7 @@ class Hotel_Controller extends MY_Controller
             $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
             $this->data['id'] = $id;
             $this->data['get_hotel'] = $this->Hotel_Model->select_hotel();
+            $this->data['hotel_name'] = $this->Hotel_Model->get_hotel_name($hotel_id);
             $this->data['get_category'] = $this->Category_Model->select_category();
             $this->data['get_hotelcategory'] = $this->Category_Model->select_hotel_category($hotel_id);
             $this->data['get_bed'] = $this->Hotel_Model->selecty_bed();

@@ -49,7 +49,7 @@
 ?>
 <div class="box">
     <div class="box-header">
-        <h2 class="blue"><i class="fa-fw fa fa-info-circle"></i>Room List</h2>
+        <h2 class="blue"><i class="fa-fw fa fa-info-circle"></i>Room List ( Hotel Name : <?=$hotel_name?>)</h2>
         <div class="box-icon">
             <ul class="btn-tasks">
                 <li class="dropdown">

@@ -336,4 +336,11 @@ class Hotel_Model extends CI_Model
             return true;
         }
     }
+    public function get_hotel_name($id){
+        $this->db->select('*')
+        ->from('hotel_master')
+        ->where('id',$this->helper->decrypt_sha1($id));
+        $q=$this->db->get();
+        return $q->row()->hotel_name;
+    }
 }
