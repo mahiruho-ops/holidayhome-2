@@ -65,6 +65,14 @@ class Booking_Controller extends MY_Controller
         $this->page_construct('booking/hotel', $meta, $this->data);
 
 	}
+	public function checkout($checkin_date,$checkout_date,$user_id,$hotel_dtl){
+		// print_r("hello");
+		print_r("check In Date = ".$checkin_date."<br>");
+		print_r("Check Out Date = ".$checkout_date."<br>");
+		print_r("User Id = ".$user_id."<br>");
+		print_r(urldecode($hotel_dtl));
+		var_dump(urldecode($hotel_dtl));
+	}
 	// public function Hotel_detail($hotel_id=39, $checkin_date='2020-02-19', $checkOut_date='2020-02-29'){
 	// 	$hotel_dtl= $this->Booking_Model->get_hotel_details($hotel_id);
 	// 	$result=array();
