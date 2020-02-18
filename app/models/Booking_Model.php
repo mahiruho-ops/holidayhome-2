@@ -95,6 +95,11 @@ class Booking_Model extends CI_Model
         $room_combination = $this->room_combination_data;
         $match_room_condition = $this->match_room_combination_by_condition($room_combination,$no_of_adult,$no_of_child,$hotel_id);
         $this->room_combination_data = array();
+        // print_r($arr);
+        //$this->printCombination($arr, $n, $r);
+        // print_r($room_query);
+        //die();
+        // $price = $this->search_room_price($room_query->room_ide);
         // $room_query->price = $price;
         return $room_query;
     }
@@ -277,5 +282,12 @@ class Booking_Model extends CI_Model
         // of specified length
         return substr(str_shuffle($str_result),
             0, $length_of_string);
+    }
+    public function get_user(){
+        $this->db->select('*')
+        ->from('users')
+        ->where_in('group_id',array('3','5'));
+        $q=$this->db->get();
+        return $q->result();
     }
 }

@@ -3,10 +3,9 @@
 echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "validator"');
 
     // echo "<pre>";
-    // print_r($hotel);
+    // print_r($roomCount);
     // die();
 ?>
-
 <div class="panel panel-success">
     <div class="panel-heading">
         <h4 class="panel-title">
@@ -17,13 +16,41 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
     </div>
     <div class="panel-body panel-collapse collapse" id="searchPanel">
             <div class="row">
-                <div class="col-sm-6">
-                    <p class="amenitie_item">
-                        <span><i class="fas fa-hotel"></i> Swiming :</span>
-                        (Please use the table below )
-                    </p>
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <label for="">Check-In date</label>
+                        <input type="text" class="form-control datetime" id="check_in" name="check_in" value="<?=$checkInDate?>">
+                    </div>
                 </div>
-                <div class="col-sm-6">
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <label for="">Check-out date</label>
+                        <input type="text" class="form-control datetime" id="check_out" name="check_out" value="<?=$checkOutDate?>">
+                    </div>
+                </div>
+                <div class="col-sm-2">
+                    <div class="form-group">
+                        <label for="">Room</label>
+                        <input type="number" class="form-control" id="room_count" name="room_count" value="<?=$roomCount?>">
+                    </div>
+                </div>
+                <div class="col-sm-2">
+                    <div class="form-group">
+                        <label for="">Adult</label>
+                        <input type="number" class="form-control" id="adult" name="adult" value="<?=$adult?>">
+                    </div>
+                </div>
+                <div class="col-sm-2">
+                    <div class="form-group">
+                        <label for="">Child</label>
+                        <input type="number" class="form-control" id="child" name="child" value="<?=$child?>">
+                    </div>
+                </div>
+                
+                <div class="col-sm-12">
+                    <button class="btn btn-primary" id="submit" value="submit" type="submit">Search</button>
+                </div>
+                <!-- <div class="col-sm-6">
                     <p class="amenitie_item">
                         <span><i class="fas fa-hotel"></i> Car Parking :</span>
                         (Please use the table below )
@@ -33,11 +60,128 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                     <p class="amenitie_item">
                         <span><i class="fas fa-hotel"></i> Table Tanis :</span>
                         (Please use the table below to )
-                </div>
+                </div> -->
             </div>
         </div>
 </div>
 <?=form_close()?>
+<?=form_open(AUTHOR_URL.'booking/checkout', 'id="search-form" data-toggle = "validator"');?>
+<div class="row">
+    <div class="col-sm-6">
+        <div class="form-group">
+            <label for="">User :</label>
+            <select name="user_id" id="user_id" class="form-control">
+                <option value="0">Select User</option>
+                <?php
+                    foreach ($get_users as $key => $value) {
+                ?>
+                    <option value="<?=$value->id?>"><?=$value->first_name?> <?=$value->last_name?></option>
+                <?php
+                    }
+                ?>
+            </select>
+        </div>
+    </div>
+    <div class="col-sm-6">
+        <button class="btn btn-primary" type="button" id="new_user" style="margin-top:30px; ">Create New User</button>
+    </div>
+</div>
+<div class="panel panel-success" id="external_user">
+    <div class="panel-heading">
+        <h4 class="panel-title">
+            <a data-toggle="collapse" href="#userPanle">New External User</a>
+        </h4>
+        <!-- <span class="pull-right clickable"><i class="fas fa-chevron-up"></i></span> -->
+    </div>
+    <div class="panel-body panel-collapse " id="userPanle">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-group">
+                    <?php echo lang('first_name', 'first_name'); ?>
+                    <div class="controls">
+                        <?php echo form_input('first_name', '', 'class="form-control" id="first_name" required="required" pattern=".{3,10}"'); ?>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <?php echo lang('last_name', 'last_name'); ?>
+                    <div class="controls">
+                        <?php echo form_input('last_name', '', 'class="form-control" id="last_name" required="required"'); ?>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">    
+                <div class="form-group">
+                    <?php echo lang('phone', 'phone'); ?>
+                    <div class="controls">
+                        <?php echo form_input('phone', '', 'class="form-control" id="phone"'); ?>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <?php echo lang('email', 'email'); ?>
+                    <div class="controls">
+                        <input type="email" id="email" name="email" class="form-control" >
+                        <?php /* echo form_input('email', '', 'class="form-control" id="email"'); */ ?>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <?= lang('gender', 'gender'); ?>
+                    <?php
+                    $ge[''] = array('male' => lang('male'), 'female' => lang('female'));
+                    echo form_dropdown('gender', $ge, (isset($_POST['gender']) ? $_POST['gender'] : ''), 'class="tip form-control" id="gender" data-placeholder="' . lang("select") . ' ' . lang("gender") . '"');
+                    ?>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label for="select2State">State</label>
+                    <div class="controls">
+                        <input type="text" class="form-control select2State" id="select2State" name="state" value="<?=(isset($_POST['state'])?$_POST['state']:"")?>"/>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label for="select2City">City</label>
+                    <div class="controls">
+                        <input type="text" class="form-control select2City" name="city" id="select2City" value="<?=(isset($_POST['city'])?$_POST['city']:"")?>"/>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label for="pinCode">Pin Code</label>
+                    <div class="controls">
+                        <input type="text" class="form-control" id="pinCode" name="pincode" pattern="[0-9]{6}|[0-9]{3}\s[0-9]{3}" value="<?=(isset($_POST['pincode'])?$_POST['pincode']:"")?>" data-bv-regexp-message="Please enter a valid pin code"/>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                
+                    <label for="address">Address</label>
+                    <div class="controls">
+                        <?php echo form_textarea('address', '', 'class="form-control" id="address"'); ?>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <button class="btn btn-primary" type="submit">submit</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 <div class="box">
     <div class="box-header">
         <h2 class="blue"><i class="fa-fw fa fa-hotel"></i><?=$hotel['hotel_detail']->hotel_name;?> (TotaL Rooms : <?=$hotel['room_count']?>)</h2>
@@ -168,7 +312,20 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                         <div class="col-md-9">
                             <p><strong>In Room Facilities</strong></p>
                             <hr class="seperator"> 
-                            <div class="row">
+                            <p>
+                            <?php
+                                $facilityStr = "";
+                                foreach($roomType->faclities as $key=>$facility)
+                                {
+                                    $facilityStr.= "$facility->name, ";
+                                
+                                }
+                                $facilityStr = empty($facilityStr)?"":substr($facilityStr,0,-1);
+                                $facilityStr = rtrim($facilityStr,",");
+                                echo $facilityStr;
+                            ?>
+                            </p>
+                            <!-- <div class="row">
                                 <?php
                                     foreach($roomType->faclities as $key=>$facility)
                                     {
@@ -177,9 +334,12 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                     <?php
                                     }
                                 ?>
-                            </div>
-                            <div class="row">
-                                
+                            </div> -->
+                            <div class="form-inline">
+                                <div class="form-group">
+                                    <label>No. of Room</label>
+                                    <input type="number" class="form-control" name="hotel[<?=$hotelId?>][<?=$roomType->hotel_category_id?>]['roomCount']" placeholder="No Of Room">
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -192,7 +352,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
     }
 ?>
 </div>
-
+<?=form_close()?>
 
             
 
@@ -221,8 +381,13 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
 // 		$this.find('i').removeClass('fas fa-chevron-down').addClass('fas fa-chevron-up');
 // 	}
 // });
-
+$('#new_user').click(function(){
+    $('#external_user').show();
+    $('#user_id').select2('val','0');
+});
 $(document).ready(function(){
+    $('#external_user').hide();
+
 $(".date").datetimepicker({
     startDate: new Date(),
     format: 'dd/mm/yyyy',

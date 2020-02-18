@@ -119,8 +119,8 @@ $route['admin/hotel'] = "Hotel_Controller";
 $route['admin/hotel/update-hotel/(:any)'] = 'Hotel_Controller/modify_hotel/$1';
 $route['admin/hotel/delete-hotel/(:any)'] = "Hotel_Controller/remove_hotel/$1";
 $route['admin/hotel/add-room/(:any)'] = "Hotel_Controller/create_room/$1";
-$route['admin/hotel/list-room'] = "Hotel_Controller/list_room";
-$route['admin/hotel/update-room/(:any)'] = "Hotel_Controller/modify_room/$1";
+$route['admin/hotel/list-room/(:any)'] = "Hotel_Controller/list_room/$1";
+$route['admin/hotel/update-room/(:any)/(:any)'] = "Hotel_Controller/modify_room/$1/$2";
 //  End Hotel Master  //
 
 
@@ -135,7 +135,7 @@ $route['admin/offer-condition/delete-condition/(:any)'] = "Offer_Condition_Contr
 // Start Hotel Booking //
 $route['admin/booking/search'] = "Booking_Controller/search_hotel";
 $route['admin/booking/details'] = "Booking_Controller/hotel_details";
-$route['admin/booking/hotel/(:any)/(:any)/(:any)'] = "Booking_Controller/hotel/$1/$2/$3";
+$route['admin/booking/hotel/(:any)/(:any)/(:any)/(:any)/(:any)/(:any)'] = "Booking_Controller/hotel/$1/$2/$3/$4/$5/$6";
 // End Hotel Booking //
 
 // Start Coupon //

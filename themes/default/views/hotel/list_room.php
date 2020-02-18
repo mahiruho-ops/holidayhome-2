@@ -1,4 +1,6 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
+// print_r($hotel_id);
+// die();
 ?>
 <script type="text/javascript">
     //var dtypes = 
@@ -12,14 +14,19 @@
             'fnServerData': function (sSource, aoData, fnCallback) {
                 aoData.push({
                     "name": "<?= $this->security->get_csrf_token_name() ?>",
-                    "value": "<?= $this->security->get_csrf_hash() ?>"
+                    "value": "<?= $this->security->get_csrf_hash() ?>",
+                    
+                });
+                aoData.push({
+                    "name": "hotel_id",
+                    "value": "<?=$hotel_id?>"
                 });
                 $.ajax({'dataType': 'json', 'type': 'POST', 'url': sSource, 'data': aoData, 'success': fnCallback});
             },
             "aoColumns": [{
                 "bSortable": false,
                 "mRender": checkbox
-            }, null, null,null,null,null,null,null,{"bSortable":false}],
+            }, {"bVisible":false},null, null,null,null,{"bSortable":false}],
             'fnRowCallback': function (nRow, aData, iDisplayIndex) {
                 if(aData[5] == 'Deactive')
                 {
@@ -27,13 +34,13 @@
                 }        
             },
         }).fnSetFilteringDelay().dtFilter([
-            {column_number: 1, filter_default_label: "[Hotel Name]", filter_type: "text", data: []},
+            // {column_number: 2, filter_default_label: "[Hotel Name]", filter_type: "text", data: []},
             {column_number: 2, filter_default_label: "[Room No]", filter_type: "text", data: []},
             {column_number: 3, filter_default_label: "[Floor No]", filter_type: "text", data: []},
-            {column_number: 4, filter_default_label: "[Bed Capacity]", filter_type: "text", data: []},
-            {column_number: 5, filter_default_label: "[Bed Type]", filter_type: "text", data: []},
-            {column_number: 6, filter_default_label: "[Room Type & Price]", filter_type: "text", data: []},
-            {column_number: 7, filter_default_label: "[Status]", filter_type: "text", data: []},
+            // {column_number: 4, filter_default_label: "[Bed Capacity]", filter_type: "text", data: []},
+            // {column_number: 5, filter_default_label: "[Bed Type]", filter_type: "text", data: []},
+            {column_number: 4, filter_default_label: "[Room Type & Price]", filter_type: "text", data: []},
+            {column_number: 5, filter_default_label: "[Status]", filter_type: "text", data: []},
         ], "footer");
     });
 </script>
@@ -42,7 +49,7 @@
 ?>
 <div class="box">
     <div class="box-header">
-        <h2 class="blue"><i class="fa-fw fa fa-info-circle"></i>Hotel List</h2>
+        <h2 class="blue"><i class="fa-fw fa fa-info-circle"></i>Room List ( Hotel Name : <?=$hotel_name?>)</h2>
         <div class="box-icon">
             <ul class="btn-tasks">
                 <li class="dropdown">
@@ -72,11 +79,11 @@
                                 <input class="checkbox checkth col-xs-1" type="checkbox" name="check"/>
                             </th>
                             <th class="col-xs-2">Hotel Name</th>
-                            <th class="col-xs-1">Room No</th>
-                            <th class="col-xs-1">Floor No</th>
-                            <th class="col-xs-2">Bed Capacity</th>
-                            <th class="col-xs-2">Bed Type</th>
-                            <th class="col-xs-2">Room Type & price</th>
+                            <th class="col-xs-2">Room No</th>
+                            <th class="col-xs-2">Floor No</th>
+                            <!-- <th class="col-xs-2">Bed Capacity</th> -->
+                            <!-- <th class="col-xs-2">Bed Type</th> -->
+                            <th class="col-xs-5">Room Type(Price, Child, Adult) </th>
                             <th class="col-xs-2">Status</th>
                             <th style="width:80px;" class="col-xs-2"><?php echo lang('actions'); ?></th>
                         </tr>
@@ -97,8 +104,9 @@
                             <th></th>
                             <th></th>
                             <th></th>
+                            <!-- <th></th>
                             <th></th>
-                            <th></th>
+                            <th></th> -->
                             <th style="width:85px;"><?= lang("actions"); ?></th>
                         </tr>
                         </tfoot>
