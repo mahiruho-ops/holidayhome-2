@@ -6,6 +6,7 @@ class Booking_Model extends CI_Model
     {
         parent::__construct();
     }
+    public $room_combination_data = array();
 
     public function search_location($title){
         $this->db->select('concat(hotel_name ,"," ,DistrictName,"," ,StateName,"," ,country) as address');
@@ -37,17 +38,17 @@ class Booking_Model extends CI_Model
     }
 
     public function search_hotel($state, $city, $CheckIn, $CheckOut){
-        $room = 2;
-        $adult = 4;
-        $child = 4;
+        $no_of_booking_room = 2;
+        $no_of_adult = 4;
+        $no_of_child = 4;
         print_r("<pre>");
         print_r("State =".$state."<br>");
         print_r("City =".$city."<br>");
         print_r("CheckInDate =".$CheckIn."<br>");
         print_r("CheckOutDate =".$CheckOut."<br>");
-        print_r("Room =".$room."<br>");
-        print_r("Adult =".$adult."<br>");
-        print_r("Child =".$child."<br>");
+        print_r("Room =".$no_of_booking_room."<br>");
+        print_r("Adult =".$no_of_adult."<br>");
+        print_r("Child =".$no_of_child."<br>");
         // // die();
         $status_condition = 1;
         $this->db->select('id,hotel_name')
@@ -58,16 +59,20 @@ class Booking_Model extends CI_Model
         // die();
 
         foreach ($query as $key => $value) {
-            $room = $this->search_room($CheckIn, $CheckOut, $value->id, $status_condition);
+            $room = $this->search_room($CheckIn, $CheckOut, $value->id, $status_condition,$no_of_booking_room,$no_of_adult,$no_of_child);
+            $query[$key]->room_combination = $room;
+            // print_r($this->room_combination_data);
+            
+            // print_r($room);
         //     $query[$key]->room_ide = $room->room_ide;
         //     $query[$key]->cat_id = $room->price->cat_id;
         //     $query[$key]->price = $room->price->price;
         }
-        print_r($query);
+        // print_r($query);
         die();
         // return $query;
     }
-    public function search_room($CheckIn,$CheckOut,$hotel_id,$status_condition=NULL,$room=NUll){
+    public function search_room($CheckIn,$CheckOut,$hotel_id,$status_condition=NULL,$no_of_booking_room=NUll,$no_of_adult=NULL,$no_of_child=NULL){
         $where_condition = '(booking_date <= "'.$CheckIn.'" OR leaving_date >= "'.$CheckOut.'") AND (booking_date >= "'.$CheckOut.'" OR leaving_date <= "'.$CheckIn.'") AND booking.hotel_id = "'.$hotel_id.'"';
         $this->db->select('GROUP_CONCAT(mcs_room.id SEPARATOR ",") as room_ide,room.hotel_id as hotel_id,room.client_id as client_id,booking.booking_date as booking_date,booking.leaving_date as leaving_date')
             ->from('room')
@@ -81,14 +86,15 @@ class Booking_Model extends CI_Model
             ->where('booking.leaving_date')
             ->or_where($where_condition);
         $room_query = $this->db->get()->row();
-        $room_combination = $this->search_room_combination($room_query->room_ide,$room);
-
-
-        // $arr = array(1, 2, 3, 4, 5); 
+        // $room_combination = $this->search_room_combination($room_query->room_ide,$room);
         $exp_arr = explode(",",$room_query->room_ide);
         $arr = $exp_arr;
-        $r = 2; 
+        $r = $no_of_booking_room; 
         $n = sizeof($arr); 
+        $this->printRoomCombination($arr, $n, $r);
+        $room_combination = $this->room_combination_data;
+        $match_room_condition = $this->match_room_combination_by_condition($room_combination,$no_of_adult,$no_of_child,$hotel_id);
+        $this->room_combination_data = array();
         // print_r($arr);
         //$this->printCombination($arr, $n, $r);
         // print_r($room_query);
@@ -97,19 +103,10 @@ class Booking_Model extends CI_Model
         // $room_query->price = $price;
         return $room_query;
     }
-    public $dta = array();
-    function printCombination($arr, $n, $r) 
+    public function printRoomCombination($arr, $n, $r) 
     { 
-        // A temporary array to store 
-        // all combination one by one 
         $data = Array(); 
-      
-        // Print all combination using 
-        // temprary array 'data[]' 
-       $dt =  $this->combinationUtil($arr, $data, 0, $n - 1, 0, $r); 
-    //    print_r($dta);
-    print_r($this->dta);
-       die();
+       $this->combinationUtil($arr, $data, 0, $n - 1, 0, $r);
     } 
     function combinationUtil($arr, $data, $start, $end, $index, $r) 
     { 
@@ -118,37 +115,67 @@ class Booking_Model extends CI_Model
             for ($j = 0; $j < $r; $j++) {
                 $data[$j];
             }
-            array_push($this->dta,$data);
+            array_push($this->room_combination_data,$data);
         } 
         for ($i = $start; $i <= $end && $end - $i + 1 >= $r - $index; $i++) { 
             $data[$index] = $arr[$i]; 
             $this->combinationUtil($arr, $data, $i + 1, $end, $index + 1, $r); 
         } 
     } 
-    public function search_room_combination($arr,$room){
-        // $arr = array(1, 2, 3, 4, 5); 
-        // $r = 3; 
-        // $n = sizeof($arr); 
-        // printCombination($arr, $n, $r); 
-    }
-    public function search_room_price($room_ides){
-        $this->db->select('id,hotel_id,room_id,room_type,GROUP_CONCAT(mcs_room_type.room_type SEPARATOR ",") as room_types')
+    public function match_room_combination_by_condition($room_combination,$no_of_adult,$no_of_child,$hotel_id){
+        print_r("Room Combination = ");
+        print_r($room_combination);
+        print_r("<br>");
+        print_r("Number of Adult = ".$no_of_adult."<br>");
+        print_r("Number of Child = ".$no_of_child."<br>");
+        print_r("Hotel Id = ".$hotel_id."<br>");
+        foreach ($room_combination as $room_combination_key => $room_combination_value) {
+            // print_r($room_combination_value);
+            $this->db->select('id,hotel_id,GROUP_CONCAT(DISTINCT mcs_room_type.room_id SEPARATOR ",") as room_id,room_type,GROUP_CONCAT(DISTINCT mcs_room_type.room_type SEPARATOR ",") as room_types')
             ->from('room_type')
-            ->where_in('room_id', explode(",", $room_ides));
-        $room = $this->db->get()->row();
-        $this->db->select('min(price) as price')
-            ->from('hotel_category')
-            ->where('hotel_id', $room->hotel_id)
-            ->where_in('cat_id', explode(",", $room->room_types));
-        $min_price = $this->db->get()->row();
-        $this->db->select('id,hotel_id,cat_id,price,create_date,create_by,update_date,update_by,client_id')
-            ->from("hotel_category")
-            ->where('hotel_id', $room->hotel_id)
-            ->where_in('cat_id', explode(",", $room->room_types))
-            ->where('price', $min_price->price);
-        $room_min_price = $this->db->get()->row();
-        return $room_min_price;
+            ->where('hotel_id',$hotel_id)
+            ->where_in('room_id',$room_combination_value);
+            $room = $this->db->get();
+            print_r($room->result());
+            // print_r($this->db->last_query());
+            
+        }
+        die();
+
     }
+    // public function search_room_combination($arr,$room){
+    //     // $arr = array(1, 2, 3, 4, 5); 
+    //     // $r = 3; 
+    //     // $n = sizeof($arr); 
+    //     // printCombination($arr, $n, $r); 
+    // }
+    // public function search_room_price($room_combination){
+    //     // print_r($room_combination);
+    //     foreach ($room_combination as $room_combination_key => $room_combination_value) {
+    //         // print_r($room_combination_value);
+    //         // $this->db->select()
+    //         // ->from('room_type')
+    //         // ->where_in("room_id",$room_combination_value);
+    //         // $get_room
+    //     }
+    //     die();
+        // $this->db->select('id,hotel_id,room_id,room_type,GROUP_CONCAT(mcs_room_type.room_type SEPARATOR ",") as room_types')
+        //     ->from('room_type')
+        //     ->where_in('room_id', explode(",", $room_ides));
+        // $room = $this->db->get()->row();
+        // $this->db->select('min(price) as price')
+        //     ->from('hotel_category')
+        //     ->where('hotel_id', $room->hotel_id)
+        //     ->where_in('cat_id', explode(",", $room->room_types));
+        // $min_price = $this->db->get()->row();
+        // $this->db->select('id,hotel_id,cat_id,price,create_date,create_by,update_date,update_by,client_id')
+        //     ->from("hotel_category")
+        //     ->where('hotel_id', $room->hotel_id)
+        //     ->where_in('cat_id', explode(",", $room->room_types))
+        //     ->where('price', $min_price->price);
+        // $room_min_price = $this->db->get()->row();
+        // return $room_min_price;
+    // }
     public function search_room_by_hotle_and_room_type($hotel_id, $room_type, $checkInDate, $checkOutDate){
         $room = $this->search_room($checkInDate, $checkOutDate, $hotel_id);
         $this->db->select()
@@ -255,5 +282,12 @@ class Booking_Model extends CI_Model
         // of specified length
         return substr(str_shuffle($str_result),
             0, $length_of_string);
+    }
+    public function get_user(){
+        $this->db->select('*')
+        ->from('users')
+        ->where_in('group_id',array('3','5'));
+        $q=$this->db->get();
+        return $q->result();
     }
 }

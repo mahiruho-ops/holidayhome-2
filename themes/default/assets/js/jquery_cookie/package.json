@@ -33,7 +33,9 @@
   },
   "jspm": {
     "main": "jquery.cookie",
-    "files": ["src/jquery.cookie.js"],
+    "files": [
+      "src/jquery.cookie.js"
+    ],
     "buildConfig": {
       "uglify": true
     }

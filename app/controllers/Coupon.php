@@ -156,18 +156,28 @@
                 $this->page_construct('coupon/edit', $meta, $this->data);
             }
         }
-        public function check_coupon_for_user($details=array('user_id'=>1,'hotel_id'=>39,'amount'=>1400)){
+        public function check_coupon_for_user($details=array('user_id'=>0,'hotel_id'=>39,'amount'=>1400)){
             $user_id=$details['user_id'];
             $hotel_id=$details['hotel_id'];
             $amount=$details['amount'];
-            $new_user=$this->Coupon_model->check_new_user($user_id);
+            $user_dtl=array();
+            if($user_id==0){
+                $new_user=1;
+                $user_dtl['group_id']=5;
+                $user_dtl['department_id']=0;
+                $user_dtl=(object)$user_dtl;
+            }
+            else{
+                $new_user=$this->Coupon_model->check_new_user($user_id);
             
-            $user_dtl=$this->Coupon_model->get_user_info($user_id);
+                $user_dtl=$this->Coupon_model->get_user_info($user_id);
+            }
+            
             $client_id=$this->Coupon_model->get_client_byHotel($hotel_id);
             $available_coupon=$this->Coupon_model->get_availableCoupon($user_dtl,$client_id,$amount,$new_user);
             // echo "<pre>";
             // print_r($available_coupon);
-            // // print_r($client_id);
+            // // // print_r($client_id);
             // die();
             return $available_coupon;
 
