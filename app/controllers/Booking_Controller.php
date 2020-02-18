@@ -41,7 +41,7 @@ class Booking_Controller extends MY_Controller
 		die();
 	}
 	
-	public function hotel($id,$CheckIn,$CheckOut){
+	public function hotel($id,$CheckIn,$CheckOut,$roomCount,$adult,$child){
 		
 		$hotelId = $this->helper->decrypt_sha1($id);
 		$checkInDate = $this->helper->decrypt_sha1($CheckIn);

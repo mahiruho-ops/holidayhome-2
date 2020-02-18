@@ -168,7 +168,20 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                         <div class="col-md-9">
                             <p><strong>In Room Facilities</strong></p>
                             <hr class="seperator"> 
-                            <div class="row">
+                            <p>
+                            <?php
+                                $facilityStr = "";
+                                foreach($roomType->faclities as $key=>$facility)
+                                {
+                                    $facilityStr.= "$facility->name, ";
+                                
+                                }
+                                $facilityStr = empty($facilityStr)?"":substr($facilityStr,0,-1);
+                                $facilityStr = rtrim($facilityStr,",");
+                                echo $facilityStr;
+                            ?>
+                            </p>
+                            <!-- <div class="row">
                                 <?php
                                     foreach($roomType->faclities as $key=>$facility)
                                     {
@@ -177,7 +190,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                     <?php
                                     }
                                 ?>
-                            </div>
+                            </div> -->
                             <div class="form-inline">
                                 <div class="form-group">
                                     <label>No. of Room</label>

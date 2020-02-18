@@ -90,9 +90,9 @@ class Booking_Model extends CI_Model
         $r = 2; 
         $n = sizeof($arr); 
         // print_r($arr);
-        $this->printCombination($arr, $n, $r);
+        //$this->printCombination($arr, $n, $r);
         // print_r($room_query);
-        die();
+        //die();
         // $price = $this->search_room_price($room_query->room_ide);
         // $room_query->price = $price;
         return $room_query;
