@@ -256,4 +256,11 @@ class Booking_Model extends CI_Model
         return substr(str_shuffle($str_result),
             0, $length_of_string);
     }
+    public function get_user(){
+        $this->db->select('*')
+        ->from('users')
+        ->where_in('group_id',array('3','5'));
+        $q=$this->db->get();
+        return $q->result();
+    }
 }
