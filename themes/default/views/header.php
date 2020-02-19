@@ -14,27 +14,30 @@
     <link rel="shortcut icon" href="<?= $assets ?>images/icon.png"/>
     <link href="<?= $assets ?>styles/theme.css?v=1.0.2" rel="stylesheet"/>
     <link href="<?= $assets ?>styles/style.css?v=1.0.3" rel="stylesheet"/>
-     <link href="<?= $assets ?>styles/bootstrap-treeview.css" rel="stylesheet"/>
-     <link href="<?= $assets ?>styles/tree_view.css" rel="stylesheet"/>
-     <link href="<?= $assets ?>styles/jquery-ui.css" rel="stylesheet"/>
+     <!-- <link href="<?= $assets ?>styles/bootstrap-treeview.css" rel="stylesheet"/> -->
+     <!-- <link href="<?= $assets ?>styles/tree_view.css" rel="stylesheet"/> -->
+     <!-- <link href="<?= $assets ?>styles/jquery-ui.css" rel="stylesheet"/> -->
      
-     <!-- <link href="<?= $assets ?>styles/toast.style.min.css" rel="stylesheet"/> -->
+     
      <link href="<?= $assets ?>styles/toastr.min.css" rel="stylesheet"/>
+     <!-- <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" /> -->
 
-
-    <!-- <script type="text/javascript" src="<?= $assets ?>js/jquery-3.3.1.js"></script> -->
+    
 
      <script src="https://kit.fontawesome.com/ac7edd64de.js" crossorigin="anonymous"></script>
     
 
     
-   <?php /* <script type="text/javascript" src="<?= $assets ?>js/jquery-3.2.1.min.js"></script>*/?>
+   
     <script type="text/javascript" src="<?= $assets ?>js/jquery-2.0.3.min.js"></script>
     
 
   
     <script type="text/javascript" src="<?= $assets ?>js/jquery-migrate-1.2.1.min.js"></script>
-    <script type="text/javascript" src="<?= $assets ?>js/toastr.min.js"></script>    
+    <!-- <script type="text/javascript" src="https://cdn.jsdelivr.net/jquery/latest/jquery.min.js"></script> -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+    <!-- <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>   -->
+    <script type="text/javascript" src="<?= $assets ?>js/toastr.min.js"></script>  
     <!-- <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>     -->
 
     
