@@ -87,14 +87,14 @@ class Booking_Model extends CI_Model
             ->or_where($where_condition);
         $room_query = $this->db->get()->row();
         // $room_combination = $this->search_room_combination($room_query->room_ide,$room);
-        $exp_arr = explode(",",$room_query->room_ide);
-        $arr = $exp_arr;
-        $r = $no_of_booking_room; 
-        $n = sizeof($arr); 
-        $this->printRoomCombination($arr, $n, $r);
-        $room_combination = $this->room_combination_data;
-        $match_room_condition = $this->match_room_combination_by_condition($room_combination,$no_of_adult,$no_of_child,$hotel_id);
-        $this->room_combination_data = array();
+        // $exp_arr = explode(",",$room_query->room_ide);
+        // $arr = $exp_arr;
+        // $r = $no_of_booking_room; 
+        // $n = sizeof($arr); 
+        // $this->printRoomCombination($arr, $n, $r);
+        // $room_combination = $this->room_combination_data;
+        // $match_room_condition = $this->match_room_combination_by_condition($room_combination,$no_of_adult,$no_of_child,$hotel_id);
+        // $this->room_combination_data = array();
         // print_r($arr);
         //$this->printCombination($arr, $n, $r);
         // print_r($room_query);
@@ -304,5 +304,35 @@ class Booking_Model extends CI_Model
     public function delete_expances($booking_id){
         $this->db->delete('booking_extra_expances',array('booking_id'=>$booking_id));
         return true;
+    }
+    public function get_booking_user($user_id){
+        $this->db->select('users.id as id,first_name,last_name,phone,gender,address,DistrictName as city,StateName as state,pincode')
+        ->from('users')
+        ->join('city','users.city=city.DistCode','left')
+        ->join('state','users.state=state.StCode','left')
+        ->where(array('users.id'=>$user_id));
+        $result = $this->db->get_where()->row();
+        return $result;
+    }
+    public function get_room_details_by_get_data($room_types){
+        arsort($room_types);
+        // $data = array();
+        print_r("<pre>");
+        foreach ($room_types as $room_types_key => $room_types_value) {
+            print_r($room_types_value);
+            $data[$room_types_key]->price = $room_types_value['price'];
+            $data[$room_types_key]->roomCount = $room_types_value['roomCount'];
+
+            $available_rooms = unserialize(base64_decode($room_types_value['avaibleRooms']));
+                foreach ($available_rooms as $available_rooms_key => $available_rooms_value) {
+                    // print_r($available_rooms_value);
+                    # code...
+                }
+            $data[$room_types_key]->categoryId= $available_rooms_value->room_type;
+            // print_r(unserialize(base64_decode($room_types_value['avaibleRooms'])));
+        }
+        print_r($data);
+        die();
+        return $data;
     }
 }

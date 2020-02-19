@@ -42,14 +42,14 @@ $s2_file_date = $this->parser->parse_string($s2_lang_file, $s2_data, true);
 <script type="text/javascript" src="<?= $assets ?>js/jquery.dataTables.dtFilter.min.js"></script>
 <script type="text/javascript" src="<?= $assets ?>js/select2.min.js"></script>
 <script type="text/javascript" src="<?= $assets ?>js/jquery-ui.min.js"></script>
-<script type="text/javascript" src="<?= $assets ?>js/jquery-ui.js"></script>
+<!-- <script type="text/javascript" src="<?= $assets ?>js/jquery-ui.js"></script> -->
 <script type="text/javascript" src="<?= $assets ?>js/bootstrapValidator.min.js"></script>
 <script type="text/javascript" src="<?= $assets ?>js/custom.js"></script>
 <script type="text/javascript" src="<?= $assets ?>js/jquery.calculator.min.js"></script>
 <script type="text/javascript" src="<?= $assets ?>js/jquery_cookie/src/jquery.cookie.js"></script>
 <script type="text/javascript" src="<?= $assets ?>js/core.js?v=1.2.0"></script>
 <script type="text/javascript" src="<?= $assets ?>js/perfect-scrollbar.min.js"></script>
-<script type="text/javascript" src="<?= $assets ?>js/bootstrap-treeview.js"></script>
+<!-- <script type="text/javascript" src="<?= $assets ?>js/bootstrap-treeview.js"></script> -->
 
 
 <script type="text/javascript" charset="UTF-8">var r_u_sure = "<?=lang('r_u_sure')?>";
@@ -79,15 +79,6 @@ $s2_file_date = $this->parser->parse_string($s2_lang_file, $s2_data, true);
         $('.mm_<?=$m?> a .chevron').removeClass("closed").addClass("opened");
     });
 </script>
- <script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-
-  ga('create', 'UA-105634753-1', 'auto');
-  ga('send', 'pageview');
-
-</script>
+ 
 </body>
 </html>
