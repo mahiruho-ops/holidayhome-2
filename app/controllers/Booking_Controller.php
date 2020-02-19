@@ -75,15 +75,32 @@ class Booking_Controller extends MY_Controller
         $this->page_construct('booking/hotel', $meta, $this->data);
 
 	}
-	public function checkout($checkin_date,$checkout_date,$user_id,$hotel_dtl){
-		echo "<pre>";
-		print_r($this->input->get());
-
-		// print_r("check In Date = ".$checkin_date."<br>");
-		// print_r("Check Out Date = ".$checkout_date."<br>");
-		// print_r("User Id = ".$user_id."<br>");
-		// print_r(urldecode($hotel_dtl));
-		// var_dump(urldecode($hotel_dtl));
+	public function checkout(){
+		// print_r("<pre>");
+		// print_r($this->input->get("user_id"));
+		// print_r($hotel);
+		// print_r($this->input->get("room_types"));
+		// $room_dtl = $this->input->get("room_types");
+		// arsort($room_dtl);
+		// // print_r($room_dtl);
+		// foreach ($room_dtl as $hotel_key => $hotel_value) {
+		// 	print_r($hotel_value);
+		// 	print_r("<br>");
+		// 	print_r("Room Availabel = ");
+		// 	print_r(unserialize(base64_decode($hotel_value['avaibleRooms'])));
+		// 	// print_r($value->avaibleRooms);
+		// 	// foreach ($hotel_value as $key => $value) {
+		// 		// print_r($value->avaibleRooms);
+		// 		# code...
+		// 	// }
+		// }
+		// die();
+		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/details'), 'page' => lang('Hotel Details')));
+		$meta = array('page_title' => 'Hotel Details', 'bc' => $bc);
+		$this->data['user_dtl'] = ($this->input->get('user_id')==0?$this->input->get("user_id"):$this->Booking_Model->get_booking_user($this->input->get('user_id')));
+		$this->data['room_dtl'] = $this->Booking_Model->get_room_details_by_get_data($this->input->get('room_types'));
+        $this->page_construct('booking/checkout', $meta, $this->data);
 	}
 	// public function Hotel_detail($hotel_id=39, $checkin_date='2020-02-19', $checkOut_date='2020-02-29'){
 	// 	$hotel_dtl= $this->Booking_Model->get_hotel_details($hotel_id);
