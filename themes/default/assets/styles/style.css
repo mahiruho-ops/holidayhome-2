@@ -1546,8 +1546,7 @@ box-shadow: -9px 10px 25px 0px rgba(92,86,92,1);
 }
 .buttons .btn i {
     margin-right: 5px; }
-label { margin-top: 5px;
-}
+label {margin-top: 5px;}
 .product_link, .customer_details_link, .supplier_details_link, .product_link2 td:first-child, .product_link2 td:nth-child(2) {
     cursor: pointer;
 }
@@ -2345,7 +2344,7 @@ animation: blink 1s steps(2, start) infinite;
 /*----subhra----*/
 .select2-choice {
     display: inline-grid !important;
-width: 100.5%;
+    width: 100.5%;
 }
 #removeReadonly{
     color: #FFF;
@@ -2767,4 +2766,5 @@ h2.panel_header{
     .price{padding:10px 5px;}
     .priceWithOffer del {display: block;}
     .priceWithOffer {font-size: 14px;padding: 2px 5px;text-align: right;}
+    .roomTypeBox p{margin: 0 0 5px;}
 /* Gaurav End */

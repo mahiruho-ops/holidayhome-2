@@ -116,9 +116,9 @@ class Hotel_Model extends CI_Model
                     'adult_capacity'=>$category['adult_capacity'],
                     'child_capacity'=>$category['child_capacity'],
                     'create_date'=>date('Y-m-d H:i:s'),
-                    'created_by'         => $this->session->userdata('user_id') ,
+                    'create_by'         => $this->session->userdata('user_id') ,
                     'update_date'       => date('Y-m-d H:i:s'), 
-                    'updated_by'         => $this->session->userdata('user_id') ,
+                    'update_by'         => $this->session->userdata('user_id') ,
                     'client_id'         => $this->Client_id,
                 );
             }
@@ -138,10 +138,10 @@ class Hotel_Model extends CI_Model
                     'amenity_id'=> $amenity_id,
                     'description'=>$description,
                     'create_date'=>date('Y-m-d H:i:s'),
-                    'created_by'         => $this->session->userdata('user_id') ,
+                    'create_by'         => $this->session->userdata('user_id') ,
                     'update_date'       => date('Y-m-d H:i:s'), 
-                    'updated_by'         => $this->session->userdata('user_id') ,
-                    'clientid'         => $this->Client_id,
+                    'update_by'         => $this->session->userdata('user_id') ,
+                    'client_id'         => $this->Client_id,
                 );
             }
             $this->db->insert_batch('hotel_amenities', $data);

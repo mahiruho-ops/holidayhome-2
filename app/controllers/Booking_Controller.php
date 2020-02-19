@@ -41,29 +41,29 @@ class Booking_Controller extends MY_Controller
 		die();
 	}
 	
-	public function hotel($id,$CheckIn,$CheckOut,$roomCount,$adult,$child){
+	public function hotel($id,$CheckIn,$CheckOut){
 		
 		$hotelId = $this->helper->decrypt_sha1($id);
 		$checkInDate = $this->helper->decrypt_sha1($CheckIn);
 		$checkOutDate = $this->helper->decrypt_sha1($CheckOut);
-		$room_count = $this->helper->decrypt_sha1($roomCount);
-		$Adult = $this->helper->decrypt_sha1($adult);
-		$Child = $this->helper->decrypt_sha1($child);
+		// $room_count = $this->helper->decrypt_sha1($roomCount);
+		// $Adult = $this->helper->decrypt_sha1($adult);
+		// $Child = $this->helper->decrypt_sha1($child);
 
 		//for testing only
 		$hotelId = empty($hotelId)?$id:$hotelId;
 		$checkInDate = empty($checkInDate)?$CheckIn:$checkInDate;
 		$checkOutDate = empty($checkOutDate)?$CheckOut:$checkOutDate;
-		$room_count = empty($room_count)?$roomCount:$room_count;
-		$Adult = empty($Adult)?$adult:$Adult;
-		$Child = empty($Child)?$child:$Child;
+		// $room_count = empty($room_count)?$roomCount:$room_count;
+		// $Adult = empty($Adult)?$adult:$Adult;
+		// $Child = empty($Child)?$child:$Child;
 		// end tesing part
 		
 		$this->data['checkInDate'] = $this->sma->hrsd($checkInDate);
 		$this->data['checkOutDate'] = $this->sma->hrsd($checkOutDate);
-		$this->data['roomCount'] = $room_count;
-		$this->data['adult'] = $Adult;
-		$this->data['child'] = $Child;
+		// $this->data['roomCount'] = $room_count;
+		// $this->data['adult'] = $Adult;
+		// $this->data['child'] = $Child;
 		$this->data['hotelId'] = $hotelId;
 		$this->data['hotel'] = $this->Hotel_details($hotelId, $checkInDate, $checkOutDate);
 		$this->data['get_users']=$this->Booking_Model->get_user();
