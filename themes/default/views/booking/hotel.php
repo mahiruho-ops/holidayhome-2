@@ -270,6 +270,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
             echo form_hidden('roomTypes[' . $roomTypeKey.'][rate_in_amount]',$roomType->price_rule_detail->rate_in_amount);
             echo form_hidden('roomTypes[' . $roomTypeKey.'][rate_in_percentage]',$roomType->price_rule_detail->rate_in_percentage);
             echo form_hidden('roomTypes[' . $roomTypeKey.'][available_rooms]',base64_encode(serialize($roomType->available_rooms)));
+            echo form_hidden('roomTypes[' . $roomTypeKey.'][name]',$roomType->category_detail->name);
         ?>
         <div class="col-sm-6">
             <div class="box roomTypeBox">
