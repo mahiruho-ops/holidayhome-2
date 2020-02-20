@@ -16,8 +16,31 @@ class Booking_Controller extends MY_Controller
 
 	public function search_hotel(){
 		if ( ! $this->loggedIn) {
-            redirect('login');
-        }
+            redirect('admin/login');
+		}
+		$hotel_id = $this->input->post('hotel_id');
+		$cityId = $this->input->post('city');
+		$stateId = $this->input->post('state');
+		$checkin = $this->input->post('checkin');
+		$checkout = $this->input->post('checkout');
+		$searchTerm = $this->input->post('searchString');
+		$this->form_validation->set_rules('state',"Location",'required',array('required'=>'Please select location from search list.'));
+		$this->form_validation->set_rules('checkin',"Arrival-Departure",'required',array('required'=>"Please select  check in  & check out dates."));
+		if($this->form_validation->run()===true)
+		{
+			
+			if(!empty($hotel_id))
+			{
+				$id = $this->helper->encrypt_sha1($hotel_id);
+				$checkIn = $this->helper->encrypt_sha1($checkin);
+				$checkOut = $this->helper->encrypt_sha1($checkout);
+				$city = $this->helper->encrypt_sha1($cityId);
+				$state = $this->helper->encrypt_sha1($stateId);
+				$searchString = $this->helper->encrypt_sha1($searchTerm);
+				redirect("admin/booking/hotel/$id/$checkIn/$checkOut/$city/$state/$searchString");
+			}
+
+		}
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
         $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/search'), 'page' => lang('Hotel Booking')));
         $meta = array('page_title' => 'Hotel Booking', 'bc' => $bc);
@@ -41,30 +64,24 @@ class Booking_Controller extends MY_Controller
 		die();
 	}
 	
-	public function hotel($id,$CheckIn,$CheckOut){
+	public function hotel($hotel_id,$checkin,$checkout,$city=null,$state=null,$searchString=null){
 		
-		$hotelId = $this->helper->decrypt_sha1($id);
-		$checkInDate = $this->helper->decrypt_sha1($CheckIn);
-		$checkOutDate = $this->helper->decrypt_sha1($CheckOut);
-		// $room_count = $this->helper->decrypt_sha1($roomCount);
-		// $Adult = $this->helper->decrypt_sha1($adult);
-		// $Child = $this->helper->decrypt_sha1($child);
-
-		//for testing only
-		$hotelId = empty($hotelId)?$id:$hotelId;
-		$checkInDate = empty($checkInDate)?$CheckIn:$checkInDate;
-		$checkOutDate = empty($checkOutDate)?$CheckOut:$checkOutDate;
-		// $room_count = empty($room_count)?$roomCount:$room_count;
-		// $Adult = empty($Adult)?$adult:$Adult;
-		// $Child = empty($Child)?$child:$Child;
-		// end tesing part
-		
-		$this->data['checkInDate'] = $this->sma->hrsd($checkInDate);
-		$this->data['checkOutDate'] = $this->sma->hrsd($checkOutDate);
-		// $this->data['roomCount'] = $room_count;
-		// $this->data['adult'] = $Adult;
-		// $this->data['child'] = $Child;
+		$hotelId = $this->helper->decrypt_sha1($hotel_id);
+		$checkInDate = $this->helper->decrypt_sha1($checkin);
+		$checkOutDate = $this->helper->decrypt_sha1($checkout);
+		$cityId = empty($city)?"":$this->helper->decrypt_sha1($city);
+		$stateId = empty($state)?"":$this->helper->decrypt_sha1($state);
+		$searchTerm = empty($searchString)?"":$this->helper->decrypt_sha1($searchString);
 		$this->data['hotelId'] = $hotelId;
+		$this->data['checkInDate'] = $checkInDate;
+		$this->data['checkOutDate'] = $checkOutDate;
+		$this->data['cityId'] = $cityId;
+		$this->data['stateId'] = $stateId;
+		$this->data['searchString'] = $searchTerm;
+
+		
+
+		
 		$this->data['hotel'] = $this->Hotel_details($hotelId, $checkInDate, $checkOutDate);
 		$this->data['get_users']=$this->Booking_Model->get_user();
 		

@@ -156,7 +156,7 @@ $config['composer_autoload'] = FALSE;
 // $config['permitted_uri_chars'] = 'a-z 0-9~%.:_\-';
 // ,{}"a-z 0-9~%.:_()@\-
 // ,{}"a-z 0-9~%.:_\-@\= // old
-$config['permitted_uri_chars'] = ',{}"a-z 0-9~%.:_()@\-';
+$config['permitted_uri_chars'] = ',{}"a-z 0-9~%.:_\-@\=';
 
 
 /*

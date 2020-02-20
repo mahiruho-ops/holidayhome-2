@@ -798,24 +798,61 @@ $(document).ready(function() {
     }
 });
 
-$(document).ready(function() {
-    $('#daterange').daterangepicker({
-        timePicker: true,
-        format: (site.dateFormats.js_sdate).toUpperCase()+' HH:mm',
-        ranges: {
-         'Today': [moment().hours(0).minutes(0).seconds(0), moment()],
-         'Yesterday': [moment().subtract('days', 1).hours(0).minutes(0).seconds(0), moment().subtract('days', 1).hours(23).minutes(59).seconds(59)],
-         'Last 7 Days': [moment().subtract('days', 6).hours(0).minutes(0).seconds(0), moment().hours(23).minutes(59).seconds(59)],
-         'Last 30 Days': [moment().subtract('days', 29).hours(0).minutes(0).seconds(0), moment().hours(23).minutes(59).seconds(59)],
-         'This Month': [moment().startOf('month').hours(0).minutes(0).seconds(0), moment().endOf('month').hours(23).minutes(59).seconds(59)],
-         'Last Month': [moment().subtract('month', 1).startOf('month').hours(0).minutes(0).seconds(0), moment().subtract('month', 1).endOf('month').hours(23).minutes(59).seconds(59)]
-     }
- },
- function(start, end) {
-    refreshPage(start.format('YYYY-MM-DD HH:mm'), end.format('YYYY-MM-DD HH:mm'));
-});
-});
+// $(document).ready(function() {
+//     $('#daterange').daterangepicker({
+//         //timePicker: true,
+//         format: (site.dateFormats.js_sdate).toUpperCase()+' HH:mm',
+//         ranges: {
+//          'Today': [moment().hours(0).minutes(0).seconds(0), moment()],
+//          'Yesterday': [moment().subtract('days', 1).hours(0).minutes(0).seconds(0), moment().subtract('days', 1).hours(23).minutes(59).seconds(59)],
+//          'Last 7 Days': [moment().subtract('days', 6).hours(0).minutes(0).seconds(0), moment().hours(23).minutes(59).seconds(59)],
+//          'Last 30 Days': [moment().subtract('days', 29).hours(0).minutes(0).seconds(0), moment().hours(23).minutes(59).seconds(59)],
+//          'This Month': [moment().startOf('month').hours(0).minutes(0).seconds(0), moment().endOf('month').hours(23).minutes(59).seconds(59)],
+//          'Last Month': [moment().subtract('month', 1).startOf('month').hours(0).minutes(0).seconds(0), moment().subtract('month', 1).endOf('month').hours(23).minutes(59).seconds(59)]
+//      }
+//  },
+//  function(start, end) {
+//    // refreshPage(start.format('YYYY-MM-DD HH:mm'), end.format('YYYY-MM-DD HH:mm'));
+// });
+// });
+$(document).ready(function(){
+    var startDate = $(".daterange-startdate");
+    var endDate = $(".daterange-enddate");
+    if(startDate && startDate.length !=0)
+    {
+        if(startDate.val() == undefined || startDate.val() == "")
+        {
+            startDate.val(moment().format("YYYY-MM-DD"));
+            endDate.val(moment().add('days', 1).format("YYYY-MM-DD"));
+        }
+    }
+    $('.daterange').daterangepicker({
+        "autoApply": true,
+        "minDate":moment().format("ddd, DD MMM, YYYY"),
+        "locale": {
+            "format": "ddd, DD MMM, YYYY"
+        },
+        "startDate": moment().format("ddd, DD MMM, YYYY"),
+        "endDate": moment().add('days', 1).format("ddd, DD MMM, YYYY")
+    }, function(start, end, label) {
+        if(startDate && startDate.length !=0)
+        {
+            startDate.val(start.format('YYYY-MM-DD'));
+            endDate.val(end.format('YYYY-MM-DD'));
+        }
+    });
 
+    $('.locationAutoComplete').autocomplete({
+        method : 'POST',
+        source: "ajax/searchLocationOrHotel",
+        select: function (event, ui) {
+            var form = $(this).closest('form');
+            form.find('input[name=hotel_id]').val(ui.item.detail.hotelId);
+            form.find('input[name=city]').val(ui.item.detail.cityId);
+            form.find('input[name=state]').val(ui.item.detail.stateId);
+        }
+    });
+});
 function refreshPage(start, end) {
     window.location.replace(CURI + '/' + encodeURIComponent(start) + '/' + encodeURIComponent(end));
 }
