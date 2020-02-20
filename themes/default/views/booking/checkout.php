@@ -1,8 +1,9 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 ?>
-    <?php
+<?php
     // echo form_open(AUTHOR_URL.'offer-condition/add', 'id="action-form" data-toggle = "validator"');
     // print_r($user_dtl);
+    // print_r($room_dtl);
 ?>
 <div class="box">
     <div class="box-header">
@@ -74,8 +75,79 @@
                                 <p>Booking Room</p>
                             </div>
                             <div class="panel-body">
-                                <div class="col-sm-4">
-
+                                <div class="row">
+                                    <table class="table table-responsive">
+                                        <tr>
+                                            <td>Room Category</td>
+                                            <td>Room Count</td>
+                                            <td>Allocate Room</td>
+                                            <td>Room Price</td>
+                                            <td>Total Room Price</td>
+                                        </tr>
+                                        <?php
+                                            $total_room_price =0;
+                                            foreach ($room_dtl as $room_dtl_key => $room_dtl_value) {
+                                                $total_room_price+=$room_dtl_value->total_room_price;
+                                        ?>
+                                            <tr>
+                                                <td><input type="hidden" name="room_categoryname[]" value="<?=$room_dtl_value->categoryname?>"><?=$room_dtl_value->categoryname?></td>
+                                                <td id="room_count_<?=$room_dtl_key?>"><input type="hidden" name="room_count[]" value="<?=$room_dtl_value->roomCount?>"><?=$room_dtl_value->roomCount?></td>
+                                                <td>
+                                                    <select class="form-control room" name="room[]" id="room_<?=$room_dtl_key?>" multiple>
+                                                        <?php
+                                                            foreach ($room_dtl_value->room as $room_key => $room_value) {
+                                                        ?>
+                                                            <option value="<?=$room_value->room_id?>"><?=$room_value->room_no?></option>
+                                                        <?php
+                                                            }
+                                                        ?>
+                                                    </select>
+                                                </td>
+                                                <td><input type="hidden" name="price[]" value="<?=$room_dtl_value->price?>"><?=$room_dtl_value->price?></td>
+                                                <td><input type="hidden" name="total_room_price[]" value="<?=$room_dtl_value->total_room_price?>"><?=$room_dtl_value->total_room_price?></td>
+                                            </tr>
+                                        <?php
+                                            }
+                                        ?>
+                                        <tr>
+                                            <td colspan="4" style="text-align: right !important;">Total Amount&nbsp;&nbsp;:</td>
+                                            <td id="total_room_price"><input type="hidden" name="all_room_price" value="<?=$total_room_price?>"><?=$total_room_price?></td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="4" style="text-align: right !important;">
+                                                GST &nbsp;&nbsp;&nbsp;&nbsp;
+                                                <select id="gst" name="gst" style="width: 11%;">
+                                                    <option>Select GST</option>
+                                                    <option value="0">GST @0%</option>
+                                                    <option value="5">GST @5%</option>
+                                                    <option value="12">GST @12%</option>
+                                                    <option value="18">GST @18%</option>
+                                                    <option value="28">GST @28%</option>
+                                                </select>
+                                                &nbsp;&nbsp;:
+                                            </td>
+                                            <td id="gst_charge">0.00</td>
+                                            <input type="hidden" name="gst_price" value="0.00" id="gst_price">
+                                        </tr>
+                                        <?php
+                                            // print_r($tax);
+                                            foreach ($tax as $tax_key => $tax_value) {
+                                        ?>
+                                            <tr>
+                                                <td colspan='3' style="text-align: right !important;">
+                                                    <?=$tax_value->name?>
+                                                </td>
+                                                <td>
+                                                    <div class="col-sm-11">
+                                                        <input type="text" id="tax_charge_<?=$tax_key?>" name="tax_charge[]" class="form-control tax_charge" value="<?=$tax_value->value.($tax_value->type=="percent"?"%":"")?>">
+                                                    </div>&nbsp;&nbsp;:
+                                                </td>
+                                                <td id="tax_charge_amount_<?=$tax_key?>"></td>
+                                            </tr>
+                                        <?php
+                                            }
+                                        ?>
+                                    </table>
                                 </div>
                             </div>
                         </div>
@@ -101,3 +173,34 @@
       text-align: left !important;
     }
 </style>
+<script>
+var temp_val ='';
+$(document).on('change',".room",function(){
+    var exp_id = $(this).attr("id").split("_");    
+    var room_count = $("#room_count_"+exp_id[1]).text();
+    var value = $(this).val();
+    var id = $(this).attr("id");
+    if(value!= null){
+        if(parseInt(room_count) < value.length){
+            toastr.error('You can not select more than room from room count !');
+            value = temp_val;
+            $("#"+id).select2('val',value);
+        }else{
+            temp_val = value;
+        }
+    }
+});
+$(document).on("change","#gst",function(){
+    var gst_val = $(this).val();
+    var total_room_price = $("#total_room_price").text();
+    $("#gst_charge").html((parseFloat(total_room_price) * (parseFloat(gst_val)/100)));
+    $("#gst_price").val((parseFloat(total_room_price) * (parseFloat(gst_val)/100)));
+    
+    
+});
+$(document).on("blur",".tax_charge",function(){
+    var id = $(this).attr("id");
+    alert($(this).val());
+    // alert($(this).attr("id"));
+});
+</script>

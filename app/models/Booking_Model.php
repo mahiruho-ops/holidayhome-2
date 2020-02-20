@@ -178,8 +178,9 @@ class Booking_Model extends CI_Model
     // }
     public function search_room_by_hotle_and_room_type($hotel_id, $room_type, $checkInDate, $checkOutDate){
         $room = $this->search_room($checkInDate, $checkOutDate, $hotel_id);
-        $this->db->select()
+        $this->db->select('room_type.id as id,room_type.hotel_id as hotel_id,room_id,room_type,price,room_type.create_by as create_by,room_type.create_date as create_date,room_type.client_id as client_id,room.room_no as room_no')
             ->from('room_type')
+            ->join('room','room_type.room_id=room.id','left')
             ->where_in('room_id', explode(",", $room->room_ide))
             ->where('room_type', $room_type);
         $query = $this->db->get()->result();
@@ -290,8 +291,43 @@ class Booking_Model extends CI_Model
         $q=$this->db->get();
         return $q->result();
     }
-    public function insert_extra_expances($data){
-        $this->db->insert_batch('booking_extra_expances',$data);
+    public function insert_extra_expances($booking_id){
+        // $this->db->insert_batch('booking_extra_expances',$data);
+        // return true;
+        // $booking_id=$this->helper->decrypt_sha1($booking_id);
+        foreach ($this->input->post('description') as $key => $value) {
+            if($this->input->post('expances_id')[$key]=='0'){
+                $data=array(
+                    'booking_id'=> $booking_id,
+                    'description'=> $value,
+                    'price'=> $this->input->post('price')[$key],
+                    'rate'=> $this->input->post('rate')[$key],
+                    'quantity'=> $this->input->post('quantity')[$key],
+                    'create_by'=> $this->session->userdata('user_id') ,
+                    'update_by'=> $this->session->userdata('user_id') ,
+                    'create_date'=> date('Y-m-d H:i:s'),
+                    'update_date'=> date('Y-m-d H:i:s'),
+                    'client_id'=> $this->Client_id,
+                );
+                $this->db->insert('booking_extra_expances',$data);
+            }
+            else{
+                $data=array(
+                    // 'booking_id'=> $booking_id,
+                    'description'=> $value,
+                    'price'=> $this->input->post('price')[$key],
+                    'rate'=> $this->input->post('rate')[$key],
+                    'quantity'=> $this->input->post('quantity')[$key],
+                    // 'create_by'=> $this->session->userdata('user_id') ,
+                    'update_by'=> $this->session->userdata('user_id') ,
+                    // 'create_date'=> date('Y-m-d H:i:s'),
+                    'update_date'=> date('Y-m-d H:i:s'),
+                    'client_id'=> $this->Client_id,
+                );
+                $this->db->update('booking_extra_expances',$data,array('booking_id'=> $booking_id,'id' => $this->input->post('expances_id')[$key]));
+            }
+            
+        }
         return true;
     }
     public function get_expances($booking_id){
@@ -306,7 +342,7 @@ class Booking_Model extends CI_Model
         return true;
     }
     public function get_booking_user($user_id){
-        $this->db->select('users.id as id,first_name,last_name,phone,gender,address,DistrictName as city,StateName as state,pincode')
+        $this->db->select('users.id as user_id,first_name,last_name,phone,gender,address,DistrictName as city,StateName as state,pincode,email')
         ->from('users')
         ->join('city','users.city=city.DistCode','left')
         ->join('state','users.state=state.StCode','left')
@@ -316,23 +352,32 @@ class Booking_Model extends CI_Model
     }
     public function get_room_details_by_get_data($room_types){
         arsort($room_types);
-        // $data = array();
-        print_r("<pre>");
+        $data = array();
+        $rooms_list = array();
         foreach ($room_types as $room_types_key => $room_types_value) {
-            print_r($room_types_value);
             $data[$room_types_key]->price = $room_types_value['price'];
             $data[$room_types_key]->roomCount = $room_types_value['roomCount'];
-
-            $available_rooms = unserialize(base64_decode($room_types_value['avaibleRooms']));
+            $data[$room_types_key]->categoryname= $room_types_value['name'];
+            $data[$room_types_key]->total_room_price = $room_types_value['price'] * $room_types_value['roomCount'];
+            $available_rooms = unserialize(base64_decode($room_types_value['available_rooms']));
                 foreach ($available_rooms as $available_rooms_key => $available_rooms_value) {
-                    // print_r($available_rooms_value);
-                    # code...
+                    $rooms_list[$available_rooms_key]->room_id = $available_rooms_value->room_id;
+                    $rooms_list[$available_rooms_key]->room_no = $available_rooms_value->room_no;
                 }
-            $data[$room_types_key]->categoryId= $available_rooms_value->room_type;
-            // print_r(unserialize(base64_decode($room_types_value['avaibleRooms'])));
+            $data[$room_types_key]->room = $rooms_list;
+            $rooms_list = array();
         }
-        print_r($data);
-        die();
         return $data;
+    }
+    public function select_tax(){
+        $query = $this->db->get('other_charges')->result();
+        return $query;
+    }
+    public function get_all_expenses($like){
+        $this->db->select('*')
+        ->from('booking_extra_expances')
+        ->like('description',$like,'after');
+        $q=$this->db->get();
+        return $q->result();
     }
 }
