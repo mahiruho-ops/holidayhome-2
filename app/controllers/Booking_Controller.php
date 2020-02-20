@@ -138,26 +138,11 @@ class Booking_Controller extends MY_Controller
 	public function edit_booking_extra_feature($booking_id){
 		if ( ! $this->loggedIn) {
             redirect('login');
-        }
-		if($this->input->post('submit')){
-
-			foreach ($this->input->post('description') as $key => $value) {
-				$data[$key]=array(
-					'booking_id'=> $booking_id,
-					'description'=> $value,
-					'price'=> $this->input->post('price')[$key],
-					'create_by'=> $this->session->userdata('user_id') ,
-					'create_date'=> date('Y-m-d H:i:s'),
-					'client_id'=> $this->Client_id,
-				);
-			}
-			// echo "<pre>";
-			// print_r($data);
-			// die();
 		}
-		if($this->input->post('submit') && $this->Booking_Model->delete_expances($booking_id)){
-			$this->Booking_Model->insert_extra_expances($data);
-			$this->session->set_flashdata('message','data Inserted Successfully !');
+		$booking_id=$this->helper->decrypt_sha1($booking_id);
+		if($this->input->post('submit') && $this->Booking_Model->insert_extra_expances($booking_id)){
+			
+			$this->session->set_flashdata('message','Extra Expenses Inserted Successfully !');
 			redirect($_SERVER['HTTP_REFFERER']);
 		}
 		else{
@@ -168,6 +153,17 @@ class Booking_Controller extends MY_Controller
 		
 		$this->page_construct('booking/edit_extra_charges', $meta, $this->data);
 		}
+	}
+	public function get_autocomplete(){
+		if(isset($_GET['term'])){
+			$res=$this->Booking_Model->get_all_expenses($_GET['term']);
+		}
+        foreach ($res as $row) {
+            $arr_res[] = array(
+                'label'			=> $row->description,
+            );
+        }
+		echo json_encode($arr_res);
 	}
 	// public function Hotel_detail($hotel_id=39, $checkin_date='2020-02-19', $checkOut_date='2020-02-29'){
 	// 	$hotel_dtl= $this->Booking_Model->get_hotel_details($hotel_id);
