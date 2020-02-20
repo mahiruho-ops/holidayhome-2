@@ -103,7 +103,7 @@ class Booking_Controller extends MY_Controller
 		$meta = array('page_title' => 'Hotel Details', 'bc' => $bc);
 		$this->data['user_dtl'] = ($this->input->get('user')['user_id']==0?(object)$this->input->get('user'):$this->Booking_Model->get_booking_user($this->input->get('user')['user_id']));
 		$this->data['room_dtl'] = $this->Booking_Model->get_room_details_by_get_data($this->input->get('roomTypes'));
-		$this->data['state']=$this->Hotel_Model->getStatedata();
+		$this->data['tax']=$this->Booking_Model->select_tax();
         $this->page_construct('booking/checkout', $meta, $this->data);
 	}
 	public function booking_extra_feature($booking_id){

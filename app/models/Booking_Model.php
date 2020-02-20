@@ -334,4 +334,8 @@ class Booking_Model extends CI_Model
         }
         return $data;
     }
+    public function select_tax(){
+        $query = $this->db->get('other_charges')->result();
+        return $query;
+    }
 }
