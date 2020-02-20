@@ -290,6 +290,21 @@ class Booking_Model extends CI_Model
         $q=$this->db->get();
         return $q->result();
     }
+    public function insert_extra_expances($data){
+        $this->db->insert_batch('booking_extra_expances',$data);
+        return true;
+    }
+    public function get_expances($booking_id){
+        $this->db->select('*')
+        ->from('booking_extra_expances')
+        ->where('booking_id',$booking_id);
+        $q=$this->db->get();
+        return $q->result();
+    }
+    public function delete_expances($booking_id){
+        $this->db->delete('booking_extra_expances',array('booking_id'=>$booking_id));
+        return true;
+    }
     public function get_booking_user($user_id){
         $this->db->select('users.id as user_id,first_name,last_name,phone,gender,address,DistrictName as city,StateName as state,pincode,email')
         ->from('users')

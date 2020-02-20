@@ -105,6 +105,73 @@ class Booking_Controller extends MY_Controller
 		$this->data['room_dtl'] = $this->Booking_Model->get_room_details_by_get_data($this->input->get('roomTypes'));
         $this->page_construct('booking/checkout', $meta, $this->data);
 	}
+	public function booking_extra_feature($booking_id){
+		if ( ! $this->loggedIn) {
+            redirect('login');
+        }
+		if($this->input->post('submit')){
+
+			foreach ($this->input->post('description') as $key => $value) {
+				$data[$key]=array(
+					'booking_id'=> $booking_id,
+					'description'=> $value,
+					'price'=> $this->input->post('price')[$key],
+					'create_by'=> $this->session->userdata('user_id') ,
+					'create_date'=> date('Y-m-d H:i:s'),
+					'client_id'=> $this->Client_id,
+				);
+			}
+			// echo "<pre>";
+			// print_r($data);
+			// die();
+		}
+		if($this->input->post('submit') && $this->Booking_Model->insert_extra_expances($data)){
+			$this->session->set_flashdata('message','data Inserted Successfully !');
+			redirect($_SERVER['HTTP_REFFERER']);
+		}
+		else{
+		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/details'), 'page' => lang('Hotel Details')));
+		$meta = array('page_title' => 'Hotel Details', 'bc' => $bc);
+		
+		$this->page_construct('booking/extra_charges', $meta, $this->data);
+		}
+	}
+
+	public function edit_booking_extra_feature($booking_id){
+		if ( ! $this->loggedIn) {
+            redirect('login');
+        }
+		if($this->input->post('submit')){
+
+			foreach ($this->input->post('description') as $key => $value) {
+				$data[$key]=array(
+					'booking_id'=> $booking_id,
+					'description'=> $value,
+					'price'=> $this->input->post('price')[$key],
+					'create_by'=> $this->session->userdata('user_id') ,
+					'create_date'=> date('Y-m-d H:i:s'),
+					'client_id'=> $this->Client_id,
+				);
+			}
+			// echo "<pre>";
+			// print_r($data);
+			// die();
+		}
+		if($this->input->post('submit') && $this->Booking_Model->delete_expances($booking_id)){
+			$this->Booking_Model->insert_extra_expances($data);
+			$this->session->set_flashdata('message','data Inserted Successfully !');
+			redirect($_SERVER['HTTP_REFFERER']);
+		}
+		else{
+		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+		$this->data['expances']=$this->Booking_Model->get_expances($booking_id);
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/details'), 'page' => lang('Hotel Details')));
+		$meta = array('page_title' => 'Hotel Details', 'bc' => $bc);
+		
+		$this->page_construct('booking/edit_extra_charges', $meta, $this->data);
+		}
+	}
 	// public function Hotel_detail($hotel_id=39, $checkin_date='2020-02-19', $checkOut_date='2020-02-29'){
 	// 	$hotel_dtl= $this->Booking_Model->get_hotel_details($hotel_id);
 	// 	$result=array();

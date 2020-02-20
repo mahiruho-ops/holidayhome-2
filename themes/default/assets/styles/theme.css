@@ -54,7 +54,7 @@ body, h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 { font-family: 'Ubunt
 
 /* Customize the code below
 ============================================= */
-.order_barcodes {
-  /* uncomment line below to hide the barcodes */
-  /* display: none; */
-}
+/* .order_barcodes {
+  uncomment line below to hide the barcodes
+  display: none;
+} */
