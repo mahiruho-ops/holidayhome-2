@@ -77,7 +77,10 @@ class Booking_Controller extends MY_Controller
 	}
 	public function checkout(){
 		// print_r("<pre>");
-		// print_r($this->input->get("user_id"));
+		// print_r($this->input->get());
+		// $this->data['user_dtl'] = ($this->input->get('user')['user_id']==0?(object)$this->input->get('user'):$this->Booking_Model->get_booking_user($this->input->get('user')['user_id']));
+		// print_r($this->data['user_dtl']);
+		// die();
 		// print_r($hotel);
 		// print_r($this->input->get("room_types"));
 		// $room_dtl = $this->input->get("room_types");
@@ -99,7 +102,7 @@ class Booking_Controller extends MY_Controller
         $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/details'), 'page' => lang('Hotel Details')));
 		$meta = array('page_title' => 'Hotel Details', 'bc' => $bc);
 		$this->data['user_dtl'] = ($this->input->get('user_id')==0?$this->input->get("user_id"):$this->Booking_Model->get_booking_user($this->input->get('user_id')));
-		$this->data['room_dtl'] = $this->Booking_Model->get_room_details_by_get_data($this->input->get('room_types'));
+		$this->data['room_dtl'] = $this->Booking_Model->get_room_details_by_get_data($this->input->get('roomTypes'));
         $this->page_construct('booking/checkout', $meta, $this->data);
 	}
 	// public function Hotel_detail($hotel_id=39, $checkin_date='2020-02-19', $checkOut_date='2020-02-29'){

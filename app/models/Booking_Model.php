@@ -291,7 +291,7 @@ class Booking_Model extends CI_Model
         return $q->result();
     }
     public function get_booking_user($user_id){
-        $this->db->select('users.id as id,first_name,last_name,phone,gender,address,DistrictName as city,StateName as state,pincode')
+        $this->db->select('users.id as user_id,first_name,last_name,phone,gender,address,DistrictName as city,StateName as state,pincode,email')
         ->from('users')
         ->join('city','users.city=city.DistCode','left')
         ->join('state','users.state=state.StCode','left')
@@ -303,21 +303,27 @@ class Booking_Model extends CI_Model
         arsort($room_types);
         // $data = array();
         print_r("<pre>");
+        // print_r($room_types);
+        // die();
         foreach ($room_types as $room_types_key => $room_types_value) {
             print_r($room_types_value);
             $data[$room_types_key]->price = $room_types_value['price'];
             $data[$room_types_key]->roomCount = $room_types_value['roomCount'];
-
-            $available_rooms = unserialize(base64_decode($room_types_value['avaibleRooms']));
+            $data[$room_types_key]->categoryname= $room_types_value['name'];
+            $available_rooms = unserialize(base64_decode($room_types_value['available_rooms']));
                 foreach ($available_rooms as $available_rooms_key => $available_rooms_value) {
-                    // print_r($available_rooms_value);
+                    // $room = $this->room_no_by_room_id($available_rooms_value->room_id);
+                    print_r($available_rooms_value->room_id);
                     # code...
                 }
-            $data[$room_types_key]->categoryId= $available_rooms_value->room_type;
+            // $data[$room_types_key]->categoryId= $available_rooms_value->room_type;
             // print_r(unserialize(base64_decode($room_types_value['avaibleRooms'])));
         }
         print_r($data);
         die();
         return $data;
     }
+    // public function room_no_by_room_id(){
+
+    // }
 }
