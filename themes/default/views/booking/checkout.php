@@ -3,6 +3,7 @@
     <?php
     // echo form_open(AUTHOR_URL.'offer-condition/add', 'id="action-form" data-toggle = "validator"');
     // print_r($user_dtl);
+    // print_r($room_dtl);
 ?>
 <div class="box">
     <div class="box-header">
@@ -74,8 +75,40 @@
                                 <p>Booking Room</p>
                             </div>
                             <div class="panel-body">
-                                <div class="col-sm-4">
-
+                                <div class="row">
+                                    <table class="table table-responsive">
+                                        <tr>
+                                            <td>Room Category</td>
+                                            <td>Room Count</td>
+                                            <td>Allocate Room</td>
+                                            <td>Room Price</td>
+                                            <td>Total Room Price</td>
+                                        </tr>
+                                        <?php
+                                            foreach ($room_dtl as $room_dtl_key => $room_dtl_value) {
+                                                print_r($room_dtl_key);
+                                        ?>
+                                            <tr>
+                                                <td><?=$room_dtl_value->categoryname?></td>
+                                                <td><?=$room_dtl_value->roomCount?></td>
+                                                <td>
+                                                    <select class="form-control" name="" id="room_<?=$room_dtl_key?>" multiple>
+                                                        <?php
+                                                            foreach ($room_dtl_value->room as $room_key => $room_value) {
+                                                        ?>
+                                                            <option value="<?=$room_value->room_id?>"><?=$room_value->room_no?></option>
+                                                        <?php
+                                                            }
+                                                        ?>
+                                                    </select>
+                                                </td>
+                                                <td><?=$room_dtl_value->price?></td>
+                                                <td><?=$room_dtl_value->total_room_price?></td>
+                                            </tr>
+                                        <?php
+                                            }
+                                        ?>
+                                    </table>
                                 </div>
                             </div>
                         </div>

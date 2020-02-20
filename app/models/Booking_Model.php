@@ -178,8 +178,9 @@ class Booking_Model extends CI_Model
     // }
     public function search_room_by_hotle_and_room_type($hotel_id, $room_type, $checkInDate, $checkOutDate){
         $room = $this->search_room($checkInDate, $checkOutDate, $hotel_id);
-        $this->db->select()
+        $this->db->select('room_type.id as id,room_type.hotel_id as hotel_id,room_id,room_type,price,room_type.create_by as create_by,room_type.create_date as create_date,room_type.client_id as client_id,room.room_no as room_no')
             ->from('room_type')
+            ->join('room','room_type.room_id=room.id','left')
             ->where_in('room_id', explode(",", $room->room_ide))
             ->where('room_type', $room_type);
         $query = $this->db->get()->result();
@@ -316,29 +317,21 @@ class Booking_Model extends CI_Model
     }
     public function get_room_details_by_get_data($room_types){
         arsort($room_types);
-        // $data = array();
-        print_r("<pre>");
-        // print_r($room_types);
-        // die();
+        $data = array();
+        $rooms_list = array();
         foreach ($room_types as $room_types_key => $room_types_value) {
-            print_r($room_types_value);
             $data[$room_types_key]->price = $room_types_value['price'];
             $data[$room_types_key]->roomCount = $room_types_value['roomCount'];
             $data[$room_types_key]->categoryname= $room_types_value['name'];
+            $data[$room_types_key]->total_room_price = $room_types_value['price'] * $room_types_value['roomCount'];
             $available_rooms = unserialize(base64_decode($room_types_value['available_rooms']));
                 foreach ($available_rooms as $available_rooms_key => $available_rooms_value) {
-                    // $room = $this->room_no_by_room_id($available_rooms_value->room_id);
-                    print_r($available_rooms_value->room_id);
-                    # code...
+                    $rooms_list[$available_rooms_key]->room_id = $available_rooms_value->room_id;
+                    $rooms_list[$available_rooms_key]->room_no = $available_rooms_value->room_no;
                 }
-            // $data[$room_types_key]->categoryId= $available_rooms_value->room_type;
-            // print_r(unserialize(base64_decode($room_types_value['avaibleRooms'])));
+            $data[$room_types_key]->room = $rooms_list;
+            $rooms_list = array();
         }
-        print_r($data);
-        die();
         return $data;
     }
-    // public function room_no_by_room_id(){
-
-    // }
 }
