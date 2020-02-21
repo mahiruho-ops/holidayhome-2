@@ -15,43 +15,33 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
         <!-- <span class="pull-right clickable"><i class="fas fa-chevron-up"></i></span> -->
     </div>
     <div class="panel-body panel-collapse collapse" id="searchPanel">
-            <div class="row">
-                <div class="col-sm-3">
-                    <div class="form-group">
-                        <label for="">Check-In date</label>
-                        <input type="text" class="form-control datetime" id="check_in" name="check_in" value="<?=$checkInDate?>">
-                    </div>
+    <?php
+        echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "validator"');
+        $arr = array(
+            "city"=>$cityId,
+            "state"=>$stateId,
+            "hotel_id"=>$hotelId
+        );
+        echo form_hidden($arr);
+        
+        echo form_input(array("name"=>"checkin","class"=>"daterange-startdate","value"=>$checkInDate,"type"=>"hidden"));
+        echo form_input(array("name"=>"checkout","class"=>"daterange-enddate","value"=>$checkOutDate,"type"=>"hidden"));
+    ?>
+        <div class="form-horizontal">
+            <div class="form-group">
+                <div class="col-sm-6">
+                    <input type="text" class="form-control locationAutoComplete" placeholder="Search by location, or hotel" name="searchString" value="<?=$searchString?>"/>
                 </div>
-                <div class="col-sm-3">
-                    <div class="form-group">
-                        <label for="">Check-out date</label>
-                        <input type="text" class="form-control datetime" id="check_out" name="check_out" value="<?=$checkOutDate?>">
-                    </div>
-                </div>
-                <div class="col-sm-2">
-                    <div class="form-group">
-                        <label for="">Room</label>
-                        <input type="number" class="form-control" id="room_count" name="room_count" value="<?=$roomCount?>">
-                    </div>
-                </div>
-                <div class="col-sm-2">
-                    <div class="form-group">
-                        <label for="">Adult</label>
-                        <input type="number" class="form-control" id="adult" name="adult" value="<?=$adult?>">
-                    </div>
+                <div class="col-sm-4">
+                    <input type="text" class="form-control daterange" id="daterange"/>
                 </div>
                 <div class="col-sm-2">
-                    <div class="form-group">
-                        <label for="">Child</label>
-                        <input type="number" class="form-control" id="child" name="child" value="<?=$child?>">
-                    </div>
+                    <input type="submit" class="btn btn-primary" value="Go"/>
                 </div>
-                
-                <div class="col-sm-12">
-                    <button class="btn btn-primary" id="submit" value="submit" type="submit">Search</button>
-                </div>
-                
             </div>
+            
+        </div>
+    <?= form_close() ?> 
         </div>
 </div>
 <?=form_close()?>

@@ -651,6 +651,34 @@ class Ajax extends MY_Controller
 
 // end Coupon Master //DATE_FORMAT(effectiveDate,"%d-%m-%Y %H:%i:%s")
 
+//Location & hOtel Search
+public function searchLocationOrHotel(){
+    if (isset($_GET['term'])) {
+        $term = $_GET['term'];
+        $result = $this->site->search_location($_GET['term']);
+        $res = $this->site->search_state_city($_GET['term']);
+        $final_res=array_merge($result,$res);
+        // print_r($res);
+        // die();
+        if (count($final_res) > 0) {
+            foreach ($final_res as $key=>$row)
+             $arr_result[] = array(
+                'label'			=> $row['result'],
+                'detail'        => $row
+            );
+            echo json_encode($arr_result);
+        }
+        else {
+            echo json_encode(array(array(
+                'label'=>"No result found.",
+                'value'=>$term,
+                'detail'=>array('hotelId'=>"","cityId"=>"",'stateId'=>"")
+            )));
+        }
+    }
+}
+//Location & hOtel Search
+
     
 }
 ?>

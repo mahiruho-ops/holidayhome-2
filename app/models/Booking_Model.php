@@ -369,6 +369,10 @@ class Booking_Model extends CI_Model
         }
         return $data;
     }
+    public function select_tax(){
+        $query = $this->db->get('other_charges')->result();
+        return $query;
+    }
     public function get_all_expenses($like){
         $this->db->select('*')
         ->from('booking_extra_expances')

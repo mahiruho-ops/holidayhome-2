@@ -362,4 +362,50 @@ class Site extends CI_Model
         $query = $this->db->select('DistCode as id, DistrictName as text')->get_where('city',array('StCode'=>$stateId));
         return $query->result();
     }
+
+    // Start Autocomplete search bar //
+	public function search_location($location,$client_id=0){
+        if(empty($location))
+        {
+            return array();
+        }
+        else {
+            $location = strtolower($location);
+        }
+		$this->db->select('concat(hotel_name ,"," ,DistrictName,"," ,StateName) as result, hotel_master.id as hotelId,city.DistCode as cityId, state.StCode as stateId');
+        $this->db->from('hotel_master');
+        $this->db->join('state', 'hotel_master.state=state.StCode');
+        $this->db->join('city', 'hotel_master.city=city.DistCode');
+        if($client_id !=0)
+        {
+            $this->db->where('hotel_master.client_id',$client_id);
+        }
+        $this->db->like('lower(hotel_name)', $location , 'match')
+        ->or_like('lower(DistrictName)',$location,'after')
+        ->or_like('lower(StateName)',$location,'after');
+        $this->db->limit(10);
+        $result = $this->db->get()->result_array();
+        return $result;
+	}
+	public function search_state_city($location){
+        if(empty($location))
+        {
+            return array();
+        }
+        else {
+            $location = strtolower($location);
+        }
+        $this->db->select('concat(DistrictName,", ",StateName) as result, "" as hotelId, city.DistCode as cityId,state.StCode as stateId')
+        ->join('state','state.StCode=city.StCode')
+        ->like('lower(DistrictName)',$location,'after')->limit(10);
+        $cityResult = $this->db->get('city')->result_array();
+
+		$this->db->select('StateName as result, "" as hotelId, "" as cityId, state.StCode as stateID');
+        $this->db->from('state');
+        $this->db->like('lower(StateName)', $location , 'after');
+        $this->db->limit(10);
+        $stateResult = $this->db->get()->result_array();
+        return array_merge($cityResult,$stateResult);
+	}
+	// End Autocomplete search bar //
 }
