@@ -314,15 +314,15 @@ class Booking_Model extends CI_Model
             else{
                 $data=array(
                     // 'booking_id'=> $booking_id,
-                    'description'=> $value,
-                    'price'=> $this->input->post('price')[$key],
-                    'rate'=> $this->input->post('rate')[$key],
-                    'quantity'=> $this->input->post('quantity')[$key],
+                    'description'=> $value ,
+                    'price'=> $this->input->post('price')[$key] ,
+                    'rate'=> $this->input->post('rate')[$key] ,
+                    'quantity'=> $this->input->post('quantity')[$key] ,
                     // 'create_by'=> $this->session->userdata('user_id') ,
                     'update_by'=> $this->session->userdata('user_id') ,
                     // 'create_date'=> date('Y-m-d H:i:s'),
-                    'update_date'=> date('Y-m-d H:i:s'),
-                    'client_id'=> $this->Client_id,
+                    'update_date'=> date('Y-m-d H:i:s') ,
+                    'client_id'=> $this->Client_id ,
                 );
                 $this->db->update('booking_extra_expances',$data,array('booking_id'=> $booking_id,'id' => $this->input->post('expances_id')[$key]));
             }

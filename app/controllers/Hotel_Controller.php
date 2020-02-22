@@ -469,4 +469,9 @@ class Hotel_Controller extends MY_Controller
             $this->page_construct('hotel/update_room', $meta, $this->data);
         }
     }
+    public function success_pay(){
+        echo "hii";
+        print_r($_POST);
+        die();
+    }
 }
