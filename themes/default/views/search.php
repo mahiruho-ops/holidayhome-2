@@ -9,6 +9,8 @@
         
         echo form_input(array("name"=>"checkin","class"=>"daterange-startdate","value"=>set_value("checkin"),"type"=>"hidden"));
         echo form_input(array("name"=>"checkout","class"=>"daterange-enddate","value"=>set_value("checkout"),"type"=>"hidden"));
+        // echo form_input('client_id',$this->client_id);
+        
     ?>
         <div class="form-horizontal">
             <div class="form-group">
@@ -18,6 +20,7 @@
                 <div class="col-sm-4">
                     <input type="text" class="form-control daterange" name="daterange" id="daterange"/>
                 </div>
+
                 <div class="col-sm-2">
                     <input type="submit" class="btn btn-primary" value="Go"/>
                 </div>

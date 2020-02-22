@@ -37,42 +37,91 @@ class Booking_Model extends CI_Model
         return $q->result();
     }
 
-    public function search_hotel($state, $city, $CheckIn, $CheckOut){
-        $no_of_booking_room = 2;
-        $no_of_adult = 4;
-        $no_of_child = 4;
-        print_r("<pre>");
-        print_r("State =".$state."<br>");
-        print_r("City =".$city."<br>");
-        print_r("CheckInDate =".$CheckIn."<br>");
-        print_r("CheckOutDate =".$CheckOut."<br>");
-        print_r("Room =".$no_of_booking_room."<br>");
-        print_r("Adult =".$no_of_adult."<br>");
-        print_r("Child =".$no_of_child."<br>");
-        // // die();
-        $status_condition = 1;
-        $this->db->select('id,hotel_name')
-            ->from('hotel_master')
-            ->where(array('state' => $state, 'city' => $city, 'status' => "Active", 'client_id' => $this->Client_id));
-        $query = $this->db->get()->result();
-        // print_r($query);
-        // die();
-
-        foreach ($query as $key => $value) {
-            $room = $this->search_room($CheckIn, $CheckOut, $value->id, $status_condition,$no_of_booking_room,$no_of_adult,$no_of_child);
-            $query[$key]->room_combination = $room;
-            // print_r($this->room_combination_data);
-            
-            // print_r($room);
-        //     $query[$key]->room_ide = $room->room_ide;
-        //     $query[$key]->cat_id = $room->price->cat_id;
-        //     $query[$key]->price = $room->price->price;
+    public function search_hotel($state, $city, $CheckIn, $CheckOut,$client_id=0){
+        
+        $this->db->from('hotel_master');
+        if(!empty($client_id) && $client_id !=0)
+        {
+            $this->db->where('client_id',$client_id);
         }
-        // print_r($query);
-        die();
-        // return $query;
+        if(!empty($city))
+        {
+            $this->db->where(array('state'=>$state,'city'=>$city));
+        }
+        else{
+            $this->db->where(array('state'=>$state));
+        }
+        $this->db->where('status','Active');
+        $hotels = $this->db->get()->result();
+        
+        foreach ($hotels as $key => $hotel) {
+            $availableRooms = $this->availbleRoomsForHotel($hotel->id,$CheckIn, $CheckOut);
+            $hotels[$key]->availableRooms= $availableRooms;
+            if(count($availableRooms) >0)
+            {
+                //$categories = array_unique(array_column($availableRooms,"category_id"));
+                $hotels[$key]['min_price'] = min(array_column($availableRooms,"price"));
+            }
+            
+        }
+        return $hotels;
     }
-    public function search_room($CheckIn,$CheckOut,$hotel_id,$status_condition=NULL,$no_of_booking_room=NUll,$no_of_adult=NULL,$no_of_child=NULL){
+
+    public function getBookedRoomForHotel($hotel_id,$checkIn,$checkOut)
+    {
+        $this->db->where("(from_date between '$checkIn' and '$checkOut' or end_date between '$checkIn' and '$checkOut')")
+        ->where('hotel_id',$hotel_id)
+        ->where('canceled',0);
+        $bookedRoomForThisHotel = $this->db->get('booking_room')->result_array();
+        return $bookedRoomForThisHotel;
+    }
+
+    public function availbleRoomsForHotel($hotel_id,$checkIn,$checkOut,$category_id=0,$include_blocked_room=false)
+    {
+        $bookedRoomForThisHotel= $this->getBookedRoomForHotel($hotel_id,$checkIn,$checkOut);
+        $bookedRoomIds = array_column($bookedRoomForThisHotel,"room_id");
+
+        $this->db->where_not_in('room.id',$bookedRoomIds)
+        ->where('status!=','Hold')
+        ->where('room.hotel_id',$hotel_id)
+        ->join('room_type','room_type.room_id=room.id')
+        //->group_by('room.id')
+        //->select('room.*,group_concat(room_type) as categories');
+        ->select('room.*,room_type.room_type as category_id');
+        if(!$include_blocked_room)
+        {
+            $this->db->where('status!=','Blocked');
+        }
+        if($category_id !=0)
+        {
+            $this->db->where('room_type.room_type',$category_id);
+        }
+        $availableRoomsForThisHotel = $this->db->get('room')->result_array();
+        if(count($availableRoomsForThisHotel) >0)
+        {
+            $distinctCategories = array_unique(array_column($availableRoomsForThisHotel,'category_id'));
+            foreach($distinctCategories as $category_id)
+            {
+                $priceRule = $this->Offer_Condition_Model->getRoomsPriceWithOffer($hotel_id,$category_id);
+                array_walk($availableRoomsForThisHotel,function($room,$key,$category_id,$priceRule){
+                    if($room['category_id']==$category_id)
+                    {
+                        $availableRoomsForThisHotel[$key]['price'] = $priceRule->price;
+                        $availableRoomsForThisHotel[$key]['priceRule'] = $priceRule;
+                    }
+                });
+            }
+        }
+        return $availableRoomsForThisHotel;
+    }
+    public function search_room($CheckIn,$CheckOut,$hotel_id,$status_condition=NULL){
+
+        
+
+
+
+
+
         $where_condition = '(booking_date <= "'.$CheckIn.'" OR leaving_date >= "'.$CheckOut.'") AND (booking_date >= "'.$CheckOut.'" OR leaving_date <= "'.$CheckIn.'") AND booking.hotel_id = "'.$hotel_id.'"';
         $this->db->select('GROUP_CONCAT(mcs_room.id SEPARATOR ",") as room_ide,room.hotel_id as hotel_id,room.client_id as client_id,booking.booking_date as booking_date,booking.leaving_date as leaving_date')
             ->from('room')

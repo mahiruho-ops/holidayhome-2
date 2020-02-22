@@ -609,7 +609,7 @@ class Ajax extends MY_Controller
         $city ='641';
         $CheckIn ="2020-02-19" ;
         $CheckOut = "2020-02-29";
-        $data = $this->Booking_Model->search_hotel($state,$city,$CheckIn,$CheckOut);
+        $data = $this->Booking_Model->search_hotel($state,$city,$CheckIn,$CheckOut,$this->client_id);
         foreach ($data as $key => $value) {
             $result[$key] = $this->Offer_Condition_Model->getRoomsPriceWithOffer($value->id,$value->cat_id);
             $result[$key]->hotel_name = $value->hotel_name;
@@ -655,7 +655,7 @@ class Ajax extends MY_Controller
 public function searchLocationOrHotel(){
     if (isset($_GET['term'])) {
         $term = $_GET['term'];
-        $result = $this->site->search_location($_GET['term']);
+        $result = $this->site->search_location($_GET['term'],$this->client_id);
         $res = $this->site->search_state_city($_GET['term']);
         $final_res=array_merge($result,$res);
         // print_r($res);

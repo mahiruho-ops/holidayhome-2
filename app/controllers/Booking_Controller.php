@@ -25,6 +25,7 @@ class Booking_Controller extends MY_Controller
 		$checkout = $this->input->post('checkout');
 		$searchTerm = $this->input->post('searchString');
 		$dateRange = $this->input->post('daterange');
+		
 		$this->form_validation->set_rules('state',"Location",'required',array('required'=>'Please select location from search list.'));
 		$this->form_validation->set_rules('checkin',"Arrival-Departure",'required',array('required'=>"Please select  check in  & check out dates."));
 		if($this->form_validation->run()===true)
@@ -34,7 +35,7 @@ class Booking_Controller extends MY_Controller
 				redirect("admin/booking/hotel?" . $this->helper->buildGetQuery($_POST));
 			}
 			else{
-				//search according to stateId or (stateId and cityId)
+				$this->data['hotels'] = $this->Booking_Model->search_hotel($stateId,$cityId,$checkin,$checkout,$this->Client_id);
 			}
 
 		}
