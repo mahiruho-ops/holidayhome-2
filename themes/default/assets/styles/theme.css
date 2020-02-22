@@ -2,6 +2,8 @@
 /*@import "https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css";*/
 @import "helpers/bootstrap/css/bootstrap.min.css";
 @import "helpers/jquery-ui.css";
+@import "helpers/jquery-ui-autocomplete-with-clear-button.css";
+
 @import "helpers/font-awesome.min.css";
 @import "helpers/datatables.css";
 /*@import "https://cdn.datatables.net/v/dt/dt-1.10.16/datatables.min.css";*/

@@ -54,6 +54,16 @@
 </style>
 <div class="box">
     <div class="box-header">
+        <h2 class="blue"><i class="fa fa-search"></i><span class="break"></span>Search Hotel</h2>
+    </div>
+    <div class="box-content">
+    <?php
+        $this->load->view($this->theme . 'search');
+    ?>
+    </div>
+</div>
+<div class="box">
+    <div class="box-header">
         <h2 class="blue"><i class="fa fa-th"></i><span class="break"></span>Calender</h2>
     </div>
     <div class="box-content">

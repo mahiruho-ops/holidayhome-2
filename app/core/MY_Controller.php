@@ -60,7 +60,8 @@ class MY_Controller extends CI_Controller
             } else {
                 $dateFormats = array(
                     'js_sdate' => 'mm-dd-yyyy',
-                    'php_sdate' => 'm-d-Y',
+                    // 'php_sdate' => 'm-d-Y',
+                    'php_sdate' => 'D, d M, Y',
                     'mysq_sdate' => '%m-%d-%Y',
                     'js_ldate' => 'mm-dd-yyyy hh:ii:ss',
                     'php_ldate' => 'm-d-Y H:i:s',
