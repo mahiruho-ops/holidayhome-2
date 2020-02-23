@@ -148,7 +148,7 @@ class MY_Controller extends CI_Controller
                 }
             }
         } else {
-            redirect(base_url());
+            redirect(base_url('admin/login'));
         }
     }
     public function check_menu_url($url_val, $user_id)

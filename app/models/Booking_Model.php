@@ -52,20 +52,24 @@ class Booking_Model extends CI_Model
             $this->db->where(array('state'=>$state));
         }
         $this->db->where('status','Active');
-        $hotels = $this->db->get()->result();
+        $hotels = $this->db->get()->result_array();
         
         foreach ($hotels as $key => $hotel) {
-            $availableRooms = $this->availbleRoomsForHotel($hotel->id,$CheckIn, $CheckOut);
-            $hotels[$key]->availableRooms= $availableRooms;
-            if(count($availableRooms) >0)
+            $categories = $this->availbleRoomsForHotel($hotel['id'],$CheckIn, $CheckOut);
+            $hotels[$key]['categories']= $categories;
+            if(count($categories) >0)
             {
-                //$categories = array_unique(array_column($availableRooms,"category_id"));
-                $hotels[$key]['min_price'] = min(array_column($availableRooms,"price"));
+                $allPriceRules = array_column($categories,'price_rule');
+
+                $hotels[$key]['min_price'] = min(array_column($allPriceRules,"new_price"));
             }
-            
+            $hotels[$key]['hotel_images'] = $this->Booking_Model->hotel_images($hotel['id']);
+            $hotels[$key]['amenities'] = $this->Booking_Model->get_hotel_amenities($hotel['id']);
         }
         return $hotels;
     }
+
+    
 
     public function getBookedRoomForHotel($hotel_id,$checkIn,$checkOut)
     {
@@ -81,8 +85,11 @@ class Booking_Model extends CI_Model
         $bookedRoomForThisHotel= $this->getBookedRoomForHotel($hotel_id,$checkIn,$checkOut);
         $bookedRoomIds = array_column($bookedRoomForThisHotel,"room_id");
 
-        $this->db->where_not_in('room.id',$bookedRoomIds)
-        ->where('status!=','Hold')
+        if(count($bookedRoomIds)> 0)
+        {
+            $this->db->where_not_in('room.id',$bookedRoomIds);
+        }
+        $this->db->where('status!=','Hold')
         ->where('room.hotel_id',$hotel_id)
         ->join('room_type','room_type.room_id=room.id')
         //->group_by('room.id')
@@ -97,22 +104,41 @@ class Booking_Model extends CI_Model
             $this->db->where('room_type.room_type',$category_id);
         }
         $availableRoomsForThisHotel = $this->db->get('room')->result_array();
+        $categories= array();
         if(count($availableRoomsForThisHotel) >0)
         {
             $distinctCategories = array_unique(array_column($availableRoomsForThisHotel,'category_id'));
             foreach($distinctCategories as $category_id)
             {
                 $priceRule = $this->Offer_Condition_Model->getRoomsPriceWithOffer($hotel_id,$category_id);
-                array_walk($availableRoomsForThisHotel,function($room,$key,$category_id,$priceRule){
+                $param = array(
+                    'categories'=>&$categories,
+                    'priceRule'=>$priceRule,
+                    'category_id'=>$category_id
+                );
+                array_walk($availableRoomsForThisHotel,function($room,$key,$params){
+                    // extract($params);
+                    $categories = &$params['categories'];
+                    $priceRule = $params['priceRule'];
+                    $category_id = $params['category_id'];
                     if($room['category_id']==$category_id)
                     {
-                        $availableRoomsForThisHotel[$key]['price'] = $priceRule->price;
-                        $availableRoomsForThisHotel[$key]['priceRule'] = $priceRule;
+                        $categories[$category_id]['price_rule'] = (array)$priceRule;
+                        $categories[$category_id]['rooms'][] = $room;
                     }
-                });
+                },$param);
+                //array_walk($availableRoomsForThisHotel,array($this,"setPriceInAvailableRoom"),array('category_id'=>$category_id,'price_rule'=>$priceRule));
             }
         }
-        return $availableRoomsForThisHotel;
+        return $categories;
+    }
+    public function setPriceInAvailableRoom(&$room,$key,$params)
+    {
+        if($room['category_id']==$params['category_id'])
+        {
+            $room['price'] = $params['price_rule']->new_price;
+            $room['priceRule'] = (array)$params['price_rule'];
+        }
     }
     public function search_room($CheckIn,$CheckOut,$hotel_id,$status_condition=NULL){
 

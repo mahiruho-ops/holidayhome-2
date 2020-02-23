@@ -25,6 +25,7 @@
                 {
                     foreach($hotels as $hotel)
                     {
+                        echo "<pre>";
                         print_r($hotel);
                     }
                 }
