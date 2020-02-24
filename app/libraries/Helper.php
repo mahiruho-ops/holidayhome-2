@@ -32,6 +32,47 @@ class Helper
 		$data = base64_decode($data);
 		return $data;
 	}
+
+	public function decrypt_get()
+	{
+		//$get = $_GET;
+		$result = array();
+		if(count($_GET) > 0)
+		{
+			foreach($_GET as $key=>&$value)
+			{
+				$value = $this->decrypt_sha1($value);
+				$result[$key] = $value;
+			}
+		}
+		return $result;
+	}
+
+	public function getToPost()
+	{
+		//$get = $this->input->get();
+		if(count($_GET) > 0)
+		{
+			foreach($_GET as $key=>$value)
+			{
+				$_POST[$key] = $value;
+			}
+		}
+	}
+
+	public function buildGetQuery($data)
+	{
+		if(is_array($data) && count($data)> 0)
+		{
+			$result = array();
+			foreach($data as $key=>$value)
+			{
+				$result[$key] = $this->encrypt_sha1($value);
+			}
+			return http_build_query($result);
+		}
+		return "";
+	}
 }
 
 ?>

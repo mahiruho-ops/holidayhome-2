@@ -24,20 +24,18 @@ class Booking_Controller extends MY_Controller
 		$checkin = $this->input->post('checkin');
 		$checkout = $this->input->post('checkout');
 		$searchTerm = $this->input->post('searchString');
+		$dateRange = $this->input->post('daterange');
+		
 		$this->form_validation->set_rules('state',"Location",'required',array('required'=>'Please select location from search list.'));
 		$this->form_validation->set_rules('checkin',"Arrival-Departure",'required',array('required'=>"Please select  check in  & check out dates."));
 		if($this->form_validation->run()===true)
 		{
-			
 			if(!empty($hotel_id))
 			{
-				$id = $this->helper->encrypt_sha1($hotel_id);
-				$checkIn = $this->helper->encrypt_sha1($checkin);
-				$checkOut = $this->helper->encrypt_sha1($checkout);
-				$city = $this->helper->encrypt_sha1($cityId);
-				$state = $this->helper->encrypt_sha1($stateId);
-				$searchString = $this->helper->encrypt_sha1($searchTerm);
-				redirect("admin/booking/hotel/$id/$checkIn/$checkOut/$city/$state/$searchString");
+				redirect("admin/booking/hotel?" . $this->helper->buildGetQuery($_POST));
+			}
+			else{
+				$this->data['hotels'] = $this->Booking_Model->search_hotel($stateId,$cityId,$checkin,$checkout,$this->Client_id);
 			}
 
 		}
@@ -64,25 +62,14 @@ class Booking_Controller extends MY_Controller
 		die();
 	}
 	
-	public function hotel($hotel_id,$checkin,$checkout,$city=null,$state=null,$searchString=null){
+	public function hotel()
+	{
+		$this->helper->decrypt_get();
+		$this->helper->getToPost();
+		$this->data['checkInDate'] = $this->sma->hrsd($_GET['checkin']);
+		$this->data['checkOutDate'] = $this->sma->hrsd($_GET['checkout']);
 		
-		$hotelId = $this->helper->decrypt_sha1($hotel_id);
-		$checkInDate = $this->helper->decrypt_sha1($checkin);
-		$checkOutDate = $this->helper->decrypt_sha1($checkout);
-		$cityId = empty($city)?"":$this->helper->decrypt_sha1($city);
-		$stateId = empty($state)?"":$this->helper->decrypt_sha1($state);
-		$searchTerm = empty($searchString)?"":$this->helper->decrypt_sha1($searchString);
-		$this->data['hotelId'] = $hotelId;
-		$this->data['checkInDate'] = $checkInDate;
-		$this->data['checkOutDate'] = $checkOutDate;
-		$this->data['cityId'] = $cityId;
-		$this->data['stateId'] = $stateId;
-		$this->data['searchString'] = $searchTerm;
-
-		
-
-		
-		$this->data['hotel'] = $this->Hotel_details($hotelId, $checkInDate, $checkOutDate);
+		$this->data['hotel'] = $this->Hotel_details($_GET['hotel_id'], $_GET['checkin'], $_GET['checkout']);
 		$this->data['get_users']=$this->Booking_Model->get_user();
 		
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');

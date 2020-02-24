@@ -701,4 +701,15 @@ class Sma
         exit;
     }
 
+    // public function short_date($date="")
+    // {
+    //     $date = empty($date)?date('Y-m-d'):$date;
+    //     if ($date) {
+    //         return date($this->dateFormats['php_sdate'], strtotime($date));
+    //     } else {
+    //         return '0000-00-00';
+    //     }
+
+    // }
+
 }

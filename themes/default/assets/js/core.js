@@ -832,8 +832,8 @@ $(document).ready(function(){
         "locale": {
             "format": "ddd, DD MMM, YYYY"
         },
-        "startDate": moment().format("ddd, DD MMM, YYYY"),
-        "endDate": moment().add('days', 1).format("ddd, DD MMM, YYYY")
+        // "startDate": moment().format("ddd, DD MMM, YYYY"),
+        // "endDate": moment().add('days', 1).format("ddd, DD MMM, YYYY")
     }, function(start, end, label) {
         if(startDate && startDate.length !=0)
         {
@@ -845,12 +845,28 @@ $(document).ready(function(){
     $('.locationAutoComplete').autocomplete({
         method : 'POST',
         source: "ajax/searchLocationOrHotel",
+        //clearButton: true,
         select: function (event, ui) {
             var form = $(this).closest('form');
             form.find('input[name=hotel_id]').val(ui.item.detail.hotelId);
             form.find('input[name=city]').val(ui.item.detail.cityId);
             form.find('input[name=state]').val(ui.item.detail.stateId);
+        },
+        change: function( event, ui ) {
+            var form = $(this).closest('form');
+            if(ui.item !=null)
+            {
+                form.find('input[name=hotel_id]').val(ui.item.detail.hotelId);
+                form.find('input[name=city]').val(ui.item.detail.cityId);
+                form.find('input[name=state]').val(ui.item.detail.stateId);
+            }
+            else{
+                form.find('input[name=hotel_id]').val("");
+                form.find('input[name=city]').val('');
+                form.find('input[name=state]').val('');
+            }
         }
+        
     });
 });
 function refreshPage(start, end) {
