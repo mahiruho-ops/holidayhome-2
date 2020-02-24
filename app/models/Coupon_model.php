@@ -194,5 +194,8 @@ class Coupon_model extends CI_Model
             return 1;
         }
     }
+    public function check_coupon_details_by_id($id){
+        return $this->db->get_where('coupon',array('couponId'=>$id))->row();
+    }
 }
 ?>

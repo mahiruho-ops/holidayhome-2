@@ -105,6 +105,10 @@ class Booking_Controller extends MY_Controller
 		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
         $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/details'), 'page' => lang('Hotel Details')));
 		$meta = array('page_title' => 'Hotel Details', 'bc' => $bc);
+		$this->data['hotel_id'] = $this->input->get("hotel_id");
+		$this->data['user_id'] = $this->input->get('user')['user_id'];
+		$this->data['checkin_date'] = $this->input->get("checkin_date");
+		$this->data['checkout_date'] = $this->input->get("checkout_date");
 		$this->data['user_dtl'] = ($this->input->get('user')['user_id']==0?(object)$this->input->get('user'):$this->Booking_Model->get_booking_user($this->input->get('user')['user_id']));
 		$this->data['room_dtl'] = $this->Booking_Model->get_room_details_by_get_data($this->input->get('roomTypes'));
 		$this->data['tax']=$this->Booking_Model->select_tax();

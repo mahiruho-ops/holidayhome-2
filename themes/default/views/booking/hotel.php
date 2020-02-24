@@ -67,7 +67,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                 <div class="form-group">
                     <?php echo lang('last_name', 'last_name'); ?>
                     <div class="controls">
-                        <?php echo form_input('user[last_name', '', 'class="form-control" id="last_name" required="required" disabled'); ?>
+                        <?php echo form_input('user[last_name]', '', 'class="form-control" id="last_name" required="required" disabled'); ?>
                     </div>
                 </div>
             </div>
