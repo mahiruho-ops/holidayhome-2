@@ -42,7 +42,7 @@ $s2_file_date = $this->parser->parse_string($s2_lang_file, $s2_data, true);
 <script type="text/javascript" src="<?= $assets ?>js/jquery.dataTables.dtFilter.min.js"></script>
 <script type="text/javascript" src="<?= $assets ?>js/select2.min.js"></script>
 <script type="text/javascript" src="<?= $assets ?>js/jquery-ui.min.js"></script>
-<script type="text/javascript" src="<?= $assets ?>js/jquery-ui-autocomplete-with-clear-button.js"></script>
+<!-- <script type="text/javascript" src="<?= $assets ?>js/jquery-ui-autocomplete-with-clear-button.js"></script> -->
 <!-- <script type="text/javascript" src="<?= $assets ?>js/jquery-ui.js"></script> -->
 <script type="text/javascript" src="<?= $assets ?>js/bootstrapValidator.min.js"></script>
 <script type="text/javascript" src="<?= $assets ?>js/custom.js"></script>
