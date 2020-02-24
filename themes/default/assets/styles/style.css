@@ -2767,4 +2767,10 @@ h2.panel_header{
     .priceWithOffer del {display: block;}
     .priceWithOffer {font-size: 14px;padding: 2px 5px;text-align: right;}
     .roomTypeBox p{margin: 0 0 5px;}
+    .hotel-title{margin-top: 5px;}
+    .hotel-list .panel-body {height: 150px;}
+    .hotel-list .img-thumbnail {height: 230px;}
+    .hotel-list .hotel-box, .hotel-list .hotel-name, .hotel-list .hotel-price{border-color:#fff}
+    .hotel-price span{font-size: 24px;font-weight: 800;}
+    .hotel-name .panel-title{font-size:20px;font-weight: 700;}
 /* Gaurav End */

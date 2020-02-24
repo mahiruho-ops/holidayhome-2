@@ -69,7 +69,8 @@ class Booking_Controller extends MY_Controller
 		$this->data['checkInDate'] = $this->sma->hrsd($_GET['checkin']);
 		$this->data['checkOutDate'] = $this->sma->hrsd($_GET['checkout']);
 		
-		$this->data['hotel'] = $this->Hotel_details($_GET['hotel_id'], $_GET['checkin'], $_GET['checkout']);
+		//$this->data['hotel'] = $this->Hotel_details($_GET['hotel_id'], $_GET['checkin'], $_GET['checkout']);
+		$this->data['hotel'] = $this->Booking_Model->hotel_summary($_GET['hotel_id'], $_GET['checkin'], $_GET['checkout']);
 		$this->data['get_users']=$this->Booking_Model->get_user();
 		
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
