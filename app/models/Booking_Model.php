@@ -455,4 +455,56 @@ class Booking_Model extends CI_Model
         $q=$this->db->get();
         return $q->result();
     }
+    public function get_client_detail($id){
+        // echo $id;
+        $this->db->select('*')
+        ->from('client')
+        ->where('id',$id);
+        $q=$this->db->get();
+        return $q->row();
+    }
+    public function get_booking_detail($order_id){
+        $this->db->select('*')
+        ->from('booking')
+        ->where('order_id',$order_id);
+        $q=$this->db->get();
+        return $q->row();
+    }
+    public function total_paid_booking_amount($booking_id){
+        $this->db->select_sum('amount')
+        ->from('booking_payment')
+        ->where('booking_id',$booking_id)
+        ->where('failed',0);
+        $q=$this->db->get();
+        return $q->row()->amount;
+    }
+    public function transaction_control(){
+        $booking_dtl=$this->get_booking_detail($this->input->post('ORDERID'));
+        $txn_dtl=serialize($this->input->post());
+        $data=array(
+            'booking_id' => $booking_dtl->id,
+            'amount' => $this->input->post('TXNAMOUNT'),
+            'payment_mode' => 'Paytm',
+            'paytm_transaction_id' => $this->input->post('TXNID'),
+            'response' => $txn_dtl,
+            'create_by' => $this->session->userdata('user_id'),
+            'create_date' => date('Y-m-d H:i:s'),
+            'update_by' => $this->session->userdata('user_id'),
+            'update_date' => date('Y-m-d H:i:s'),
+        );
+        if ($_POST["STATUS"] == "TXN_SUCCESS" && $this->db->insert('booking_payment',$data)) {
+            echo "<b>Transaction status is success</b>" . "<br/>";
+            $total_paid_amnt=$this->total_paid_booking_amount($booking_dtl->id);
+            $total_paid_amnt+=$this->input->post('TXNAMOUNT');
+            if($total_paid_amnt==$booking_dtl->gross_amount){
+                $this->db->update('booking',array('status'=>'Booked'),array('id'=>$booking_dtl->id));
+            }
+            else{
+                $this->db->update('booking',array('status'=>'Hold'),array('id'=>$booking_dtl->id));
+            }
+            //Process your transaction here as success transaction.
+            //Verify amount & order id received from Payment gateway with your application's order id and amount.
+        } 
+        return $booking_dtl->id;
+    }
 }
