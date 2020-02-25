@@ -192,6 +192,14 @@
                                         </tr>
                                         <tr>
                                             <td colspan="4" style="text-align: right !important;">
+                                                Addition Discount
+                                            </td>
+                                            <td>
+                                                <input type="text" name="addition_discount"  id="addition_discount" class="form-control" value="0.00">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="4" style="text-align: right !important;">
                                                 Pay Amount &nbsp;&nbsp; :
                                             </td>
                                             <td>
@@ -204,6 +212,17 @@
                                             </td>
                                             <td>
                                                 <input type="text" name="due_amount" id="due_amount" value="0.00" class="form-control" readonly>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="4" style="text-align: right !important;">Payment Mode &nbsp;&nbsp; :</td>
+                                            <td>
+                                                <select name="payment_mode" id="payment_mode" class="form-control">
+                                                    <option value="">Select Payment Mode</option>
+                                                    <option value="Cash">Cash</option>
+                                                    <option value="Razorpay">RazorPay</option>
+                                                    <option value="Paytm">PayTm</option>
+                                                </select>
                                             </td>
                                         </tr>
                                     </table>
@@ -258,7 +277,9 @@ $(document).on("change","#gst",function(){
     $("#total_amount").val(parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()));
     $("#gross_amount_td").html(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
     $("#gross_amount").val(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
-    $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#pay_amount").val()));
+    // $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#pay_amount").val()));
+    $("#addition_discount").val("0."+$("#gross_amount").val().split(".")['1']);
+    $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()) - parseFloat($("#pay_amount").val()));
 });
 var tax_key = <?=$tax_key?>;
 $(document).on("blur",".tax_charge",function(){
@@ -280,7 +301,9 @@ $(document).on("blur",".tax_charge",function(){
     $("#total_amount").val(parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()));
     $("#gross_amount_td").html(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
     $("#gross_amount").val(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
-    $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#pay_amount").val()));
+    // $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#pay_amount").val()));
+    $("#addition_discount").val("0."+$("#gross_amount").val().split(".")['1']);
+    $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()) - parseFloat($("#pay_amount").val()));
 });
 $(document).ready(function () {
     $("#total_amount_td").html(parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()));
@@ -288,7 +311,8 @@ $(document).ready(function () {
     $("#gross_amount_td").html(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
     $("#gross_amount").val(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
     $.fn.myFunction();
-    $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#pay_amount").val()));
+    $("#addition_discount").val("0."+$("#gross_amount").val().split(".")['1']);
+    $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()) - parseFloat($("#pay_amount").val()));
 });
 $.fn.myFunction = function() {
     var array_data={};
@@ -302,7 +326,7 @@ $.fn.myFunction = function() {
         data:{data:jsonString,<?= $this->security->get_csrf_token_name() ?>:"<?= $this->security->get_csrf_hash() ?>"},
         cache: false,
         success:function(res){
-            console.log(res);
+            // console.log(res);
             $("#coupon").html(res);
         }
     });
@@ -333,7 +357,9 @@ $(document).on("change","#coupon",function(){
                 $("#total_amount").val(parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()));
                 $("#gross_amount_td").html(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
                 $("#gross_amount").val(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
-                $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#pay_amount").val()));
+                $("#addition_discount").val("0."+$("#gross_amount").val().split(".")['1']);
+                $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()) - parseFloat($("#pay_amount").val()));
+                // $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#pay_amount").val()));
             }
         });
     }
