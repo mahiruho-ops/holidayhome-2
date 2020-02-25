@@ -154,7 +154,7 @@
                                                     </div>&nbsp;&nbsp;:
                                                 </td>
                                                 <td>
-                                                    <input type="text" name="tax_charge_amount[]" id="tax_charge_amount_<?=$tax_key?>" value="<?=$tax_charge?>" class="form-control">
+                                                    <input type="text" name="tax_charge_amount[]" id="tax_charge_amount_<?=$tax_key?>" value="<?=$tax_charge?>" class="form-control" readonly>
                                                 </td>
                                             </tr>
                                         <?php
@@ -203,7 +203,7 @@
                                                 Pay Amount &nbsp;&nbsp; :
                                             </td>
                                             <td>
-                                                <input type="text" name="pay_amount" id="pay_amount" class="form-control" value="0.00">
+                                                <input type="text" name="pay_amount" id="pay_amount" class="form-control" value="0.00" autocomplete="off">
                                             </td>
                                         </tr>
                                         <tr>
@@ -277,8 +277,7 @@ $(document).on("change","#gst",function(){
     $("#total_amount").val(parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()));
     $("#gross_amount_td").html(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
     $("#gross_amount").val(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
-    // $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#pay_amount").val()));
-    $("#addition_discount").val("0."+$("#gross_amount").val().split(".")['1']);
+    $("#addition_discount").val($("#gross_amount").val().split(".").length==2?"0."+$("#gross_amount").val().split(".")['1']:"0.00");
     $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()) - parseFloat($("#pay_amount").val()));
 });
 var tax_key = <?=$tax_key?>;
@@ -301,8 +300,7 @@ $(document).on("blur",".tax_charge",function(){
     $("#total_amount").val(parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()));
     $("#gross_amount_td").html(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
     $("#gross_amount").val(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
-    // $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#pay_amount").val()));
-    $("#addition_discount").val("0."+$("#gross_amount").val().split(".")['1']);
+    $("#addition_discount").val($("#gross_amount").val().split(".").length==2?"0."+$("#gross_amount").val().split(".")['1']:"0.00");
     $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()) - parseFloat($("#pay_amount").val()));
 });
 $(document).ready(function () {
@@ -311,7 +309,7 @@ $(document).ready(function () {
     $("#gross_amount_td").html(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
     $("#gross_amount").val(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
     $.fn.myFunction();
-    $("#addition_discount").val("0."+$("#gross_amount").val().split(".")['1']);
+    $("#addition_discount").val($("#gross_amount").val().split(".").length==2?"0."+$("#gross_amount").val().split(".")['1']:"0.00");
     $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()) - parseFloat($("#pay_amount").val()));
 });
 $.fn.myFunction = function() {
@@ -326,7 +324,6 @@ $.fn.myFunction = function() {
         data:{data:jsonString,<?= $this->security->get_csrf_token_name() ?>:"<?= $this->security->get_csrf_hash() ?>"},
         cache: false,
         success:function(res){
-            // console.log(res);
             $("#coupon").html(res);
         }
     });
@@ -357,11 +354,36 @@ $(document).on("change","#coupon",function(){
                 $("#total_amount").val(parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()));
                 $("#gross_amount_td").html(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
                 $("#gross_amount").val(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
-                $("#addition_discount").val("0."+$("#gross_amount").val().split(".")['1']);
+                $("#addition_discount").val($("#gross_amount").val().split(".").length==2?"0."+$("#gross_amount").val().split(".")['1']:"0.00");
                 $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()) - parseFloat($("#pay_amount").val()));
-                // $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#pay_amount").val()));
             }
         });
+    }
+});
+$(document).on("keyup","#addition_discount",function(){
+    if($(this).val()!=''){
+        if($.isNumeric($(this).val())){
+            $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()) - parseFloat($("#pay_amount").val()));
+        }else{
+            $("#addition_discount").val($("#gross_amount").val().split(".").length==2?"0."+$("#gross_amount").val().split(".")['1']:"0.00");
+            $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()) - parseFloat($("#pay_amount").val()));
+            alert("Please Enter only Numeric value !");
+        }    
+    }else{
+        $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()==''?"0.00":$("#addition_discount").val()) - parseFloat($("#pay_amount").val()));
+    }
+});
+$(document).on("keyup","#pay_amount",function(){
+    if($(this).val()!=''){
+        if($.isNumeric($(this).val())){
+            $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()==''?"0.00":$("#addition_discount").val()) - parseFloat($("#pay_amount").val()==""?"0.00":$("#pay_amount").val()));
+        }else{
+            alert("Please Enter only Numeric value !");
+            $(this).val('');
+            $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()==''?"0.00":$("#addition_discount").val()) - parseFloat($("#pay_amount").val()==""?"0.00":$("#pay_amount").val()));
+        }
+    }else{
+        $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()==''?"0.00":$("#addition_discount").val()) - parseFloat($("#pay_amount").val()==""?"0.00":$("#pay_amount").val()));
     }
 });
 </script>
