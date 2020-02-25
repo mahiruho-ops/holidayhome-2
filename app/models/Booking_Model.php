@@ -310,7 +310,7 @@ class Booking_Model extends CI_Model
             ->join('amenities', 'amenities.id=hotel_amenities.amenity_id', 'left')
             ->where('hotel_id', $hotel_id);
         $q = $this->db->get();
-        return $q->result();
+        return $q->result_array();
     }
     public function get_cat_dtl($cat_id,$hotel_id=0)
     {

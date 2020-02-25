@@ -88,10 +88,7 @@ class Booking_Controller extends MY_Controller
 	}
 	public function checkout(){
 
-		//  print_r("<pre>");
-		//  print_r($this->input->post());
 		
-		//  die();
 		// print_r($hotel);
 		// print_r($this->input->get("room_types"));
 		// $room_dtl = $this->input->get("room_types");
@@ -128,6 +125,13 @@ class Booking_Controller extends MY_Controller
 		$this->data['room_dtl'] = $this->Booking_Model->get_room_details_by_get_data($this->input->get('roomTypes'));
 		$this->data['tax']=$this->Booking_Model->select_tax();
         $this->page_construct('booking/checkout', $meta, $this->data);
+	}
+	public function checkout_payment()
+	{
+		 print_r("<pre>");
+		 print_r($this->input->post());
+		
+		 die();
 	}
 	public function booking_extra_feature($booking_id){
 		if ( ! $this->loggedIn) {
