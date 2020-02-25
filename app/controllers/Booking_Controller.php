@@ -66,10 +66,17 @@ class Booking_Controller extends MY_Controller
 	{
 		$this->helper->decrypt_get();
 		$this->helper->getToPost();
-		$this->data['checkInDate'] = $this->sma->hrsd($_GET['checkin']);
-		$this->data['checkOutDate'] = $this->sma->hrsd($_GET['checkout']);
+		// $this->data['checkInDate'] = $this->sma->hrsd($_GET['checkin']);
+		// $this->data['checkOutDate'] = $this->sma->hrsd($_GET['checkout']);
+
+		$this->data['checkInDate'] = $_GET['checkin'];
+		$this->data['checkOutDate'] = $_GET['checkout'];
+
+		$this->data['hotel_id'] = $this->helper->encrypt_sha1($_GET['hotel_id']);
+
 		
-		$this->data['hotel'] = $this->Hotel_details($_GET['hotel_id'], $_GET['checkin'], $_GET['checkout']);
+		//$this->data['hotel'] = $this->Hotel_details($_GET['hotel_id'], $_GET['checkin'], $_GET['checkout']);
+		$this->data['hotel'] = $this->Booking_Model->hotel_summary($_GET['hotel_id'], $_GET['checkin'], $_GET['checkout']);
 		$this->data['get_users']=$this->Booking_Model->get_user();
 		
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
@@ -80,11 +87,8 @@ class Booking_Controller extends MY_Controller
 
 	}
 	public function checkout(){
-		// print_r("<pre>");
-		// print_r($this->input->get());
-		// $this->data['user_dtl'] = ($this->input->get('user')['user_id']==0?(object)$this->input->get('user'):$this->Booking_Model->get_booking_user($this->input->get('user')['user_id']));
-		// print_r($this->data['user_dtl']);
-		// die();
+
+		
 		// print_r($hotel);
 		// print_r($this->input->get("room_types"));
 		// $room_dtl = $this->input->get("room_types");
@@ -105,10 +109,29 @@ class Booking_Controller extends MY_Controller
 		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
         $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/details'), 'page' => lang('Hotel Details')));
 		$meta = array('page_title' => 'Hotel Details', 'bc' => $bc);
+		$hotel_id = $this->helper->decrypt_sha1($this->input->get("hotel_id"));
+		$this->data['hotel_id'] = $hotel_id;
+		$this->data['hotel_detail'] = $this->Booking_Model->get_hotel_details($hotel_id);
+		$this->data['hotel_images'] = $this->Booking_Model->hotel_images($hotel_id);
+		
+		$this->data['checkin_date'] = $this->input->get("checkin_date");
+		$this->data['checkout_date'] = $this->input->get("checkout_date");
+		$user = $this->input->get('user');
+		if($user['user_id']==0)
+		{
+
+		}
 		$this->data['user_dtl'] = ($this->input->get('user')['user_id']==0?(object)$this->input->get('user'):$this->Booking_Model->get_booking_user($this->input->get('user')['user_id']));
 		$this->data['room_dtl'] = $this->Booking_Model->get_room_details_by_get_data($this->input->get('roomTypes'));
 		$this->data['tax']=$this->Booking_Model->select_tax();
         $this->page_construct('booking/checkout', $meta, $this->data);
+	}
+	public function checkout_payment()
+	{
+		 print_r("<pre>");
+		 print_r($this->input->post());
+		
+		 die();
 	}
 	public function booking_extra_feature($booking_id){
 		if ( ! $this->loggedIn) {

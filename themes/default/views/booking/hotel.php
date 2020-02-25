@@ -3,14 +3,14 @@
 echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "validator"');
 
     // echo "<pre>";
-    // print_r($roomCount);
+    // print_r($hotel);
     // die();
 ?>
 <div class="panel panel-success">
     <div class="panel-heading">
         <h4 class="panel-title">
             
-            <a data-toggle="collapse" href="#searchPanel"><?=$_GET['searchString'] . " | $checkInDate - $checkOutDate,"?></a>
+            <a data-toggle="collapse" href="#searchPanel"><?=$_GET['searchString'] . " | {$this->sma->hrsd($checkInDate)} - {$this->sma->hrsd($checkOutDate)}"?></a>
         </h4>
         <!-- <span class="pull-right clickable"><i class="fas fa-chevron-up"></i></span> -->
     </div>
@@ -23,7 +23,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
 <?=form_close()?>
 <?php
     echo form_open('booking_controller/checkout', 'id="hotel-form" data-toggle = "validator" method="GET"');
-    echo form_hidden('hotel_id',$hotelId);
+    echo form_hidden('hotel_id',$hotel_id);
     echo form_hidden('checkin_date',$checkInDate);
     echo form_hidden('checkout_date',$checkOutDate);
 ?>
@@ -67,7 +67,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                 <div class="form-group">
                     <?php echo lang('last_name', 'last_name'); ?>
                     <div class="controls">
-                        <?php echo form_input('user[last_name', '', 'class="form-control" id="last_name" required="required" disabled'); ?>
+                        <?php echo form_input('user[last_name]', '', 'class="form-control" id="last_name" required="required" disabled'); ?>
                     </div>
                 </div>
             </div>
@@ -130,7 +130,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                 
                     <label for="address">Address</label>
                     <div class="controls">
-                        <?php echo form_textarea('user[address]', '', 'class="form-control" id="address" disabled'); ?>
+                        <?php echo form_input('user[address]', '', 'class="form-control" id="address" disabled'); ?>
                     </div>
                 </div>
             </div>
@@ -142,15 +142,15 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
 
 <div class="box">
     <div class="box-header">
-        <h2 class="blue"><i class="fa-fw fa fa-hotel"></i><?=$hotel['hotel_detail']->hotel_name;?> (TotaL Rooms : <?=$hotel['room_count']?>)</h2>
+        <h2 class="blue"><i class="fa-fw fa fa-hotel"></i><?=$hotel['hotel_detail']['hotel_name'];?> (TotaL Rooms : <?=$hotel['room_count']?>)</h2>
     </div>
     <div class="box-content">
         <div class="row">
             <div class="col-md- col-lg-8">
                 <address>
-                    <?=$hotel['hotel_detail']->addrs?><br>
-                    <?=$hotel['hotel_detail']->cityName . ", " .  $hotel['hotel_detail']->stateName . ", Pin - " . $hotel['hotel_detail']->pin_code?><br>
-                    <abbr title="Phone">P:</abbr> <?=$hotel['hotel_detail']->contact?>
+                    <?=$hotel['hotel_detail']['addrs']?><br>
+                    <?=$hotel['hotel_detail']['cityName'] . ", " .  $hotel['hotel_detail']['stateName'] . ", Pin - " . $hotel['hotel_detail']['pin_code']?><br>
+                    <abbr title="Phone">P:</abbr> <?=$hotel['hotel_detail']['contact']?>
                 </address>
                 <?php
                     if(count($hotel['amenities']) > 0)
@@ -161,7 +161,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                         <div class="row">
                             <?php
                                 foreach($hotel['amenities'] as $amenity){
-                                    echo "<p class='col-md-6 col-lg-4'><i class='fa fa-check'></i> <strong>$amenity->amenity_name</strong>".(empty($amenity->description)?"":"($amenity->description)")."</p>";
+                                    echo "<p class='col-md-6 col-lg-4'><i class='fa fa-check'></i> <strong>".$amenity['amenity_name']."</strong>".(empty($amenity['description'])?"":"(".$amenity['description'].")")."</p>";
                                 }
                             ?>
                         </div>
@@ -175,7 +175,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                     if (count($hotel['hotel_images']) <= 1) {
                         foreach($hotel['hotel_images'] as $key => $value){
                             ?>
-                                <img src="<?=base_url('assets/uploads/hotel_image/').$value->image;?>" class="img-thumbnail" alt="<?=$hotel['hotel_detail']->hotel_name;?>" style="width:100%; height:200px;">
+                                <img src="<?=base_url('assets/uploads/hotel_image/').$value['image'];?>" class="img-thumbnail" alt="<?=$hotel['hotel_detail']['hotel_name'];?>" style="width:100%; height:200px;">
                             <?php
                         }
                     }else{
@@ -190,7 +190,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                     foreach($hotel['hotel_images'] as $key => $value){
                                         ?>
                                         <div class="item <?=($key==0?'active':'')?>">
-                                            <img src="<?=base_url('assets/uploads/hotel_image/').$value->image;?>" style="width:100%">
+                                            <img src="<?=base_url('assets/uploads/hotel_image/').$value['image'];?>" style="width:100%">
                                         </div>
                                         <?php
                                     }
@@ -225,36 +225,36 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
     if(count($hotel['room_types']) > 0)
     {
         foreach($hotel['room_types'] as $roomTypeKey=>$roomType){
-            echo form_hidden('roomTypes[' . $roomTypeKey.'][price]',$roomType->price_rule_detail->price);
-            echo form_hidden('roomTypes[' . $roomTypeKey.'][category_id]',$roomType->category_detail->id);
-            echo form_hidden('roomTypes[' . $roomTypeKey.'][hotel_category_id]',$roomType->category_detail->hotel_category_id);
-            echo form_hidden('roomTypes[' . $roomTypeKey.'][adult_capacity]',$roomType->category_detail->adult_capacity);
-            echo form_hidden('roomTypes[' . $roomTypeKey.'][child_capacity]',$roomType->category_detail->child_capacity);
-            echo form_hidden('roomTypes[' . $roomTypeKey.'][base_price]',$roomType->category_detail->price);
-            echo form_hidden('roomTypes[' . $roomTypeKey.'][price_rule_name]',$roomType->price_rule_detail->name);
-            echo form_hidden('roomTypes[' . $roomTypeKey.'][add_discount]',$roomType->price_rule_detail->add_discount);
-            echo form_hidden('roomTypes[' . $roomTypeKey.'][rate_in_amount]',$roomType->price_rule_detail->rate_in_amount);
-            echo form_hidden('roomTypes[' . $roomTypeKey.'][rate_in_percentage]',$roomType->price_rule_detail->rate_in_percentage);
-            echo form_hidden('roomTypes[' . $roomTypeKey.'][available_rooms]',base64_encode(serialize($roomType->available_rooms)));
-            echo form_hidden('roomTypes[' . $roomTypeKey.'][name]',$roomType->category_detail->name);
+            echo form_hidden('roomTypes[' . $roomTypeKey.'][price]',$roomType['price_rule']['new_price']);
+            echo form_hidden('roomTypes[' . $roomTypeKey.'][category_id]',$roomType['category_detail']['id']);
+            echo form_hidden('roomTypes[' . $roomTypeKey.'][hotel_category_id]',$roomType['category_detail']['hotel_category_id']);
+            echo form_hidden('roomTypes[' . $roomTypeKey.'][adult_capacity]',$roomType['category_detail']['adult_capacity']);
+            echo form_hidden('roomTypes[' . $roomTypeKey.'][child_capacity]',$roomType['category_detail']['child_capacity']);
+            echo form_hidden('roomTypes[' . $roomTypeKey.'][base_price]',$roomType['category_detail']['price']);
+            echo form_hidden('roomTypes[' . $roomTypeKey.'][price_rule_name]',$roomType['price_rule']['name']);
+            echo form_hidden('roomTypes[' . $roomTypeKey.'][add_discount]',$roomType['price_rule']['add_discount']);
+            echo form_hidden('roomTypes[' . $roomTypeKey.'][rate_in_amount]',$roomType['price_rule']['rate_in_amount']);
+            echo form_hidden('roomTypes[' . $roomTypeKey.'][rate_in_percentage]',$roomType['price_rule']['rate_in_percentage']);
+            echo form_hidden('roomTypes[' . $roomTypeKey.'][available_rooms]',base64_encode(serialize($roomType['available_rooms'])));
+            echo form_hidden('roomTypes[' . $roomTypeKey.'][name]',$roomType['category_detail']['name']);
         ?>
         <div class="col-sm-6">
             <div class="box roomTypeBox">
                 <div class="box-header">
-                    <h2 class="blue"><i class="fa-fw fa fa-filter"></i> <span ><?=$roomType->category_detail->name?></span> </h2> 
+                    <h2 class="blue"><i class="fa-fw fa fa-filter"></i> <span ><?=$roomType['category_detail']['name']?></span> </h2> 
                     <?php
-                        if(isset($roomType->price_rule_detail->add_discount) && $roomType->price_rule_detail->add_discount=="discount")
+                        if(isset($roomType['price_rule']['add_discount']) && $roomType['price_rule']['add_discount']=="discount")
                         {
                         ?>
                             <div class="pull-right priceWithOffer">
-                                <strong>Rs. <?=$roomType->price_rule_detail->new_price?>/Night</strong>
-                                <small><del>Rs. <?=$roomType->price_rule_detail->price?>/Night</del></small>
+                                <strong>Rs. <?=$roomType['price_rule']['new_price']?>/Night</strong>
+                                <small><del>Rs. <?=$roomType['price_rule']['price']?>/Night</del></small>
                             </div>
                         <?php
                         }
                         else{
                         ?>
-                            <strong class="pull-right price">Rs. <?=$roomType->price_rule_detail->new_price?>/Night</strong>
+                            <strong class="pull-right price">Rs. <?=$roomType['price_rule']['new_price']?>/Night</strong>
                         <?php
                         }
                     ?>
@@ -271,9 +271,9 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                             <p>
                             <?php
                                 $facilityStr = "";
-                                foreach($roomType->faclities as $key=>$facility)
+                                foreach($roomType['faclities'] as $key=>$facility)
                                 {
-                                    $facilityStr.= "$facility->name, ";
+                                    $facilityStr.= $facility['name'].", ";
                                 
                                 }
                                 $facilityStr = empty($facilityStr)?"":substr($facilityStr,0,-1);
@@ -281,13 +281,13 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                 echo $facilityStr;
                             ?>
                             </p>
-                            <p><strong>Accommodates : </strong><?=$roomType->category_detail->adult_capacity?> Adult, <?=$roomType->category_detail->child_capacity?> Child</p>
+                            <p><strong>Accommodates : </strong><?=$roomType['category_detail']['adult_capacity']?> Adult, <?=$roomType['category_detail']['child_capacity']?> Child</p>
                             
                             
                             <div class="form-inline">
                                 <div class="form-group">
                                     <label>No. of Room : </label>
-                                    <input type="number" class="form-control input-sm" min="0" max="<?=count($roomType->available_rooms)?>" name="roomTypes[<?=$roomTypeKey?>][roomCount]" value="0">
+                                    <input type="number" class="form-control input-sm" min="0" max="<?=count($roomType['available_rooms'])?>" name="roomTypes[<?=$roomTypeKey?>][roomCount]" value="0">
                                 </div>
                             </div>
                         </div>

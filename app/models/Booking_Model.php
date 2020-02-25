@@ -22,10 +22,10 @@ class Booking_Model extends CI_Model
             ->from('hotel_master')
             ->join('city','city.DistCode=hotel_master.city','left')
             ->join('state','state.StCode=hotel_master.state','left')
-            ->where('id', $hotel_id)
-            ->where('status', 'Active');
+            ->where('id', $hotel_id);
+            //->where('status', 'Active');
         $q = $this->db->get();
-        return $q->row();
+        return $q->row_array();
     }
 
     public function get_facility_byCat($cat_id){
@@ -34,12 +34,15 @@ class Booking_Model extends CI_Model
             ->join('facility', 'facility.id = category_facility.facility_id', 'left')
             ->where('cat_id', $cat_id);
         $q = $this->db->get();
-        return $q->result();
+        return $q->result_array();
     }
 
     public function search_hotel($state, $city, $CheckIn, $CheckOut,$client_id=0){
         
-        $this->db->from('hotel_master');
+        $this->db->select('hotel_master.*,state.stateName,city.DistrictName as cityName')
+        ->from('hotel_master')
+        ->join('city','city.DistCode=hotel_master.city','left')
+        ->join('state','state.StCode=hotel_master.state','left');
         if(!empty($client_id) && $client_id !=0)
         {
             $this->db->where('client_id',$client_id);
@@ -54,26 +57,51 @@ class Booking_Model extends CI_Model
         $this->db->where('status','Active');
         $hotels = $this->db->get()->result_array();
         
-        foreach ($hotels as $key => $hotel) {
+        foreach ($hotels as $key => &$hotel) {
             $categories = $this->availbleRoomsForHotel($hotel['id'],$CheckIn, $CheckOut);
-            $hotels[$key]['categories']= $categories;
+            $urlArray = array(
+                'hotel_id'=>$hotel['id'],
+                'checkin'=>$CheckIn,
+                'checkout'=>$CheckOut
+            );
+            $hotel['url'] = site_url('admin/booking/hotel?') . $this->helper->buildGetQuery($urlArray);
+            $hotel['categories']= $categories;
             if(count($categories) >0)
             {
                 $allPriceRules = array_column($categories,'price_rule');
 
-                $hotels[$key]['min_price'] = min(array_column($allPriceRules,"new_price"));
+                $hotel['min_price'] = min(array_column($allPriceRules,"new_price"));
             }
-            $hotels[$key]['hotel_images'] = $this->Booking_Model->hotel_images($hotel['id']);
-            $hotels[$key]['amenities'] = $this->Booking_Model->get_hotel_amenities($hotel['id']);
+            $hotel['hotel_images'] = $this->hotel_images($hotel['id']);
+            $hotel['amenities'] = $this->get_hotel_amenities($hotel['id']);
         }
         return $hotels;
     }
 
-    
+    public function hotel_summary($hotel_id,$checkIn,$checkOut)
+    {
+        $hotel = array(
+            'room_types' => $this->availbleRoomsForHotel($hotel_id,$checkIn,$checkOut),
+            'hotel_images' => $this->hotel_images($hotel_id),
+            'amenities' => $this->get_hotel_amenities($hotel_id),
+            'hotel_detail'=>$this->get_hotel_details($hotel_id),
+            'room_count'=>$this->get_total_room_count($hotel_id)
+        );
+
+        if(count($hotel['room_types'])>0)
+        {
+            foreach($hotel['room_types'] as $category_id => &$category)
+            {
+                $category['category_detail'] = $this->get_cat_dtl($category_id,$hotel_id);
+                $category['faclities'] = $this->get_facility_byCat($category_id);
+            }
+        }
+        return $hotel;
+    }
 
     public function getBookedRoomForHotel($hotel_id,$checkIn,$checkOut)
     {
-        $this->db->where("(from_date between '$checkIn' and '$checkOut' or end_date between '$checkIn' and '$checkOut')")
+        $this->db->where("(from_date between '$checkIn' and '$checkOut' or to_date between '$checkIn' and '$checkOut')")
         ->where('hotel_id',$hotel_id)
         ->where('canceled',0);
         $bookedRoomForThisHotel = $this->db->get('booking_room')->result_array();
@@ -124,7 +152,7 @@ class Booking_Model extends CI_Model
                     if($room['category_id']==$category_id)
                     {
                         $categories[$category_id]['price_rule'] = (array)$priceRule;
-                        $categories[$category_id]['rooms'][] = $room;
+                        $categories[$category_id]['available_rooms'][] = $room;
                     }
                 },$param);
                 //array_walk($availableRoomsForThisHotel,array($this,"setPriceInAvailableRoom"),array('category_id'=>$category_id,'price_rule'=>$priceRule));
@@ -132,7 +160,7 @@ class Booking_Model extends CI_Model
         }
         return $categories;
     }
-    public function setPriceInAvailableRoom(&$room,$key,$params)
+    private function setPriceInAvailableRoom(&$room,$key,$params)
     {
         if($room['category_id']==$params['category_id'])
         {
@@ -264,10 +292,10 @@ class Booking_Model extends CI_Model
     }
     public function get_hotel_detail($hotel_id){
         $this->db->select('*')
-            ->from('hotel_master')
-            ->where('status', 'Active');
+            ->from('hotel_master');
+            //->where('status', 'Active');
         $q = $this->db->get();
-        return $q->row();
+        return $q->row_array();
     }
     public function get_total_room_count($hotel_id){
         $this->db->select('*')
@@ -282,23 +310,23 @@ class Booking_Model extends CI_Model
             ->join('amenities', 'amenities.id=hotel_amenities.amenity_id', 'left')
             ->where('hotel_id', $hotel_id);
         $q = $this->db->get();
-        return $q->result();
+        return $q->result_array();
     }
     public function get_cat_dtl($cat_id,$hotel_id=0)
     {
         $this->db->from('category')
-            ->where('category.id', $cat_id);
+        ->where('category.id', $cat_id);
         if($hotel_id!=0)
         {
             $this->db->join("hotel_category","hotel_category.cat_id=category.id and hotel_category.hotel_id=$hotel_id",'left')
             ->select('category.*,hotel_category.id as hotel_category_id,hotel_category.price,adult_capacity,child_capacity');
         }
         $q = $this->db->get();
-        return $q->row();
+        return $q->row_array();
     }
     public function hotel_images($hotel_id)
     {
-        return $this->db->get_where('hotel_image', array('hotel_id' => $hotel_id))->result();
+        return $this->db->get_where('hotel_image', array('hotel_id' => $hotel_id))->result_array();
     }
     public function add_user($additional_data)
     {
@@ -417,7 +445,7 @@ class Booking_Model extends CI_Model
         return true;
     }
     public function get_booking_user($user_id){
-        $this->db->select('users.id as user_id,first_name,last_name,phone,gender,address,DistrictName as city,StateName as state,pincode,email')
+        $this->db->select('users.id as user_id,first_name,last_name,phone,gender,address,DistrictName as cityName,StateName as stateName,pincode,email')
         ->from('users')
         ->join('city','users.city=city.DistCode','left')
         ->join('state','users.state=state.StCode','left')
@@ -436,8 +464,8 @@ class Booking_Model extends CI_Model
             $data[$room_types_key]->total_room_price = $room_types_value['price'] * $room_types_value['roomCount'];
             $available_rooms = unserialize(base64_decode($room_types_value['available_rooms']));
                 foreach ($available_rooms as $available_rooms_key => $available_rooms_value) {
-                    $rooms_list[$available_rooms_key]->room_id = $available_rooms_value->room_id;
-                    $rooms_list[$available_rooms_key]->room_no = $available_rooms_value->room_no;
+                    $rooms_list[$available_rooms_key]->room_id = $available_rooms_value['id'];
+                    $rooms_list[$available_rooms_key]->room_no = $available_rooms_value['room_no'];
                 }
             $data[$room_types_key]->room = $rooms_list;
             $rooms_list = array();

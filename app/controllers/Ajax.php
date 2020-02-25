@@ -648,6 +648,40 @@ class Ajax extends MY_Controller
         $this->datatables->add_column("Actions", $action, "encrypt_sha1(couponId)");
         echo $this->datatables->generate();
     }
+    public function check_coupon_for_user(){
+        $data = json_decode(stripslashes($_POST['data']));
+        $user_id=$data->user_id;
+        $hotel_id=$data->hotel_id;
+        $amount=$data->amount;
+        if($user_id==0){
+            $new_user=1;
+            $user_dtl['group_id']=5;
+            $user_dtl['department_id']=0;
+            $user_dtl=(object)$user_dtl;
+        }
+        else{
+            $new_user=$this->Coupon_model->check_new_user($user_id);
+        
+            $user_dtl=$this->Coupon_model->get_user_info($user_id);
+        }
+        
+        $client_id=$this->Coupon_model->get_client_byHotel($hotel_id);
+        $available_coupon=$this->Coupon_model->get_availableCoupon($user_dtl,$client_id,$amount,$new_user);
+        echo '<option value="">Select Coupon</option>';
+        foreach ($available_coupon as $key => $value) {
+            if($value->discountType=="flat"){
+                $discount_type = "Rs. ".$value->discountValue;
+            }else{
+                $discount_type = $value->discountValue."%";
+            }
+            echo'<option value="'.$value->couponId.'">'.$value->couponCode.' ('.$discount_type.', Max Discount - '.$value->maximumDiscount.')</option>';
+        }
+    }
+    public function check_coupon_by_id(){
+        $coupon_id = $this->input->post('coupon_id');
+        $data = $this->Coupon_model->check_coupon_details_by_id($coupon_id);
+        echo json_encode($data);
+    }
 
 // end Coupon Master //DATE_FORMAT(effectiveDate,"%d-%m-%Y %H:%i:%s")
 

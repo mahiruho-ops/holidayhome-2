@@ -407,5 +407,15 @@ class Site extends CI_Model
         $stateResult = $this->db->get()->result_array();
         return array_merge($cityResult,$stateResult);
 	}
-	// End Autocomplete search bar //
+    // End Autocomplete search bar //
+    
+    public function getCityStateName($cityId,$stateId)
+    {
+        $this->db->select('DistrictName as cityName,StateName')
+        ->join('state','state.StCode=city.StCode')
+        ->where('DistCode',$cityId)
+        ->where('StCode',$stateId)
+        ->from('city');
+        return $this->db->get()->row();
+    }
 }

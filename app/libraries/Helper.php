@@ -20,6 +20,9 @@ class Helper
 		return $data;
 	}
 	public function decrypt_sha1($data){
+		if(empty($data)){
+			return ;
+		}
 		$data = base64_decode($data);
 		$data = base64_decode($data);
 		$data = base64_decode($data);
