@@ -160,8 +160,9 @@ class Offer_Condition_Model extends CI_Model
         ->limit(1);
         $query = $this->db->get()->row();
         // echo "<pre>";
-        // echo $this->db->last_query();
-        //  print_r($query);//die();
+        // // echo $this->db->last_query();
+        //  print_r($query);
+        //  die();
 
         $this->db->select('*')
         ->from('hotel_category')
@@ -183,7 +184,7 @@ class Offer_Condition_Model extends CI_Model
                 $q->new_price = round($q->price + $query->rate_in_amount);
             }
             else{
-                $q->new_price = round($q->price + ($q->price * $query->rate_in_percentage)/100);
+                $q->new_price = round($q->price + ($q->price * (!$query->rate_in_percentage?0:$query->rate_in_percentage))/100);
             }
         }
         // echo "<pre>";
