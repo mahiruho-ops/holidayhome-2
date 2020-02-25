@@ -144,7 +144,7 @@
                                     </div>&nbsp;&nbsp;:
                                 </td>
                                 <td>
-                                    <input type="text" name="tax_charge_amount[]" id="tax_charge_amount_<?=$tax_key?>" value="<?=$tax_charge?>" class="form-control">
+                                    <input type="text" name="tax_charge_amount[]" id="tax_charge_amount_<?=$tax_key?>" value="<?=$tax_charge?>" class="form-control" readonly>
                                 </td>
                             </tr>
                         <?php
