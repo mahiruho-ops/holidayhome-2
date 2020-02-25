@@ -47,7 +47,8 @@
         padding: 10px;
     }
 </style>
-<!-- <form action="Hotel_Controller/success_pay" method="POST"> -->
+<!-- <form action="Hotel_Controller/success_pay" method="POST">
+    data-order_id="order_EJKRoYT2Mx1qMp" -->
 <?=form_open('Hotel_Controller/success_pay')?>
 <script
     src="https://checkout.razorpay.com/v1/checkout.js"

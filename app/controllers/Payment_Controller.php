@@ -26,7 +26,7 @@ class Payment_Controller extends MY_Controller
             $INDUSTRY_TYPE_ID = "yfhfhfhf";
             $CHANNEL_ID = "WEB";
             $TXN_AMOUNT = $_POST["amount"];
-            $EMAIL="biplab.das@mahiruho.com";
+            // $EMAIL="biplab.das@mahiruho.com";
 
             // Create an array having all required parameters for creating checksum.
             $paramList["MID"] = PAYTM_MERCHANT_MID;
@@ -36,9 +36,9 @@ class Payment_Controller extends MY_Controller
             $paramList["CHANNEL_ID"] = $CHANNEL_ID;
             $paramList["TXN_AMOUNT"] = $TXN_AMOUNT;
             $paramList["WEBSITE"] = PAYTM_MERCHANT_WEBSITE;
-            $paramList["EMAIL"] = $EMAIL; //Email ID of customer
-            $paramList["VERIFIED_BY"] = "EMAIL"; //
-            $paramList["IS_USER_VERIFIED"] = "YES"; //
+            // $paramList["EMAIL"] = $EMAIL; //Email ID of customer
+            // $paramList["VERIFIED_BY"] = "EMAIL"; //
+            // $paramList["IS_USER_VERIFIED"] = "YES"; //
             // $paramList["EMAIL"] = $EMAIL;
             // $paramList[$this->security->get_csrf_token_name()] = $this->security->get_csrf_hash();
             $paramList["CALLBACK_URL"] = base_url('Payment_Controller/paytmResponse');
@@ -113,7 +113,9 @@ class Payment_Controller extends MY_Controller
         header("Expires: 0");
 
         // following files need to be included
-        $this->load->view($this->theme . 'paytm_gateway/config_paytm');
+        $client_dtl=$this->Booking_Model->get_client_detail($this->Client_id);
+        $this->data['client_dtl']=$client_dtl;
+        $this->load->view($this->theme . 'paytm_gateway/config_paytm',$this->data);
         $this->load->view($this->theme . 'paytm_gateway/encdec_paytm');
 
         $paytmChecksum = "";
@@ -127,24 +129,149 @@ class Payment_Controller extends MY_Controller
         $isValidChecksum = verifychecksum_e($paramList, PAYTM_MERCHANT_KEY, $paytmChecksum); //will return TRUE or FALSE string.
 
         if ($isValidChecksum == "TRUE") {
-            echo "<b>Checksum matched and following are the transaction details:</b>" . "<br/>";
-            if ($_POST["STATUS"] == "TXN_SUCCESS") {
-                echo "<b>Transaction status is success</b>" . "<br/>";
-                //Process your transaction here as success transaction.
-                //Verify amount & order id received from Payment gateway with your application's order id and amount.
-            } else {
-                echo "<b>Transaction status is failure</b>" . "<br/>";
+            $id=$this->Booking_Model->transaction_control();
+            if($id){
+                $this->session->set_flashdata('messgae',$this->input->post('RESPMSG'));
+                redirect(base_url('Booking_Controller/booking_detail/'.$id));
             }
+            // echo "<b>Checksum matched and following are the transaction details:</b>" . "<br/>";
+            // $booking_dtl=$this->Bookin_Model->get_booking_detail($this->input->post('ORDERID'));
+            // if ($_POST["STATUS"] == "TXN_SUCCESS") {
+            //     echo "<b>Transaction status is success</b>" . "<br/>";
+            //     $total_paid_amnt=$this->Booking_Model->total_paid_booking_amount($booking_dtl->id);
+            //     //Process your transaction here as success transaction.
+            //     //Verify amount & order id received from Payment gateway with your application's order id and amount.
+            // } else {
+            //     echo "<b>Transaction status is failure</b>" . "<br/>";
+            // }
 
-            if (isset($_POST) && count($_POST) > 0) {
-                foreach ($_POST as $paramName => $paramValue) {
-                    echo "<br/>" . $paramName . " = " . $paramValue;
-                }
-            }
+            // if (isset($_POST) && count($_POST) > 0) {
+            //     foreach ($_POST as $paramName => $paramValue) {
+            //         echo "<br/>" . $paramName . " = " . $paramValue;
+            //     }
+            // }
         } else {
             echo "<b>Checksum mismatched.</b>";
             //Process transaction as suspicious.
         }
+    }
+    public function razorpay_success(){
+        print_r($this->input->post());
+        die();
+    }
+    public function create_order($order_dtl){
+
+
+    }
+    public function make_payment(){
+        if (!$this->loggedIn) {
+            redirect('admin/login');
+        }
+        $this->helper->decrypt_get();
+        extract($_GET);
+
+        $user=array(
+            'id'=>1,
+            'first_name' => 'Biplab',
+            'last_name' => 'Das',
+            'phone' => '8981775087',
+            'email' => 'biplab@gmail.com',
+        );
+        $amount = 4000;
+        $order_id = "Order12345678910";
+        $payment_method = 'paytm';
+        // $order  = $client->order->create([
+        //     'receipt'         => 'order_rcptid_11',
+        //     'amount'          => 50000, // amount in the smallest currency unit
+        //     'currency'        => 'INR',// <a href="https://razorpay.freshdesk.com/support/solutions/articles/11000065530-what-currencies-does-razorpay-support" target="_blank">See the list of supported currencies</a>.)
+        //     'payment_capture' =>  '0'
+        // ]);
+       
+        // $ord = $this->create_order($order_dtl);
+        // die();
+        
+        $client_dtl=$this->Booking_Model->get_client_detail($this->Client_id);
+        $this->data['user']=$user;
+        $this->data['order_id']=$order_id;
+        $this->data['amount']=$amount;
+        $this->data['client_dtl']=$client_dtl;
+
+        if($payment_method=='razorpay'){
+            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => AUTHOR_URL.'hotel/list-room', 'page' => lang('Room Master')), array('link' => '#', 'page' => 'List'));
+            $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
+            $this->page_construct('payment/razorpay', $meta, $this->data);
+        }
+        elseif($payment_method=='paytm'){
+            header("Pragma: no-cache");
+            header("Cache-Control: no-cache");
+            header("Expires: 0");
+            $this->load->view($this->theme . 'paytm_gateway/config_paytm',$this->data);
+            $this->load->view($this->theme . 'paytm_gateway/encdec_paytm');
+            // print_r(PAYTM_MERCHANT_KEY);
+            // die();
+            $checkSum = "";
+            $paramList = array();
+
+            $ORDER_ID = $order_id;
+            // $CUST_ID = $_POST["CUST_ID"];
+            $CUST_ID = "123";
+            $INDUSTRY_TYPE_ID = "11";
+            $CHANNEL_ID = "WEB";
+            $TXN_AMOUNT = $amount;
+            // $EMAIL="biplab.das@mahiruho.com";
+
+            // Create an array having all required parameters for creating checksum.
+            $paramList["MID"] = PAYTM_MERCHANT_MID;
+            $paramList["ORDER_ID"] = $ORDER_ID;
+            $paramList["CUST_ID"] = $CUST_ID;
+            $paramList["INDUSTRY_TYPE_ID"] = $INDUSTRY_TYPE_ID;
+            $paramList["CHANNEL_ID"] = $CHANNEL_ID;
+            $paramList["TXN_AMOUNT"] = $TXN_AMOUNT;
+            $paramList["WEBSITE"] = PAYTM_MERCHANT_WEBSITE;
+            // $paramList["EMAIL"] = $EMAIL; //Email ID of customer
+            // $paramList["VERIFIED_BY"] = "EMAIL"; //
+            // $paramList["IS_USER_VERIFIED"] = "YES"; //
+            // $paramList["EMAIL"] = $EMAIL;
+            // $paramList[$this->security->get_csrf_token_name()] = $this->security->get_csrf_hash();
+            $paramList["CALLBACK_URL"] = base_url('Payment_Controller/paytmResponse');
+            /*
+            $paramList["CALLBACK_URL"] = "http://localhost/PaytmKit/pgResponse.php";
+            $paramList["MSISDN"] = $MSISDN; //Mobile number of customer
+            $paramList["EMAIL"] = $EMAIL; //Email ID of customer
+            $paramList["VERIFIED_BY"] = "EMAIL"; //
+            $paramList["IS_USER_VERIFIED"] = "YES"; //
+
+             */
+
+            //Here checksum string will return by getChecksumFromArray() function.
+            $checkSum = getChecksumFromArray($paramList, PAYTM_MERCHANT_KEY);
+            // print_r($checkSum);
+            // die();
+            echo "<html>
+            <head>
+            <title>Merchant Check Out Page</title>
+            </head>
+            <body>
+                <center><h1>Please do not refresh this page...</h1></center>
+                    <form method='post' action='".PAYTM_TXN_URL."' name='f1'>
+            <table border='1'>
+            <tbody>";
+
+            foreach($paramList as $name => $value) {
+            echo '<input type="hidden" name="' . $name .'" value="' . $value .         '">';
+            }
+
+            echo "<input type='hidden' name='CHECKSUMHASH' value='". $checkSum . "'>
+            </tbody>
+            </table>
+            <script type='text/javascript'>
+            document.f1.submit();
+            </script>
+            </form>
+            </body>
+            </html>";
+        }
+
     }
 
 }
