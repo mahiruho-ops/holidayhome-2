@@ -10,7 +10,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
     <div class="panel-heading">
         <h4 class="panel-title">
             
-            <a data-toggle="collapse" href="#searchPanel"><?=$_GET['searchString'] . " | $checkInDate - $checkOutDate,"?></a>
+            <a data-toggle="collapse" href="#searchPanel"><?=$_GET['searchString'] . " | {$this->sma->hrsd($checkInDate)} - {$this->sma->hrsd($checkOutDate)}"?></a>
         </h4>
         <!-- <span class="pull-right clickable"><i class="fas fa-chevron-up"></i></span> -->
     </div>
@@ -23,7 +23,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
 <?=form_close()?>
 <?php
     echo form_open('booking_controller/checkout', 'id="hotel-form" data-toggle = "validator" method="GET"');
-    echo form_hidden('hotel_id',$hotelId);
+    echo form_hidden('hotel_id',$hotel_id);
     echo form_hidden('checkin_date',$checkInDate);
     echo form_hidden('checkout_date',$checkOutDate);
 ?>
@@ -130,7 +130,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                 
                     <label for="address">Address</label>
                     <div class="controls">
-                        <?php echo form_textarea('user[address]', '', 'class="form-control" id="address" disabled'); ?>
+                        <?php echo form_input('user[address]', '', 'class="form-control" id="address" disabled'); ?>
                     </div>
                 </div>
             </div>

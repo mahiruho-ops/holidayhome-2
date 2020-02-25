@@ -445,7 +445,7 @@ class Booking_Model extends CI_Model
         return true;
     }
     public function get_booking_user($user_id){
-        $this->db->select('users.id as user_id,first_name,last_name,phone,gender,address,DistrictName as city,StateName as state,pincode,email')
+        $this->db->select('users.id as user_id,first_name,last_name,phone,gender,address,DistrictName as cityName,StateName as stateName,pincode,email')
         ->from('users')
         ->join('city','users.city=city.DistCode','left')
         ->join('state','users.state=state.StCode','left')
@@ -464,8 +464,8 @@ class Booking_Model extends CI_Model
             $data[$room_types_key]->total_room_price = $room_types_value['price'] * $room_types_value['roomCount'];
             $available_rooms = unserialize(base64_decode($room_types_value['available_rooms']));
                 foreach ($available_rooms as $available_rooms_key => $available_rooms_value) {
-                    $rooms_list[$available_rooms_key]->room_id = $available_rooms_value->room_id;
-                    $rooms_list[$available_rooms_key]->room_no = $available_rooms_value->room_no;
+                    $rooms_list[$available_rooms_key]->room_id = $available_rooms_value['id'];
+                    $rooms_list[$available_rooms_key]->room_no = $available_rooms_value['room_no'];
                 }
             $data[$room_types_key]->room = $rooms_list;
             $rooms_list = array();
