@@ -493,12 +493,8 @@ class Booking_Model extends CI_Model
         $q=$this->db->get();
         return $q->result();
     }
-    public function booking($userdata){
-        // print_r("<pre>");
-        // unset($userdata['user_id']);
-        // print_r($userdata);
-        // die();
-        if($userdata['user_id']){
+    public function booking($userdata,$booking,$booking_room_data){
+        if($userdata['user_id']!=0){
             $user_id = $userdata['user_id'];
         }else{
             unset($userdata['user_id']);
@@ -507,8 +503,54 @@ class Booking_Model extends CI_Model
                 $user_id = $user_result['user_id'];
             }
         }
-        print_r($user_id);
-        die();
+        if($user_id!=''){
+            $booking_id = $this->_booking($booking,$user_id);
+            if($booking_id!=''){
+                $this->_booking_room($booking_id,$booking_room_data);
+            }
+        }
+        return true;
+    }
+    public function _booking($bookingdata,$user_id){
+        $client_id = $this->_client($bookingdata['hotel_id']);
+        $bookingdata['client_id'] = $client_id->client_id;
+        $bookingdata['create_by'] = $this->session->userdata('user_id');
+        $bookingdata['update_by'] = $this->session->userdata('user_id');
+        $bookingdata['user_id'] = $user_id;
+        $bookingdata['order_id'] = $this->random_strings(10).strtotime(date('Y-m-d H:i:s'));
+        if($bookingdata['pay_amount']!=$bookingdata['gross_amount']){
+            $bookingdata['status'] ="Hold";
+        }else{
+            $bookingdata['status'] ="Booked";
+        }
+        $this->db->insert('booking',$bookingdata);
+        $booking_id = $this->db->insert_id();
+        return $booking_id;
+    }
+    public function _booking_room($booking_id,$bookingroomdata){
+        $client_id = $this->_client($bookingroomdata[0]['hotel_id']);
+        foreach ($bookingroomdata as $bookingroomdata_key => $bookingroomdata_value) {
+            $booking_room[] = array(
+                'booking_id'    => $booking_id,
+                'from_date'     => $bookingroomdata_value['from_date'] ,
+                'to_date'       => $bookingroomdata_value['to_date'] ,
+                'hotel_id'      => $bookingroomdata_value['hotel_id'] ,
+                'room_id'       => $bookingroomdata_value['room_id'] ,
+                'room_type'     => $bookingroomdata_value['room_type'] ,
+                'rate'          => $bookingroomdata_value['rate'] ,
+                'canceled'      => $bookingroomdata_value['canceled'] ,
+                'create_date'   => $bookingroomdata_value['create_date'] ,
+                'create_by'     => $this->session->userdata('user_id') ,
+                'update_date'   => $bookingroomdata_value['update_date'] ,
+                'update_by'     => $this->session->userdata('user_id') ,
+                'client_id'     => $client_id->client_id , 
+            );
+        }
+        $this->db->insert_batch('booking_room',$booking_room);
+        return true;
+    }
+    public function _client($hotel_id){
+        return $this->db->get_where('hotel_master',array('id'=>$hotel_id))->row();
     }
     public function get_client_detail($id){
         // echo $id;
