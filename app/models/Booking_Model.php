@@ -503,16 +503,18 @@ class Booking_Model extends CI_Model
         }
         if($user_id!=''){
             $booking_id_data = $this->_booking($booking,$user_id);
+            // print_r($booking_id_data);
+            // die();
             if($booking_id_data['booking_id']!=''){
                 if($this->_booking_room($booking_id,$booking_room_data)){
-                    if($booking['payment_mode']=="Cash"){
+                    if($booking['payment_mode']=="cash"){
 
                     }else{
                         $data = array(
                             'user_id' => $user_id,
                             'amount' => $booking['pay_amount'] ,
                             'order_id' => $booking_id_data['order_id'],
-                            'payment_mode' => $booking['payment_mode'], 
+                            'payment_method' => $booking['payment_mode'], 
                         );
                         $data_result = $this->helper->buildGetQuery($data);
                         redirect("Payment_Controller/make_payment/?".$data_result);

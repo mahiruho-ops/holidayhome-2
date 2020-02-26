@@ -176,15 +176,18 @@ class Payment_Controller extends MY_Controller
         // die();
         $this->helper->decrypt_get();
         extract($_GET);
+        // print_r($user_id);
+        // die();
 
-        $user_id=1;
-        $user=$this->Booking_Model->get_user_dtl($user_id);
-        $amount = 4000;
-        $order_id = "Order12345678911";
-        $payment_method = 'razorpay';
+        // $user_id=1;
+        // $user=$this->Booking_Model->get_user_dtl($user_id);
+        // $amount = 4000;
+        // $order_id = "Order12345678911";
+        // $payment_method = 'razorpay';
         
 
         $client_dtl=$this->Booking_Model->get_client_detail($this->Client_id);
+        
         $this->data['user']=$user;
         
         $this->data['amount']=$amount;

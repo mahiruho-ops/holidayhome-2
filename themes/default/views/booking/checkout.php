@@ -209,9 +209,9 @@
                             <td>
                                 <select name="payment_mode" id="payment_mode" class="form-control">
                                     <option value="">Select Payment Mode</option>
-                                    <option value="Cash">Cash</option>
-                                    <option value="Razorpay">RazorPay</option>
-                                    <option value="Paytm">PayTm</option>
+                                    <option value="cash">Cash</option>
+                                    <option value="razorpay">RazorPay</option>
+                                    <option value="paytm">PayTm</option>
                                 </select>
                             </td>
                         </tr>
