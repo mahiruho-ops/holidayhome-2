@@ -134,30 +134,38 @@ class Booking_Controller extends MY_Controller
 	{
 		if($this->input->post("hotel_id") && $this->input->post("checkin_date") && $this->input->post("checkout_date")){
 			if($this->input->post("user")["user_id"]==0){
-				// $user_data = array(
-				// 	'first_name' => trim($this->input->post("user")["first_name"]) , 
-				// 	'last_name' => trim($this->input->post("user")["last_name"]) , 
-				// 	'gender' => trim($this->input->post("user")["gender"]) , 
-				// 	'address' => trim($this->input->post("user")["address"]) , 
-				// 	'city' => trim($this->input->post("user")["city"]) , 
-				// 	'state' => trim($this->input->post("user")["state"]) , 
-				// 	'phone' => trim($this->input->post("user")["phone"]) , 
-				// 	'pincode' => trim($this->input->post("user")["pincode"]) , 
-				// 	'email' => trim($this->input->post("user")["email"]) , 
-				// 	'created_on' => date("Y-m-d H:i:s") ,
-				// );
-				// unset($this->input->post("user")["user_id"]);
 				$user_data = $this->input->post("user");
 			}else{
-				$user_data = array(
-					'user_id' => trim($this->input->post("user")['user_id']),
-				);
+				$user_data = $this->input->post("user");
 			}
-			// print_r("<pre>");
-			// foreach ($this->input->post('room') as $room_key => $room_value) {
-			// 	print_r($room_key);
-			// }
-			$result = $this->Booking_Model->booking($user_data);
+			print_r("<pre>");
+				$booking = array(
+					'hotel_id' => $this->input->post('hotel_id') , 
+					'total_amount' => $this->input->post('total_amount'),
+					'coupon_id' => $this->input->post('coupon'),
+					'coupon_discount' => $this->input->post('coupon_discount_amount'),
+					'discount_amount' => $this->input->post('addition_discount'),
+					'gross_amount' => $this->input->post('gross_amount'),
+					'pay_amount' => $this->input->post('pay_amount'),
+					'create_date' => date("Y-m-d H:i:s"),
+					'update_date' => date("Y-m-d H:i:s"),
+				);
+			foreach ($this->input->post('room') as $booking_key => $booking_value) {
+				foreach ($booking_value['room_id'] as $key => $value) {
+					$booking_room_data[] = array(
+						'from_date' => $this->input->post("checkin_date") , 
+						'to_date' => $this->input->post("checkout_date") , 
+						'hotel_id' => $this->input->post("hotel_id") , 
+						'room_id' => $value , 
+						'room_type' => $booking_key , 
+						'rate' => $booking_value['rate'] , 
+						'canceled' => 0,
+						'create_date' => date("Y-m-d H:i:s"),
+						'update_date' => date("Y-m-d H:i:s")
+					);
+				}
+			}
+			$result = $this->Booking_Model->booking($user_data,$booking,$booking_room_data);
 			print_r("<pre>");
 			print_r($this->input->post());
 			
