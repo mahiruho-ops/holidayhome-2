@@ -156,9 +156,9 @@ class Payment_Controller extends MY_Controller
         }
     }
     public function razorpay_success(){
-        print_r($this->input->post());
-        die();
-        $id=$this->Booking_model->razorpapy_transaction_control();
+        // print_r($this->input->post());
+        // die();
+        $id=$this->Booking_Model->razorpapy_transaction_control();
         if($id){
             $this->session->set_flashdata('messgae','Payment Completed Successfully !');
             redirect(base_url('Booking_Controller/booking_detail/'.$id));
@@ -172,31 +172,21 @@ class Payment_Controller extends MY_Controller
         if (!$this->loggedIn) {
             redirect('admin/login');
         }
-        // print_r(strtotime("now"));
-        // die();
         $this->helper->decrypt_get();
         extract($_GET);
-        // print_r($user_id);
-        // die();
-
-        // $user_id=1;
-        // $user=$this->Booking_Model->get_user_dtl($user_id);
-        // $amount = 4000;
-        // $order_id = "Order12345678911";
-        // $payment_method = 'razorpay';
-        
-
+        $user=$this->Booking_Model->get_user_dtl($user_id);
         $client_dtl=$this->Booking_Model->get_client_detail($this->Client_id);
         
         $this->data['user']=$user;
         
+        $amount=(float)$amount;
         $this->data['amount']=$amount;
         $this->data['client_dtl']=$client_dtl;
 
         if($payment_method=='razorpay'){
             $this->load->library('Razor');
             $this->data['order_id']=$order_id;
-            $this->data['razorpay_order_id']=$this->razor->create_order($client_dtl->razorpay_dataKey,$client_dtl->razorpay_secret_key,$amount,$order_id);
+            $this->data['razorpay_order_id']=$this->razor->create_order($client_dtl->razorpay_dataKey,$client_dtl->razorpay_secret_key,$amount*100,$order_id);
             $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => AUTHOR_URL.'hotel/list-room', 'page' => lang('Room Master')), array('link' => '#', 'page' => 'List'));
             $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
             $this->page_construct('payment/razorpay', $meta, $this->data);

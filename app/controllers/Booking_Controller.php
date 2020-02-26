@@ -325,4 +325,25 @@ class Booking_Controller extends MY_Controller
 		// echo "<pre>";
 		// print_r($razorpayOrder);
 	}
+
+	public function booking_detail($id){
+		$booking_detail=$this->Booking_Model->get_booking_dtl($id);
+		$success_room_detail=$this->Booking_Model->get_success_room_detail($id);
+		$canceled_room_detail=$this->Booking_Model->get_canceled_room_detail($id);
+		$success_payment_detail=$this->Booking_Model->get_success_payment_detail($id);
+		$failed_payment_detail=$this->Booking_Model->failed_payment_detail($id);
+		$user_detail=$this->Booking_Model->get_user_dtl($booking_detail->user_id);
+		$hotel_detail=$this->Booking_Model->get_hotel_detail_by_booking($booking_detail->hotel_id);
+		$hotel_images=$this->Booking_Model->get_hotel_images_by_booking($booking_detail->hotel_id);
+		echo "<pre>";
+		print_r($booking_detail);
+		print_r($success_room_detail);
+		print_r($canceled_room_detail);
+		print_r($success_payment_detail);
+		print_r($failed_payment_detail);
+		print_r($user_detail);
+		print_r($hotel_detail);
+		print_r($hotel_images);
+		die();
+	}
 }
