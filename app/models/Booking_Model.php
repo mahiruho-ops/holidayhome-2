@@ -570,9 +570,9 @@ class Booking_Model extends CI_Model
         $where = array("booking_id"=>$booking_id,'cenceled'=>0);
         $toUpdate = array('canceled'=>($status=="Canceled"?1:0));
 
-        if($this->db->update('booking_room',$where,$toUpdate))
+        if($this->db->update('booking_room',$toUpdate,$where))
         {
-            $this->db->update('booking',array('id'=>$booking_id),array('status'=>$status));
+            $this->db->update('booking',array('status'=>$status),array('id'=>$booking_id));
         }
     }
     public function razorpapy_transaction_control(){
