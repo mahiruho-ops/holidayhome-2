@@ -504,10 +504,13 @@ class Booking_Model extends CI_Model
         if($user_id!=''){
             $booking_id_data = $this->_booking($booking,$user_id);
             // print_r($booking_id_data);
+            // print_r($booking_id_data['booking_id']);
             // die();
             if($booking_id_data['booking_id']!=''){
-                if($this->_booking_room($booking_id,$booking_room_data)){
+                if($this->_booking_room($booking_id_data['booking_id'],$booking_room_data)){
                     if($booking['payment_mode']=="cash"){
+                        print_r("hello Rahul !");
+                        die();
 
                     }else{
                         $data = array(
@@ -542,6 +545,7 @@ class Booking_Model extends CI_Model
             $bookingdata['status'] = "Canceled";
         }
         unset($bookingdata['payment_mode']);
+        unset($bookingdata['pay_amount']);
         $this->db->insert('booking',$bookingdata);
         $booking_id = $this->db->insert_id();
         $data = array(
