@@ -1,4 +1,8 @@
-<?php defined('BASEPATH') OR exit('No direct script access allowed');
+<?php
+
+use Razorpay\Api\Api;
+
+defined('BASEPATH') OR exit('No direct script access allowed');
 /**
  * 
  */
@@ -286,36 +290,30 @@ class Booking_Controller extends MY_Controller
 	// 	   	}
 	// 	}
 	// }
-	public function get_razorpay_order_id()
+	public function get_razorpay_order_id_curl()
     {
-        /* API URL */
         $url = 'https://api.razorpay.com/v1/orders';
-             
-        /* Init cURL resource */
         $ch = curl_init($url);
-            
-        /* Array Parameter Data */
-        $data = ['amount'=>'5000', 'currency'=>'INR','receipt'=>'order_12345','payment_capture'=>'0'];
-		curl_setopt($ch, CURLOPT_HEADER, 0);
-		curl_setopt($ch, CURLOPT_PROXYTYPE, 'HTTPS');
-        /* pass encoded JSON string to the POST fields */
-        curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
-           
-        /* set the content type json */
-        curl_setopt($ch, CURLOPT_HTTPHEADER, array(
-			'Content-Type:application/json'
-		));
-		// curl_setopt($ch, CURLOPT_PROXY, $url . ':80');
-		curl_setopt($ch, CURLOPT_HTTPPROXYTUNNEL, 1);
+		curl_setopt($ch, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
 		curl_setopt($ch, CURLOPT_PROXYUSERPWD, "rzp_test_LslSff1SYhm6qV:9qCWVeX6FJfXTGKLeB9oyg6K");
-        /* set return type json */
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-            
-        /* execute request */
+		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+		curl_setopt($ch, CURLOPT_POST, true);
+       
+        $data = ['amount'=>'5000', 'currency'=>'INR','receipt'=>'order_123456','payment_capture'=>'0'];
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+		
+		
         $result = curl_exec($ch);
-           
-        /* close cURL resource */
 		curl_close($ch);
 		print_r($result);
-    }
+	}
+	
+	public function get_razorpay_order_id()
+	{
+		$this->load->library('razor');
+		$razorpayOrder = $this->razor->create_order("rzp_test_LslSff1SYhm6qV","9qCWVeX6FJfXTGKLeB9oyg6K",5000,"1063");
+		// $razorpayOrder = $this->Booking_Model->get_razorpay_order_id();
+		// echo "<pre>";
+		// print_r($razorpayOrder);
+	}
 }
