@@ -638,7 +638,7 @@ class Booking_Model extends CI_Model
 
     public function updateBookingStatus($booking_id,$status)
     {
-        $where = array("booking_id"=>$booking_id,'cenceled'=>0);
+        $where = array("booking_id"=>$booking_id,'canceled'=>0);
         $toUpdate = array('canceled'=>($status=="Canceled"?1:0));
 
         if($this->db->update('booking_room',$toUpdate,$where))
