@@ -132,10 +132,37 @@ class Booking_Controller extends MY_Controller
 	}
 	public function checkout_payment()
 	{
-		 print_r("<pre>");
-		 print_r($this->input->post());
-		
-		 die();
+		if($this->input->post("hotel_id") && $this->input->post("checkin_date") && $this->input->post("checkout_date")){
+			if($this->input->post("user")["user_id"]==0){
+				// $user_data = array(
+				// 	'first_name' => trim($this->input->post("user")["first_name"]) , 
+				// 	'last_name' => trim($this->input->post("user")["last_name"]) , 
+				// 	'gender' => trim($this->input->post("user")["gender"]) , 
+				// 	'address' => trim($this->input->post("user")["address"]) , 
+				// 	'city' => trim($this->input->post("user")["city"]) , 
+				// 	'state' => trim($this->input->post("user")["state"]) , 
+				// 	'phone' => trim($this->input->post("user")["phone"]) , 
+				// 	'pincode' => trim($this->input->post("user")["pincode"]) , 
+				// 	'email' => trim($this->input->post("user")["email"]) , 
+				// 	'created_on' => date("Y-m-d H:i:s") ,
+				// );
+				// unset($this->input->post("user")["user_id"]);
+				$user_data = $this->input->post("user");
+			}else{
+				$user_data = array(
+					'user_id' => trim($this->input->post("user")['user_id']),
+				);
+			}
+			// print_r("<pre>");
+			// foreach ($this->input->post('room') as $room_key => $room_value) {
+			// 	print_r($room_key);
+			// }
+			$result = $this->Booking_Model->booking($user_data);
+			print_r("<pre>");
+			print_r($this->input->post());
+			
+			die();
+		}
 	}
 	public function booking_extra_feature($booking_id){
 		if ( ! $this->loggedIn) {

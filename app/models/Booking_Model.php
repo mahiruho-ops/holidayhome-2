@@ -330,11 +330,14 @@ class Booking_Model extends CI_Model
     }
     public function add_user($additional_data)
     {
-        $username = strtolower($this->input->post('first_name')) . rand(1000, 9999);
+
+        // $username = strtolower($this->input->post('first_name')) . rand(1000, 9999);
+        $username = strtolower($additional_data['first_name']) . rand(1000, 9999);
         $email = $additional_data['email'];
         $password = $this->random_strings(8);
         $notify = FALSE;
-            
+        // print_r($username);
+        // die();
         // $additional_data = array(
         //     'first_name' => $this->input->post('first_name'),
         //     'last_name' => $this->input->post('last_name'),
@@ -355,12 +358,19 @@ class Booking_Model extends CI_Model
        
         $active = 1;
         if($this->check_userName($username)){
-            if($this->ion_auth->register($username, $password, $email, $additional_data, $active, $notify)){
-                $res= array('error' => 0,'msg'=>'User Created Successfully');
+            $user_id = $this->ion_auth->register($username, $password, $email, $additional_data, $active, $notify);
+            // print_r($ide);
+            // print_r($this->ion_auth->register($username, $password, $email, $additional_data, $active, $notify));
+            // die(); 
+            if(isset($user_id)){
+                $res= array('error' => 0,'msg'=>'User Created Successfully',"user_id"=>$user_id);
+                return $res;
             }
         }
         else{
             $res=array('error'=>1,'msg' => 'Username Field must be unique');
+            print_r("else");
+            die();
             return $res;
         }
     }
@@ -482,6 +492,23 @@ class Booking_Model extends CI_Model
         ->like('description',$like,'after');
         $q=$this->db->get();
         return $q->result();
+    }
+    public function booking($userdata){
+        // print_r("<pre>");
+        // unset($userdata['user_id']);
+        // print_r($userdata);
+        // die();
+        if($userdata['user_id']){
+            $user_id = $userdata['user_id'];
+        }else{
+            unset($userdata['user_id']);
+            $user_result = $this->add_user($userdata);
+            if($user_result['error']==0 && isset($user_result['user_id'])){
+                $user_id = $user_result['user_id'];
+            }
+        }
+        print_r($user_id);
+        die();
     }
     public function get_client_detail($id){
         // echo $id;
