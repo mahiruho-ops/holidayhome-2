@@ -20,7 +20,7 @@
     data-key="<?=$client_dtl->razorpay_dataKey?>" // Enter the Key ID generated from the Dashboard
     data-amount="<?=$amount*100?>" // Amount is in currency subunits. Default currency is INR. Hence, 50000 refers to 50000 paise or INR 500.
     data-currency="INR"
-    
+    data-order_id="<?=$razorpay_order_id?>"
     data-buttontext="Pay with Razorpay"
     data-name="<?=$client_dtl->client_name?>"
     data-description="Holiday Home"

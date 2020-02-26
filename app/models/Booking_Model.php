@@ -573,7 +573,7 @@ class Booking_Model extends CI_Model
             'amount' => $this->input->post('amount'),
             'payment_mode' => 'Razorpay',
             'transaction_id' => $this->input->post('razorpay_payment_id'),
-            'payment_order_id' => $this->input->post('razorpay_payment_id'),
+            'payment_order_id' => $this->input->post('razorpay_order_id'),
             'response' => $txn_dtl,
             'create_by' => $this->session->userdata('user_id'),
             'create_date' => date('Y-m-d H:i:s'),
