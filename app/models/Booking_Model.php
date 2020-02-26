@@ -563,14 +563,14 @@ class Booking_Model extends CI_Model
         return $booking_dtl->id;
     }
 
-    // public function get_razorpay_order_id()
-	// {
-		
-	// 	$this->load->library("razor");
-	// 	$data = ['amount'=>'5000', 'currency'=>'INR','receipt'=>'order_123457','payment_capture'=>'0'];
-	// 	$api = new Api(RAZORPAY_API, RAZORPAY_SECRET);
-	// 	$razorpayOrder = $api->order->create($data);
-	// 	echo "<pre>";
-	// 	print_r($razorpayOrder);
-	// }
+    public function updateBookingStatus($booking_id,$status)
+    {
+        $where = array("booking_id"=>$booking_id,'cenceled'=>0);
+        $toUpdate = array('canceled'=>($status=="Canceled"?1:0));
+
+        if($this->db->update('booking_room',$where,$toUpdate))
+        {
+            $this->db->update('booking',array('id'=>$booking_id),array('status'=>$status));
+        }
+    }
 }
