@@ -23,14 +23,15 @@
     
     data-buttontext="Pay with Razorpay"
     data-name="<?=$client_dtl->client_name?>"
-    data-description="A Wild Sheep Chase is the third novel by Japanese author Haruki Murakami"
+    data-description="Holiday Home"
     data-image="https://example.com/your_logo.jpg"
     data-prefill.name="<?=$user['first_name']?> <?=$user['last_name']?>"
     data-prefill.email="<?=$user['email']?>"
     data-prefill.contact="<?=$user['phone']?>"
     data-theme.color="#F37254"
 ></script>
-<!-- <input type="hidden" custom="Hidden Element" name="hidden" value="sfsfsf"> -->
+<input type="hidden" custom="Hidden Element" name="order_id" value="<?=$order_id?>">
+<input type="hidden" custom="Hidden Element" name="amount" value="<?=$amount?>">
 </form>
 <script>
     $(document).ready(function(){
