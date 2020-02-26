@@ -180,7 +180,7 @@ class Payment_Controller extends MY_Controller
         // die();
 
         // $user_id=1;
-        // $user=$this->Booking_Model->get_user_dtl($user_id);
+        $user=$this->Booking_Model->get_user_dtl($user_id);
         // $amount = 4000;
         // $order_id = "Order12345678911";
         // $payment_method = 'razorpay';
@@ -190,7 +190,7 @@ class Payment_Controller extends MY_Controller
         
         $this->data['user']=$user;
         
-        $this->data['amount']=$amount;
+        $this->data['amount']=(float)$amount;
         $this->data['client_dtl']=$client_dtl;
 
         if($payment_method=='razorpay'){
