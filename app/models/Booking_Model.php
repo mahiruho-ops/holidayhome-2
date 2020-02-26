@@ -564,6 +564,17 @@ class Booking_Model extends CI_Model
         } 
         return $booking_dtl->id;
     }
+
+    public function updateBookingStatus($booking_id,$status)
+    {
+        $where = array("booking_id"=>$booking_id,'cenceled'=>0);
+        $toUpdate = array('canceled'=>($status=="Canceled"?1:0));
+
+        if($this->db->update('booking_room',$where,$toUpdate))
+        {
+            $this->db->update('booking',array('id'=>$booking_id),array('status'=>$status));
+        }
+    }
     public function razorpapy_transaction_control(){
         // $oder_id=explode('_',$this->input->post('ORDERID'));
         $booking_dtl=$this->get_booking_detail($this->input->post('order_id'));
