@@ -177,13 +177,8 @@ class Payment_Controller extends MY_Controller
         $this->helper->decrypt_get();
         extract($_GET);
 
-        $user=array(
-            'id'=>1,
-            'first_name' => 'Biplab',
-            'last_name' => 'Das',
-            'phone' => '8981775087',
-            'email' => 'biplab@gmail.com',
-        );
+        $user_id=1;
+        $user=$this->Booking_Model->get_user_dtl($user_id);
         $amount = 4000;
         $order_id = "Order12345678911";
         $payment_method = 'razorpay';

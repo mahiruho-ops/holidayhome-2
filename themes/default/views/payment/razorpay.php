@@ -25,9 +25,9 @@
     data-name="<?=$client_dtl->client_name?>"
     data-description="Holiday Home"
     data-image="https://example.com/your_logo.jpg"
-    data-prefill.name="<?=$user['first_name']?> <?=$user['last_name']?>"
-    data-prefill.email="<?=$user['email']?>"
-    data-prefill.contact="<?=$user['phone']?>"
+    data-prefill.name="<?=$user->first_name?> <?=$user->last_name?>"
+    data-prefill.email="<?=$user->email?>"
+    data-prefill.contact="<?=$user->phone?>"
     data-theme.color="#F37254"
 ></script>
 <input type="hidden" custom="Hidden Element" name="order_id" value="<?=$order_id?>">

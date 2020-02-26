@@ -554,10 +554,12 @@ class Booking_Model extends CI_Model
             $total_paid_amnt=$this->total_paid_booking_amount($booking_dtl->id);
             $total_paid_amnt+=$this->input->post('TXNAMOUNT');
             if($total_paid_amnt==$booking_dtl->gross_amount){
-                $this->db->update('booking',array('status'=>'Booked'),array('id'=>$booking_dtl->id));
+                // $this->db->update('booking',array('status'=>'Booked'),array('id'=>$booking_dtl->id));
+                $this->updateBookingStatus($booking_dtl->id,'Booked');
             }
             else{
-                $this->db->update('booking',array('status'=>'Hold'),array('id'=>$booking_dtl->id));
+                // $this->db->update('booking',array('status'=>'Hold'),array('id'=>$booking_dtl->id));
+                $this->updateBookingStatus($booking_dtl->id,'Hold');
             }
             //Process your transaction here as success transaction.
             //Verify amount & order id received from Payment gateway with your application's order id and amount.
@@ -596,14 +598,23 @@ class Booking_Model extends CI_Model
             $total_paid_amnt=$this->total_paid_booking_amount($booking_dtl->id);
             $total_paid_amnt+=$this->input->post('amount');
             if($total_paid_amnt==$booking_dtl->gross_amount){
-                $this->db->update('booking',array('status'=>'Booked'),array('id'=>$booking_dtl->id));
+                // $this->db->update('booking',array('status'=>'Booked'),array('id'=>$booking_dtl->id));
+                $this->updateBookingStatus($booking_dtl->id,'Booked');
             }
             else{
-                $this->db->update('booking',array('status'=>'Hold'),array('id'=>$booking_dtl->id));
+                // $this->db->update('booking',array('status'=>'Hold'),array('id'=>$booking_dtl->id));
+                $this->updateBookingStatus($booking_dtl->id,'Hold');
             }
             //Process your transaction here as success transaction.
             //Verify amount & order id received from Payment gateway with your application's order id and amount.
         } 
         return $booking_dtl->id;
+    }
+    public function get_user_dtl($id){
+        $this->db->select('*')
+        ->from('users')
+        ->where('id',$id);
+        $q=$this->db->get();
+        return $q->row();
     }
 }
