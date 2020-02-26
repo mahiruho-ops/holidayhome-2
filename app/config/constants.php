@@ -22,6 +22,7 @@ define('AUTHOR_URL', 'http://localhost/HolidayHome/admin/');
 define('public_view', 'default/views/frontend/');
 
 
+
 /*
 |--------------------------------------------------------------------------
 | File Stream Modes
