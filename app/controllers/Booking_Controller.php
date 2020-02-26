@@ -138,7 +138,7 @@ class Booking_Controller extends MY_Controller
 			}else{
 				$user_data = $this->input->post("user");
 			}
-			print_r("<pre>");
+			// print_r("<pre>");
 				$booking = array(
 					'hotel_id' => $this->input->post('hotel_id') , 
 					'total_amount' => $this->input->post('total_amount'),
@@ -149,6 +149,7 @@ class Booking_Controller extends MY_Controller
 					'pay_amount' => $this->input->post('pay_amount'),
 					'create_date' => date("Y-m-d H:i:s"),
 					'update_date' => date("Y-m-d H:i:s"),
+					'payment_mode' => $this->input->post('payment_mode'),
 				);
 			foreach ($this->input->post('room') as $booking_key => $booking_value) {
 				foreach ($booking_value['room_id'] as $key => $value) {
@@ -166,10 +167,7 @@ class Booking_Controller extends MY_Controller
 				}
 			}
 			$result = $this->Booking_Model->booking($user_data,$booking,$booking_room_data);
-			print_r("<pre>");
-			print_r($this->input->post());
-			
-			die();
+			// die();
 		}
 	}
 	public function booking_extra_feature($booking_id){

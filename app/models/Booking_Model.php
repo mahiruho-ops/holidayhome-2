@@ -369,8 +369,6 @@ class Booking_Model extends CI_Model
         }
         else{
             $res=array('error'=>1,'msg' => 'Username Field must be unique');
-            print_r("else");
-            die();
             return $res;
         }
     }
@@ -504,11 +502,25 @@ class Booking_Model extends CI_Model
             }
         }
         if($user_id!=''){
-            $booking_id = $this->_booking($booking,$user_id);
-            if($booking_id!=''){
-                $this->_booking_room($booking_id,$booking_room_data);
+            $booking_id_data = $this->_booking($booking,$user_id);
+            if($booking_id_data['booking_id']!=''){
+                if($this->_booking_room($booking_id,$booking_room_data)){
+                    if($booking['payment_mode']=="Cash"){
+
+                    }else{
+                        $data = array(
+                            'user_id' => $user_id,
+                            'amount' => $booking['pay_amount'] ,
+                            'order_id' => $booking_id_data['order_id'],
+                            'payment_mode' => $booking['payment_mode'], 
+                        );
+                        $data_result = $this->helper->buildGetQuery($data);
+                        redirect("Payment_Controller/make_payment/?".$data_result);
+                    }
+                }
             }
         }
+        // die();
         return true;
     }
     public function _booking($bookingdata,$user_id){
@@ -517,31 +529,40 @@ class Booking_Model extends CI_Model
         $bookingdata['create_by'] = $this->session->userdata('user_id');
         $bookingdata['update_by'] = $this->session->userdata('user_id');
         $bookingdata['user_id'] = $user_id;
-        $bookingdata['order_id'] = $this->random_strings(10).strtotime(date('Y-m-d H:i:s'));
-        if($bookingdata['pay_amount']!=$bookingdata['gross_amount']){
-            $bookingdata['status'] ="Hold";
+        $bookingdata['order_id'] = $this->random_strings(5).strtotime(date('Y-m-d H:i:s'));
+        if($bookingdata['payment_mode']=="Cash"){
+            if($bookingdata['pay_amount']!=$bookingdata['gross_amount']){
+                $bookingdata['status'] ="Hold";
+            }else{
+                $bookingdata['status'] ="Booked";
+            }
         }else{
-            $bookingdata['status'] ="Booked";
+            $bookingdata['status'] = "Canceled";
         }
+        unset($bookingdata['payment_mode']);
         $this->db->insert('booking',$bookingdata);
         $booking_id = $this->db->insert_id();
-        return $booking_id;
+        $data = array(
+            'order_id' => $bookingdata['order_id'] , 
+            'booking_id' => $booking_id , 
+        );
+        return $data;
     }
     public function _booking_room($booking_id,$bookingroomdata){
         $client_id = $this->_client($bookingroomdata[0]['hotel_id']);
         foreach ($bookingroomdata as $bookingroomdata_key => $bookingroomdata_value) {
             $booking_room[] = array(
                 'booking_id'    => $booking_id,
-                'from_date'     => $bookingroomdata_value['from_date'] ,
-                'to_date'       => $bookingroomdata_value['to_date'] ,
+                'from_date'     => $bookingroomdata_value['from_date']." ".$client_id->checkin_time ,
+                'to_date'       => $bookingroomdata_value['to_date']." ".$client_id->checkout_time ,
                 'hotel_id'      => $bookingroomdata_value['hotel_id'] ,
                 'room_id'       => $bookingroomdata_value['room_id'] ,
                 'room_type'     => $bookingroomdata_value['room_type'] ,
                 'rate'          => $bookingroomdata_value['rate'] ,
                 'canceled'      => $bookingroomdata_value['canceled'] ,
-                'create_date'   => $bookingroomdata_value['create_date'] ,
+                'create_date'   => $bookingroomdata_value['create_date'],
                 'create_by'     => $this->session->userdata('user_id') ,
-                'update_date'   => $bookingroomdata_value['update_date'] ,
+                'update_date'   => $bookingroomdata_value['update_date'],
                 'update_by'     => $this->session->userdata('user_id') ,
                 'client_id'     => $client_id->client_id , 
             );
