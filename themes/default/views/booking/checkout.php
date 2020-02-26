@@ -64,28 +64,30 @@
                     <table class="table table-responsive">
                         <tr>
                             <thead>
-                                <th>Room </th>
-                                                                
+                                <th>Room </th>                
                                 <th>Allocate Room</th>
                                 <th>Rate/night</th>
                                 <th>Cost</th>
                             </thead>
                         </tr>
                         <?php
+                            $date1 = date_create($checkin_date);
+                            $date2 = date_create($checkout_date);
+                            $diff = date_diff($date1,$date2);
                             $total_room_price =0;
                             foreach ($room_dtl as $room_dtl_key => $room_dtl_value) {
                                 if($room_dtl_value->roomCount == 0)
                                 {
                                     continue;
                                 }
-                                $total_room_price+=$room_dtl_value->total_room_price;
+                                $total_room_price+=($room_dtl_value->total_room_price * $diff->days);
                         ?>
                             <tr>
                                 <td>
                                     <input type="hidden" name="room[<?=$room_dtl_key?>][categoryname]" value="<?=$room_dtl_value->categoryname?>">
-                                    <input type="hidden" name="room[<?=$room_dtl_key?>][room_count]" value="<?=$room_dtl_value->roomCount?>">
-                                    <?=$room_dtl_value->categoryname?> x <?=$room_dtl_value->roomCount?></td>
-                                <!-- <td id="room_count_<?=$room_dtl_key?>"></td> -->
+                                    <input type="hidden" id="room_count_<?=$room_dtl_key?>" name="room[<?=$room_dtl_key?>][room_count]" value="<?=$room_dtl_value->roomCount?>">
+                                    <?=$room_dtl_value->categoryname?> x <?=$room_dtl_value->roomCount?>
+                                </td>
                                 <td>
                                     <select class="form-control room" name="room[<?=$room_dtl_key?>][room_id][]" id="room_<?=$room_dtl_key?>" multiple>
                                         <?php
@@ -98,7 +100,7 @@
                                     </select>
                                 </td>
                                 <td><input type="hidden" name="room[<?=$room_dtl_key?>][rate]" value="<?=$room_dtl_value->price?>"><?=$room_dtl_value->price?></td>
-                                <td><input type="hidden" name="room[<?=$room_dtl_key?>][cost]" value="<?=$room_dtl_value->total_room_price?>"><?=$room_dtl_value->total_room_price?></td>
+                                <td><input type="hidden" name="room[<?=$room_dtl_key?>][cost]" value="<?=$room_dtl_value->total_room_price?>"><?=$room_dtl_value->total_room_price* $diff->days?></td>
                             </tr>
                         <?php
                             }
@@ -232,8 +234,8 @@
 <script>
 var temp_val ='';
 $(document).on('change',".room",function(){
-    var exp_id = $(this).attr("id").split("_");    
-    var room_count = $("#room_count_"+exp_id[1]).text();
+    var exp_id = $(this).attr("id").split("_");  
+    var room_count = $("#room_count_"+exp_id[1]).val();
     var value = $(this).val();
     var id = $(this).attr("id");
     if(value!= null){
@@ -251,117 +253,118 @@ $(document).on("change","#gst",function(){
     var total_room_price = $("#total_room_price").text();
     $("#gst_charge").html((parseFloat(total_room_price) * (parseFloat(gst_val)/100)));
     $("#gst_price").val((parseFloat(total_room_price) * (parseFloat(gst_val)/100)));
-    $("#total_amount_td").html(parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()));
-    $("#total_amount").val(parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()));
-    $("#gross_amount_td").html(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
-    $("#gross_amount").val(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
-    $("#addition_discount").val($("#gross_amount").val().split(".").length==2?"0."+$("#gross_amount").val().split(".")['1']:"0.00");
-    $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()) - parseFloat($("#pay_amount").val()));
+//     $("#total_amount_td").html(parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()));
+//     $("#total_amount").val(parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()));
+//     $("#gross_amount_td").html(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
+//     $("#gross_amount").val(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
+//     $("#addition_discount").val($("#gross_amount").val().split(".").length==2?"0."+$("#gross_amount").val().split(".")['1']:"0.00");
+//     $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()) - parseFloat($("#pay_amount").val()));
 });
-var tax_key = <?=$tax_key?>;
-$(document).on("blur",".tax_charge",function(){
-    var sum = 0;
-    var id = $(this).attr("id");
-    var id_ext = id.split("_");
-    var tax_charge_val = $("#tax_charge_"+id_ext[2]).val();
-    var tax_charge_val_length = tax_charge_val.split("%");
-    if(tax_charge_val_length.length > 1 && tax_charge_val_length.length==2){
-        $("#tax_charge_amount_"+id_ext[2]).val(parseFloat($("#all_room_price").val()) * parseFloat(tax_charge_val_length[0]) / 100);
-    }else{
-        $("#tax_charge_amount_"+id_ext[2]).val(tax_charge_val_length[0]);
-    }
-    for (var index =0; index <= tax_key; index++) {
-        sum = parseFloat(sum) + parseFloat($("#tax_charge_amount_"+index).val());
-    }
-    $("#total_tax_charge").val(sum);
-    $("#total_amount_td").html(parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()));
-    $("#total_amount").val(parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()));
-    $("#gross_amount_td").html(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
-    $("#gross_amount").val(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
-    $("#addition_discount").val($("#gross_amount").val().split(".").length==2?"0."+$("#gross_amount").val().split(".")['1']:"0.00");
-    $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()) - parseFloat($("#pay_amount").val()));
-});
+// var tax_key = <?=$tax_key?>;
+// $(document).on("blur",".tax_charge",function(){
+//     var sum = 0;
+//     var id = $(this).attr("id");
+//     var id_ext = id.split("_");
+//     var tax_charge_val = $("#tax_charge_"+id_ext[2]).val();
+//     var tax_charge_val_length = tax_charge_val.split("%");
+//     if(tax_charge_val_length.length > 1 && tax_charge_val_length.length==2){
+//         $("#tax_charge_amount_"+id_ext[2]).val(parseFloat($("#all_room_price").val()) * parseFloat(tax_charge_val_length[0]) / 100);
+//     }else{
+//         $("#tax_charge_amount_"+id_ext[2]).val(tax_charge_val_length[0]);
+//     }
+//     for (var index =0; index <= tax_key; index++) {
+//         sum = parseFloat(sum) + parseFloat($("#tax_charge_amount_"+index).val());
+//     }
+//     $("#total_tax_charge").val(sum);
+//     $("#total_amount_td").html(parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()));
+//     $("#total_amount").val(parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()));
+//     $("#gross_amount_td").html(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
+//     $("#gross_amount").val(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
+//     $("#addition_discount").val($("#gross_amount").val().split(".").length==2?"0."+$("#gross_amount").val().split(".")['1']:"0.00");
+//     $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()) - parseFloat($("#pay_amount").val()));
+// });
 $(document).ready(function () {
     $("#total_amount_td").html(parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()));
     $("#total_amount").val(parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()));
     $("#gross_amount_td").html(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
     $("#gross_amount").val(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
-    $.fn.myFunction();
+//     $.fn.myFunction();
     $("#addition_discount").val($("#gross_amount").val().split(".").length==2?"0."+$("#gross_amount").val().split(".")['1']:"0.00");
-    $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()) - parseFloat($("#pay_amount").val()));
+    $("#pay_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()));
+//     $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()) - parseFloat($("#pay_amount").val()));
 });
-$.fn.myFunction = function() {
-    var array_data={};
-    array_data['user_id'] = "1";
-    array_data['hotel_id']="39";
-    array_data['amount']= 1400;
-    var jsonString = JSON.stringify(array_data);
-    $.ajax({
-        method:"POST",
-        url:"<?=base_url('Ajax/check_coupon_for_user')?>",
-        data:{data:jsonString,<?= $this->security->get_csrf_token_name() ?>:"<?= $this->security->get_csrf_hash() ?>"},
-        cache: false,
-        success:function(res){
-            $("#coupon").html(res);
-        }
-    });
-}
-$(document).on("change","#coupon",function(){
-    var coupon_id = $("#coupon").val();
-    if(coupon_id!=''){
-        $.ajax({
-            method:"POST",
-            url:"<?=base_url('Ajax/check_coupon_by_id')?>",
-            data:{coupon_id:coupon_id,<?= $this->security->get_csrf_token_name() ?>:"<?= $this->security->get_csrf_hash() ?>"},
-            dataType:"json",
-            success:function(res){
-                if(res.discountType=="flat"){
-                    $("#coupon_discount_amount").val(res.discountValue);
-                    $("#coupon_discount_amount_td").html(res.discountValue);
-                }else{
-                    var discount_val = (parseFloat($("#total_amount").text()) * (parseFloat(res.discountValue) / 100)).toFixed(2);
-                    if(parseFloat(res.maximumDiscount) >= parseFloat(discount_val)){
-                        $("#coupon_discount_amount").val(discount_val);
-                        $("#coupon_discount_amount_td").html(discount_val);
-                    }else{
-                        $("#coupon_discount_amount").val(res.maximumDiscount);
-                        $("#coupon_discount_amount_td").html(res.maximumDiscount);
-                    }
-                }
-                $("#total_amount_td").html(parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()));
-                $("#total_amount").val(parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()));
-                $("#gross_amount_td").html(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
-                $("#gross_amount").val(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
-                $("#addition_discount").val($("#gross_amount").val().split(".").length==2?"0."+$("#gross_amount").val().split(".")['1']:"0.00");
-                $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()) - parseFloat($("#pay_amount").val()));
-            }
-        });
-    }
-});
-$(document).on("keyup","#addition_discount",function(){
-    if($(this).val()!=''){
-        if($.isNumeric($(this).val())){
-            $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()) - parseFloat($("#pay_amount").val()));
-        }else{
-            $("#addition_discount").val($("#gross_amount").val().split(".").length==2?"0."+$("#gross_amount").val().split(".")['1']:"0.00");
-            $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()) - parseFloat($("#pay_amount").val()));
-            alert("Please Enter only Numeric value !");
-        }    
-    }else{
-        $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()==''?"0.00":$("#addition_discount").val()) - parseFloat($("#pay_amount").val()));
-    }
-});
-$(document).on("keyup","#pay_amount",function(){
-    if($(this).val()!=''){
-        if($.isNumeric($(this).val())){
-            $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()==''?"0.00":$("#addition_discount").val()) - parseFloat($("#pay_amount").val()==""?"0.00":$("#pay_amount").val()));
-        }else{
-            alert("Please Enter only Numeric value !");
-            $(this).val('');
-            $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()==''?"0.00":$("#addition_discount").val()) - parseFloat($("#pay_amount").val()==""?"0.00":$("#pay_amount").val()));
-        }
-    }else{
-        $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()==''?"0.00":$("#addition_discount").val()) - parseFloat($("#pay_amount").val()==""?"0.00":$("#pay_amount").val()));
-    }
-});
+// $.fn.myFunction = function() {
+//     var array_data={};
+//     array_data['user_id'] = "1";
+//     array_data['hotel_id']="39";
+//     array_data['amount']= 1400;
+//     var jsonString = JSON.stringify(array_data);
+//     $.ajax({
+//         method:"POST",
+//         url:"<?=base_url('Ajax/check_coupon_for_user')?>",
+//         data:{data:jsonString,<?= $this->security->get_csrf_token_name() ?>:"<?= $this->security->get_csrf_hash() ?>"},
+//         cache: false,
+//         success:function(res){
+//             $("#coupon").html(res);
+//         }
+//     });
+// }
+// $(document).on("change","#coupon",function(){
+//     var coupon_id = $("#coupon").val();
+//     if(coupon_id!=''){
+//         $.ajax({
+//             method:"POST",
+//             url:"<?=base_url('Ajax/check_coupon_by_id')?>",
+//             data:{coupon_id:coupon_id,<?= $this->security->get_csrf_token_name() ?>:"<?= $this->security->get_csrf_hash() ?>"},
+//             dataType:"json",
+//             success:function(res){
+//                 if(res.discountType=="flat"){
+//                     $("#coupon_discount_amount").val(res.discountValue);
+//                     $("#coupon_discount_amount_td").html(res.discountValue);
+//                 }else{
+//                     var discount_val = (parseFloat($("#total_amount").text()) * (parseFloat(res.discountValue) / 100)).toFixed(2);
+//                     if(parseFloat(res.maximumDiscount) >= parseFloat(discount_val)){
+//                         $("#coupon_discount_amount").val(discount_val);
+//                         $("#coupon_discount_amount_td").html(discount_val);
+//                     }else{
+//                         $("#coupon_discount_amount").val(res.maximumDiscount);
+//                         $("#coupon_discount_amount_td").html(res.maximumDiscount);
+//                     }
+//                 }
+//                 $("#total_amount_td").html(parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()));
+//                 $("#total_amount").val(parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()));
+//                 $("#gross_amount_td").html(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
+//                 $("#gross_amount").val(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
+//                 $("#addition_discount").val($("#gross_amount").val().split(".").length==2?"0."+$("#gross_amount").val().split(".")['1']:"0.00");
+//                 $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()) - parseFloat($("#pay_amount").val()));
+//             }
+//         });
+//     }
+// });
+// $(document).on("keyup","#addition_discount",function(){
+//     if($(this).val()!=''){
+//         if($.isNumeric($(this).val())){
+//             $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()) - parseFloat($("#pay_amount").val()));
+//         }else{
+//             $("#addition_discount").val($("#gross_amount").val().split(".").length==2?"0."+$("#gross_amount").val().split(".")['1']:"0.00");
+//             $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()) - parseFloat($("#pay_amount").val()));
+//             alert("Please Enter only Numeric value !");
+//         }    
+//     }else{
+//         $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()==''?"0.00":$("#addition_discount").val()) - parseFloat($("#pay_amount").val()));
+//     }
+// });
+// $(document).on("keyup","#pay_amount",function(){
+//     if($(this).val()!=''){
+//         if($.isNumeric($(this).val())){
+//             $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()==''?"0.00":$("#addition_discount").val()) - parseFloat($("#pay_amount").val()==""?"0.00":$("#pay_amount").val()));
+//         }else{
+//             alert("Please Enter only Numeric value !");
+//             $(this).val('');
+//             $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()==''?"0.00":$("#addition_discount").val()) - parseFloat($("#pay_amount").val()==""?"0.00":$("#pay_amount").val()));
+//         }
+//     }else{
+//         $("#due_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()==''?"0.00":$("#addition_discount").val()) - parseFloat($("#pay_amount").val()==""?"0.00":$("#pay_amount").val()));
+//     }
+// });
 </script>

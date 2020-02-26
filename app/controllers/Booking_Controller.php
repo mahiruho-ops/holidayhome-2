@@ -167,7 +167,10 @@ class Booking_Controller extends MY_Controller
 				}
 			}
 			$result = $this->Booking_Model->booking($user_data,$booking,$booking_room_data);
-			// die();
+			if($result['error']==0 && $result['booking_id']!='' && $result['booking_id'] >0){
+				$this->session->set_flashdata('message','Hotel Booked Successfully, Id is'.$result['booking_id'].' !');
+				redirect("Booking_Controller/booking_details/".$this->helper->encrypt_sha1($result['booking_id']));
+			}
 		}
 	}
 	public function booking_extra_feature($booking_id){

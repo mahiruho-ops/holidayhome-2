@@ -503,15 +503,23 @@ class Booking_Model extends CI_Model
         }
         if($user_id!=''){
             $booking_id_data = $this->_booking($booking,$user_id);
-            // print_r($booking_id_data);
-            // print_r($booking_id_data['booking_id']);
-            // die();
-            if($booking_id_data['booking_id']!=''){
+            if($booking_id_data['booking_id']!='' && $booking_id_data['booking_id'] > 0){
                 if($this->_booking_room($booking_id_data['booking_id'],$booking_room_data)){
                     if($booking['payment_mode']=="cash"){
-                        print_r("hello Rahul !");
-                        die();
-
+                        $payment = array(
+                            'booking_id' => $booking_id_data['booking_id'] , 
+                            'amount' => $booking['pay_amount'],
+                            'payment_mode' => $booking['payment_mode'],
+                            'create_by' => $this->session->userdata("user_id"),
+                            'create_date' => date('Y-m-d H:i:s'),
+                            'update_by' => $this->session->userdata('user_id'),
+                        );
+                        $this->db->insert('booking_payment',$payment);
+                        $return_data = array(
+                            'error' => 0,
+                            'booking_id' => $booking_id_data['booking_id'] , 
+                        );
+                        return $return_data;
                     }else{
                         $data = array(
                             'user_id' => $user_id,
@@ -525,7 +533,6 @@ class Booking_Model extends CI_Model
                 }
             }
         }
-        // die();
         return true;
     }
     public function _booking($bookingdata,$user_id){
