@@ -129,7 +129,7 @@ class Payment_Controller extends MY_Controller
         $isValidChecksum = verifychecksum_e($paramList, PAYTM_MERCHANT_KEY, $paytmChecksum); //will return TRUE or FALSE string.
 
         if ($isValidChecksum == "TRUE") {
-            $id=$this->Booking_Model->transaction_control();
+            $id=$this->Booking_Model->paytm_transaction_control();
             if($id){
                 $this->session->set_flashdata('messgae',$this->input->post('RESPMSG'));
                 redirect(base_url('Booking_Controller/booking_detail/'.$id));
@@ -156,8 +156,13 @@ class Payment_Controller extends MY_Controller
         }
     }
     public function razorpay_success(){
-        print_r($this->input->post());
-        die();
+        // print_r($this->input->post());
+        // die();
+        $id=$this->Booking_model->razorpapy_transaction_control();
+        if($id){
+            $this->session->set_flashdata('messgae','Payment Completed Successfully !');
+            redirect(base_url('Booking_Controller/booking_detail/'.$id));
+        }
     }
     public function create_order($order_dtl){
 
@@ -167,6 +172,8 @@ class Payment_Controller extends MY_Controller
         if (!$this->loggedIn) {
             redirect('admin/login');
         }
+        // print_r(strtotime("now"));
+        // die();
         $this->helper->decrypt_get();
         extract($_GET);
 
@@ -178,30 +185,25 @@ class Payment_Controller extends MY_Controller
             'email' => 'biplab@gmail.com',
         );
         $amount = 4000;
-        $order_id = "Order12345678910";
-        $payment_method = 'paytm';
-        // $order  = $client->order->create([
-        //     'receipt'         => 'order_rcptid_11',
-        //     'amount'          => 50000, // amount in the smallest currency unit
-        //     'currency'        => 'INR',// <a href="https://razorpay.freshdesk.com/support/solutions/articles/11000065530-what-currencies-does-razorpay-support" target="_blank">See the list of supported currencies</a>.)
-        //     'payment_capture' =>  '0'
-        // ]);
-       
-        // $ord = $this->create_order($order_dtl);
-        // die();
+        $order_id = "Order12345678911";
+        $payment_method = 'razorpay';
         
+
         $client_dtl=$this->Booking_Model->get_client_detail($this->Client_id);
         $this->data['user']=$user;
-        $this->data['order_id']=$order_id;
+        
         $this->data['amount']=$amount;
         $this->data['client_dtl']=$client_dtl;
 
         if($payment_method=='razorpay'){
+            $this->data['order_id']=$order_id;
             $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => AUTHOR_URL.'hotel/list-room', 'page' => lang('Room Master')), array('link' => '#', 'page' => 'List'));
             $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
             $this->page_construct('payment/razorpay', $meta, $this->data);
         }
         elseif($payment_method=='paytm'){
+            $order_id=$order_id.'_'.strtotime("now");
+            $this->data['order_id']=$order_id;
             header("Pragma: no-cache");
             header("Cache-Control: no-cache");
             header("Expires: 0");
