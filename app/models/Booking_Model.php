@@ -682,8 +682,74 @@ class Booking_Model extends CI_Model
     public function get_user_dtl($id){
         $this->db->select('*')
         ->from('users')
+        ->join('state','state.StCode=users.state','left')
+        ->join('city','city.DistCode=users.city','left')
         ->where('id',$id);
         $q=$this->db->get();
         return $q->row();
     }
+    public function get_booking_dtl($booking_id){
+        $this->db->select('*')
+        ->from('booking')
+        ->where('id',$booking_id);
+        $q=$this->db->get();
+        return $q->row();
+    }
+    public function get_success_room_detail($booking_id){
+        $this->db->select('*')
+        ->from('booking_room')
+        
+        ->join('category','category.id=booking_room.room_type','left')
+        ->join('room','room.id=booking_room.room_id','left')
+        ->where('booking_id',$booking_id)
+        ->where('canceled',0);
+        $q=$this->db->get();
+        return $q->result();
+    }
+    public function get_canceled_room_detail($booking_id){
+        $this->db->select('*')
+        ->from('booking_room')
+        
+        ->join('category','category.id=booking_room.room_type','left')
+        ->join('room','room.id=booking_room.room_id','left')
+        ->where('booking_id',$booking_id)
+        ->where('canceled',1);
+        $q=$this->db->get();
+        return $q->result();
+    }
+    public function get_success_payment_detail($booking_id){
+        $this->db->select('*')
+        ->from('booking_payment')
+        ->where('booking_id',$booking_id)
+        ->where('failed',0);
+        $q=$this->db->get();
+        return $q->result();
+    }
+    public function failed_payment_detail($booking_id){
+        $this->db->select('*')
+        ->from('booking_payment')
+        ->where('booking_id',$booking_id)
+        ->where('failed',1);
+        $q=$this->db->get();
+        return $q->result();
+    }
+    public function get_hotel_detail_by_booking($hotel_id){
+        $this->db->select('hotel_master.*,state.stateName,city.DistrictName as cityName')
+            ->from('hotel_master')
+            ->join('city','city.DistCode=hotel_master.city','left')
+            ->join('state','state.StCode=hotel_master.state','left')
+            ->where('id', $hotel_id);
+            //->where('status', 'Active');
+        $q = $this->db->get();
+        return $q->row();
+    }
+    public function get_hotel_images_by_booking($hotel_id){
+        $this->db->select('*')
+        ->from('hotel_image')
+        ->where('hotel_id',$hotel_id);
+        // ->where('failed',1);
+        $q=$this->db->get();
+        return $q->result();
+    }
+
 }
