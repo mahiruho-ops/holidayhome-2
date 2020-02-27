@@ -209,12 +209,9 @@ class Booking_Controller extends MY_Controller
 		$this->data['canceled_room_detail']=$this->Booking_Model->getCanceledRoomByBookingId($id);
 		$this->data['success_payment_detail']=$this->Payment_Model->getSuccessfullPaymentDetail($id);
 		$this->data['failed_payment_detail']=$this->Payment_Model->getFailedPaymentDetail($id);
-		$this->data['user_detail']=$this->site->getUser($booking_detail->user_id);
-		$this->data['hotel_detail']=$this->Booking_Model->get_hotel_details($booking_detail->hotel_id);
+		$this->data['booked_for']=$this->site->getUser($booking_detail->user_id);
+		$this->data['hotel']=$this->Booking_Model->get_hotel_details($booking_detail->hotel_id,1);
 		$this->data['hotel_images']=$this->Booking_Model->hotel_images($booking_detail->hotel_id);
-		print_r(array_column($this->data['success_room_detail'],'from_date'));
-
-		die();
 
 		$bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('Booking_Controller'), 'page' => lang('Bookings')),array('link'=>'#','page'=>$booking_detail->order_id));
 		$meta = array('page_title' => "Booking #$booking_detail->order_id", 'bc' => $bc);

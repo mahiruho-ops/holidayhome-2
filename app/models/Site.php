@@ -50,7 +50,7 @@ class Site extends CI_Model
         if (!$id) {
             $id = $this->session->userdata('user_id');
         }
-        $this->db->select('users.*,departments.name as department_name,state.stateName,city.DistrictName as cityName,groups.name as groupName')
+        $this->db->select("users.*,departments.name as department_name,state.stateName,city.DistrictName as cityName,groups.name as groupName,concat({$this->db->dbprefix("users")}.first_name,' ',{$this->db->dbprefix("users")}.last_name) as fullName")
         ->join('departments','departments.id = users.department_id','left')
         ->join('groups','groups.id=users.group_id')
         ->join('city','city.DistCode=users.city')
