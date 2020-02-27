@@ -174,7 +174,7 @@ class Payment_Controller extends MY_Controller
         }
         $this->helper->decrypt_get();
         extract($_GET);
-        $user=$this->Booking_Model->get_user_dtl($user_id);
+        $user=$this->site->getUser($user_id);
         $client_dtl=$this->Booking_Model->get_client_detail($this->Client_id);
         
         $this->data['user']=$user;

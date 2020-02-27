@@ -6,7 +6,7 @@ class Payment_Model extends CI_Model
     public function __construct() {
         parent::__construct();
     }
-    public function get_success_payment_detail($booking_id){
+    public function getSuccessfullPaymentDetail($booking_id){
         $this->db->select('*')
         ->from('booking_payment')
         ->where('booking_id',$booking_id)
@@ -14,7 +14,7 @@ class Payment_Model extends CI_Model
         $q=$this->db->get();
         return $q->result();
     }
-    public function failed_payment_detail($booking_id){
+    public function getFailedPaymentDetail($booking_id){
         $this->db->select('*')
         ->from('booking_payment')
         ->where('booking_id',$booking_id)

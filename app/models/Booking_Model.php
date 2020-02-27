@@ -287,15 +287,7 @@ class Booking_Model extends CI_Model
         $this->db->delete('booking_extra_expances',array('booking_id'=>$booking_id));
         return true;
     }
-    public function get_booking_user($user_id){
-        $this->db->select('users.id as user_id,first_name,last_name,phone,gender,address,DistrictName as cityName,StateName as stateName,pincode,email')
-        ->from('users')
-        ->join('city','users.city=city.DistCode','left')
-        ->join('state','users.state=state.StCode','left')
-        ->where(array('users.id'=>$user_id));
-        $result = $this->db->get_where()->row();
-        return $result;
-    }
+    
     public function get_room_details_by_get_data($room_types){
         arsort($room_types);
         $data = array();
@@ -356,14 +348,17 @@ class Booking_Model extends CI_Model
                         );
                         return $return_data;
                     }else{
-                        $data = array(
+
+                        $data_result = array(
                             'user_id' => $user_id,
                             'amount' => $booking['pay_amount'] ,
                             'order_id' => $booking_id_data['order_id'],
                             'payment_method' => $booking['payment_mode'], 
+                            'booking_id' => $booking_id_data['booking_id'] ,
                         );
-                        $data_result = $this->helper->buildGetQuery($data);
-                        redirect("Payment_Controller/make_payment/?".$data_result);
+                        // $data_result = $this->helper->buildGetQuery($data);
+                        return $data_result;
+                        // redirect("Payment_Controller/make_payment/?".$data_result);
                     }
                 }
             }
@@ -372,11 +367,14 @@ class Booking_Model extends CI_Model
     }
     public function _booking($bookingdata,$user_id){
         $client_id = $this->get_hotel_details($bookingdata['hotel_id'],1);
+        $bookingdata['from_date']=$bookingdata['from_date']." ".$client_id->checkin_time;
+        $bookingdata['to_date']=$bookingdata['to_date']." ".$client_id->checkout_time;
         $bookingdata['client_id'] = $client_id->client_id;
         $bookingdata['create_by'] = $this->session->userdata('user_id');
         $bookingdata['update_by'] = $this->session->userdata('user_id');
         $bookingdata['user_id'] = $user_id;
         $bookingdata['order_id'] = $this->random_strings(5).strtotime(date('Y-m-d H:i:s'));
+        $bookingdata['gross_amount'] = $bookingdata['gross_amount'] - $bookingdata['discount_amount'];
         if($bookingdata['payment_mode']=="Cash"){
             if($bookingdata['pay_amount']!=$bookingdata['gross_amount']){
                 $bookingdata['status'] ="Hold";
@@ -460,7 +458,7 @@ class Booking_Model extends CI_Model
         if ($_POST["STATUS"] == "TXN_SUCCESS" && $this->db->insert('booking_payment',$data)) {
             // echo "<b>Transaction status is success</b>" . "<br/>";
             $total_paid_amnt=$this->total_paid_booking_amount($booking_dtl->id);
-            $total_paid_amnt+=$this->input->post('TXNAMOUNT');
+            // $total_paid_amnt+=$this->input->post('TXNAMOUNT');
             if($total_paid_amnt==$booking_dtl->gross_amount){
                 // $this->db->update('booking',array('status'=>'Booked'),array('id'=>$booking_dtl->id));
                 $this->updateBookingStatus($booking_dtl->id,'Booked');
@@ -504,7 +502,7 @@ class Booking_Model extends CI_Model
         if ($this->db->insert('booking_payment',$data)) {
             // echo "<b>Transaction status is success</b>" . "<br/>";
             $total_paid_amnt=$this->total_paid_booking_amount($booking_dtl->id);
-            $total_paid_amnt+=$this->input->post('amount');
+            // $total_paid_amnt+=$this->input->post('amount');
             if($total_paid_amnt==$booking_dtl->gross_amount){
                 // $this->db->update('booking',array('status'=>'Booked'),array('id'=>$booking_dtl->id));
                 $this->updateBookingStatus($booking_dtl->id,'Booked');
@@ -526,7 +524,7 @@ class Booking_Model extends CI_Model
         $q=$this->db->get();
         return $q->row();
     }
-    public function get_success_room_detail($booking_id){
+    public function getBookedRoomByBookingId($booking_id){
         $this->db->select('*')
         ->from('booking_room')
         
@@ -537,7 +535,7 @@ class Booking_Model extends CI_Model
         $q=$this->db->get();
         return $q->result();
     }
-    public function get_canceled_room_detail($booking_id){
+    public function getCanceledRoomByBookingId($booking_id){
         $this->db->select('*')
         ->from('booking_room')
         
