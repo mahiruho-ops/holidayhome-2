@@ -76,7 +76,7 @@
                             $date2 = date_create($checkout_date);
                             $diff = date_diff($date1,$date2);
                             $total_room_price =0;
-                            print_r($diff->days);
+                            // print_r($diff->days);
                             foreach ($room_dtl as $room_dtl_key => $room_dtl_value) {
                                 if($room_dtl_value->roomCount == 0)
                                 {
@@ -88,7 +88,7 @@
                                 <td>
                                     <input type="hidden" name="room[<?=$room_dtl_key?>][categoryname]" value="<?=$room_dtl_value->categoryname?>">
                                     <input type="hidden" id="room_count_<?=$room_dtl_key?>" name="room[<?=$room_dtl_key?>][room_count]" value="<?=$room_dtl_value->roomCount?>">
-                                    <?=$room_dtl_value->categoryname?> x <?=$room_dtl_value->roomCount?>
+                                    <?=$room_dtl_value->categoryname?> x <?=$room_dtl_value->roomCount?> For <?=($diff->days==0?1:$diff->days)?> Night(s)
                                 </td>
                                 <td>
                                     <select class="form-control room" name="room[<?=$room_dtl_key?>][room_id][]" id="room_<?=$room_dtl_key?>" multiple>
