@@ -342,6 +342,14 @@ $(document).on("change","#coupon",function(){
             }
         });
     }
+    else{
+        $("#coupon_discount_amount").val("0.00");
+        $("#coupon_discount_amount_td").html("0.00");
+        $("#gross_amount_td").html((parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
+        $("#gross_amount").val((parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
+        $("#addition_discount").val($("#gross_amount").val().split(".").length==2?"0."+$("#gross_amount").val().split(".")['1']:"0.00");
+        $("#pay_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()));
+    }
 });
 $(document).on("keyup","#addition_discount",function(){
     if($(this).val()!=''){

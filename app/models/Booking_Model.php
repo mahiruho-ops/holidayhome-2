@@ -377,6 +377,19 @@ class Booking_Model extends CI_Model
         $bookingdata['update_by'] = $this->session->userdata('user_id');
         $bookingdata['user_id'] = $user_id;
         $bookingdata['order_id'] = $this->random_strings(5).strtotime(date('Y-m-d H:i:s'));
+    //     [hotel_id] => 41
+    // [total_amount] => 3607.86
+    // [coupon_id] => 
+    // [coupon_discount] => 0.00
+    // [discount_amount] => 0.86
+    // [gross_amount] => 3607.86
+    // [pay_amount] => 3607
+    // [create_date] => 2020-02-27 16:07:35
+    // [update_date] => 2020-02-27 16:07:35
+    // [payment_mode] => razorpay
+        $bookingdata['gross_amount'] = $bookingdata['gross_amount'] - $bookingdata['discount_amount'];
+        // print_r($bookingdata['gross_amount']);
+        // die();
         if($bookingdata['payment_mode']=="Cash"){
             if($bookingdata['pay_amount']!=$bookingdata['gross_amount']){
                 $bookingdata['status'] ="Hold";
@@ -460,7 +473,7 @@ class Booking_Model extends CI_Model
         if ($_POST["STATUS"] == "TXN_SUCCESS" && $this->db->insert('booking_payment',$data)) {
             // echo "<b>Transaction status is success</b>" . "<br/>";
             $total_paid_amnt=$this->total_paid_booking_amount($booking_dtl->id);
-            $total_paid_amnt+=$this->input->post('TXNAMOUNT');
+            // $total_paid_amnt+=$this->input->post('TXNAMOUNT');
             if($total_paid_amnt==$booking_dtl->gross_amount){
                 // $this->db->update('booking',array('status'=>'Booked'),array('id'=>$booking_dtl->id));
                 $this->updateBookingStatus($booking_dtl->id,'Booked');
@@ -504,7 +517,7 @@ class Booking_Model extends CI_Model
         if ($this->db->insert('booking_payment',$data)) {
             // echo "<b>Transaction status is success</b>" . "<br/>";
             $total_paid_amnt=$this->total_paid_booking_amount($booking_dtl->id);
-            $total_paid_amnt+=$this->input->post('amount');
+            // $total_paid_amnt+=$this->input->post('amount');
             if($total_paid_amnt==$booking_dtl->gross_amount){
                 // $this->db->update('booking',array('status'=>'Booked'),array('id'=>$booking_dtl->id));
                 $this->updateBookingStatus($booking_dtl->id,'Booked');

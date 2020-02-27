@@ -131,6 +131,10 @@ class Booking_Controller extends MY_Controller
 					);
 				}
 			}
+			// print_r("<pre>");
+			// print_r($_POST);
+			// print_r($booking);
+			// die();
 			$result = $this->Booking_Model->booking($user_data,$booking,$booking_room_data);
 			if($result['error']==0 && $result['booking_id']!='' && $result['booking_id'] >0){
 				$this->session->set_flashdata('message','Hotel Booked Successfully, Id is'.$result['booking_id'].' !');
