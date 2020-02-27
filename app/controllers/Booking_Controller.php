@@ -15,6 +15,7 @@ class Booking_Controller extends MY_Controller
         $this->load->library('form_validation');
         $this->form_validation->set_error_delimiters($this->config->item('error_start_delimiter', 'ion_auth'), $this->config->item('error_end_delimiter', 'ion_auth'));
         $this->load->library('ion_auth');
+        $this->load->model('Payment_Model');
         $this->check_permission();
 	}
 
@@ -90,7 +91,7 @@ class Booking_Controller extends MY_Controller
 		{
 
 		}
-		$this->data['user_dtl'] = ($this->input->get('user')['user_id']==0?(object)$this->input->get('user'):$this->Booking_Model->get_booking_user($this->input->get('user')['user_id']));
+		$this->data['user_dtl'] = ($this->input->get('user')['user_id']==0?(object)$this->input->get('user'):$this->site->getUser($this->input->get('user')['user_id']));
 		$this->data['room_dtl'] = $this->Booking_Model->get_room_details_by_get_data($this->input->get('roomTypes'));
 		$this->data['tax']=$this->Booking_Model->select_tax();
         $this->page_construct('booking/checkout', $meta, $this->data);
@@ -186,12 +187,12 @@ class Booking_Controller extends MY_Controller
 			redirect($_SERVER['HTTP_REFFERER']);
 		}
 		else{
-		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-		$this->data['expances']=$this->Booking_Model->get_expances($booking_id);
-        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/details'), 'page' => lang('Hotel Details')));
-		$meta = array('page_title' => 'Hotel Details', 'bc' => $bc);
-		
-		$this->page_construct('booking/edit_extra_charges', $meta, $this->data);
+			$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+			$this->data['expances']=$this->Booking_Model->get_expances($booking_id);
+	        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/details'), 'page' => lang('Hotel Details')));
+			$meta = array('page_title' => 'Hotel Details', 'bc' => $bc);
+			
+			$this->page_construct('booking/edit_extra_charges', $meta, $this->data);
 		}
 	}
 	public function get_autocomplete(){
@@ -205,80 +206,24 @@ class Booking_Controller extends MY_Controller
         }
 		echo json_encode($arr_res);
 	}
-	// public function Hotel_detail($hotel_id=39, $checkin_date='2020-02-19', $checkOut_date='2020-02-29'){
-	// 	$hotel_dtl= $this->Booking_Model->get_hotel_details($hotel_id);
-	// 	$result=array();
-	// 	if(!empty($hotel_dtl)){
-	// 		$amenities=$this->Booking_Model->get_hotel_amenities($hotel_id);
-	// 		$hotel_cat = $this->Offer_Condition_Model->get_hotel_category($hotel_id);
-	// 		$hotel_img = $this->Booking_Model->hotel_images($hotel_id);
-	// 		// print_r($amenities);
-	// 		// die();
-	// 		$room_count= $this->Booking_Model->get_total_room_count($hotel_id);
-	// 		$res=array();
-	// 		foreach ($hotel_cat as $key => $value) {
-	// 			$avail_room=$this->Booking_Model->search_room_by_hotle_and_room_type($hotel_id,$value->cat_id,$checkin_date,$checkOut_date);
-	// 			if(!empty($avail_room)){
-	// 				$price_offer=$this->Offer_Condition_Model->getRoomsPriceWithOffer($hotel_id,$value->cat_id);
-	// 				$facility=$this->Booking_Model->get_facility_byCat($value->cat_id);
-	// 				$room_cat_dtl=$this->Booking_Model->get_cat_dtl($value->cat_id);
-	// 				$res[$key]->price_rule_detail=$price_offer;
-	// 				$res[$key]->category_detail=$room_cat_dtl;
-	// 				$res[$key]->available_room=$avail_room;
-	// 				$res[$key]->faclity=$facility;
-	// 			}
-	// 		}
-	// 		$result['hotel_detail']=$hotel_dtl;
-	// 		$result['hotel_images']=$hotel_img;
-	// 		$result['amenities']=$amenities;
-	// 		$result['room_count']=$room_count;
-	// 		$result['available_detail']=$res;
-	// 		echo "<pre>";
-	// 		print_r($result);
-	// 		die();
-	// 		return $result;
-	// 	}
-	// 	else{
-	// 		return array('msg' => 'oops ! This Hotel Is Not Active');
-	// 	}
-	// }
-	
-	// public function index(){
- //        if ( ! $this->loggedIn) {
- //            redirect('login');
- //        }
- //        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
- //        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('Booking'), 'page' => lang('Hotel Booking')));
- //        $meta = array('page_title' => 'Hotel Booking', 'bc' => $bc);
- //        $this->page_construct('booking/booking', $meta, $this->data);
-	// }
-	
-	// function get_autocomplete(){
-	// 	if (isset($_GET['term'])) {
-	// 		  $result = $this->Home_Model->search_location($_GET['term']);
-	// 		//   print_r($result);
-	// 		//   die();
-	// 	   	if (count($result) > 0) {
-	// 	    foreach ($result as $row)
-	// 	     	$arr_result[] = array(
-	// 				'label'			=> $row->address,
-	// 				// 'description'	=> $row->blog_description,
-	// 			);
-	// 	     	echo json_encode($arr_result);
-	// 	   	}
-	// 	}
-	// }
-	
-	
 	public function booking_detail($id){
-		$this->data['booking_detail']=$this->Booking_Model->get_booking_detail($id);
-		$booking_detail = $this->data['booking_detail'];
-		$this->data['success_room_detail']=$this->Booking_Model->get_success_room_detail($id);
-		$this->data['canceled_room_detail']=$this->Booking_Model->get_canceled_room_detail($id);
-		$this->data['success_payment_detail']=$this->Payment_Model->get_success_payment_detail($id);
-		$this->data['failed_payment_detail']=$this->Payment_Model->failed_payment_detail($id);
+		$this->data['booking']=$this->Booking_Model->get_booking_detail($id);
+		$booking_detail = $this->data['booking'];
+		$this->data['success_room_detail']=$this->Booking_Model->getBookedRoomByBookingId($id);
+		$this->data['canceled_room_detail']=$this->Booking_Model->getCanceledRoomByBookingId($id);
+		$this->data['success_payment_detail']=$this->Payment_Model->getSuccessfullPaymentDetail($id);
+		$this->data['failed_payment_detail']=$this->Payment_Model->getFailedPaymentDetail($id);
 		$this->data['user_detail']=$this->site->getUser($booking_detail->user_id);
 		$this->data['hotel_detail']=$this->Booking_Model->get_hotel_details($booking_detail->hotel_id);
 		$this->data['hotel_images']=$this->Booking_Model->hotel_images($booking_detail->hotel_id);
+		print_r(array_column($this->data['success_room_detail'],'from_date'));
+
+		die();
+
+		$bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('Booking_Controller'), 'page' => lang('Bookings')),array('link'=>'#','page'=>$booking_detail->order_id));
+		$meta = array('page_title' => "Booking #$booking_detail->order_id", 'bc' => $bc);
+		
+		$this->page_construct('booking/booking_detail', $meta, $this->data);
+
 	}
 }

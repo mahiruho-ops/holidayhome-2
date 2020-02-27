@@ -50,8 +50,11 @@ class Site extends CI_Model
         if (!$id) {
             $id = $this->session->userdata('user_id');
         }
-        $this->db->select('users.*,departments.name as department_name')
-        ->join('departments','departments.id = users.department_id','left');
+        $this->db->select('users.*,departments.name as department_name,state.stateName,city.DistrictName as cityName,groups.name as groupName')
+        ->join('departments','departments.id = users.department_id','left')
+        ->join('groups','groups.id=users.group_id')
+        ->join('city','city.DistCode=users.city')
+        ->join('state','state.StCode=users.state');
         $q = $this->db->get_where('users', array('users.id' => $id), 1);
         if ($q->num_rows() > 0) {
             return $q->row();

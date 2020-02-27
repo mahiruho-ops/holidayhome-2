@@ -287,15 +287,7 @@ class Booking_Model extends CI_Model
         $this->db->delete('booking_extra_expances',array('booking_id'=>$booking_id));
         return true;
     }
-    public function get_booking_user($user_id){
-        $this->db->select('users.id as user_id,first_name,last_name,phone,gender,address,DistrictName as cityName,StateName as stateName,pincode,email')
-        ->from('users')
-        ->join('city','users.city=city.DistCode','left')
-        ->join('state','users.state=state.StCode','left')
-        ->where(array('users.id'=>$user_id));
-        $result = $this->db->get_where()->row();
-        return $result;
-    }
+    
     public function get_room_details_by_get_data($room_types){
         arsort($room_types);
         $data = array();
@@ -539,7 +531,7 @@ class Booking_Model extends CI_Model
         $q=$this->db->get();
         return $q->row();
     }
-    public function get_success_room_detail($booking_id){
+    public function getBookedRoomByBookingId($booking_id){
         $this->db->select('*')
         ->from('booking_room')
         
@@ -550,7 +542,7 @@ class Booking_Model extends CI_Model
         $q=$this->db->get();
         return $q->result();
     }
-    public function get_canceled_room_detail($booking_id){
+    public function getCanceledRoomByBookingId($booking_id){
         $this->db->select('*')
         ->from('booking_room')
         
