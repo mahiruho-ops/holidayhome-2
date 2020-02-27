@@ -278,10 +278,14 @@ class Booking_Controller extends MY_Controller
 		$this->data['hotel_images']=$this->Booking_Model->hotel_images($booking_detail->hotel_id);
 	}
 
-	public function list_booking(){
+	public function index(){
+		// echo "<pre>";
+		// print_r($this->session->userdata());
+		// die();
 		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => 'List'));
-            $meta = array('page_title' => 'Coupon List', 'bc' => $bc);
-            $this->page_construct('booking/list_booking', $meta, $this->data);
+		$this->data['hotels'] =  $this->Booking_Model->get_hotels_for_booking_list();
+		$bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => 'List'));
+		$meta = array('page_title' => 'Booking List', 'bc' => $bc);
+		$this->page_construct('booking/booking_search', $meta, $this->data);
 	}
 }

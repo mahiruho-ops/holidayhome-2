@@ -319,6 +319,117 @@ class Ajax extends MY_Controller
             echo $this->datatables->generate();
         }
     }
+    public function get_booking_details($pdf=null,$xls=null){
+        if($pdf || $xls)
+        {
+            $this->db->select('id,hotel_name, concat(addrs ,"," ,street, "," ,StateName) as address, contact, DistrictName as city,replace(status,"_"," ") as status')
+            ->from("hotel_master")
+            ->join('state','hotel_master.state=state.StCode','left')
+            ->join('city','city.DistCode=hotel_master.city','left')
+            // ->join('')
+            ->where('client_id',$this->Client_id)
+            ->order_by('id');
+            $data = $this->db->get()->result();
+            if(!empty($data)){
+                $this->excel->setActiveSheetIndex(0);
+                $this->excel->getActiveSheet()->setTitle(lang('Hotel List'));
+                if ($pdf) {
+                    $styleArray = array(
+                        'borders' => array(
+                            'allborders' => array(
+                                'style' => PHPExcel_Style_Border::BORDER_THIN
+                            )
+                        )
+                    );
+                    $this->excel->getDefaultStyle()->applyFromArray($styleArray);
+                }
+                $this->excel->getActiveSheet()->getStyle("A1:E1")->getFont()->setBold( true );
+                $this->excel->getActiveSheet()->SetCellValue('A1', lang('Hotel Name'));
+                $this->excel->getActiveSheet()->SetCellValue('B1', lang('Address'));
+                $this->excel->getActiveSheet()->SetCellValue('C1', lang('Contact'));
+                $this->excel->getActiveSheet()->SetCellValue('D1', lang('City'));
+                $this->excel->getActiveSheet()->SetCellValue('E1', lang('Status'));
+                $row = 2;
+                foreach ($data as $data_row) {
+                    $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->hotel_name);
+                    $this->excel->getActiveSheet()->SetCellValue('B' . $row, $data_row->address);
+                    $this->excel->getActiveSheet()->SetCellValue('C' . $row, $data_row->contact);
+                    $this->excel->getActiveSheet()->SetCellValue('D' . $row, $data_row->city);
+                    $this->excel->getActiveSheet()->SetCellValue('E' . $row, $data_row->status);
+                    $row++;
+                }
+                $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(40);
+                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(40);
+                $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(15);
+                $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(40);
+                $this->excel->getActiveSheet()->getColumnDimension('E')->setWidth(20);
+                $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
+                $filename = 'Hotel_Master_Details_' . date('Y_m_d_H_i_s');
+                if ($pdf) {
+                    error_reporting(E_STRICT);
+                    $this->excel->getDefaultStyle()->applyFromArray($styleArray);
+                    $this->excel->getActiveSheet()->getPageSetup()->setOrientation(PHPExcel_Worksheet_PageSetup::ORIENTATION_LANDSCAPE);
+                    require_once(APPPATH . "third_party" . DIRECTORY_SEPARATOR . "MPDF" . DIRECTORY_SEPARATOR . "mpdf.php");
+                    $rendererName = PHPExcel_Settings::PDF_RENDERER_MPDF;
+                    $rendererLibrary = 'MPDF';
+                    $rendererLibraryPath = APPPATH . 'third_party' . DIRECTORY_SEPARATOR . $rendererLibrary;
+                    if (!PHPExcel_Settings::setPdfRenderer($rendererName, $rendererLibraryPath)) {
+                        die('Please set the $rendererName: ' . $rendererName . ' and $rendererLibraryPath: ' . $rendererLibraryPath . ' values' .
+                            PHP_EOL . ' as appropriate for your directory structure');
+                    }
+
+                    header('Content-Type: application/pdf');
+                    header('Content-Disposition: attachment;filename="' . $filename . '.pdf"');
+                    header('Cache-Control: max-age=0');
+
+                    $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'PDF');
+                    $objWriter->save('php://output');
+                    exit();
+                }
+                if ($xls) {
+                    $this->excel->getActiveSheet()->getStyle('F2:F' . $row)->getAlignment()->setWrapText(true);
+                    ob_clean();
+                    header('Content-Type: application/vnd.ms-excel');
+                    header('Content-Disposition: attachment;filename="' . $filename . '.xls"');
+                    header('Cache-Control: max-age=0');
+                    ob_clean();
+                    $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'Excel5');
+                    $objWriter->save('php://output');
+                    exit();
+                }
+            }
+            $this->session->set_flashdata('error', lang('nothing_found'));
+            redirect($_SERVER["HTTP_REFERER"]);
+        }else{
+            $edit_link = anchor(AUTHOR_URL.'hotel/update-hotel/$1','<i class="fa fa-edit"></i> Edit Hotel');
+            $delete_link = anchor(AUTHOR_URL.'hotel/delete-hotel/$1', '<i class="fa fa-file-text-o"></i> Delete Hotel');
+            $room_link = anchor(AUTHOR_URL.'hotel/add-room/$1', '<i class="fa fa-file-text-o"></i> Add Room');
+            $list_room_link = anchor(AUTHOR_URL.'hotel/list-room/$1', '<i class="fa fa-file-text-o"></i> List Room');
+            $action = '<div class="text-center"><div class="btn-group text-left">'
+            . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
+            . lang('actions') . ' <span class="caret"></span></button>
+            <ul class="dropdown-menu pull-right" role="menu">
+                <li>' . $edit_link . '</li>
+                <li>' . $delete_link . '</li>
+                <li class="hotel_room">' . $room_link . '</li>
+                <li class="list_room">' . $list_room_link . '</li>
+            </ul>
+            </div></div>';
+            // $this->db->protect_identifiers('booking');
+            $this->datatables
+            ->select('bk.id,bk.create_date,bk.from_date,bk.to_date, concat(hotel_name ,"," ,StateName, "," ,DistrictName) as address,concat(first_name," ",last_name,", ",phone ) as user_dtl, bk.status ')
+            ->from("booking bk,booking")
+            ->join('hotel_master hm','booking.hotel_id=hm.id','left')
+            ->join('state','hm.state=state.StCode','left')
+            ->join('city','city.DistCode=hm.city','left')
+            ->join('users','users.id=booking.user_id')
+            ->where('booking.client_id',$this->Client_id)
+            ->group_by('booking.id');
+            // ->order_by('id');
+            $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)");
+            echo $this->datatables->generate();
+        }
+    }
 	public function get_state_by_city()
 	{
 		$city=$this->input->post('cityvalue');
