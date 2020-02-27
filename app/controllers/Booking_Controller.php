@@ -346,4 +346,11 @@ class Booking_Controller extends MY_Controller
 		print_r($hotel_images);
 		die();
 	}
+
+	public function list_booking(){
+		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => 'List'));
+            $meta = array('page_title' => 'Coupon List', 'bc' => $bc);
+            $this->page_construct('booking/list_booking', $meta, $this->data);
+	}
 }
