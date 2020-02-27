@@ -1,7 +1,6 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed');
 class Booking_Model extends CI_Model
 {
-
     public function __construct()
     {
         parent::__construct();
@@ -14,7 +13,6 @@ class Booking_Model extends CI_Model
             ->join('city','city.DistCode=hotel_master.city','left')
             ->join('state','state.StCode=hotel_master.state','left')
             ->where('id', $hotel_id);
-            //->where('status', 'Active');
         $q = $this->db->get();
         if(!$object)
             return $q->row_array();
@@ -86,7 +84,7 @@ class Booking_Model extends CI_Model
         {
             foreach($hotel['room_types'] as $category_id => &$category)
             {
-                $category['category_detail'] = $this->get_cat_dtl($category_id,$hotel_id);
+                $category['category_detail'] = $this->get_category_detail($category_id,$hotel_id);
                 $category['faclities'] = $this->get_facility_byCat($category_id);
             }
         }
@@ -170,7 +168,7 @@ class Booking_Model extends CI_Model
         $q = $this->db->get();
         return $q->result_array();
     }
-    public function get_cat_dtl($cat_id,$hotel_id=0)
+    public function get_category_detail($cat_id,$hotel_id=0)
     {
         $this->db->from('category')
         ->where('category.id', $cat_id);

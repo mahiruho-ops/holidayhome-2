@@ -1,6 +1,6 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 //ini_set('display_errors',0);
-class Payment_Modal extends CI_Model
+class Payment_Model extends CI_Model
 {
 
     public function __construct() {

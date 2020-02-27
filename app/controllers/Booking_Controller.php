@@ -264,40 +264,15 @@ class Booking_Controller extends MY_Controller
 	// 	   	}
 	// 	}
 	// }
-	public function get_razorpay_order_id_curl()
-    {
-        $url = 'https://api.razorpay.com/v1/orders';
-        $ch = curl_init($url);
-		curl_setopt($ch, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
-		curl_setopt($ch, CURLOPT_PROXYUSERPWD, "rzp_test_LslSff1SYhm6qV:9qCWVeX6FJfXTGKLeB9oyg6K");
-		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-		curl_setopt($ch, CURLOPT_POST, true);
-       
-        $data = ['amount'=>'5000', 'currency'=>'INR','receipt'=>'order_123456','payment_capture'=>'0'];
-        curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
-		
-		
-        $result = curl_exec($ch);
-		curl_close($ch);
-		print_r($result);
-	}
 	
-	public function get_razorpay_order_id()
-	{
-		$this->load->library('razor');
-		$razorpayOrder = $this->razor->create_order("rzp_test_LslSff1SYhm6qV","9qCWVeX6FJfXTGKLeB9oyg6K",5000,"1063");
-		// $razorpayOrder = $this->Booking_Model->get_razorpay_order_id();
-		// echo "<pre>";
-		// print_r($razorpayOrder);
-	}
-
+	
 	public function booking_detail($id){
 		$this->data['booking_detail']=$this->Booking_Model->get_booking_detail($id);
 		$booking_detail = $this->data['booking_detail'];
 		$this->data['success_room_detail']=$this->Booking_Model->get_success_room_detail($id);
 		$this->data['canceled_room_detail']=$this->Booking_Model->get_canceled_room_detail($id);
-		$this->data['success_payment_detail']=$this->Payment_Modal->get_success_payment_detail($id);
-		$this->data['failed_payment_detail']=$this->Payment_Modal->failed_payment_detail($id);
+		$this->data['success_payment_detail']=$this->Payment_Model->get_success_payment_detail($id);
+		$this->data['failed_payment_detail']=$this->Payment_Model->failed_payment_detail($id);
 		$this->data['user_detail']=$this->site->getUser($booking_detail->user_id);
 		$this->data['hotel_detail']=$this->Booking_Model->get_hotel_details($booking_detail->hotel_id);
 		$this->data['hotel_images']=$this->Booking_Model->hotel_images($booking_detail->hotel_id);
