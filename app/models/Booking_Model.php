@@ -8,16 +8,7 @@ class Booking_Model extends CI_Model
     }
     public $room_combination_data = array();
 
-    public function search_location($title){
-        $this->db->select('concat(hotel_name ,"," ,DistrictName,"," ,StateName,"," ,country) as address');
-        $this->db->from('hotel_master');
-        $this->db->join('state', 'hotel_master.state=state.StCode', 'left');
-        $this->db->join('city', 'hotel_master.city=city.DistCode', 'left');
-        $this->db->like('concat(hotel_name ,"," ,DistrictName,"," ,StateName,"," ,country)', $title, 'match');
-        $this->db->limit(10);
-        return $this->db->get()->result();
-    }
-    public function get_hotel_details($hotel_id){
+    public function get_hotel_details($hotel_id,$object=false){
         $this->db->select('hotel_master.*,state.stateName,city.DistrictName as cityName')
             ->from('hotel_master')
             ->join('city','city.DistCode=hotel_master.city','left')
@@ -25,7 +16,10 @@ class Booking_Model extends CI_Model
             ->where('id', $hotel_id);
             //->where('status', 'Active');
         $q = $this->db->get();
-        return $q->row_array();
+        if(!$object)
+            return $q->row_array();
+        else
+            return $q->row();
     }
 
     public function get_facility_byCat($cat_id){
@@ -160,143 +154,7 @@ class Booking_Model extends CI_Model
         }
         return $categories;
     }
-    private function setPriceInAvailableRoom(&$room,$key,$params)
-    {
-        if($room['category_id']==$params['category_id'])
-        {
-            $room['price'] = $params['price_rule']->new_price;
-            $room['priceRule'] = (array)$params['price_rule'];
-        }
-    }
-    public function search_room($CheckIn,$CheckOut,$hotel_id,$status_condition=NULL){
 
-        
-
-
-
-
-
-        $where_condition = '(booking_date <= "'.$CheckIn.'" OR leaving_date >= "'.$CheckOut.'") AND (booking_date >= "'.$CheckOut.'" OR leaving_date <= "'.$CheckIn.'") AND booking.hotel_id = "'.$hotel_id.'"';
-        $this->db->select('GROUP_CONCAT(mcs_room.id SEPARATOR ",") as room_ide,room.hotel_id as hotel_id,room.client_id as client_id,booking.booking_date as booking_date,booking.leaving_date as leaving_date')
-            ->from('room')
-            ->join('booking_room', 'room.id=booking_room.room_id', 'left')
-            ->join('booking', 'booking_room.booking_id=booking.id', 'left')
-            ->where(array('room.hotel_id' => $hotel_id));
-        if ($status_condition == 1) {
-            $this->db->where(array('room.status!=' => "Blocked"));
-        }
-        $this->db->where('booking.booking_date')
-            ->where('booking.leaving_date')
-            ->or_where($where_condition);
-        $room_query = $this->db->get()->row();
-        // $room_combination = $this->search_room_combination($room_query->room_ide,$room);
-        // $exp_arr = explode(",",$room_query->room_ide);
-        // $arr = $exp_arr;
-        // $r = $no_of_booking_room; 
-        // $n = sizeof($arr); 
-        // $this->printRoomCombination($arr, $n, $r);
-        // $room_combination = $this->room_combination_data;
-        // $match_room_condition = $this->match_room_combination_by_condition($room_combination,$no_of_adult,$no_of_child,$hotel_id);
-        // $this->room_combination_data = array();
-        // print_r($arr);
-        //$this->printCombination($arr, $n, $r);
-        // print_r($room_query);
-        //die();
-        // $price = $this->search_room_price($room_query->room_ide);
-        // $room_query->price = $price;
-        return $room_query;
-    }
-    public function printRoomCombination($arr, $n, $r) 
-    { 
-        $data = Array(); 
-       $this->combinationUtil($arr, $data, 0, $n - 1, 0, $r);
-    } 
-    function combinationUtil($arr, $data, $start, $end, $index, $r) 
-    { 
-        if ($index == $r) 
-        { 
-            for ($j = 0; $j < $r; $j++) {
-                $data[$j];
-            }
-            array_push($this->room_combination_data,$data);
-        } 
-        for ($i = $start; $i <= $end && $end - $i + 1 >= $r - $index; $i++) { 
-            $data[$index] = $arr[$i]; 
-            $this->combinationUtil($arr, $data, $i + 1, $end, $index + 1, $r); 
-        } 
-    } 
-    public function match_room_combination_by_condition($room_combination,$no_of_adult,$no_of_child,$hotel_id){
-        print_r("Room Combination = ");
-        print_r($room_combination);
-        print_r("<br>");
-        print_r("Number of Adult = ".$no_of_adult."<br>");
-        print_r("Number of Child = ".$no_of_child."<br>");
-        print_r("Hotel Id = ".$hotel_id."<br>");
-        foreach ($room_combination as $room_combination_key => $room_combination_value) {
-            // print_r($room_combination_value);
-            $this->db->select('id,hotel_id,GROUP_CONCAT(DISTINCT mcs_room_type.room_id SEPARATOR ",") as room_id,room_type,GROUP_CONCAT(DISTINCT mcs_room_type.room_type SEPARATOR ",") as room_types')
-            ->from('room_type')
-            ->where('hotel_id',$hotel_id)
-            ->where_in('room_id',$room_combination_value);
-            $room = $this->db->get();
-            print_r($room->result());
-            // print_r($this->db->last_query());
-            
-        }
-        die();
-
-    }
-    // public function search_room_combination($arr,$room){
-    //     // $arr = array(1, 2, 3, 4, 5); 
-    //     // $r = 3; 
-    //     // $n = sizeof($arr); 
-    //     // printCombination($arr, $n, $r); 
-    // }
-    // public function search_room_price($room_combination){
-    //     // print_r($room_combination);
-    //     foreach ($room_combination as $room_combination_key => $room_combination_value) {
-    //         // print_r($room_combination_value);
-    //         // $this->db->select()
-    //         // ->from('room_type')
-    //         // ->where_in("room_id",$room_combination_value);
-    //         // $get_room
-    //     }
-    //     die();
-        // $this->db->select('id,hotel_id,room_id,room_type,GROUP_CONCAT(mcs_room_type.room_type SEPARATOR ",") as room_types')
-        //     ->from('room_type')
-        //     ->where_in('room_id', explode(",", $room_ides));
-        // $room = $this->db->get()->row();
-        // $this->db->select('min(price) as price')
-        //     ->from('hotel_category')
-        //     ->where('hotel_id', $room->hotel_id)
-        //     ->where_in('cat_id', explode(",", $room->room_types));
-        // $min_price = $this->db->get()->row();
-        // $this->db->select('id,hotel_id,cat_id,price,create_date,create_by,update_date,update_by,client_id')
-        //     ->from("hotel_category")
-        //     ->where('hotel_id', $room->hotel_id)
-        //     ->where_in('cat_id', explode(",", $room->room_types))
-        //     ->where('price', $min_price->price);
-        // $room_min_price = $this->db->get()->row();
-        // return $room_min_price;
-    // }
-    public function search_room_by_hotle_and_room_type($hotel_id, $room_type, $checkInDate, $checkOutDate){
-        $room = $this->search_room($checkInDate, $checkOutDate, $hotel_id);
-        $this->db->select('room_type.id as id,room_type.hotel_id as hotel_id,room_id,room_type,price,room_type.create_by as create_by,room_type.create_date as create_date,room_type.client_id as client_id,room.room_no as room_no')
-            ->from('room_type')
-            ->join('room','room_type.room_id=room.id','left')
-            ->where_in('room_id', explode(",", $room->room_ide))
-            ->where('room_type', $room_type);
-        $query = $this->db->get()->result();
-        return $query;
-
-    }
-    public function get_hotel_detail($hotel_id){
-        $this->db->select('*')
-            ->from('hotel_master');
-            //->where('status', 'Active');
-        $q = $this->db->get();
-        return $q->row_array();
-    }
     public function get_total_room_count($hotel_id){
         $this->db->select('*')
             ->from('room')
@@ -330,28 +188,10 @@ class Booking_Model extends CI_Model
     }
     public function add_user($additional_data)
     {
-
-        // $username = strtolower($this->input->post('first_name')) . rand(1000, 9999);
         $username = strtolower($additional_data['first_name']) . rand(1000, 9999);
         $email = $additional_data['email'];
         $password = $this->random_strings(8);
         $notify = FALSE;
-        // print_r($username);
-        // die();
-        // $additional_data = array(
-        //     'first_name' => $this->input->post('first_name'),
-        //     'last_name' => $this->input->post('last_name'),
-        //     'address' => $this->input->post('address'),
-        //     'phone' => $this->input->post('phone'),
-        //     'gender' => $this->input->post('gender'),
-        //     'group_id' => 5,
-        //     'department_id' => 0,
-        //     'client_id' => $this->helper->decrypt_sha1($this->session->userdata('client_id')),
-        //     'state' => $this->input->post('state'),
-        //     'city' => $this->input->post('city'),
-        //     'pincode' => $this->input->post('pincode'),
-        //     'd_o_b' => ($this->input->post('d_o_b') ? $this->sma->fsd($this->input->post('d_o_b')) : ''),
-        // );
         $additional_data['group_id'] = 5;
         $additional_data['department_id']=0;
         $additional_data['client_id'] = $this->helper->decrypt_sha1($this->session->userdata('client_id'));
@@ -359,9 +199,6 @@ class Booking_Model extends CI_Model
         $active = 1;
         if($this->check_userName($username)){
             $user_id = $this->ion_auth->register($username, $password, $email, $additional_data, $active, $notify);
-            // print_r($ide);
-            // print_r($this->ion_auth->register($username, $password, $email, $additional_data, $active, $notify));
-            // die(); 
             if(isset($user_id)){
                 $res= array('error' => 0,'msg'=>'User Created Successfully',"user_id"=>$user_id);
                 return $res;
@@ -536,7 +373,7 @@ class Booking_Model extends CI_Model
         return true;
     }
     public function _booking($bookingdata,$user_id){
-        $client_id = $this->_client($bookingdata['hotel_id']);
+        $client_id = $this->get_hotel_details($bookingdata['hotel_id'],1);
         $bookingdata['client_id'] = $client_id->client_id;
         $bookingdata['create_by'] = $this->session->userdata('user_id');
         $bookingdata['update_by'] = $this->session->userdata('user_id');
@@ -562,7 +399,7 @@ class Booking_Model extends CI_Model
         return $data;
     }
     public function _booking_room($booking_id,$bookingroomdata){
-        $client_id = $this->_client($bookingroomdata[0]['hotel_id']);
+        $client_id = $this->get_hotel_details($bookingroomdata[0]['hotel_id'],1);
         foreach ($bookingroomdata as $bookingroomdata_key => $bookingroomdata_value) {
             $booking_room[] = array(
                 'booking_id'    => $booking_id,
@@ -583,9 +420,6 @@ class Booking_Model extends CI_Model
         $this->db->insert_batch('booking_room',$booking_room);
         return true;
     }
-    public function _client($hotel_id){
-        return $this->db->get_where('hotel_master',array('id'=>$hotel_id))->row();
-    }
     public function get_client_detail($id){
         // echo $id;
         $this->db->select('*')
@@ -594,7 +428,7 @@ class Booking_Model extends CI_Model
         $q=$this->db->get();
         return $q->row();
     }
-    public function get_booking_detail($order_id){
+    public function get_booking_detail_by_order_id($order_id){
         $this->db->select('*')
         ->from('booking')
         ->where('order_id',$order_id);
@@ -611,7 +445,7 @@ class Booking_Model extends CI_Model
     }
     public function paytm_transaction_control(){
         $oder_id=explode('_',$this->input->post('ORDERID'));
-        $booking_dtl=$this->get_booking_detail($oder_id[0]);
+        $booking_dtl=$this->get_booking_detail_by_order_id($oder_id[0]);
         $txn_dtl=serialize($this->input->post());
         $data=array(
             'booking_id' => $booking_dtl->id,
@@ -655,7 +489,7 @@ class Booking_Model extends CI_Model
     }
     public function razorpapy_transaction_control(){
         // $oder_id=explode('_',$this->input->post('ORDERID'));
-        $booking_dtl=$this->get_booking_detail($this->input->post('order_id'));
+        $booking_dtl=$this->get_booking_detail_by_order_id($this->input->post('order_id'));
         $txn_dtl=serialize($this->input->post());
         $data=array(
             'booking_id' => $booking_dtl->id,
@@ -686,16 +520,8 @@ class Booking_Model extends CI_Model
         } 
         return $booking_dtl->id;
     }
-    public function get_user_dtl($id){
-        $this->db->select('*')
-        ->from('users')
-        ->join('state','state.StCode=users.state','left')
-        ->join('city','city.DistCode=users.city','left')
-        ->where('id',$id);
-        $q=$this->db->get();
-        return $q->row();
-    }
-    public function get_booking_dtl($booking_id){
+    
+    public function get_booking_detail($booking_id){
         $this->db->select('*')
         ->from('booking')
         ->where('id',$booking_id);
@@ -721,40 +547,6 @@ class Booking_Model extends CI_Model
         ->join('room','room.id=booking_room.room_id','left')
         ->where('booking_id',$booking_id)
         ->where('canceled',1);
-        $q=$this->db->get();
-        return $q->result();
-    }
-    public function get_success_payment_detail($booking_id){
-        $this->db->select('*')
-        ->from('booking_payment')
-        ->where('booking_id',$booking_id)
-        ->where('failed',0);
-        $q=$this->db->get();
-        return $q->result();
-    }
-    public function failed_payment_detail($booking_id){
-        $this->db->select('*')
-        ->from('booking_payment')
-        ->where('booking_id',$booking_id)
-        ->where('failed',1);
-        $q=$this->db->get();
-        return $q->result();
-    }
-    public function get_hotel_detail_by_booking($hotel_id){
-        $this->db->select('hotel_master.*,state.stateName,city.DistrictName as cityName')
-            ->from('hotel_master')
-            ->join('city','city.DistCode=hotel_master.city','left')
-            ->join('state','state.StCode=hotel_master.state','left')
-            ->where('id', $hotel_id);
-            //->where('status', 'Active');
-        $q = $this->db->get();
-        return $q->row();
-    }
-    public function get_hotel_images_by_booking($hotel_id){
-        $this->db->select('*')
-        ->from('hotel_image')
-        ->where('hotel_id',$hotel_id);
-        // ->where('failed',1);
         $q=$this->db->get();
         return $q->result();
     }

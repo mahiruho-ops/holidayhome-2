@@ -50,22 +50,6 @@ class Booking_Controller extends MY_Controller
         $this->page_construct('booking/booking', $meta, $this->data);
 	}
 	
-	public function add_user($aditional_data){
-		$aditional_data=array(
-			'first_name'=>'joy',
-			'last_name'=>'saha',
-			'address'=>'kolkata',
-			'phone'=>'9876543234',
-			'gender'=>'male',
-			'state'=>36,
-			'city'=>641,
-			'pincode'=>34567845,
-			'email'=>'hello@gmail.com',
-		);
-		print_r($this->Booking_Model->add_user($aditional_data));
-		die();
-	}
-	
 	public function hotel()
 	{
 		$this->helper->decrypt_get();
@@ -91,25 +75,6 @@ class Booking_Controller extends MY_Controller
 
 	}
 	public function checkout(){
-
-		
-		// print_r($hotel);
-		// print_r($this->input->get("room_types"));
-		// $room_dtl = $this->input->get("room_types");
-		// arsort($room_dtl);
-		// // print_r($room_dtl);
-		// foreach ($room_dtl as $hotel_key => $hotel_value) {
-		// 	print_r($hotel_value);
-		// 	print_r("<br>");
-		// 	print_r("Room Availabel = ");
-		// 	print_r(unserialize(base64_decode($hotel_value['avaibleRooms'])));
-		// 	// print_r($value->avaibleRooms);
-		// 	// foreach ($hotel_value as $key => $value) {
-		// 		// print_r($value->avaibleRooms);
-		// 		# code...
-		// 	// }
-		// }
-		// die();
 		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
         $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/details'), 'page' => lang('Hotel Details')));
 		$meta = array('page_title' => 'Hotel Details', 'bc' => $bc);
@@ -327,23 +292,14 @@ class Booking_Controller extends MY_Controller
 	}
 
 	public function booking_detail($id){
-		$booking_detail=$this->Booking_Model->get_booking_dtl($id);
-		$success_room_detail=$this->Booking_Model->get_success_room_detail($id);
-		$canceled_room_detail=$this->Booking_Model->get_canceled_room_detail($id);
-		$success_payment_detail=$this->Booking_Model->get_success_payment_detail($id);
-		$failed_payment_detail=$this->Booking_Model->failed_payment_detail($id);
-		$user_detail=$this->Booking_Model->get_user_dtl($booking_detail->user_id);
-		$hotel_detail=$this->Booking_Model->get_hotel_detail_by_booking($booking_detail->hotel_id);
-		$hotel_images=$this->Booking_Model->get_hotel_images_by_booking($booking_detail->hotel_id);
-		echo "<pre>";
-		print_r($booking_detail);
-		print_r($success_room_detail);
-		print_r($canceled_room_detail);
-		print_r($success_payment_detail);
-		print_r($failed_payment_detail);
-		print_r($user_detail);
-		print_r($hotel_detail);
-		print_r($hotel_images);
-		die();
+		$this->data['booking_detail']=$this->Booking_Model->get_booking_detail($id);
+		$booking_detail = $this->data['booking_detail'];
+		$this->data['success_room_detail']=$this->Booking_Model->get_success_room_detail($id);
+		$this->data['canceled_room_detail']=$this->Booking_Model->get_canceled_room_detail($id);
+		$this->data['success_payment_detail']=$this->Payment_Modal->get_success_payment_detail($id);
+		$this->data['failed_payment_detail']=$this->Payment_Modal->failed_payment_detail($id);
+		$this->data['user_detail']=$this->site->getUser($booking_detail->user_id);
+		$this->data['hotel_detail']=$this->Booking_Model->get_hotel_details($booking_detail->hotel_id);
+		$this->data['hotel_images']=$this->Booking_Model->hotel_images($booking_detail->hotel_id);
 	}
 }

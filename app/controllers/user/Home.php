@@ -84,7 +84,7 @@ class Home extends MY_Controller
 	public function get_autocomplete(){
 		if (isset($_GET['term'])) {
 			
-			  $result = $this->Home_Model->search_location($_GET['term']);
+			  $result = $this->site->search_location($_GET['term']);
 			  $res = $this->Home_Model->search_state_city($_GET['term']);
 			  $final_res=array_merge($result,$res);
 			  // echo "<pre>";
