@@ -88,7 +88,7 @@
                                 <td>
                                     <input type="hidden" name="room[<?=$room_dtl_key?>][categoryname]" value="<?=$room_dtl_value->categoryname?>">
                                     <input type="hidden" id="room_count_<?=$room_dtl_key?>" name="room[<?=$room_dtl_key?>][room_count]" value="<?=$room_dtl_value->roomCount?>">
-                                    <?=$room_dtl_value->categoryname?> x <?=$room_dtl_value->roomCount?> For <?=($diff->days==0?1:$diff->days)?> Night(s)
+                                    <?=$room_dtl_value->categoryname?> x <?=$room_dtl_value->roomCount?> <b>Room(s)</b> For <?=($diff->days==0?1:$diff->days)?> Night(s)
                                 </td>
                                 <td>
                                     <select class="form-control room" name="room[<?=$room_dtl_key?>][room_id][]" id="room_<?=$room_dtl_key?>" multiple>
@@ -223,9 +223,9 @@
                     
                 </div>
             </div>
-            <div class="col-lg-12">
+            <div class="col-lg-12 clearfix">
                 <!-- <input type="hidden" name="total_row_id" id="total_row_id" value="0"> -->
-                <button type="submit" class="btn btn-primary">sumbit</button>
+                <button type="submit" class="btn btn-primary pull-right">Pay Now</button>
             </div>
             
         </div>
@@ -341,6 +341,14 @@ $(document).on("change","#coupon",function(){
                 $("#pay_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()));
             }
         });
+    }
+    else{
+        $("#coupon_discount_amount").val("0.00");
+        $("#coupon_discount_amount_td").html("0.00");
+        $("#gross_amount_td").html((parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
+        $("#gross_amount").val((parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
+        $("#addition_discount").val($("#gross_amount").val().split(".").length==2?"0."+$("#gross_amount").val().split(".")['1']:"0.00");
+        $("#pay_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()));
     }
 });
 $(document).on("keyup","#addition_discount",function(){
