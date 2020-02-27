@@ -348,14 +348,17 @@ class Booking_Model extends CI_Model
                         );
                         return $return_data;
                     }else{
-                        $data = array(
+
+                        $data_result = array(
                             'user_id' => $user_id,
                             'amount' => $booking['pay_amount'] ,
                             'order_id' => $booking_id_data['order_id'],
                             'payment_method' => $booking['payment_mode'], 
+                            'booking_id' => $booking_id_data['booking_id'] ,
                         );
-                        $data_result = $this->helper->buildGetQuery($data);
-                        redirect("Payment_Controller/make_payment/?".$data_result);
+                        // $data_result = $this->helper->buildGetQuery($data);
+                        return $data_result;
+                        // redirect("Payment_Controller/make_payment/?".$data_result);
                     }
                 }
             }
@@ -364,24 +367,14 @@ class Booking_Model extends CI_Model
     }
     public function _booking($bookingdata,$user_id){
         $client_id = $this->get_hotel_details($bookingdata['hotel_id'],1);
+        $bookingdata['from_date']=$bookingdata['from_date']." ".$client_id->checkin_time;
+        $bookingdata['to_date']=$bookingdata['to_date']." ".$client_id->checkout_time;
         $bookingdata['client_id'] = $client_id->client_id;
         $bookingdata['create_by'] = $this->session->userdata('user_id');
         $bookingdata['update_by'] = $this->session->userdata('user_id');
         $bookingdata['user_id'] = $user_id;
         $bookingdata['order_id'] = $this->random_strings(5).strtotime(date('Y-m-d H:i:s'));
-    //     [hotel_id] => 41
-    // [total_amount] => 3607.86
-    // [coupon_id] => 
-    // [coupon_discount] => 0.00
-    // [discount_amount] => 0.86
-    // [gross_amount] => 3607.86
-    // [pay_amount] => 3607
-    // [create_date] => 2020-02-27 16:07:35
-    // [update_date] => 2020-02-27 16:07:35
-    // [payment_mode] => razorpay
         $bookingdata['gross_amount'] = $bookingdata['gross_amount'] - $bookingdata['discount_amount'];
-        // print_r($bookingdata['gross_amount']);
-        // die();
         if($bookingdata['payment_mode']=="Cash"){
             if($bookingdata['pay_amount']!=$bookingdata['gross_amount']){
                 $bookingdata['status'] ="Hold";

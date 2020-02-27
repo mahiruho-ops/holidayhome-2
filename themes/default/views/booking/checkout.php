@@ -88,7 +88,7 @@
                                 <td>
                                     <input type="hidden" name="room[<?=$room_dtl_key?>][categoryname]" value="<?=$room_dtl_value->categoryname?>">
                                     <input type="hidden" id="room_count_<?=$room_dtl_key?>" name="room[<?=$room_dtl_key?>][room_count]" value="<?=$room_dtl_value->roomCount?>">
-                                    <?=$room_dtl_value->categoryname?> x <?=$room_dtl_value->roomCount?> For <?=($diff->days==0?1:$diff->days)?> Night(s)
+                                    <?=$room_dtl_value->categoryname?> x <?=$room_dtl_value->roomCount?> <b>Room(s)</b> For <?=($diff->days==0?1:$diff->days)?> Night(s)
                                 </td>
                                 <td>
                                     <select class="form-control room" name="room[<?=$room_dtl_key?>][room_id][]" id="room_<?=$room_dtl_key?>" multiple>
@@ -223,9 +223,9 @@
                     
                 </div>
             </div>
-            <div class="col-lg-12">
+            <div class="col-lg-12 clearfix">
                 <!-- <input type="hidden" name="total_row_id" id="total_row_id" value="0"> -->
-                <button type="submit" class="btn btn-primary">sumbit</button>
+                <button type="submit" class="btn btn-primary pull-right">Pay Now</button>
             </div>
             
         </div>
