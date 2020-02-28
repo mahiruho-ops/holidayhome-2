@@ -274,6 +274,10 @@ class Booking_Controller extends MY_Controller
 		// echo "<pre>";
 		// print_r($this->session->userdata());
 		// die();
+		// $first_day_this_month = date('Y-m-01'); // hard-coded '01' for first day
+        // $last_day_this_month  = date('Y-m-t');
+        // echo $last_day_this_month;
+        // die();	
 		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
 		$this->data['hotels'] =  $this->Booking_Model->get_hotels_for_booking_list();
 		$bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => 'List'));

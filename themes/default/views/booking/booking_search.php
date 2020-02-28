@@ -19,13 +19,14 @@
     </div>
     <div class="box-content">
         <div class="row">
+            <?=form_open('')?>
             <div class="col-sm-4">
                 <div class="form-group">
                     <label for="">Date Range</label>
-                    <input type="text" class="form-control dateRange" name="daterange" value="<?=set_value('daterange')?>" id="daterange"/>
+                    <input type="text" class="form-control dateRange" name="daterange" value="<?=set_value('daterange',date('D, 01 M, Y').' - '.date('D, t M, Y'))?>" id="daterange"/>
                     <?php
-                        echo form_input(array("name"=>"checkin","class"=>"daterange-startdate","value"=>set_value("checkin"),"type"=>"hidden"));
-                        echo form_input(array("name"=>"checkout","class"=>"daterange-enddate","value"=>set_value("checkout"),"type"=>"hidden"));
+                        echo form_input(array("name"=>"checkin","class"=>"daterange-startdate","value"=>set_value("checkin",date('Y-m-01')),"type"=>"hidden"));
+                        echo form_input(array("name"=>"checkout","class"=>"daterange-enddate","value"=>set_value("checkout",date('Y-m-t')),"type"=>"hidden"));
                     ?>
                 </div>
             </div>
@@ -47,9 +48,13 @@
             <div class="col-sm-4">
                 <button type="submit" class="btn btn-primary " style="margin-top:30px;">Submit</button>
             </div>
+            <?=form_close()?>
 
             <?php
-                $this->load->view($this->theme.'booking/booking_list');
+                $data['first_date']=$this->input->post('checkin')?$this->input->post('checkin'):date('Y-m-01');
+                $data['last_date']=$this->input->post('checkout')?$this->input->post('checkout'):date('Y-m-t');
+                $data['hotel_id']=$this->input->post('hotel')?$this->input->post('hotel'):0;
+                $this->load->view($this->theme.'booking/booking_list',$data);
             ?>
         </div>
     </div>
