@@ -564,6 +564,7 @@ class Booking_Model extends CI_Model
         }
         $query=$this->db->get();
         return $query->result();
+        
     }
 
 }

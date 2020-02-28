@@ -271,5 +271,20 @@ class Payment_Controller extends MY_Controller
         }
 
     }
+    public function google_api(){
+        // die('hi');
+        require_once APPPATH . "/third_party/google-api/vendor/autoload.php";
 
+        $google =new Google_Client();
+        // die('hi');
+        $google->setClientId("330137697266-kea6ipsd1amla0lfn92tmclsqma9bpa3.apps.googleusercontent.com");
+        // die('hi');
+        $google->setClientSecret("gCyzfrD9Ab2toiPSfkZEcYwA");
+        $google->setApplicationName("Holiday Home");
+        $google->setRedirectUri("http://localhost/HolidayHome/Login/google_api");
+        $google->addScope("email");
+        // die('hi');
+        $login_url=$google->createAuthUrl();
+        echo "<script>window.location.href='".$login_url."'</script>";
+    } 
 }

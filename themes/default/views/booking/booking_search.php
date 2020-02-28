@@ -38,7 +38,7 @@
                         <?php
                             foreach ($hotels as $key => $value) {
                         ?>
-                            <option value="<?=$value->id?>"><?=$value->hotel_name?></option>
+                            <option value="<?=$value->id?>" <?=$this->input->post('hotel')==$value->id?'selected':''?>><?=$value->hotel_name?></option>
                         <?php
                             }
                         ?>
@@ -46,9 +46,10 @@
                 </div>
             </div>
             <div class="col-sm-4">
-                <button type="submit" class="btn btn-primary " style="margin-top:30px;">Submit</button>
+                <button type="submit" class="btn btn-primary" style="margin-top:30px;">Submit</button>
             </div>
             <?=form_close()?>
+        </div>
 
             <?php
                 $data['first_date']=$this->input->post('checkin')?$this->input->post('checkin'):date('Y-m-01');
@@ -56,7 +57,6 @@
                 $data['hotel_id']=$this->input->post('hotel')?$this->input->post('hotel'):0;
                 $this->load->view($this->theme.'booking/booking_list',$data);
             ?>
-        </div>
     </div>
 </div>
 <script>
