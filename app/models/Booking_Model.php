@@ -546,5 +546,24 @@ class Booking_Model extends CI_Model
         $q=$this->db->get();
         return $q->result();
     }
+    public function get_hotels_for_booking_list(){
+        
+        if($this->session->userdata('group_id')=='6'){
+            $this->db->select('*')
+            ->from('users')
+            ->where('id',$this->session->userdata('user_id'));
+            $q=$this->db->get();
+            $hotel_id=$q->row()->hotel_id;
+            
+        }
+        $this->db->select('*')
+        ->from('hotel_master')
+        ->where('client_id',$this->Client_id);
+        if($this->session->userdata('group_id')=='6'){
+            $this->db->where('hotel_id',$hotel_id);
+        }
+        $query=$this->db->get();
+        return $query->result();
+    }
 
 }
