@@ -140,6 +140,7 @@ $route['admin/booking/details'] = "Booking_Controller/hotel_details";
 $route['admin/booking/hotel'] = "Booking_Controller/hotel";
 $route['admin/booking/list'] = "Booking_Controller/index";
 $route['admin/booking/view/(:any)'] = "Booking_Controller/booking_detail/$1";
+$route['admin/booking/cancel/(:any)'] = "Booking_Controller/cancel_booking/$1";
 // $route['admin/booking/hotel/(:any)/(:any)/(:any)'] = "Booking_Controller/hotel/$1/$2/$3";
 // $route['admin/booking/hotel/(:any)/(:any)/(:any)/(:any)/(:any)/(:any)'] = "Booking_Controller/hotel/$1/$2/$3/$4/$5/$6";
 // End Hotel Booking //
