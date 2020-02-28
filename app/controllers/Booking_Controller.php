@@ -76,10 +76,13 @@ class Booking_Controller extends MY_Controller
 
 	}
 	public function checkout(){
-		// if($this->session->userdata('back_flag')=="payment"){
-		// 	$this->session->unset_userdata(array('back_flag'));
-		// 	redirect("Booking_Controller/booking_details/");
-		// }
+		// print_r("expression")
+		// print_r($this->session->userdata());
+		// die();
+		if($this->session->userdata('failed_booking')){
+			$this->session->unset_userdata(array('failed_booking'));
+			redirect("Booking_Controller/booking_details/");
+		}
 		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
         $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/details'), 'page' => lang('Hotel Details')));
 		$meta = array('page_title' => 'Hotel Details', 'bc' => $bc);
@@ -154,11 +157,6 @@ class Booking_Controller extends MY_Controller
 					}
 				}
 			}
-			// print_r("<pre>");
-			// print_r($user_data);
-			// print_r($booking);
-			// print_r($booking_room_data);
-			// die();
 			$result = $this->Booking_Model->booking($user_data,$booking,$booking_room_data);
 			if($this->input->post('payment_mode')=="cash"){
 				if($result['error']==0 && $result['booking_id']!='' && $result['booking_id'] >0){
@@ -167,23 +165,9 @@ class Booking_Controller extends MY_Controller
 				}
 			}else{
 				$data_result = $this->helper->buildGetQuery($result);
-				// $this->session->set_userdata(array('back_flag'=>"payment"));
-				// $this->session->set_userdata(array('failed_booking'=>$result['booking_id']);
-				
-				// $this->session->unset_userdata(array('amount','order_id','payment_method','booking_id'));
-				// $this->session->unset_userdata(array('user_id=Vm0wd2QyVkZNVWRpUm1oVVYwZDRWMVl3WkRSV2JHeDBZM3BHVmsxWGVIbFdiVFZyVm0xS1IyTkliRmRXTTFKTVZsVmFWMVpWTVVWaGVqQTk%3D&amount=Vm0wd2QyVkZNVWRpUm1oVVYwZDRWMVl3Wkc5V01XeDBaVVYwV0ZKdGVIbFdNalZyVm14YWMyTkljRmRpVkZaeVZtMHhTMUl5VGtsaVJtUlhUVEZLVFZac1ZtRldNVnBXVFZWV2FHVnFRVGs9&order_id=Vm0wd2QyVkhVWGhVV0dST1ZsZFNXRll3Wkc5WFZsbDNXa1JTV0ZKdGVEQlpNM0JIVjBaYWRHVkVRbUZXVmxsM1ZtcEdZV015U2tWVWJHaG9UV3N3ZUZadE1UUlRNazE1Vkd0c2FWSnRhRzlVVjNoSFRURmFjbFZyWkZwV01ERTBWVEkxUjFaWFNraFZiR2hWVmtWYVRGWkdXbUZqYkZaeVdrWndWMkpJUWxwV1ZFb3dZVEZrU0ZOcmFHaFNiWGhYVkZWYVlWUkdXWGRYYlVaWFlrZFNlVll5ZUVOV01rVjNZMFpTVjFaV2NGTmFSRVpEVld4Q1ZVMUVNRDA9&payment_method=Vm0wd2VHUXhTWGhXV0doVllteEtXRmxVU2xOV1ZsbDNXa1pPVmxKc2JETldNblF3VmpGYWMySkVUbHBXVmxwUVZtcEdZV1JIVmtWUmJGWlhZa2hDVVZacVNqUlpWMDE1VTJ0V1ZXSkhhRzlVVnpGdVpXeGFjMVp0UmxkTlZuQlhWRlpXVjJGSFZuRlJWR3M5&booking_id=Vm0wd2QyVkZNVWRpUm1oVFYwZDRWMVl3WkRSV1JteDBZM3BHVmsxWGVIbFdiVFZyVm0xS1IyTkliRmRXTTFKTVZsVmFWMVpWTVVWaGVqQTk%3D'));
-				print_r("<pre>");
-				print_r($this->session->userdata());
-				// print_r($data_result);
-				// print_r($this->session->userdata());
-				// $booking_id = $result['']
-				// print_r("else");
+				$this->session->set_userdata(array('failed_booking'=>$result['booking_id']));
+				redirect("Payment_Controller/make_payment/?".$data_result);
 			}
-			print_r("<pre>");
-			print_r($result);
-			// print_r(expression)
-			die();
-			
 		}
 	}
 	public function booking_extra_feature($booking_id){
