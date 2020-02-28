@@ -132,6 +132,7 @@ class Payment_Controller extends MY_Controller
             $id=$this->Booking_Model->paytm_transaction_control();
             if($id){
                 $this->session->set_flashdata('messgae',$this->input->post('RESPMSG'));
+                
                 $this->session->unset_userdata(array('failed_booking'));
                 redirect(AUTHOR_URL.'booking/view/'.$this->helper->encrypt_sha1($id));
             }
@@ -162,6 +163,7 @@ class Payment_Controller extends MY_Controller
         $id=$this->Booking_Model->razorpapy_transaction_control();
         if($id){
             $this->session->set_flashdata('messgae','Payment Completed Successfully !');
+            // redirect(base_url('admin/booking/view/'.$this->helper->encrypt_sha1($id)));
             $this->session->unset_userdata(array('failed_booking'));
             redirect(AUTHOR_URL.'booking/view/'.$this->helper->encrypt_sha1($id));
         }
