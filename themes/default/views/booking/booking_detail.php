@@ -37,7 +37,6 @@
                     <?=$booked_for->cityName . ", " .  $booked_for->stateName . ", Pin - " . $booked_for->pincode?><br>
                     <abbr title="Phone">P:</abbr> <?=$booked_for->phone?>
                 </address>
-                
             </div>
 		</div>
 		<div class="table-responsive">
@@ -72,5 +71,6 @@
 				</tbody>
 			</table>
 		</div>
+		<a href="<?=AUTHOR_URL."booking/cancel/".$id?>" class="btn btn-danger" data-toggle="modal" data-target="#myModal">Cancel</a>
 	</div>
 </div>
