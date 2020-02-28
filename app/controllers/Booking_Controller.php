@@ -103,25 +103,28 @@ class Booking_Controller extends MY_Controller
 	public function checkout_payment()
 	{
 		if($this->input->post("hotel_id") && $this->input->post("checkin_date") && $this->input->post("checkout_date")){
-			// 
 			if($this->input->post("user")["user_id"]==0){
 				$user_data = $this->input->post("user");
 			}else{
 				$user_data = $this->input->post("user");
 			}
 				$booking = array(
-					'hotel_id' => $this->input->post('hotel_id') , 
-					'from_date' => $this->input->post("checkin_date") ,
-					'to_date' => $this->input->post("checkout_date") ,
-					'total_amount' => $this->input->post('total_amount'),
-					'coupon_id' => $this->input->post('coupon'),
-					'coupon_discount' => $this->input->post('coupon_discount_amount'),
-					'discount_amount' => $this->input->post('addition_discount'),
-					'gross_amount' => $this->input->post('gross_amount'),
-					'pay_amount' => $this->input->post('pay_amount'),
-					'create_date' => date("Y-m-d H:i:s"),
-					'update_date' => date("Y-m-d H:i:s"),
-					'payment_mode' => $this->input->post('payment_mode'),
+					'hotel_id' 				=> $this->input->post('hotel_id') , 
+					'from_date' 			=> $this->input->post("checkin_date") ,
+					'to_date' 				=> $this->input->post("checkout_date") ,
+					'total_room_amount' 	=> $this->input->post('all_room_price'),
+					'tax_percentage'		=> $this->input->post('gst'),
+					'tax_amount' 			=> $this->input->post('gst_price'),
+					'additional_tax' 		=> $this->input->post('total_tax_charge'),
+					'total_amount' 			=> $this->input->post('total_amount'),
+					'coupon_id' 			=> $this->input->post('coupon'),
+					'coupon_discount' 		=> $this->input->post('coupon_discount_amount'),
+					'discount_amount' 		=> $this->input->post('addition_discount'),
+					'gross_amount' 			=> $this->input->post('gross_amount'),
+					'pay_amount' 			=> $this->input->post('pay_amount'),
+					'create_date' 			=> date("Y-m-d H:i:s"),
+					'update_date' 			=> date("Y-m-d H:i:s"),
+					'payment_mode' 			=> $this->input->post('payment_mode'),
 				);
 			foreach ($this->input->post('room') as $booking_key => $booking_value) {
 				if($booking_value['room_id']){
@@ -158,7 +161,6 @@ class Booking_Controller extends MY_Controller
 			if($this->input->post('payment_mode')=="cash"){
 				if($result['error']==0 && $result['booking_id']!='' && $result['booking_id'] >0){
 					$this->session->set_flashdata('message','Hotel Booked Successfully, Id is'.$result['booking_id'].' !');
-					// redirect("Booking_Controller/booking_details/".$this->helper->encrypt_sha1($result['booking_id']));
 					redirect(AUTHOR_URL.'booking/view/'.$this->helper->encrypt_sha1($result['booking_id']));
 				}
 			}else{
@@ -184,9 +186,6 @@ class Booking_Controller extends MY_Controller
 					'client_id'=> $this->Client_id,
 				);
 			}
-			// echo "<pre>";
-			// print_r($data);
-			// die();
 		}
 		if($this->input->post('submit') && $this->Booking_Model->insert_extra_expances($data)){
 			$this->session->set_flashdata('message','data Inserted Successfully !');
@@ -267,29 +266,12 @@ class Booking_Controller extends MY_Controller
 		if ( ! $this->loggedIn) {
             redirect('admin/login');
         }
-        // $this->form_validation->set_rules('parent_item', lang("Parent Item Name"), 'required');
-        // $this->form_validation->set_rules('category_item', lang("Category Item Name"), 'required');
-        // if($this->form_validation->run() === true)
-        // {
-        //     $data = array(
-        //             'parent_item'   => $this->input->post('parent_item') , 
-        //             'item_name'     => $this->input->post('category_item') ,
-        //         );
-        // }
-        // if($this->form_validation->run() === true && $this->Inventory_model->insert_category_item($data))
-        // {
-        //     $this->session->set_flashdata('message', "Item Category Inserted successfully.");
-        //     redirect($_SERVER["HTTP_REFERER"]);
-        // }
         if($_POST['submit']){
         	$booking_id = $this->helper->decrypt_sha1($this->input->post('id'));
         	$status = "Canceled";
         	$this->Booking_Model->updateBookingStatus($booking_id,$status);
         	$this->session->set_flashdata('message','Booking Canceled Successfully, Id is'.$id.' !');
         	redirect(AUTHOR_URL.'booking/view/'.$id);
-        	// print_r($_POST);
-        	// print_r("submit");
-        	// die();
         }else{
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
             $this->data['id'] = $id;
@@ -297,5 +279,38 @@ class Booking_Controller extends MY_Controller
             $this->data['modal_js'] = $this->site->modal_js();
             $this->load->view($this->theme . 'booking/booking_cancel', $this->data);
         }
+	}
+	public function pay_booking_due($id,$gross_amount,$paid_amount){
+		if ( ! $this->loggedIn) {
+            redirect('admin/login');
+        }
+		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        $this->data['id'] = $id;
+        $this->data['gross_amount'] = $this->helper->decrypt_sha1($gross_amount);
+        $this->data['paid_amount'] = $this->helper->decrypt_sha1($paid_amount);
+        $this->data['message'] = $this->session->flashdata('message');
+        $this->data['modal_js'] = $this->site->modal_js();
+        $this->load->view($this->theme . 'booking/booking_due_pay', $this->data);
+	}
+	public function get_booking_due_amount($id){
+		if ( ! $this->loggedIn) {
+            redirect('admin/login');
+        }
+        $data = array(
+        	'booking_id' 	=> $this->helper->decrypt_sha1($this->input->post('id')) , 
+        	'amount' 		=> $this->input->post('pay_amount') , 
+        	'payment_mode' 	=> $this->input->post('payment_mode') , 
+        );
+        $booking_id = $this->helper->decrypt_sha1($this->input->post('id'));
+        $result = $this->Booking_Model->booking_due_pay($booking_id,$data);
+        if($this->input->post('payment_mode')=="cash"){
+			if($result['error']==0 && $result['booking_id']!='' && $result['booking_id'] >0){
+				$this->session->set_flashdata('message','Hotel Booked Successfully, Id is '.$result['booking_id'].' !');
+				redirect(AUTHOR_URL.'booking/view/'.$this->helper->encrypt_sha1($result['booking_id']));
+			}
+		}else{
+			$data_result = $this->helper->buildGetQuery($result);
+			redirect("Payment_Controller/make_payment/?".$data_result);
+		}
 	}
 }

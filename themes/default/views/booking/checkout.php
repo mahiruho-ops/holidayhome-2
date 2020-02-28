@@ -76,7 +76,6 @@
                             $date2 = date_create($checkout_date);
                             $diff = date_diff($date1,$date2);
                             $total_room_price =0;
-                            // print_r($diff->days);
                             foreach ($room_dtl as $room_dtl_key => $room_dtl_value) {
                                 if($room_dtl_value->roomCount == 0)
                                 {
