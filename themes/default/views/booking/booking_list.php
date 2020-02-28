@@ -16,11 +16,11 @@
                 });
                 aoData.push({
                     "name": "first_date",
-                    "value": "<?= $first_date ?>"
+                    "value": "<?= $first_date ?>"+" "+"00:00:00"
                 });
                 aoData.push({
                     "name": "last_date",
-                    "value": "<?= $last_date ?>"
+                    "value": "<?= $last_date ?>"+" "+"23:59:59"
                 });
                 aoData.push({
                     "name": "hotel_id",
@@ -47,9 +47,7 @@
     });
 </script>
 
-<div class="col-lg-12">
-    <!-- <p class="introtext"><?= lang('list_results'); ?></p> -->
-    <div class="table-responsive">
+<div class="table-responsive">
         <table id="rcvTable" cellpadding="0" cellspacing="0" border="0"
                 class="table table-bordered table-hover table-striped">
             <thead>
@@ -85,5 +83,3 @@
             </tfoot>
         </table>
     </div>
-    
-</div>

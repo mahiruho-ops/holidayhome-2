@@ -555,6 +555,7 @@ class Booking_Model extends CI_Model
         }
         $query=$this->db->get();
         return $query->result();
+        
     }
     public function booking_due_pay($booking_id,$data){
         $booking_result = $this->get_booking_detail($booking_id);

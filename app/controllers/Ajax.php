@@ -320,7 +320,8 @@ class Ajax extends MY_Controller
         }
     }
     public function get_booking_details($pdf=null,$xls=null){
-        
+        // print_r($this->input->post());
+        // die();
         if($pdf || $xls)
         {
             $this->db->select('id,hotel_name, concat(addrs ,"," ,street, "," ,StateName) as address, contact, DistrictName as city,replace(status,"_"," ") as status')
@@ -433,8 +434,9 @@ class Ajax extends MY_Controller
             ->join('city','city.DistCode=hotel_master.city','left')
             ->join('users','users.id=booking.user_id')
             ->where('booking.client_id',$this->Client_id)
-            ->where('booking.from_date>=',$this->input->post('first_date'))
-            ->where('booking.from_date<=',$this->input->post('last_date'));
+            // ->where('booking.from_date>=',$this->input->post('first_date'))
+            // ->where('booking.from_date<=',$this->input->post('last_date'));
+            ->where('booking.from_date between "'.$this->input->post('first_date').'" and "'.$this->input->post('last_date').'"');
             if($this->input->post('hotel_id')!=0 || $this->input->post('hotel_id')!='0'){
                 $this->db->where('booking.hotel_id',$this->input->post('hotel_id'));
             }
