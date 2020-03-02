@@ -2979,7 +2979,7 @@ blockquote .author {
     float: left;
     background: #fff;
     padding: 15px;
-    color: #fec105;
+    color: #222222;
     text-align: left;
 }
 .login_form .header-content-inner h1 {
@@ -2993,6 +2993,9 @@ blockquote .author {
     font-weight: 800;
     letter-spacing: 1px;
     margin: 50px 0 20px;
+}
+.fb-login-button{
+    width:100%;
 }
 /*** 25. Footer
 ------------------------------------------------------------------------------*/
@@ -3513,7 +3516,7 @@ footer {
     /* stupid browser compat. smh */
 }
 .center .change {
-    clearn: both;
+    clear: both;
     display: block;
     font-size: 10px;
     color: #ccc;

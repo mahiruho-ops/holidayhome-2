@@ -214,16 +214,10 @@
         <!-- jQuery -->
 
         
-       <!--  <script src="<?=base_url('themes/default/assets/frontend/js/jquery.min.js')?>" type="text/javascript"></script> -->
+       
         
       
 
-        <!-- jquery ui js -->
-
-        <script src="<?=base_url('themes/default/assets/frontend/js/jquery-ui.min.js')?>" type="text/javascript"></script>
-        <!-- <script src="<?=base_url('themes/default/assets/frontend/js/jquery-ui.js')?>" type="text/javascript"></script> -->
-
-        <!-- bootstrap js -->
 
         <script src="<?=base_url('themes/default/assets/frontend/js/bootstrap.min.js')?>" type="text/javascript"></script>
 
@@ -253,7 +247,7 @@
 
         <!-- range slider -->
 
-        <script src="<?=base_url('themes/default/assets/frontend/js/ion.rangeSlider.min.js')?>themes/default/assets/frontend/js/ion.rangeSlider.min.js" type="text/javascript"></script>
+        <script src="<?=base_url('themes/default/assets/frontend/js/ion.rangeSlider.min.js')?>" type="text/javascript"></script>
 
         <script src="<?=base_url('themes/default/assets/frontend/js/jquery.easing.min.js')?>" type="text/javascript"></script>
 

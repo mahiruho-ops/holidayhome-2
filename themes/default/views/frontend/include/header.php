@@ -1,4 +1,4 @@
-<!DOCTYPE php>
+<!DOCTYPE HTML>
 
 <php lang="en">
 
@@ -23,23 +23,24 @@
 
         <link rel="apple-touch-icon" type="image/x-icon" sizes="114x114" href="<?=base_url('assets/images/apple-touch-icon-114x114-precomposed.png')?>">
         
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+        <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
 
         <!-- Base Css -->
 
         <link href="<?=base_url('themes/default/assets/frontend/css/base.css')?>" rel="stylesheet" type="text/css"/>
          <!-- <link href="<?=base_url('themes/default/assets/frontend/css/jquery-ui.css')?>" 
             rel="stylesheet" type="text/css"/> -->
-              <script src="<?=base_url('themes/default/assets/frontend/js/jquery-3.3.1.js')?>" type="text/javascript"></script>
+        <script src="<?=base_url('themes/default/assets/frontend/js/jquery.min.js')?>" type="text/javascript"></script>
 
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/jquery/latest/jquery.min.js"></script>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+        <!-- <script type="text/javascript" src="https://cdn.jsdelivr.net/jquery/latest/jquery.min.js"></script> -->
+        <script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+        <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
 
 
     </head>
 
     <body>
+ 
 <?php 
 $url = $_SERVER['REQUEST_URI'];
 $pageName = explode('/', $url)[2];

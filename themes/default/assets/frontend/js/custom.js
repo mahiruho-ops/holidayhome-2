@@ -63,11 +63,7 @@ $(document).ready(function () {
         });
     });
 
-    // datepicker
-    $("#datepicker1").datepicker();
-    $("#datepicker2").datepicker();
-    $("#datepicker3").datepicker();
-    $("#datepicker4").datepicker();
+    
 
     //popular slide
     $("#popular-slide").owlCarousel({
