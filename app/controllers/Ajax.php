@@ -5,10 +5,10 @@ class Ajax extends MY_Controller
 	function __construct()
 	{
 		parent:: __construct();
-        if (!$this->loggedIn) {
-            $this->session->set_userdata('requested_page', $this->uri->uri_string());
-            $this->sma->md('login');
-        }
+        // if (!$this->loggedIn) {
+        //     $this->session->set_userdata('requested_page', $this->uri->uri_string());
+        //     $this->sma->md('login');
+        // }
 		$this->lang->load('auth', $this->Settings->user_language);
         $this->load->library('form_validation');
         $this->form_validation->set_error_delimiters($this->config->item('error_start_delimiter', 'ion_auth'), $this->config->item('error_end_delimiter', 'ion_auth'));

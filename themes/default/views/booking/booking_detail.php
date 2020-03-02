@@ -1,12 +1,5 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
-// echo "<pre>";
-// print_r($this->session->userdata());
-// print_r($this->data);
-// print_r($total_paid_amount);
-// print_r($booking->gross_amount);
-// die();
 ?>
-
 <div class="box">
 	<div class="box-header">
 		<h2 class="blue">
@@ -16,7 +9,6 @@
 	<div class="box-content">
 		<div class="row">
 			<div class="col-md-6">
-                
                 <div class="row">
                     <div class="col-md-2">
                         <img class="img-thumbnail" src = "<?=base_url('assets/uploads/hotel_image/').$hotel_images[0]['image']?>"/>
@@ -135,8 +127,12 @@
 							}
 					?>
 						<tr>
-							<td colspan="2" style="text-align: right !important;">Total Pay Amount</td>
+							<td colspan="2" style="text-align: right !important;">Total Paid Amount</td>
 							<td><?=$total_paid_amount?></td>
+						</tr>
+						<tr>
+							<td colspan="2" style="text-align: right !important;">Due Amount</td>
+							<td><?=$booking->gross_amount-$total_paid_amount?></td>
 						</tr>
 					<?php
 						}else{
@@ -152,16 +148,12 @@
 		</div>
 		<?php
 			if($booking->status!='Canceled'){
-				// $total_paid_amount =0;
-				// foreach($success_payment_detail as $success_payment_detail_key => $success_payment_detail_value) {
-				// 	$total_paid_amount +=$success_payment_detail_value->amount;
-				// }
 		?>
-			<a href="<?=AUTHOR_URL."booking/cancel/".$id?>" class="btn btn-danger" data-toggle="modal" data-target="#myModal">Cancel</a>
+			<a href="<?=AUTHOR_URL."booking/cancel/".$id?>" class="btn btn-danger" data-toggle="modal" data-target="#myModal">Cancel Booking</a>
 		<?php
 				if($booking->gross_amount != $total_paid_amount){
 		?>
-			<a href="<?=AUTHOR_URL."booking/pay/".$id.'/'.$this->helper->encrypt_sha1($booking->gross_amount).'/'.$this->helper->encrypt_sha1($total_paid_amount)?>" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Pay</a>
+			<a href="<?=AUTHOR_URL."booking/pay/".$id.'/'.$this->helper->encrypt_sha1($booking->gross_amount).'/'.$this->helper->encrypt_sha1($total_paid_amount)?>" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Clear Dues</a>
 		<?php
 				}
 			}

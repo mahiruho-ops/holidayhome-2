@@ -19,7 +19,7 @@
             </div>
         </div>
         <div class="modal-footer">
-            <?php echo form_submit('submit', 'Cancel', 'class="btn btn-primary"'); ?>
+            <?php echo form_submit('submit', 'Yes', 'class="btn btn-primary"'); ?>
         </div>
     </div>
     <?php echo form_close(); ?>

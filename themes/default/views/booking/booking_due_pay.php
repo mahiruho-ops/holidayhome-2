@@ -4,7 +4,7 @@
         <div class="modal-header">
             <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><i class="fa fa-2x">&times;</i>
             </button>
-            <h4 class="modal-title" id="myModalLabel">Booking Cancel</h4>
+            <h4 class="modal-title" id="myModalLabel">Clear Dues</h4>
         </div>
         <?php
             $attrib = array('data-toggle' => 'validator', 'role' => 'form');
@@ -20,7 +20,7 @@
                             <td><?=$gross_amount?></td>
                         </tr>
                         <tr>
-                            <td>paid Amount</td>
+                            <td>Paid Amount</td>
                             <td><?=$paid_amount?></td>
                         </tr>
                         <tr>
@@ -28,7 +28,7 @@
                             <td><input type="text" name="pay_amount" class="form-control" value="<?=$gross_amount - $paid_amount?>"></td>
                         </tr>
                         <tr>
-                            <td>Paid By</td>
+                            <td>Payment Mode</td>
                             <td>
                                 <select name="payment_mode" id="payment_mode" class="form-control">
                                     <option value="">Select Payment Mode</option>
@@ -39,7 +39,6 @@
                             </td>
                         </tr>
                     </table>
-                    <!-- <h2>Are you sure! You want to cancel this booking.sdsdsdfsddfs</h2> -->
                 </div>
             </div>
         </div>

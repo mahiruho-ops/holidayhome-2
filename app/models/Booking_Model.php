@@ -1,4 +1,5 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed');
+error_reporting(0);
 class Booking_Model extends CI_Model
 {
     public function __construct()
@@ -57,6 +58,7 @@ class Booking_Model extends CI_Model
                 'checkout'=>$CheckOut
             );
             $hotel['url'] = site_url('admin/booking/hotel?') . $this->helper->buildGetQuery($urlArray);
+            $hotel['public_url'] = site_url('booking/hotel?') . $this->helper->buildGetQuery($urlArray);
             $hotel['categories']= $categories;
             if(count($categories) >0)
             {
@@ -66,8 +68,12 @@ class Booking_Model extends CI_Model
             }
             $hotel['hotel_images'] = $this->hotel_images($hotel['id']);
             $hotel['amenities'] = $this->get_hotel_amenities($hotel['id']);
+            $hotel['client_details'] = $this->get_hotel_client($hotel['client_id']);
         }
         return $hotels;
+    }
+    public function get_hotel_client($client_id){
+        return $this->db->get_where('client',array('id'=>$client_id))->row();
     }
 
     public function hotel_summary($hotel_id,$checkIn,$checkOut)

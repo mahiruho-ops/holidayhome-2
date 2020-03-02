@@ -144,7 +144,7 @@ $pageName = explode('/', $url)[2];
 
                             <li class="<?=($pageName=='destination.php'?'active':'')?>"><a href="<?=base_url('destination')?>">Destinations</a></li>
 
-                            <li class="<?=($pageName=='hotels-list.php'?'active':'')?>"><a href="<?=base_url('hotels_list')?>">Holiday Homes</a></li>
+                            <li class="<?=($pageName=='hotels-list.php'?'active':'')?>"><a href="<?=base_url('hotel')?>">Holiday Homes</a></li>
 
                             <!-- <li><a href="blog-grid-1.php">Blog</a></li> -->
 
