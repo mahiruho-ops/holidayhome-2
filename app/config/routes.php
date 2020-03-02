@@ -56,15 +56,17 @@ $route['translate_uri_dashes'] = FALSE;
 //  Start Frontend User  //
 $route['default_controller'] = "user/Home";
 $route['destination'] = "user/Home/destination";
+// $route['hotels_list'] = "user/home/hotels_list";
 $route['about'] = "user/home/about";
 $route['contact'] = "user/home/contact";
-$route['hotels_list'] = "user/home/hotels_list";
-$route['hotels-listing/(:any)'] = "user/home/hotels_list/$1";
-$route['tour_details'] = "user/home/tour_details";
-$route['hotel-detail/(:num)'] = "user/home/tour_details/$1";
-$route['hotels_grid'] = "user/home/hotels_grid";
-$route['login'] = "user/home/user_login";
-$route['signup'] = "user/home/user_signup";
+$route['hotel'] = "user/Home/search_hotel";
+// $route['booking/(:any)'] = "user/Home/booking_hotel/$1";
+// $route['hotels-listing/(:any)'] = "user/home/hotels_list/$1";
+// $route['tour_details'] = "user/home/tour_details";
+// $route['hotel-detail/(:num)'] = "user/home/tour_details/$1";
+// $route['hotels_grid'] = "user/home/hotels_grid";
+// $route['login'] = "user/home/user_login";
+// $route['signup'] = "user/home/user_signup";
 // $route['about'] = "user/home/about";
 //  End Frontend User  //
 
@@ -139,6 +141,10 @@ $route['admin/booking/EditExtraCharge/(:any)'] = "Booking_Controller/edit_bookin
 $route['admin/booking/details'] = "Booking_Controller/hotel_details";
 $route['admin/booking/hotel'] = "Booking_Controller/hotel";
 $route['admin/booking/list'] = "Booking_Controller/index";
+$route['admin/booking/view/(:any)'] = "Booking_Controller/booking_detail/$1";
+$route['admin/booking/cancel/(:any)'] = "Booking_Controller/cancel_booking/$1";
+$route['admin/booking/pay/(:any)/(:any)/(:any)'] = "Booking_Controller/pay_booking_due/$1/$2/$3";
+$route['admin/booking/get-paid/(:any)'] = "Booking_Controller/get_booking_due_amount/$1";
 // $route['admin/booking/hotel/(:any)/(:any)/(:any)'] = "Booking_Controller/hotel/$1/$2/$3";
 // $route['admin/booking/hotel/(:any)/(:any)/(:any)/(:any)/(:any)/(:any)'] = "Booking_Controller/hotel/$1/$2/$3/$4/$5/$6";
 // End Hotel Booking //

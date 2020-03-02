@@ -2,9 +2,6 @@
 ?>
 <?php
     echo form_open("Booking_Controller/checkout_payment", 'id="action-form" data-toggle = "validator"');
-    // print_r($user_dtl);
-    // print_r($room_dtl);
-    // print_r($user_dtl->user_id);
     echo form_hidden("hotel_id",$hotel_id);
     echo form_hidden("checkin_date",$checkin_date);
     echo form_hidden("checkout_date",$checkout_date);
@@ -21,8 +18,6 @@
         echo form_hidden('user[pincode]',$user_dtl->pincode);
         echo form_hidden('user[email]',$user_dtl->email);
     }
-    // print_r($hotel_detail);
-    // die();
 ?>
 <div class="box">
     <div class="box-header">
@@ -76,7 +71,6 @@
                             $date2 = date_create($checkout_date);
                             $diff = date_diff($date1,$date2);
                             $total_room_price =0;
-                            // print_r($diff->days);
                             foreach ($room_dtl as $room_dtl_key => $room_dtl_value) {
                                 if($room_dtl_value->roomCount == 0)
                                 {
@@ -224,7 +218,6 @@
                 </div>
             </div>
             <div class="col-lg-12 clearfix">
-                <!-- <input type="hidden" name="total_row_id" id="total_row_id" value="0"> -->
                 <button type="submit" class="btn btn-primary pull-right">Pay Now</button>
             </div>
             

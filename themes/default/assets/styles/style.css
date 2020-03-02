@@ -2774,4 +2774,7 @@ h2.panel_header{
     .hotel-price span{font-size: 24px;font-weight: 800;}
     .hotel-name .panel-title{font-size:20px;font-weight: 700;}
     .header {margin-top: 5px;font-weight: 600;}
+    tr.booking-dtl td {
+        cursor: pointer;
+    }
 /* Gaurav End */

@@ -30,65 +30,32 @@
                                 <div class="tab-content">
                                 
                                     <div class="tab-pane fade in active" id="tab2default">
-                                        <?php echo form_open('hotels_list', 'id="action-form" data-toggle = "validator"'); 
-                                        form_hidden('hotelid', 'hotelid');
+                                        <?php 
+                                            echo form_open('hotel', 'id="action-form" data-toggle = "validator"'); 
+                                            $arr = array(
+                                                "city"=>set_value("city"),
+                                                "state"=>set_value("state"),
+                                                "hotel_id"=>set_value("hotel_id")
+                                            );
+                                            echo form_hidden($arr);
+                                            echo form_input(array("name"=>"checkin","class"=>"daterange-startdate","value"=>set_value("checkin"),"type"=>"hidden"));
+                                            echo form_input(array("name"=>"checkout","class"=>"daterange-enddate","value"=>set_value("checkout"),"type"=>"hidden"));
                                         ?>
                                             <div class="row">
                                                 <div class="col-xs-12 col-sm-9 col-md-10">
                                                     <div class="row panel-margin">
-                                                        <div class="col-xs-6 col-sm-4 col-md-4 panel-padding">
+                                                        <div class="col-xs-6 col-sm-6 col-md-6 panel-padding">
                                                             <label>Search </label>
                                                             <div class="icon-addon">
-                                                                <input type="text" name="location" class="form-control" id="location" placeholder="Search Location" value="">
-                                                                <label class="glyphicon fa fa-search"  title="email"></label>
+                                                                <input type="text" class="form-control locationAutoComplete" onclick="$(this).select();" placeholder="Search by location, or hotel" name="searchString" value="<?=set_value("searchString")?>"/>
                                                             </div>
                                                         </div>
-                                                        <div class="col-xs-6 col-sm-4 col-md-4 panel-padding">
+                                                        <div class="col-xs-6 col-sm-6 col-md-6 panel-padding">
                                                             <label>Arrival</label>
                                                             <div class="icon-addon">
-                                                                <input type="text" name="daterange" placeholder="DD-MM-YYYY" class="form-control" required/>
-                                                                <label class="glyphicon fa fa-calendar"  title="email"></label>
+                                                                <input type="text" class="form-control daterange" name="daterange" value="<?=set_value('daterange')?>" id="daterange"/>
                                                             </div>
                                                         </div>
-                                                        <!-- <div class="col-xs-6 col-sm-4 col-md-2 panel-padding">
-                                                            <label>Arrival</label>
-                                                            <div class="icon-addon">
-                                                                <input type="text" placeholder="Date" class="form-control" id="datepicker3" required/>
-                                                                <label class="glyphicon fa fa-calendar"  title="email"></label>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-xs-6 col-sm-4 col-md-2 panel-padding">
-                                                            <label>Going</label>
-                                                            <div class="icon-addon">
-                                                                <input type="text" placeholder="Date" class="form-control" id="datepicker4" required/>
-                                                                <label class="glyphicon fa fa-calendar"  title="email"></label>
-                                                            </div>
-                                                        </div> -->
-                                                        <div class="col-xs-6 col-sm-4 col-md-2 hidden-sm panel-padding">
-                                                            <label>Person</label>
-                                                            <!-- filters select -->
-                                                            <div class="select-filters">
-                                                                <select name="person" id="person2" required>
-                                                                    <option value="1" selected="">1</option>
-                                                                    <option value="2">2</option>
-                                                                    <option value="3">3</option>
-                                                                    <option value="4">4</option>
-                                                                </select>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-xs-6 col-sm-4 col-md-2 hidden-sm panel-padding">
-                                                            <label>Child</label>
-                                                            <!-- filters select -->
-                                                            <div class="select-filters">
-                                                                <select name="child" id="child2" required>
-                                                                    <option value="1" selected="">1</option>
-                                                                    <option value="2">2</option>
-                                                                    <option value="3">3</option>
-                                                                    <option value="4">4</option>
-                                                                </select>
-                                                            </div>
-                                                        </div>
-                                                        
                                                     </div>
                                                 </div>
                                                 <div class="col-xs-12 col-sm-3 col-md-2">
@@ -121,7 +88,6 @@
                                         </div>
                                     </div>
                                     <div class="col-xs-6 col-sm-3 col-md-2">
-                                        <!-- filters select -->
                                         <div class="select-filters">
                                             <select name="sort_price" id="sort-price">
                                                 <option value="" selected="">Sort by price</option>
@@ -131,7 +97,6 @@
                                         </div>
                                     </div>
                                     <div class="col-xs-6 col-sm-3 col-md-2">
-                                        <!-- filters select -->
                                         <div class="select-filters">
                                             <select name="sort_price" id="sort-rank">
                                                 <option value="" selected="">Sort by ranking</option>
@@ -299,50 +264,66 @@
                                     <div class="row">
                                         <div class="col-sm-12">
                                             <div class="hotel-list-content">
-                                                <?php
-                                                    foreach ($get_hotel as $key => $row) {
-                                                       ?>
+                                            <?php
+                                                if(count($hotels)>0){
+                                                    foreach ($hotels as $hotels_key => $hotels_value) {
+                                            ?>
+                                                    <a href="<?=$hotels_value['public_url']?>">
                                                         <div class="hotel-item">
-                                                            <!-- hotel Image-->
+                                                            <!-- Hotel Image -->
                                                             <div class="hotel-image">
-                                                                <a href="#">
-                                                                    <div class="img"><img src="<?=base_url('assets/uploads/hotel_image/').$row->image?>"  alt="" class="img-responsive"></div>
-                                                                </a>
+                                                                <div class="img">
+                                                                    <img src="<?=base_url('assets/uploads/hotel_image/'.$hotels_value['hotel_images'][0]['image'])?>">
+                                                                </div>
                                                             </div>
-                                                            <!-- hotel body-->
+                                                            <!-- hotel Body -->
                                                             <div class="hotel-body">
                                                                 <div class="ratting">
                                                                     <i class="fa fa-star"></i>
                                                                     <i class="fa fa-star"></i>
                                                                     <i class="fa fa-star"></i>
-                                                                    <i class="fa fa-star-half-o"></i>
-                                                                    <i class="fa fa-star-o"></i>
+                                                                    <i class="fa fa-star"></i>
+                                                                    <i class="fa fa-star"></i>
                                                                 </div>
-                                                                <!-- title-->
-                                                                <h3><?=$row->hotel_name;?></h3>
-                                                                <!-- Text Intro-->
-                                                                <p class="addrs"><?=$row->adress;?></p>
+                                                                <!-- Title -->
+                                                                <h3><?=$hotels_value['hotel_name'];?></h3>
+                                                                <!-- Text Intro -->
+                                                                <p class="addrs"><?=$hotels_value['addrs']?></p>
                                                                 <ul class="facilities">
-                                                                    <li>TV</li>
-                                                                    <li>AC</li>
-                                                                    <li>Frezze</li>
+                                                                <?php
+                                                                    foreach ($hotels_value['amenities'] as $hotels_amenities_key => $hotels_amenities_value) {
+                                                                ?>
+                                                                    <li><?=$hotels_amenities_value['amenity_name']?></li>
+                                                                <?php
+                                                                    }
+                                                                ?>
                                                                 </ul>
-                                                                <p class="client_view"><?=$row->client_name;?></p>
+                                                                <p class="client_view"><?=$hotels_value['client_details']->client_name;?></p>
                                                             </div>
                                                             <div class="hotel-right"> 
                                                                 <div class="hotel-person">from 
 
-                                                                    <span class="color-blue">&#8377; <?=$row->price?></span> 
+                                                                    <span class="color-blue">&#8377; <?=$hotels_value['min_price']?></span> 
                                                                 person</div>
-                                                                <a class="thm-btn" href="<?=base_url('hotel-detail/').$row->hotel_id;?>">Details</a>
+                                                                <button class="thm-btn">Details</button>
                                                             </div>
                                                         </div>
-                                                       <?php 
+                                                    </a>
+                                            <?php  
                                                     }
-                                                ?>
+                                                }else{
+                                            ?>
+                                                <div class="hotel-item">
+                                                    <div class="hotel-body">
+                                                        <h1>Not Hotel found......</h1>
+                                                    </div>
+                                                </div>
+                                            <?php
+                                                }
+                                            ?>
                                             </div>
                                             <!-- pagination -->
-                                            <div class="pagination-inner">
+                                            <?php /* ?><div class="pagination-inner">
                                                 <!-- pager -->
                                                 <ul class="pager">
                                                     <li class="previous"><a href="#">Previous</a></li>
@@ -357,11 +338,11 @@
                                                     <li><a href="#">...</a></li>
                                                     <li><a href="#">15</a></li>
                                                 </ul>
-                                            </div>
+                                            </div><?php */ ?>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="tab-pane fade" id="hotels_grid" role="tabpanel" aria-labelledby="profile-tab">
+                                <?php /* ?><div class="tab-pane fade" id="hotels_grid" role="tabpanel" aria-labelledby="profile-tab">
 
                                     <div class="row">
                                         <div class="col-sm-12">
@@ -379,45 +360,25 @@
                                                                 <a href="#"><img src="<?=base_url('themes/default/assets/frontend/images/hotel-370x370-1.jpg')?>" alt="1" class="img-responsive" /></a>
 
                                                             </div>
-
                                                             <div class="grid-content">
-
                                                                 <div class="grid-price text-right">
-
                                                                     Only <span><sub>$</sub>785</span>
-
                                                                 </div>
-
                                                                 <div class="grid-text">
-
                                                                     <div class="place-name">Mariott Hotel</div>
-
                                                                     <div class="travel-times">
-
                                                                         <h4 class="pull-left">3 days 2 nights </h4>
-
                                                                         <span class="pull-right">
-
                                                                             <i class="fa fa-star"></i>
-
                                                                             <i class="fa fa-star"></i>
-
                                                                             <i class="fa fa-star"></i>
-
                                                                             <i class="fa fa-star"></i>
-
                                                                             <i class="fa fa-star"></i>
-
                                                                         </span>
-
                                                                     </div>
-
                                                                 </div>
-
                                                             </div>
-
                                                         </div>
-
                                                     </div> <!-- ../grid item -->
 
                                                     <div class="col-md-4 col-sm-6 col-xs-12 grid-item">
@@ -992,7 +953,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                </div>
+                                </div><?php */ ?>
                             </div>
                         </div>
                     </div>
@@ -1021,7 +982,7 @@
 
 
 <script type="text/javascript">
-  $('input[name="daterange"]').daterangepicker();
+  // $('input[name="daterange"]').daterangepicker();
 
     $(document).ready(function(){
         $('#location').autocomplete({

@@ -132,7 +132,9 @@ class Payment_Controller extends MY_Controller
             $id=$this->Booking_Model->paytm_transaction_control();
             if($id){
                 $this->session->set_flashdata('messgae',$this->input->post('RESPMSG'));
-                redirect(base_url('Booking_Controller/booking_detail/'.$id));
+                
+                $this->session->unset_userdata(array('failed_booking'));
+                redirect(AUTHOR_URL.'booking/view/'.$this->helper->encrypt_sha1($id));
             }
             // echo "<b>Checksum matched and following are the transaction details:</b>" . "<br/>";
             // $booking_dtl=$this->Bookin_Model->get_booking_detail($this->input->post('ORDERID'));
@@ -161,7 +163,8 @@ class Payment_Controller extends MY_Controller
         $id=$this->Booking_Model->razorpapy_transaction_control();
         if($id){
             $this->session->set_flashdata('messgae','Payment Completed Successfully !');
-            redirect(base_url('Booking_Controller/booking_detail/'.$id));
+            $this->session->unset_userdata(array('failed_booking'));
+            redirect(AUTHOR_URL.'booking/view/'.$this->helper->encrypt_sha1($id));
         }
     }
     public function create_order($order_dtl){
@@ -265,5 +268,20 @@ class Payment_Controller extends MY_Controller
         }
 
     }
+    public function google_api(){
+        // die('hi');
+        require_once APPPATH . "/third_party/google-api/vendor/autoload.php";
 
+        $google =new Google_Client();
+        // die('hi');
+        $google->setClientId("330137697266-kea6ipsd1amla0lfn92tmclsqma9bpa3.apps.googleusercontent.com");
+        // die('hi');
+        $google->setClientSecret("gCyzfrD9Ab2toiPSfkZEcYwA");
+        $google->setApplicationName("Holiday Home");
+        $google->setRedirectUri("http://localhost/HolidayHome/Login/google_api");
+        $google->addScope("email");
+        // die('hi');
+        $login_url=$google->createAuthUrl();
+        echo "<script>window.location.href='".$login_url."'</script>";
+    } 
 }

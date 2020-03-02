@@ -5,10 +5,10 @@ class Ajax extends MY_Controller
 	function __construct()
 	{
 		parent:: __construct();
-        if (!$this->loggedIn) {
-            $this->session->set_userdata('requested_page', $this->uri->uri_string());
-            $this->sma->md('login');
-        }
+        // if (!$this->loggedIn) {
+        //     $this->session->set_userdata('requested_page', $this->uri->uri_string());
+        //     $this->sma->md('login');
+        // }
 		$this->lang->load('auth', $this->Settings->user_language);
         $this->load->library('form_validation');
         $this->form_validation->set_error_delimiters($this->config->item('error_start_delimiter', 'ion_auth'), $this->config->item('error_end_delimiter', 'ion_auth'));
@@ -320,6 +320,8 @@ class Ajax extends MY_Controller
         }
     }
     public function get_booking_details($pdf=null,$xls=null){
+        // print_r($this->input->post());
+        // die();
         if($pdf || $xls)
         {
             $this->db->select('id,hotel_name, concat(addrs ,"," ,street, "," ,StateName) as address, contact, DistrictName as city,replace(status,"_"," ") as status')
@@ -416,17 +418,36 @@ class Ajax extends MY_Controller
             </ul>
             </div></div>';
             // $this->db->protect_identifiers('booking');
+            if($this->session->userdata('group_id')=='6'){
+                $this->db->select('*')
+                ->from('users')
+                ->where('id',$this->session->userdata('user_id'));
+                $q=$this->db->get();
+                $hotel_id=$q->row()->hotel_id;
+                
+            }
             $this->datatables
-            ->select('bk.id,bk.create_date,bk.from_date,bk.to_date, concat(hotel_name ,"," ,StateName, "," ,DistrictName) as address,concat(first_name," ",last_name,", ",phone ) as user_dtl, bk.status ')
-            ->from("booking bk,booking")
-            ->join('hotel_master hm','booking.hotel_id=hm.id','left')
-            ->join('state','hm.state=state.StCode','left')
-            ->join('city','city.DistCode=hm.city','left')
+            ->select('booking.id,DATE_FORMAT(mcs_booking.create_date,"%d-%m-%Y %H:%i:%s") as create_date,DATE_FORMAT(mcs_booking.from_date,"%d-%m-%Y %H:%i:%s") as from_date,DATE_FORMAT(mcs_booking.to_date,"%d-%m-%Y %H:%i:%s") as to_date, concat(hotel_name ,"," ,StateName, "," ,DistrictName) as address,concat(first_name," ",last_name,", ",phone ) as user_dtl, booking.status ')
+            ->from("booking")
+            ->join('hotel_master','booking.hotel_id=hotel_master.id','left')
+            ->join('state','hotel_master.state=state.StCode','left')
+            ->join('city','city.DistCode=hotel_master.city','left')
             ->join('users','users.id=booking.user_id')
             ->where('booking.client_id',$this->Client_id)
-            ->group_by('booking.id');
+            // ->where('booking.from_date>=',$this->input->post('first_date'))
+            // ->where('booking.from_date<=',$this->input->post('last_date'));
+            ->where('booking.from_date between "'.$this->input->post('first_date').'" and "'.$this->input->post('last_date').'"');
+            if($this->input->post('hotel_id')!=0 || $this->input->post('hotel_id')!='0'){
+                $this->db->where('booking.hotel_id',$this->input->post('hotel_id'));
+            }
+            else{
+                if($this->session->userdata('group_id')=='6'){
+                    $this->db->where('booking.hotel_id',$hotel_id);
+                }
+            }
+            // ->group_by('booking.id');
             // ->order_by('id');
-            $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)");
+            $this->datatables->add_column("Actions", "$1", "encrypt_sha1(booking.id)");
             echo $this->datatables->generate();
         }
     }

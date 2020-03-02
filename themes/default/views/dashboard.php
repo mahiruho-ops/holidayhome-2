@@ -64,6 +64,19 @@
 </div>
 <div class="box">
     <div class="box-header">
+        <h2 class="blue"><i class="fa fa-th"></i><span class="break"></span>Today's Booking</h2>
+    </div>
+    <div class="box-content">
+        <?php
+            $data['first_date']=$this->input->post('checkin')?$this->input->post('checkin'):date('Y-m-d 00:00:00');
+            $data['last_date']=$this->input->post('checkout')?$this->input->post('checkout'):date('Y-m-d 23:59:59');
+            $data['hotel_id']=$this->input->post('hotel')?$this->input->post('hotel'):0;
+            $this->load->view($this->theme.'booking/booking_list',$data);
+        ?>
+    </div>
+</div> 
+<div class="box">
+    <div class="box-header">
         <h2 class="blue"><i class="fa fa-th"></i><span class="break"></span>Calender</h2>
     </div>
     <div class="box-content">

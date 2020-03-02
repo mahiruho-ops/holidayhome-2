@@ -1,4 +1,5 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed');
+error_reporting(0);
 class Booking_Model extends CI_Model
 {
     public function __construct()
@@ -57,6 +58,7 @@ class Booking_Model extends CI_Model
                 'checkout'=>$CheckOut
             );
             $hotel['url'] = site_url('admin/booking/hotel?') . $this->helper->buildGetQuery($urlArray);
+            $hotel['public_url'] = site_url('booking/hotel?') . $this->helper->buildGetQuery($urlArray);
             $hotel['categories']= $categories;
             if(count($categories) >0)
             {
@@ -66,8 +68,12 @@ class Booking_Model extends CI_Model
             }
             $hotel['hotel_images'] = $this->hotel_images($hotel['id']);
             $hotel['amenities'] = $this->get_hotel_amenities($hotel['id']);
+            $hotel['client_details'] = $this->get_hotel_client($hotel['client_id']);
         }
         return $hotels;
+    }
+    public function get_hotel_client($client_id){
+        return $this->db->get_where('client',array('id'=>$client_id))->row();
     }
 
     public function hotel_summary($hotel_id,$checkIn,$checkOut)
@@ -238,9 +244,6 @@ class Booking_Model extends CI_Model
         return $q->result();
     }
     public function insert_extra_expances($booking_id){
-        // $this->db->insert_batch('booking_extra_expances',$data);
-        // return true;
-        // $booking_id=$this->helper->decrypt_sha1($booking_id);
         foreach ($this->input->post('description') as $key => $value) {
             if($this->input->post('expances_id')[$key]=='0'){
                 $data=array(
@@ -259,14 +262,11 @@ class Booking_Model extends CI_Model
             }
             else{
                 $data=array(
-                    // 'booking_id'=> $booking_id,
                     'description'=> $value ,
                     'price'=> $this->input->post('price')[$key] ,
                     'rate'=> $this->input->post('rate')[$key] ,
                     'quantity'=> $this->input->post('quantity')[$key] ,
-                    // 'create_by'=> $this->session->userdata('user_id') ,
                     'update_by'=> $this->session->userdata('user_id') ,
-                    // 'create_date'=> date('Y-m-d H:i:s'),
                     'update_date'=> date('Y-m-d H:i:s') ,
                     'client_id'=> $this->Client_id ,
                 );
@@ -356,9 +356,7 @@ class Booking_Model extends CI_Model
                             'payment_method' => $booking['payment_mode'], 
                             'booking_id' => $booking_id_data['booking_id'] ,
                         );
-                        // $data_result = $this->helper->buildGetQuery($data);
                         return $data_result;
-                        // redirect("Payment_Controller/make_payment/?".$data_result);
                     }
                 }
             }
@@ -375,7 +373,7 @@ class Booking_Model extends CI_Model
         $bookingdata['user_id'] = $user_id;
         $bookingdata['order_id'] = $this->random_strings(5).strtotime(date('Y-m-d H:i:s'));
         $bookingdata['gross_amount'] = $bookingdata['gross_amount'] - $bookingdata['discount_amount'];
-        if($bookingdata['payment_mode']=="Cash"){
+        if($bookingdata['payment_mode']=="cash"){
             if($bookingdata['pay_amount']!=$bookingdata['gross_amount']){
                 $bookingdata['status'] ="Hold";
             }else{
@@ -477,14 +475,13 @@ class Booking_Model extends CI_Model
     {
         $where = array("booking_id"=>$booking_id,'canceled'=>0);
         $toUpdate = array('canceled'=>($status=="Canceled"?1:0));
-
         if($this->db->update('booking_room',$toUpdate,$where))
         {
             $this->db->update('booking',array('status'=>$status),array('id'=>$booking_id));
+            return true;
         }
     }
     public function razorpapy_transaction_control(){
-        // $oder_id=explode('_',$this->input->post('ORDERID'));
         $booking_dtl=$this->get_booking_detail_by_order_id($this->input->post('order_id'));
         $txn_dtl=serialize($this->input->post());
         $data=array(
@@ -564,6 +561,35 @@ class Booking_Model extends CI_Model
         }
         $query=$this->db->get();
         return $query->result();
+        
+    }
+    public function booking_due_pay($booking_id,$data){
+        $booking_result = $this->get_booking_detail($booking_id);
+        if($data['payment_mode']=="cash"){
+            $payment = array(
+                'booking_id' => $booking_id , 
+                'amount' => $data['amount'],
+                'payment_mode' => $data['payment_mode'],
+                'create_by' => $this->session->userdata("user_id"),
+                'create_date' => date('Y-m-d H:i:s'),
+                'update_by' => $this->session->userdata('user_id'),
+            );
+            $this->db->insert('booking_payment',$payment);
+            $return_data = array(
+                'error' => 0,
+                'booking_id' => $booking_id , 
+            );
+            return $return_data;
+        }else{
+            $data_result = array(
+                'user_id' => $booking_result->user_id,
+                'amount' => $data['amount'] ,
+                'order_id' => $booking_result->order_id,
+                'payment_method' => $data['payment_mode'], 
+                'booking_id' => $booking_id ,
+            );
+            return $data_result;
+        }
     }
 
 }

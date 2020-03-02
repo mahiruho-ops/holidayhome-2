@@ -173,12 +173,12 @@ $(document).ready(function () {
     });
 
     // tooltip
-    $('[data-toggle="tooltip"]').tooltip();
+    // $('[data-toggle="tooltip"]').tooltip();
     //counter
-    $('.count-number').counterUp({
-        delay: 10,
-        time: 5000
-    });
+    // $('.count-number').counterUp({
+        // delay: 10,
+        // time: 5000
+    // });
     //gallery
     $('.zoom-gallery').magnificPopup({
         delegate: 'a',
@@ -241,6 +241,60 @@ $(document).ready(function () {
     // Animate loader off screen
     $(".se-pre-con").fadeOut("slow");
 
+    $('.locationAutoComplete').autocomplete({
+        method : 'POST',
+        source: "ajax/searchLocationOrHotel",
+        //clearButton: true,
+        select: function (event, ui) {
+            // console.log(ui);
+            var form = $(this).closest('form');
+            form.find('input[name=hotel_id]').val(ui.item.detail.hotelId);
+            form.find('input[name=city]').val(ui.item.detail.cityId);
+            form.find('input[name=state]').val(ui.item.detail.stateId);
+        },
+        change: function( event, ui ) {
+            var form = $(this).closest('form');
+            if(ui.item !=null)
+            {
+                form.find('input[name=hotel_id]').val(ui.item.detail.hotelId);
+                form.find('input[name=city]').val(ui.item.detail.cityId);
+                form.find('input[name=state]').val(ui.item.detail.stateId);
+            }
+            else{
+                form.find('input[name=hotel_id]').val("");
+                form.find('input[name=city]').val('');
+                form.find('input[name=state]').val('');
+            }
+        }
+        
+    });
+
+    var startDate = $(".daterange-startdate");
+    var endDate = $(".daterange-enddate");
+    if(startDate && startDate.length !=0)
+    {
+        if(startDate.val() == undefined || startDate.val() == "")
+        {
+            startDate.val(moment().format("YYYY-MM-DD"));
+            endDate.val(moment().add('days', 1).format("YYYY-MM-DD"));
+        }
+    }
+    $('.daterange').daterangepicker({
+        "autoApply": true,
+        "minDate":moment().format("ddd, DD MMM, YYYY"),
+        "locale": {
+            "format": "ddd, DD MMM, YYYY"
+        },
+        // "startDate": moment().format("ddd, DD MMM, YYYY"),
+        // "endDate": moment().add('days', 1).format("ddd, DD MMM, YYYY")
+    }, function(start, end, label) {
+        console.log("hello");
+        if(startDate && startDate.length !=0)
+        {
+            startDate.val(start.format('YYYY-MM-DD'));
+            endDate.val(end.format('YYYY-MM-DD'));
+        }
+    });
 });
 
 

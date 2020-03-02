@@ -14,29 +14,40 @@
                     "name": "<?= $this->security->get_csrf_token_name() ?>",
                     "value": "<?= $this->security->get_csrf_hash() ?>"
                 });
+                aoData.push({
+                    "name": "first_date",
+                    "value": "<?= $first_date ?>"+" "+"00:00:00"
+                });
+                aoData.push({
+                    "name": "last_date",
+                    "value": "<?= $last_date ?>"+" "+"23:59:59"
+                });
+                aoData.push({
+                    "name": "hotel_id",
+                    "value": "<?= $hotel_id ?>"
+                });
                 $.ajax({'dataType': 'json', 'type': 'POST', 'url': sSource, 'data': aoData, 'success': fnCallback});
             },
-            "aoColumns": [{"bVisible":false}, null, null,null,null,null,null,{"bSortable":false}],
+            "aoColumns": [{"bVisible":false}, null, null,null,null,null,null,{"bVisible":false}],
             'fnRowCallback': function (nRow, aData, iDisplayIndex) {
-                if(aData[5] == 'Deactive')
-                {
-                    $(nRow).find('li.hotel_room').remove();
-                }        
+                nRow.className = 'booking-dtl';
+                $(nRow).attr('data-booking_id',aData[7]);
+                console.log(aData);
+                return nRow;
             },
         }).fnSetFilteringDelay().dtFilter([
-            {column_number: 0, filter_default_label: "[DD-MM-YYYY]", filter_type: "text", data: []},
+            // {column_number: 0, filter_default_label: "[DD-MM-YYYY]", filter_type: "text", data: []},
             {column_number: 1, filter_default_label: "[DD-MM-YYYY]", filter_type: "text", data: []},
             {column_number: 2, filter_default_label: "[DD-MM-YYYY]", filter_type: "text", data: []},
-            {column_number: 3, filter_default_label: "[City]", filter_type: "text", data: []},
-            {column_number: 4, filter_default_label: "[Status]", filter_type: "text", data: []},
-            {column_number: 5, filter_default_label: "[Status]", filter_type: "text", data: []},
+            {column_number: 3, filter_default_label: "[DD-MM-YYYY]", filter_type: "text", data: []},
+            {column_number: 4, filter_default_label: "[Hotel Detail]", filter_type: "text", data: []},
+            {column_number: 5, filter_default_label: "[User Detail]", filter_type: "text", data: []},
+            {column_number: 6, filter_default_label: "[Status]", filter_type: "text", data: []},
         ], "footer");
     });
 </script>
 
-<div class="col-lg-12">
-    <!-- <p class="introtext"><?= lang('list_results'); ?></p> -->
-    <div class="table-responsive">
+<div class="table-responsive">
         <table id="rcvTable" cellpadding="0" cellspacing="0" border="0"
                 class="table table-bordered table-hover table-striped">
             <thead>
@@ -44,7 +55,7 @@
                 <th></th>
                 <th class="col-xs-2">Booking Date</th>
                 <th class="col-xs-2">Check-In Date</th>
-                <th class="col-xs-2">CHeck-Out Date</th>
+                <th class="col-xs-2">Check-Out Date</th>
                 <th class="col-xs-2">Hotel Detail</th>
                 <th class="col-xs-2">User Detail</th>
                 <th class="col-xs-2">Status</th>
@@ -72,5 +83,3 @@
             </tfoot>
         </table>
     </div>
-    
-</div>
