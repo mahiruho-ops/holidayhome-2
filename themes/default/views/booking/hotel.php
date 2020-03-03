@@ -102,7 +102,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                 <div class="form-group">
                     <label for="select2State">State</label>
                     <div class="controls">
-                        <input type="text" class="form-control select2State" id="select2State" name="user[state]" value="<?=(isset($_POST['state'])?$_POST['state']:"")?>" disabled/>
+                        <input type="text" class="form-control select2State" data-value="text" id="select2State" name="user[state]" value="<?=(isset($_POST['state'])?$_POST['state']:"")?>" disabled/>
                         
                     </div>
                 </div>
@@ -111,7 +111,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                 <div class="form-group">
                     <label for="select2City">City</label>
                     <div class="controls">
-                        <input type="text" class="form-control select2City" name="user[city]" id="select2City" value="<?=(isset($_POST['city'])?$_POST['city']:"")?>" disabled/>
+                        <input type="text" class="form-control select2City" data-value="text" name="user[city]" id="select2City" value="<?=(isset($_POST['city'])?$_POST['city']:"")?>" disabled/>
                         
                     </div>
                 </div>
