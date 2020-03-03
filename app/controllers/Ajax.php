@@ -717,13 +717,19 @@ class Ajax extends MY_Controller
 
 // State and City - Common //
 
-    public function get_states(){
-        $states = $this->Site->getStates();
+    public function get_states($value = "id"){
+        $states = $this->Site->getStates($value);
         echo json_encode($states);
     }
 
-    public function get_cities($stateId){
-        $cities = $this->site->getCities($stateId);
+    public function get_cities($stateId,$value="id"){
+        $cities = $this->site->getCities($stateId,$value);
+        echo json_encode($cities);
+    }
+    public function get_cities_by_name($stateId,$value="id")
+    {
+        
+        $cities = $this->site->getCitiesByName($stateId,$value);
         echo json_encode($cities);
     }
 
