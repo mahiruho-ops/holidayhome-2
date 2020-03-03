@@ -68,17 +68,38 @@
                         ?>
                         <div class="col-sm-12">
                         	<div class="hotel-list-content">
-                        		<div class="hotel-item">
-                        			<div class="hotel-body">
-                        				
+	                        	<div class="hotel-item">
+	                        		<div class="hotel-image">
+                                        <div class="img">
+                                            <img class="img-thumbnail" src="https://dummyimage.com/100/ede4ed/fff.png">
+                                        </div>
+                                    </div>
+	                        		<div class="hotel-body">
+	                        			<div class="ratting">
+	                        				<h5>Room Type Name</h5>
+	                        			</div>
+	                        			<div class="separator" style="margin: 5px auto !important;"></div>
+                        				<p style="margin-bottom: 5px !important;color: #000000;"><strong>Room Facilities : </strong>A.C, T.V, Fan</p>
+                        				<p style="margin-bottom: 5px !important;color: #000000;"><strong>Accommodates : </strong>2 Adult, 2 Child</p>
+                        				<div class="form-group">
+                        					<label>No. of Room : </label>
+                        					<input type="number" name="" class="form-control input-sm" min="0" max="">
+                        				</div>
                         			</div>
-                        		</div>
-                        	</div>
+                        			<div class="hotel-right"> 
+                                        <div class="hotel-person">from 
+
+                                            <span class="color-blue">&#8377; <?=$hotels_value['min_price']?></span> 
+                                        person</div>
+                                        <button class="thm-btn">Details</button>
+                                    </div>
+	                        	</div>
+	                        </div>
                         </div>
                         <?php
                         	}
                         ?>
-                        <!-- <div class="col-sm-12">
+                        <div class="col-sm-12">
                         	<div class="hotel-list-content">
                         		<div class="hotel-item">
                         			<div class="hotel-body">
@@ -86,7 +107,7 @@
                         			</div>
                         		</div>
                         	</div>
-                        </div> -->
+                        </div>
                         <!-- <div class="col-sm-6">
                             <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3681.735740226741!2d88.3742239144356!3d22.663639335335578!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f89c4c6d10077f%3A0xf3c88867c57e2f5a!2sKamarhati%20Municipality!5e0!3m2!1sen!2sin!4v1580467803627!5m2!1sen!2sin" width="100%" height="450" frameborder="0" style="border:0;" allowfullscreen="">
                             	
