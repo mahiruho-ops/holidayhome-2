@@ -113,7 +113,7 @@ class Hotel_Controller extends MY_Controller
             $data = array(
                 'hotel_name'        => $this->input->post('hotel_name') , 
                 'addrs'             => $this->input->post('addrs') ,
-                'description'       => $this->input->post("discription"),
+                'description'       => $this->input->post("description"),
                 'city'              => $this->input->post('city') ,
                 'state'             => $this->input->post('state') ,
                 'country'           => 'India' ,
