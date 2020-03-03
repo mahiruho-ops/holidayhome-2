@@ -268,7 +268,7 @@
                                                 if(count($hotels)>0){
                                                     foreach ($hotels as $hotels_key => $hotels_value) {
                                             ?>
-                                                    <a href="<?=$hotels_value['public_url']?>">
+                                                    <a target="_blank" href="<?=$hotels_value['public_url']?>">
                                                         <div class="hotel-item">
                                                             <!-- Hotel Image -->
                                                             <div class="hotel-image">

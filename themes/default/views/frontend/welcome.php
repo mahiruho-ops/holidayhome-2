@@ -67,7 +67,7 @@
                                             <div class="col-xs-6 col-sm-6 col-md-6 panel-padding">
                                                 <label>Arrival</label>
                                                 <div class="icon-addon">
-                                                    <input type="text" class="form-control daterange" name="daterange" value="<?=set_value('daterange')?>" id="daterange"/>
+                                                    <input type="text" class="form-control daterange" name="daterange" value="<?=set_value('daterange')?>" id="daterange" autocomplete="off" />
                                                 </div>
                                             </div>
                                         </div>
