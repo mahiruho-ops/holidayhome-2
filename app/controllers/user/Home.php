@@ -9,13 +9,17 @@ class Home extends MY_Controller
         // load the model
 		$this->load->model('user/Home_Model');
 		$this->load->library('form_validation');
+		// print_r($_SESSION);
+		// die();
     }
 	public function index(){
 		$data['hotel'] = $this->Home_Model->get_hotels();
 		$data['room'] = $this->Home_Model->get_room();
 		$data['room_facility'] = $this->Home_Model->get_room_facility();
 		$data['client_offer'] = $this->Home_Model->get_client_offer();
-        $this->page_userconstruct('welcome', $data);
+		$this->page_userconstruct('welcome', $data);
+		// print_r($_SESSION);
+		// die();
 	}
 
 	public function about(){
@@ -122,6 +126,21 @@ class Home extends MY_Controller
 	}
 	public function user_login(){
 		// $data['footer']='false';
+		// print_r($_SERVER['HTTP_REFERER']);
+		// die();
+        if ($_SERVER['HTTP_REFERER']!=base_url('login/')) {
+			// echo "fff";
+			// print_r(base_url('login/'));
+			// echo "<br>";
+			// print_r($_SERVER['HTTP_REFERER']);
+			// die();
+            $this->session->set_userdata('requested_page', $_SERVER['HTTP_REFERER']);
+		}
+		else{
+			// echo "ddaad";
+			// die();
+			$this->session->set_userdata('requested_page','');
+		}
 		$this->page_userconstruct('login');
 	}
 	public function user_signup(){

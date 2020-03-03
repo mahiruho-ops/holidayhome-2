@@ -5,6 +5,7 @@ class MY_Controller extends CI_Controller
     public $controlle_default = '';
     public function __construct()
     {
+        
         parent::__construct();
 
         // $this->controlle_default = $this->controller_permission();

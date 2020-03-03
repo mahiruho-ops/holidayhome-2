@@ -5,6 +5,8 @@ class Welcome extends MY_Controller
     function __construct()
     {
         parent::__construct();
+        // print_r($_SESSION);
+        // die();
 
         //$this->sma->var_dump_pre($this->session->userdata);die();
         if (!$this->loggedIn) {
