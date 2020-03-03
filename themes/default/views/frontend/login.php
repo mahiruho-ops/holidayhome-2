@@ -2,132 +2,92 @@
             <section class="header login_form header-bg-10">
                 <div class="container">
                     <div class="row">
-                        <div class="col-md-8">
-                            <div class="header-content">
-                                <div class="header-content-inner">
-                                    <h1>LOG IN NOW !</h1>
-                                    <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's
-                                        standard dummy text ever since </p>
-                                    <a href="<?=base_url('signup');?>" class="thm-btn">SIGN UP</a>
-
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
+                        
+                        <div class=" col-md-offset-4 col-md-4">
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="contact-form">
                                         <form>
-                                            <h2>Login</h2>
+                                            <h2>Sign in</h2>
                                             <div class="row">
                                                 <div class="col-sm-12">
                                                     <div class="form-group">
-                                                        <label>First Name</label>
-                                                        <input type="text" class="form-control" id="f_name" name="f_name" placeholder="Enter your First Name">
+                                                        <label for="user_name">Email or User Id</label>
+                                                        <input type="text" class="form-control" id="user_name" name="user_name">
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-12">
                                                     <div class="form-group">
-                                                        <label>Last Name</label>
-                                                        <input type="text" class="form-control" id="l_name" name="l_name" placeholder="Enter Your Last Name">
+                                                        <label for="user_password">Password</label>
+                                                        <input type="password" class="form-control" id="user_password" name="user_password">
                                                     </div>
                                                 </div>
                                             </div>
-                                            <a href="#" class="thm-btn" data-toggle="modal" data-target="#myModal">Submit</a>
+                                            <button type="submit" class="thm-btn btn-block">Sign in</button>
+                                            <div class="clearfix">
+                                                <a href="#" class="pull-right">Forgot Password?</a>
+                                            </div>
                                         </form>
+                                        <p class="text-center"><strong>Or</strong></p>
+                                        <div class="fb-login-button text-center" data-width="" data-size="large" scope="public_profile,email,user_birthday,user_location" onlogin="checkLoginState();" data-button-type="continue_with" data-auto-logout-link="false" data-use-continue-as="true"></div>
                                     </div>
                                 </div>
                             </div>
                         </div>
+                        
                     </div>
-                </div>
-            </section>
-            <!-- contact -->
-            <!-- <section class="contact-inner">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-sm-8">
-                            <div class="contact-form">
-                                <form>
-                                    <h2>Login / Signup</h2>
-                                    <div class="row">
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label>First Name</label>
-                                                <input type="text" class="form-control" id="f_name" name="f_name" placeholder="Enter your First Name">
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label>Last Name</label>
-                                                <input type="text" class="form-control" id="l_name" name="l_name" placeholder="Enter Your Last Name">
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label>Email</label>
-                                                <input type="text" class="form-control" id="email" name="email" placeholder="Enter Your Email">
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label>Phone</label>
-                                                <input type="text" class="form-control" id="phone" name="phone" placeholder="Phone Number">
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <a href="#" class="thm-btn">Submit</a>
-                                </form>
-                            </div>
-                        </div>
-                        <div class="col-sm-4">
-                            <div class="contact-details">
-                                <h2>Contact Details</h2>
-                                <div class="contact-content">
-                                    <h4>Hours of Operation</h4>
-                                    <p>
-                                        We’re in the KMC working away to create the best product we can from 9-5pm IST.
-                                    </p>
-                                </div>
-                                <div class="contact-content">
-                                    <h4>General Inquiries</h4>
-                                    <p>
-                                        Phone 033-25649580 <br>
-                                        <a href="mailto:kamarhati_municipality@rediffmail.com" class="__cf_email__">kamarhati_municipality@rediffmail.com</a>
-                                    </p>
-                                </div>
-                                <div class="contact-content">
-                                    <h4>Address</h4>
-                                    <p>
-                                        1, M.M. Feeder Road, P.O. Belgharia< <br>
-                                        24-Parganas (North). <br>
-                                        Kolkata-700056, West-Bengal <br>
-                                        India
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section> -->
-            <!-- Newsletter -->
-            <section class="get-offer">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-sm-5">
-                            <span>Subscribe to our Newsletter</span>
-                            <h2>& Discover the best offers!</h2>
-                        </div>
-                        <div class="col-sm-7">
-                            <div class="input-group">
-                                <input type="text" class="form-control" placeholder="Enter Your Email" name="q">
-                                <div class="input-group-btn">
-                                    <button class="btn btn-default" type="submit"><i class="flaticon-paper-plane"></i> Subscribe</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <p>Or</p>
                 </div>
             </section>
         </div>
          <!-- Footer Section -->
+<script>
+  function statusChangeCallback(response) {  // Called with the results from FB.getLoginStatus().
+    console.log('statusChangeCallback');
+    console.log(response);                   // The current login status of the person.
+    if (response.status === 'connected') {   // Logged into your webpage and Facebook.
+      testAPI();  
+    } else {                                 // Not logged into your webpage or we are unable to tell.
+      document.getElementById('status').innerHTML = 'Please log ' +
+        'into this webpage.';
+    }
+  }
+
+
+  function checkLoginState() {               // Called when a person is finished with the Login Button.
+    FB.getLoginStatus(function(response) {   // See the onlogin handler
+      statusChangeCallback(response);
+    });
+  }
+
+
+  window.fbAsyncInit = function() {
+    FB.init({
+      appId      : '555921871686830',
+      cookie     : true,                     // Enable cookies to allow the server to access the session.
+      xfbml      : true,                     // Parse social plugins on this webpage.
+      version    : 'v6.0'           // Use this Graph API version for this call.
+    });
+
+
+    // FB.getLoginStatus(function(response) {   // Called after the JS SDK has been initialized.
+    //   statusChangeCallback(response);        // Returns the login status.
+    // });
+  };
+
+  
+  (function(d, s, id) {                      // Load the SDK asynchronously
+    var js, fjs = d.getElementsByTagName(s)[0];
+    if (d.getElementById(id)) return;
+    js = d.createElement(s); js.id = id;
+    js.src = "https://connect.facebook.net/en_US/sdk.js";
+    fjs.parentNode.insertBefore(js, fjs);
+  }(document, 'script', 'facebook-jssdk'));
+ 
+  function testAPI() {                      // Testing Graph API after login.  See statusChangeCallback() for when this call is made.
+    FB.api('/me',{ locale: 'en_US', fields: 'name, email, birthday,first_name,gender,last_name,picture,location' }, function(response) {
+        console.log(response);
+    });
+  }
+
+</script>
