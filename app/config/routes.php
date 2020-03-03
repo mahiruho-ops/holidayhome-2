@@ -65,7 +65,7 @@ $route['hotel'] = "user/Home/search_hotel";
 // $route['tour_details'] = "user/home/tour_details";
 // $route['hotel-detail/(:num)'] = "user/home/tour_details/$1";
 // $route['hotels_grid'] = "user/home/hotels_grid";
-// $route['login'] = "user/home/user_login";
+$route['login'] = "user/home/user_login";
 // $route['signup'] = "user/home/user_signup";
 // $route['about'] = "user/home/about";
 //  End Frontend User  //
