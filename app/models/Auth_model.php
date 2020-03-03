@@ -657,7 +657,7 @@ class Auth_model extends CI_Model
         $this->trigger_events('extra_where');
         $this->load->helper('email');
         $this->identity_column = valid_email($identity) ? 'email' : 'username';
-        $query = $this->db->select($this->identity_column . ', username, email, id, password, active, last_login, last_ip_address, avatar, gender, group_id, company_id, department_id, client_id')
+        $query = $this->db->select($this->identity_column . ', username, email, id, password, active, last_login, last_ip_address, avatar, gender, group_id, company_id, department_id, client_id,hotel_id')
             ->where($this->identity_column, $this->db->escape_str($identity))
             ->limit(1)
             ->get($this->tables['users']);
@@ -1344,6 +1344,7 @@ class Auth_model extends CI_Model
             'company_id' => $user->company_id,
             'department_id'=>$user->department_id,
             'client_id' =>$this->helper->encrypt_sha1($user->client_id),
+            'hotel_id' => isset($user->hotel_id)?$user->hotel_id:null
         );
 //var_dump($session_data); die();
         $this->session->set_userdata($session_data);
