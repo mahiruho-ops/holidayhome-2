@@ -8,14 +8,27 @@ class Calendar_model extends CI_Model
     }
 
     public function getEvents($start, $end) {
-
-        $this->db->select('id, title, start, end, description, color');
-        $this->db->where('start >=', $start)->where('start <=', $end);
-        if ($this->Settings->restrict_calendar) {
-            $this->db->where('user_id', $this->session->userdata('user_id'));
+        $user_id = $this->session->userdata('user_id');
+        $group_id = $this->session->userdata('group_id');
+        $hotel_id = $this->session->userdata('hotel_id');
+        if(!empty($hotel_id))
+        {
+            $this->db->where('booking.hotel_id',$hotel_id);
+            
         }
+        $this->db->where('booking.client_id',$this->Client_id);
+        $this->db->select("concat({$this->db->dbprefix('users')}.first_name,' ',{$this->db->dbprefix('users')}.last_name) as title")
+        ->select('booking.id, booking.from_date as start, booking.to_date as end, hotel_master.hotel_name as description, "green" as color')
+        ->join('users','users.id=booking.user_id','left')
+        ->join('hotel_master','hotel_master.id=booking.hotel_id','left');
 
-        $q = $this->db->get('calendar');
+        //$this->db->select('id, title, start, end, description, color');
+        $this->db->where('from_date >=', $start)->where('from_date <=', $end);
+        // if ($this->Settings->restrict_calendar) {
+        //     $this->db->where('user_id', $this->session->userdata('user_id'));
+        // }
+
+        $q = $this->db->get('booking');
 
         if ($q->num_rows() > 0) {
             foreach (($q->result_array()) as $row) {

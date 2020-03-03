@@ -350,11 +350,17 @@ if (e("#sidebar-left").hasClass("minified")) {
 });
 function select2StateCity()
 {
-    var stateEle = $(".select2State");
+    var stateEle = $("input.select2State");
+    var url=site.base_url + "ajax/get_states";
+
+    if(stateEle.data("value") && stateEle.data("value")=="text")
+    {
+        url=site.base_url + "ajax/get_states/text";
+    }
     if(stateEle.length > 0)
     {
         $.ajax({
-            url:site.base_url + "ajax/get_states",
+            url:url,
             type:"GET",
             dataType:'json',
             success:function(result){
@@ -369,7 +375,24 @@ function select2StateCity()
 }
 function populateCity(stateId)
 {
-    var cityEle = $(".select2City");
+    var cityEle = $("input.select2City");
+    var url = "";
+    if(isNaN(stateId))
+    {
+        //stateID is a string
+        url=site.base_url + "ajax/get_cities_by_name/" + stateId;
+
+    }
+    else{
+        //stateId is a number
+        url=site.base_url + "ajax/get_cities/" + stateId;
+    }
+
+    if(cityEle.data("value") && cityEle.data("value")=="text")
+    {
+        url+="/text";
+    }
+    url = superEncodeURI(url);
     if(cityEle.length > 0)
     {
         if(stateId==undefined || stateId=='')
@@ -382,7 +405,7 @@ function populateCity(stateId)
         }
         else{
             $.ajax({
-                url:site.base_url + "ajax/get_cities/" + stateId,
+                url:url,
                 type:'GET',
                 //data:{stateId:stateId},
                 dataType:'json',
@@ -540,9 +563,9 @@ $(function() {
     // $(document).on('focus','.date', function(t) {
     //     $(this).datetimepicker({format: site.dateFormats.js_sdate, fontAwesome: true, todayBtn: 1, autoclose: 1, minView: 2 });
     // });
-    $('.date').datetimepicker({format: 'dd/mm/yyyy', fontAwesome: true, language: 'sma', todayBtn: 1, autoclose: 1, minView: 2 });
+    $('.date').datetimepicker({format: site.dateFormats.js_sdate, fontAwesome: true, language: 'sma', todayBtn: 1, autoclose: 1, minView: 2 });
     $(document).on('focus','.date', function(t) {
-        $(this).datetimepicker({format: 'dd/mm/yyyy', fontAwesome: true, todayBtn: 1, autoclose: 1, minView: 2 });
+        $(this).datetimepicker({format: site.dateFormats.js_sdate, fontAwesome: true, todayBtn: 1, autoclose: 1, minView: 2 });
     });
 
     $(document).on('click','.date_month_year', function(t) {
@@ -1665,7 +1688,25 @@ function withDecimal(n) {
        
 
     }
+
 }
+function superEncodeURI(url) {
+	        
+    var encodedStr = '', encodeChars = ["(", ")"];
+      url = encodeURI(url);
+    
+    for(var i = 0, len = url.length; i < len; i++) {
+          if (encodeChars.indexOf(url[i]) >= 0) {
+          var hex = parseInt(url.charCodeAt(i)).toString(16);
+          encodedStr += '%' + hex;
+      }
+      else {
+          encodedStr += url[i];
+      }
+    }
+  
+    return encodedStr;
+  }
 
 
 // $('input').attr('placeholder','');

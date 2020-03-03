@@ -50,20 +50,20 @@
                             
                             <label for="address">Address</label>
                             <div class="controls">
-                                <?php echo form_textarea('address', '', 'class="form-control" id="address"'); ?>
+                                <?php echo form_input('address', '', 'class="form-control" id="address"'); ?>
                             </div>
                         </div>
                         <div class="form-group">
                             <label for="select2State">State</label>
                             <div class="controls">
-                                <input type="text" class="form-control select2State" id="select2State" name="state" value="<?=(isset($_POST['state'])?$_POST['state']:"")?>"/>
+                                <input type="text" class="form-control select2State" data-value="text" id="select2State" name="state" value="<?=(isset($_POST['state'])?$_POST['state']:"")?>"/>
                                 
                             </div>
                         </div>
                         <div class="form-group">
                             <label for="select2City">City</label>
                             <div class="controls">
-                                <input type="text" class="form-control select2City" name="city" id="select2City" value="<?=(isset($_POST['city'])?$_POST['city']:"")?>"/>
+                                <input type="text" class="form-control select2City" data-value="text" name="city" id="select2City" value="<?=(isset($_POST['city'])?$_POST['city']:"")?>"/>
                                 
                             </div>
                         </div>
@@ -101,7 +101,8 @@
                             foreach ($groups as $group) {
                                     $gp[$group['id']] = $group['description'];
                             }
-                            echo form_dropdown('group', $gp, (isset($_POST['group']) ? $_POST['group'] : ''), 'id="group" required="required" class="form-control select" style="width:100%;"');
+                            $group_id = (isset($_POST['group']) ? $_POST['group'] : '3');
+                            echo form_dropdown('group', $gp, (isset($_POST['group']) ? $_POST['group'] : '3'), 'id="group" required="required" class="form-control select" style="width:100%;"');
                             ?>
                         </div>
                         <div class="form-group">
@@ -110,7 +111,8 @@
                             foreach ($departments as $department) {
                                     $dp[$department->id] = $department->name;
                             }
-                            echo form_dropdown('department_id', $dp, (isset($_POST['department_id']) ? $_POST['department_id'] : ''), 'id="department_id" required="required" class="form-control select" style="width:100%;"');
+
+                            echo form_dropdown('department_id', $dp, (isset($_POST['department_id']) ? $_POST['department_id'] : ''), 'id="department_id" required="required" class="form-control select" style="width:100%;" ' . ($group_id==3?"":"disabled"));
                             ?>
                         </div>
 
@@ -161,4 +163,14 @@
             <?php echo form_close(); ?>
     </div>
 </div>
+
+<script>
+    $(function(){
+        $("#group").change(function(){
+            console.log($(this).val());
+            
+            $("#department_id").prop("disabled",$(this).val()!=3)
+        });
+    });
+</script>
 

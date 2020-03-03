@@ -308,6 +308,7 @@ class Site extends CI_Model
                 ->from('submenu')
                 ->where('menu_id',$menu_val->id)
                 ->where("status","Not_Action")
+                ->where("active",1)
                 ->order_by('menu_order','asc');
                 $sub_menu = $this->db->get();
                 $menu_val->child =$sub_menu->result();
@@ -351,17 +352,37 @@ class Site extends CI_Model
         return $data;
     }
     
-    public function getStates(){    
-        $query = $this->db->select('Stcode as id, StateName as text')->get('state');
-        // echo"<pre>";
-        // print_r($query->result());
-        // die();
+    public function getStates($value="id"){
+        if($value=="text")
+            $this->db->select('StateName as id');
+        else
+            $this->db->select('Stcode as id');
+        
+        $query = $this->db->select('StateName as text')->get('state');
+        
         return $query->result();
     }
 
-    public function getCities($stateId)
+    public function getCities($stateId,$value="id")
     {
-        $query = $this->db->select('DistCode as id, DistrictName as text')->get_where('city',array('StCode'=>$stateId));
+        if($value=="text")
+            $this->db->select('DistrictName as id');
+        else
+            $this->db->select('DistCode as id');
+        $query = $this->db->select('DistrictName as text')->get_where('city',array('StCode'=>$stateId));
+        return $query->result();
+    }
+    public function getCitiesByName($stateName,$value="id")
+    {
+        $stateName = urldecode($stateName);
+        if($value=="text")
+            $this->db->select('DistrictName as id');
+        else
+            $this->db->select('DistCode as id');
+        $query = $this->db->select('DistrictName as text')
+        ->join('state','state.Stcode=city.StCode')->get_where('city',array('state.StateName'=>$stateName));
+        // echo $this->db->last_query();
+        // die();
         return $query->result();
     }
 

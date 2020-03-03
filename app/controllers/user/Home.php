@@ -72,11 +72,12 @@ class Home extends MY_Controller
 		// $meta = array('page_title' => 'Hotel Details', 'bc' => $bc);
 		
         // $this->page_userconstruct('hotel', $meta, $this->data);
-		print_r($_GET);
-		print_r("<br>");
-		print_r("<pre>");
-		print_r($this->data);
-		die();
+        $this->page_userconstruct('hotel_detail', $this->data);
+		// print_r($_GET);
+		// print_r("<br>");
+		// print_r("<pre>");
+		// print_r($this->data);
+		// die();
 	}
 	// public function hotels_list(){
 	// 	// echo "<pre>";
@@ -116,14 +117,14 @@ class Home extends MY_Controller
 		
 		
 	// }
-	public function tour_details($id){
-		// $id = $id;
-		$this->data['get_hotel_by_id'] = $this->Home_Model->get_hotel_by_id($id);
-		$this->data['get_facilities'] = $this->Home_Model->get_room_facility();
-		$this->data['get_room'] = $this->Home_Model->get_room();
-		$this->data['get_category'] = $this->Home_Model->get_category();
-		$this->page_userconstruct('tour_details', $this->data);
-	}
+	// public function tour_details($id){
+	// 	// $id = $id;
+	// 	$this->data['get_hotel_by_id'] = $this->Home_Model->get_hotel_by_id($id);
+	// 	$this->data['get_facilities'] = $this->Home_Model->get_room_facility();
+	// 	$this->data['get_room'] = $this->Home_Model->get_room();
+	// 	$this->data['get_category'] = $this->Home_Model->get_category();
+	// 	$this->page_userconstruct('tour_details', $this->data);
+	// }
 	public function user_login(){
 		// $data['footer']='false';
 		// print_r($_SERVER['HTTP_REFERER']);

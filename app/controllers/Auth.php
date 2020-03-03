@@ -104,10 +104,10 @@ class Auth extends MY_Controller
         </div></div>';
         $action = anchor('admin/users/profile/$1','<i class="fa fa-edit"></i>');
         $this->datatables
-            ->select($this->db->dbprefix('users').".id as id , first_name, last_name, email,phone,departments.name as department_name, concat(" . $this->db->dbprefix('groups') . ".name,if(".$this->db->dbprefix('users').".id=".ROOT_ADMIN_ID.",' | Site Admin','')) as name, active")
+            ->select($this->db->dbprefix('users').".id as id , first_name, last_name, email,phone,departments.name as department_name, concat(" . $this->db->dbprefix('groups') . ".description,if(".$this->db->dbprefix('users').".id=".ROOT_ADMIN_ID.",' | Site Admin','')) as name, active")
             ->from("users")
             ->join('groups', 'users.group_id=groups.id', 'left')
-            ->join('departments','departments.id=users.department_id')
+            ->join('departments','departments.id=users.department_id','left')
             ->group_by('users.id')
             ->edit_column('active', '$1__$2', 'active, id')
             ->add_column("Actions", $action, "id,shop_id");
@@ -605,7 +605,7 @@ class Auth extends MY_Controller
                 'phone' => $this->input->post('phone'),
                 'gender' => $this->input->post('gender'),
                 'group_id' => $this->input->post('group') ? $this->input->post('group') : '2',
-                'department_id' => $this->input->post('department_id'),
+                'department_id' => empty($this->input->post('department_id'))?0:$this->input->post('department_id'),
                 'client_id' => $this->helper->decrypt_sha1($this->session->userdata('client_id')),
                 'state'=> $this->input->post('state'),
                 'city'=>$this->input->post('city'),
@@ -664,7 +664,7 @@ class Auth extends MY_Controller
                     'email'=>strtolower($this->input->post('email')),
                     'gender' => $this->input->post('gender'),
                     'group_id' => $this->input->post('group') ? $this->input->post('group') : '2',
-                	'department_id' => $this->input->post('department_id'),
+                	'department_id' => empty($this->input->post('department_id'))?0:$this->input->post('department_id'),
                     'city'=>$this->input->post('city'),
                     'state'=>$this->input->post('state'),
                     'pincode'=>$this->input->post('pincode'),
