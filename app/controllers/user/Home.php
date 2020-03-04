@@ -123,6 +123,7 @@ class Home extends MY_Controller
 	// }
 	public function user_login(){
 		// $data['footer']='false';
+		// print_r($_SERVER['HTTP_REFERER']);
 		$this->page_userconstruct('login');
 	}
 	public function user_signup(){
