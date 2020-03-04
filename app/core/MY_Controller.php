@@ -42,6 +42,13 @@ class MY_Controller extends CI_Controller
         $this->loggedIn = $this->sma->logged_in();
         //
         if ($this->loggedIn) {
+            
+            // if($this->session->userdata('group_id')=='3' || $this->session->userdata('group_id')=='5'){
+            //     redirect(base_url());
+            // }
+            // else{
+            //     redirect(base_url('admin/welcome'));
+            // }
 
             $this->Admin = $this->sma->in_group('admin') ? true : null;
             $this->data['Admin'] = $this->Admin;

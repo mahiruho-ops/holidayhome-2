@@ -856,6 +856,7 @@ public function fb_login(){
     // print_r($this->input->post());
     // die();
     $this->load->library('sma');
+    $this->identity_column ="username";
     $email=$this->input->post('response')['email'];
     $check_user=$this->Login_Model->check_user_exist($email);
     if(!empty($check_user)){
@@ -878,7 +879,7 @@ public function fb_login(){
         $this->Auth_model->set_session($user,'fb');
         // die();
     }
-    $referrer = $this->session->userdata('requested_page') ? $this->session->userdata('requested_page') : '';
+    $referrer = $this->session->userdata('requested_front_page') ? $this->session->userdata('requested_front_page') : '';
     echo $referrer;
 }
     

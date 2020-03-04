@@ -400,6 +400,7 @@ class Auth_model extends CI_Model
 
     public function change_password($identity, $old, $new)
     {
+        $this->identity_column = filter_var($identity, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
         $this->trigger_events('pre_change_password');
 
         $this->trigger_events('extra_where');
@@ -1332,7 +1333,7 @@ class Auth_model extends CI_Model
        //var_dump($user);
        // die();
        if($login_type!=null){
-        $this->identity_column ="username";
+        
        }
         $this->trigger_events('pre_set_session');
 
