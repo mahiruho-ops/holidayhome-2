@@ -198,7 +198,7 @@ class Booking_Model extends CI_Model
         $notify = FALSE;
         $additional_data['group_id'] = 5;
         $additional_data['department_id']=0;
-        $additional_data['client_id'] = $this->helper->decrypt_sha1($this->session->userdata('client_id'));
+        $additional_data['client_id'] = $this->session->userdata('client_id')?$this->helper->decrypt_sha1($this->session->userdata('client_id')):0;
        
         $active = 1;
         if($this->check_userName($username)){

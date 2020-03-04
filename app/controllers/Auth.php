@@ -703,6 +703,78 @@ class Auth extends MY_Controller
         }
     }
 
+    function edit_frontend_user($id = NULL)
+    {
+        if ($this->input->post('id')) {
+            $id = $this->input->post('id');
+        }
+        $this->data['title'] = lang("edit_user");
+
+        if (!$this->loggedIn && $id != $this->session->userdata('user_id')) {
+            $this->session->set_flashdata('warning', lang("access_denied"));
+            redirect($_SERVER["HTTP_REFERER"]);
+        }
+
+        $user = $this->ion_auth->user($id)->row();
+
+        if ($user->username != $this->input->post('username')) {
+            $this->form_validation->set_rules('username', lang("username"), 'trim|is_unique[users.username]');
+        }
+        if ($user->email != $this->input->post('email')) {
+            $this->form_validation->set_rules('email', lang("email"), 'trim|is_unique[users.email]');
+        }
+        
+        
+        if ($this->form_validation->run() === TRUE) {
+           
+            if ($this->Admin) {
+                $data = array(
+                    'first_name' => $this->input->post('first_name'),
+                    'last_name' => $this->input->post('last_name'),
+                    'address' => $this->input->post('address'), //Added By Sangita
+                    'phone' => $this->input->post('phone'),
+                    'email'=>strtolower($this->input->post('email')),
+                    'gender' => $this->input->post('gender'),
+                    'group_id' => $this->input->post('group') ? $this->input->post('group') : '5',
+                	'department_id' => empty($this->input->post('department_id'))?0:$this->input->post('department_id'),
+                    'city'=>$this->input->post('city'),
+                    'state'=>$this->input->post('state'),
+                    'pincode'=>$this->input->post('pincode'),
+                    'd_o_b'=>($this->input->post('d_o_b') ? $this->sma->fsd($this->input->post('d_o_b')):'')
+                );
+               
+            } else {
+                $data = array(
+                    'first_name' => $this->input->post('first_name'),
+                    'last_name' => $this->input->post('last_name'),
+                    'address' => $this->input->post('address'), //Added By Sangita
+                    'phone' => $this->input->post('phone'),
+                    'email'=>strtolower($this->input->post('email')),
+                    'gender' => $this->input->post('gender'),
+                    'city'=>$this->input->post('city'),
+                    'state'=>$this->input->post('state'),
+                    'pincode'=>$this->input->post('pincode'),
+                    'd_o_b'=>($this->input->post('d_o_b') ? $this->sma->fsd($this->input->post('d_o_b')):'')
+                );
+            }
+            // if ($this->Admin) {
+                if ($this->input->post('password')) {
+                    $this->form_validation->set_rules('password', lang('edit_user_validation_password_label'), 'required|min_length[8]|max_length[25]|matches[password_confirm]');
+                    $this->form_validation->set_rules('password_confirm', lang('edit_user_validation_password_confirm_label'), 'required');
+                    $data['password'] = $this->input->post('password');
+                }
+            // }
+
+        }
+        if ($this->form_validation->run() === TRUE && $this->ion_auth->update($user->id, $data)) {
+            $this->session->set_flashdata('message', lang('user_updated'));
+            // redirect(base_url());
+            redirect($_SERVER["HTTP_REFERER"]);
+        } else {
+            $this->session->set_flashdata('error', validation_errors());
+            redirect($_SERVER["HTTP_REFERER"]);
+        }
+    }
 
     function _get_csrf_nonce()
     {

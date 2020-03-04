@@ -21,4 +21,21 @@ class Profile extends MY_Controller
         print_r($data['booking']);
         die();
     }
+    public function my_profile($user_id){
+        $user_id=$this->helper->decrypt_sha1($user_id);
+        $this->data['user'] = $this->ion_auth->user($user_id)->row();
+        $this->data['error'] = validation_errors()?validation_errors():$this->session->flashdata('error');
+        $this->data['msg'] = $this->session->flashdata('message');
+        $this->page_userconstruct('edit_profile',$this->data);
+        // print_r($this->data['user']);
+        // die();
+    }
+    public function change_password($user_id){
+        $user_id=$this->helper->decrypt_sha1($user_id);
+        $this->data['user'] = $this->ion_auth->user($user_id)->row();
+        $this->data['error'] = validation_errors()?validation_errors():$this->session->flashdata('error');
+        $this->data['msg'] = $this->session->flashdata('message');
+        $this->data['purpose'] = 'chng_pass';
+        $this->page_userconstruct('edit_profile',$this->data);
+    }
 }

@@ -289,7 +289,8 @@ blockquote .author,
 .hotels-details-inner,
 .tour-details-inner,
 .hotel-inner,
-.tour-inner {
+.tour-inner,
+.dynamic-inner {
     padding: 70px 0;
 }
 /*** 07. Main title
@@ -3851,3 +3852,13 @@ a.ui-button:active,
     border-color: #fec105;
     color: #464646;
 }
+
+.dynamic-inner{
+    background-color: #a09797;
+    min-height: calc(100vh - 70px);
+    color: white;
+}
+.dynamic-inner .container {
+    padding-top: 15px;
+}
+.dynamic-inner label{font-size: 16px;}

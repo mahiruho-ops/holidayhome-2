@@ -55,130 +55,132 @@ $pageName = explode('/', $url)[2];
 
             <nav id="mainNav" class="navbar navbar-fixed-top">
 
-                <div class="container">
+                <!--Brand and toggle get grouped for better mobile display--> 
+                <div class="navbar-header">
 
-                    <!--Brand and toggle get grouped for better mobile display--> 
+                    <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
 
-                    <div class="navbar-header">
+                        <span class="sr-only">Toggle navigation</span><i class="fa fa-bars"></i>
 
-                        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                    </button>
 
-                            <span class="sr-only">Toggle navigation</span><i class="fa fa-bars"></i>
+                    <a class="navbar-brand" href="<?=base_url('')?>">
 
-                        </button>
+                        <img src="<?=base_url('themes/default/assets/frontend/images/logo.png')?>" class="img-resposive" alt="">
 
-                        <a class="navbar-brand" href="<?=base_url('')?>">
+                    </a>
 
-                            <img src="<?=base_url('themes/default/assets/frontend/images/logo.png')?>" class="img-resposive" alt="">
+                </div>
 
-                        </a>
 
-                    </div>
+                <!--Collect the nav links, forms, and other content for toggling--> 
 
-                    <!--Collect the nav links, forms, and other content for toggling--> 
+                <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
 
-                    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                    <ul class="nav navbar-nav">
 
-                        <ul class="nav navbar-nav">
+                        <!-- <li class="<?=($pageName=='index.php'?'active':'')?>"><a href="<?=base_url('user/home/index')?>">Home</a></li> -->
+                        <li class="<?=($pageName=='index.php'?'active':'')?>"><a href="<?=base_url('')?>">Home</a></li>
 
-                            <!-- <li class="<?=($pageName=='index.php'?'active':'')?>"><a href="<?=base_url('user/home/index')?>">Home</a></li> -->
-                            <li class="<?=($pageName=='index.php'?'active':'')?>"><a href="<?=base_url('')?>">Home</a></li>
+                        <!-- <li class="dropdown">
 
-                            <!-- <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true">Pages <span class="caret"></span></a>
 
-                                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true">Pages <span class="caret"></span></a>
+                            <ul class="dropdown-menu">
 
-                                <ul class="dropdown-menu">
+                                <li><a href="index.php">Home</a></li>
 
-                                    <li><a href="index.php">Home</a></li>
+                                <li><a href="about.php">About</a></li>
 
-                                    <li><a href="about.php">About</a></li>
+                                <li><a href="tours.php">Tours</a></li>
 
-                                    <li><a href="tours.php">Tours</a></li>
+                                <li><a href="tour_details.php">Tours Details</a></li>
 
-                                    <li><a href="tour_details.php">Tours Details</a></li>
+                                <li><a href="destination.php">Destination</a></li>
 
-                                    <li><a href="destination.php">Destination</a></li>
+                                <li><a href="destination_details.php">Destination Details</a></li>
 
-                                    <li><a href="destination_details.php">Destination Details</a></li>
+                                <li class="dropdown-submenu">
 
-                                    <li class="dropdown-submenu">
+                                    <a href="blog-grid-1.php" tabindex="-1" class="dropdown-toggle" data-toggle="dropdown">Blog</a>
 
-                                        <a href="blog-grid-1.php" tabindex="-1" class="dropdown-toggle" data-toggle="dropdown">Blog</a>
+                                    <ul class="dropdown-menu">
 
-                                        <ul class="dropdown-menu">
+                                        <li><a href="blog-grid-1.php">Blog Grid One</a></li>
 
-                                            <li><a href="blog-grid-1.php">Blog Grid One</a></li>
+                                        <li><a href="blog-grid-2.php">Blog Grid Two</a></li>
 
-                                            <li><a href="blog-grid-2.php">Blog Grid Two</a></li>
+                                    </ul>
 
-                                        </ul>
+                                </li>
 
-                                    </li>
+                                <li class="dropdown-submenu">
 
-                                    <li class="dropdown-submenu">
+                                    <a href="#" tabindex="-1" class="dropdown-toggle" data-toggle="dropdown">Hotels</a>
 
-                                        <a href="#" tabindex="-1" class="dropdown-toggle" data-toggle="dropdown">Hotels</a>
+                                    <ul class="dropdown-menu">
 
-                                        <ul class="dropdown-menu">
+                                        <li><a href="hotels-grid.php">Hotels Grid</a></li>
 
-                                            <li><a href="hotels-grid.php">Hotels Grid</a></li>
+                                        <li><a href="hotels-list.php">Hotels List</a></li>
 
-                                            <li><a href="hotels-list.php">Hotels List</a></li>
+                                    </ul>
 
-                                        </ul>
+                                </li>
 
-                                    </li>
+                                <li><a href="hotels-details.php">Hotels Details</a></li>
 
-                                    <li><a href="hotels-details.php">Hotels Details</a></li>
+                                <li><a href="gallery.php">Gallery</a></li>
 
-                                    <li><a href="gallery.php">Gallery</a></li>
-
-                                    <li><a href="contact.php">Contact</a></li>
-
-                                </ul>
-
-                            </li> -->
-
-                            <!-- <li><a href="tour_details.php">Tours</a></li> -->
-
-                            <li class="<?=($pageName=='destination.php'?'active':'')?>"><a href="<?=base_url('destination')?>">Destinations</a></li>
-
-                            <li class="<?=($pageName=='hotels-list.php'?'active':'')?>"><a href="<?=base_url('hotel')?>">Holiday Homes</a></li>
-
-                            <!-- <li><a href="blog-grid-1.php">Blog</a></li> -->
-
-                            <li class="<?=($pageName=='about.php'?'active':'')?>"><a href="<?=base_url('about')?>">About Us</a></li>
-
-                            <li class="<?=($pageName=='contact.php'?'active':'')?>"><a href="<?=base_url('contact')?>">Contact Us</a></li>
-
-                        </ul>
-                        <?php
-                            if (!$this->loggedIn) {
-                                ?>
-                        <ul class="nav navbar-nav navbar-right hidden-sm">
-
-                            <li><a class="nav-btn" href="<?=base_url('login'); ?>"><div class="thm-btn">Login / Signup</div></a></li>
-
-                        </ul>
-                        <?php
-                            }
-                            else{
-                        ?>
-                            <ul class="nav navbar-nav navbar-right hidden-sm">
-
-                            <li><a class="nav-btn" href="<?= site_url('admin/logout');  ?>"><div class="thm-btn">Logout</div></a></li>
-                            <li><a class="nav-btn" href="<?= site_url('mybooking/'.$this->helper->encrypt_sha1($this->session->userdata('user_id')))?>"><div class="thm-btn">My Booking</div></a></li>
-                            <li><a class="nav-btn" href="<?= site_url('#');  ?>"><div class="thm-btn">My Profile</div></a></li>
+                                <li><a href="contact.php">Contact</a></li>
 
                             </ul>
-                        <?php
-                            }
-                        ?>
 
-                    </div> <!-- /.navbar-collapse --> 
+                        </li> -->
 
-                </div> <!-- /.container --> 
+                        <!-- <li><a href="tour_details.php">Tours</a></li> -->
+
+                        <li class="<?=($pageName=='destination.php'?'active':'')?>"><a href="<?=base_url('destination')?>">Destinations</a></li>
+
+                        <li class="<?=($pageName=='hotels-list.php'?'active':'')?>"><a href="<?=base_url('hotel')?>">Holiday Homes</a></li>
+
+                        <!-- <li><a href="blog-grid-1.php">Blog</a></li> -->
+
+                        <li class="<?=($pageName=='about.php'?'active':'')?>"><a href="<?=base_url('about')?>">About Us</a></li>
+
+                        <li class="<?=($pageName=='contact.php'?'active':'')?>"><a href="<?=base_url('contact')?>">Contact Us</a></li>
+
+                    </ul>
+                    <?php
+                        if (!$this->loggedIn) {
+                            ?>
+                    <ul class="nav navbar-nav navbar-right hidden-sm">
+
+                        <li><a class="nav-btn" href="<?=base_url('login'); ?>"><div class="thm-btn">Login / Signup</div></a></li>
+
+                    </ul>
+                    <?php
+                        }
+                        else{
+                    ?>
+                        <ul class="nav navbar-nav navbar-right hidden-sm">
+
+                        <li><a class="" href="<?= site_url('admin/logout');  ?>">Logout</a></li>
+                        <li><a class="" href="<?= site_url('mybooking/'.$this->helper->encrypt_sha1($this->session->userdata('user_id')))?>">My Booking</a></li>
+                        <li><a class="" href="<?= site_url('myprofile/'.$this->helper->encrypt_sha1($this->session->userdata('user_id')));?>">My Profile</a></li>
+                        <li><a class="" href="<?= site_url('changePassword/'.$this->helper->encrypt_sha1($this->session->userdata('user_id')));?>">Change Password</a></li>
+
+                        </ul>
+                    <?php
+                        }
+                    ?>
+
+                </div> <!-- /.navbar-collapse --> 
+                <!-- <div class="container">
+
+
+                </div>  -->
+                <!-- /.container --> 
 
             </nav> 
 

@@ -855,6 +855,7 @@ public function searchLocationOrHotel(){
 public function fb_login(){
     // print_r($this->input->post());
     // die();
+    $this->load->library('sma');
     $email=$this->input->post('response')['email'];
     $check_user=$this->Login_Model->check_user_exist($email);
     if(!empty($check_user)){
@@ -867,9 +868,11 @@ public function fb_login(){
             'email' => $this->input->post('response')['email'],
             'last_name' => $this->input->post('response')['last_name'],
             'gender' => $this->input->post('response')['gender'],
-            'd_o_b' => $this->sma->fsd($this->input->post('response')['birthday']),
+            'd_o_b' => date('Y-m-d',strtotime($this->input->post('response')['birthday'])),
             'address' => empty($this->input->post('response')['location'])?'':$this->input->post('response')['location'],
         );
+        // print_r($additional_data);
+        // die();
         $res=$this->Booking_Model->add_user($additional_data);
         $user=$this->Login_Model->get_user_by_user_id($res['user_id']);
         $this->Auth_model->set_session($user,'fb');
