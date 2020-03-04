@@ -54,6 +54,8 @@ class Booking extends MY_Controller
 	public function booking_hotel($data){
 		$this->helper->decrypt_get();
 		$this->helper->getToPost();
+		// print_r($_GET);
+		// die();
 		$this->data['checkInDate'] = $_GET['checkin'];
 		$this->data['checkOutDate'] = $_GET['checkout'];
 		$this->data['hotel_id'] = $this->helper->encrypt_sha1($_GET['hotel_id']);
@@ -68,12 +70,16 @@ class Booking extends MY_Controller
 		// die();
 	}
 	public function checkout(){
-		if($this->session->userdata('user_id')==''){
-			redirect('login');
-		}
+		// if($this->session->userdata('user_id')==''){
+		// 	redirect('login');
+		// }
+		$user_data = array(
+			'user_id' => $this->input->post('user_id')
+		);
 		print_r("<pre>");
-		print_r($_SERVER['HTTP_REFERER']);
-		print_r($_POST);
+		// print_r($_SERVER['HTTP_REFERER']);
+		print_r($user_data);
+		// print_r($_POST);
 		die();
 	}
 	// // public function hotels_list(){

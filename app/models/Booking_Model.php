@@ -195,6 +195,8 @@ class Booking_Model extends CI_Model
         $username = strtolower($additional_data['first_name']) . rand(1000, 9999);
         $email = $additional_data['email'];
         $password = $this->random_strings(8);
+        // $this->load->helper('cookie');
+        // set_cookie('pass',$password,'3600');
         $notify = FALSE;
         $additional_data['group_id'] = 5;
         $additional_data['department_id']=0;
@@ -227,7 +229,6 @@ class Booking_Model extends CI_Model
     }
     public function random_strings($length_of_string)
     {
-
         // String of all alphanumeric character
         $str_result = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 

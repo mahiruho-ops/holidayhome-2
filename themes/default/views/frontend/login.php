@@ -7,19 +7,21 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="contact-form">
-                                        <form>
+                                    <?php echo form_open("auth/login", 'class="login" data-toggle="validator"'); 
+                                      // $this->session->set_userdata('requested_page',$_SERVER['HTTP_REFERER']);
+                                    ?>
                                             <h2>Sign in</h2>
                                             <div class="row">
                                                 <div class="col-sm-12">
                                                     <div class="form-group">
                                                         <label for="user_name">Email or User Id</label>
-                                                        <input type="text" class="form-control" id="user_name" name="user_name">
+                                                        <input type="text" class="form-control" id="identity" name="identity" required>
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-12">
                                                     <div class="form-group">
                                                         <label for="user_password">Password</label>
-                                                        <input type="password" class="form-control" id="user_password" name="user_password">
+                                                        <input type="password" class="form-control" id="password" name="password" required>
                                                     </div>
                                                 </div>
                                             </div>
