@@ -653,10 +653,12 @@ class Auth_model extends CI_Model
             $this->set_error('login_unsuccessful');
             return FALSE;
         }
-
+        //valid_email($identity)
         $this->trigger_events('extra_where');
         $this->load->helper('email');
-        $this->identity_column = valid_email($identity) ? 'email' : 'username';
+        $this->identity_column = filter_var($identity, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
+        // $query = $this->db->select($this->identity_column . ', username, email, id, password, active, last_login, last_ip_address, avatar, gender, group_id, company_id, department_id, client_id')
+        // $this->identity_column = valid_email($identity) ? 'email' : 'username';
         $query = $this->db->select($this->identity_column . ', username, email, id, password, active, last_login, last_ip_address, avatar, gender, group_id, company_id, department_id, client_id,hotel_id')
             ->where($this->identity_column, $this->db->escape_str($identity))
             ->limit(1)
@@ -1325,10 +1327,13 @@ class Auth_model extends CI_Model
         return TRUE;
     }
 
-    public function set_session($user)
+    public function set_session($user,$login_type=null)
     {
        //var_dump($user);
        // die();
+       if($login_type!=null){
+        $this->identity_column ="username";
+       }
         $this->trigger_events('pre_set_session');
 
         $session_data = array(

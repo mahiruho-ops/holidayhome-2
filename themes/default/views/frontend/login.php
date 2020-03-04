@@ -29,7 +29,7 @@
                                             </div>
                                         </form>
                                         <p class="text-center"><strong>Or</strong></p>
-                                        <div class="fb-login-button text-center" data-width="" data-size="large" scope="public_profile,email,user_birthday,user_location" onlogin="checkLoginState();" data-button-type="continue_with" data-auto-logout-link="false" data-use-continue-as="true"></div>
+                                        <div class="fb-login-button text-center" data-width="" data-size="large" scope="public_profile,email,user_gender,user_birthday,user_location" onlogin="checkLoginState();" data-button-type="continue_with" data-auto-logout-link="false" data-use-continue-as="true"></div>
                                     </div>
                                 </div>
                             </div>
@@ -87,6 +87,18 @@
   function testAPI() {                      // Testing Graph API after login.  See statusChangeCallback() for when this call is made.
     FB.api('/me',{ locale: 'en_US', fields: 'name, email, birthday,first_name,gender,last_name,picture,location' }, function(response) {
         console.log(response);
+        $.ajax({
+          method:"POST",
+            url:"<?=base_url('Ajax/fb_login')?>",
+            data:{response:response,<?= $this->security->get_csrf_token_name() ?>:"<?= $this->security->get_csrf_hash() ?>"},
+            success:function(res){
+              console.log("res ajax",res);
+              if(res!='')
+              window.location.href=""+res;
+              else
+              window.location.href="<?=base_url()?>";
+            }
+        });
     });
   }
 

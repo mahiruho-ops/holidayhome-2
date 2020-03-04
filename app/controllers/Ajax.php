@@ -15,6 +15,7 @@ class Ajax extends MY_Controller
         $this->load->library('ion_auth');
         $this->load->library('datatables');
         $this->load->model('Site');
+        $this->load->model('Auth_model');
 
 	}
 //  Start Facility  //
@@ -851,6 +852,32 @@ public function searchLocationOrHotel(){
 }
 //Location & hOtel Search
 
+public function fb_login(){
+    // print_r($this->input->post());
+    // die();
+    $email=$this->input->post('response')['email'];
+    $check_user=$this->Login_Model->check_user_exist($email);
+    if(!empty($check_user)){
+        $this->Auth_model->set_session($check_user,'fb');
+        
+    }
+    else{
+        $additional_data=array(
+            'first_name' => $this->input->post('response')['first_name'],
+            'email' => $this->input->post('response')['email'],
+            'last_name' => $this->input->post('response')['last_name'],
+            'gender' => $this->input->post('response')['gender'],
+            'd_o_b' => $this->sma->fsd($this->input->post('response')['birthday']),
+            'address' => empty($this->input->post('response')['location'])?'':$this->input->post('response')['location'],
+        );
+        $res=$this->Booking_Model->add_user($additional_data);
+        $user=$this->Login_Model->get_user_by_user_id($res['user_id']);
+        $this->Auth_model->set_session($user,'fb');
+        // die();
+    }
+    $referrer = $this->session->userdata('requested_page') ? $this->session->userdata('requested_page') : '';
+    echo $referrer;
+}
     
 }
 ?>

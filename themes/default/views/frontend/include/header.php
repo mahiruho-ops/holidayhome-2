@@ -153,12 +153,28 @@ $pageName = explode('/', $url)[2];
                             <li class="<?=($pageName=='contact.php'?'active':'')?>"><a href="<?=base_url('contact')?>">Contact Us</a></li>
 
                         </ul>
-
+                        <?php
+                            if (!$this->loggedIn) {
+                                ?>
                         <ul class="nav navbar-nav navbar-right hidden-sm">
 
-                            <li><a class="nav-btn" href="<?=base_url('login');?>"><div class="thm-btn">Login / Signup</div></a></li>
+                            <li><a class="nav-btn" href="<?=base_url('login'); ?>"><div class="thm-btn">Login / Signup</div></a></li>
 
                         </ul>
+                        <?php
+                            }
+                            else{
+                        ?>
+                            <ul class="nav navbar-nav navbar-right hidden-sm">
+
+                            <li><a class="nav-btn" href="<?= site_url('admin/logout');  ?>"><div class="thm-btn">Logout</div></a></li>
+                            <li><a class="nav-btn" href="<?= site_url('mybooking/'.$this->helper->encrypt_sha1($this->session->userdata('user_id')))?>"><div class="thm-btn">My Booking</div></a></li>
+                            <li><a class="nav-btn" href="<?= site_url('#');  ?>"><div class="thm-btn">My Profile</div></a></li>
+
+                            </ul>
+                        <?php
+                            }
+                        ?>
 
                     </div> <!-- /.navbar-collapse --> 
 

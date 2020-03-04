@@ -364,11 +364,16 @@ class Auth extends MY_Controller
 
     function logout($m = NULL)
     {
-
+        if($this->session->userdata('group_id')=='5'){
+            $redirect='login/';
+        }
+        else{
+            $redirect='admin/login/';
+        }
         $logout = $this->ion_auth->logout();
         $this->session->set_flashdata('message', $this->ion_auth->messages());
 
-        redirect('admin/login/' . $m);
+        redirect($redirect . $m);
     }
 
     function change_password()

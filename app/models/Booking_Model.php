@@ -591,5 +591,13 @@ class Booking_Model extends CI_Model
             return $data_result;
         }
     }
+    public function get_user_booking($user_id){
+        $this->db->select('*,booking.id as booking_id')
+        ->from('booking')
+        ->join('hotel_master','hotel_master.id=booking.hotel_id','left')
+        ->where('user_id',$user_id);
+        $q=$this->db->get();
+        return $q->result();
+    }
 
 }

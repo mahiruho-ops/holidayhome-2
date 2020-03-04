@@ -52,7 +52,8 @@ class Site extends CI_Model
         }
         $this->db->select("users.*,users.id as user_id,departments.name as department_name,users.state as stateName,users.city as cityName,groups.name as groupName,concat({$this->db->dbprefix("users")}.first_name,' ',{$this->db->dbprefix("users")}.last_name) as fullName")
         ->join('departments','departments.id = users.department_id','left')
-        ->join('groups','groups.id=users.group_id');
+        ->join('groups','groups.id=users.group_id','left');
+        
         $q = $this->db->get_where('users', array('users.id' => $id), 1);
         if ($q->num_rows() > 0) {
             return $q->row();
