@@ -128,20 +128,6 @@ class Home extends MY_Controller
 	public function user_login(){
 		// $data['footer']='false';
 		// print_r($_SERVER['HTTP_REFERER']);
-		// die();
-        if ($_SERVER['HTTP_REFERER']!=base_url('login/')) {
-			// echo "fff";
-			// print_r(base_url('login/'));
-			// echo "<br>";
-			// print_r($_SERVER['HTTP_REFERER']);
-			// die();
-            $this->session->set_userdata('requested_page', $_SERVER['HTTP_REFERER']);
-		}
-		else{
-			// echo "ddaad";
-			// die();
-			$this->session->set_userdata('requested_page','');
-		}
 		$this->page_userconstruct('login');
 	}
 	public function user_signup(){

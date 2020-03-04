@@ -180,10 +180,10 @@
                         </tr>
                         <tr>
                             <td colspan="3" style="text-align: right !important;">
-                                Addition Discount
+                                Additional Discount
                             </td>
                             <td>
-                                <input type="text" name="addition_discount"  id="addition_discount" class="form-control" value="0.00">
+                                <input type="text" name="additional_discount"  id="additional_discount" class="form-control" value="0.00">
                             </td>
                         </tr>
                         <tr>
@@ -255,8 +255,8 @@ $(document).on("change","#gst",function(){
     $("#total_amount").val(parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()));
     $("#gross_amount_td").html((parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
     $("#gross_amount").val((parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
-    $("#addition_discount").val($("#gross_amount").val().split(".").length==2?"0."+$("#gross_amount").val().split(".")['1']:"0.00");
-    $("#pay_amount").val((parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val())));
+    $("#additional_discount").val($("#gross_amount").val().split(".").length==2?"0."+$("#gross_amount").val().split(".")['1']:"0.00");
+    $("#pay_amount").val((parseFloat($("#gross_amount").val()) - parseFloat($("#additional_discount").val())));
 });
 var tax_key = <?=$tax_key?>;
 $(document).on("blur",".tax_charge",function(){
@@ -278,8 +278,8 @@ $(document).on("blur",".tax_charge",function(){
     $("#total_amount").val((parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val())).toFixed(2));
     $("#gross_amount_td").html((parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
     $("#gross_amount").val((parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
-    $("#addition_discount").val($("#gross_amount").val().split(".").length==2?"0."+$("#gross_amount").val().split(".")['1']:"0.00");
-    $("#pay_amount").val((parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val())));
+    $("#additional_discount").val($("#gross_amount").val().split(".").length==2?"0."+$("#gross_amount").val().split(".")['1']:"0.00");
+    $("#pay_amount").val((parseFloat($("#gross_amount").val()) - parseFloat($("#additional_discount").val())));
 });
 $(document).ready(function () {
     $("#total_amount_td").html(parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()));
@@ -287,8 +287,8 @@ $(document).ready(function () {
     $("#gross_amount_td").html(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
     $("#gross_amount").val(parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val()));
     $.fn.myFunction();
-    $("#addition_discount").val($("#gross_amount").val().split(".").length==2?"0."+$("#gross_amount").val().split(".")['1']:"0.00");
-    $("#pay_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()));
+    $("#additional_discount").val($("#gross_amount").val().split(".").length==2?"0."+$("#gross_amount").val().split(".")['1']:"0.00");
+    $("#pay_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#additional_discount").val()));
 });
 $.fn.myFunction = function() {
     var array_data={};
@@ -330,8 +330,8 @@ $(document).on("change","#coupon",function(){
                 }
                 $("#gross_amount_td").html((parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
                 $("#gross_amount").val((parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
-                $("#addition_discount").val($("#gross_amount").val().split(".").length==2?"0."+$("#gross_amount").val().split(".")['1']:"0.00");
-                $("#pay_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()));
+                $("#additional_discount").val($("#gross_amount").val().split(".").length==2?"0."+$("#gross_amount").val().split(".")['1']:"0.00");
+                $("#pay_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#additional_discount").val()));
             }
         });
     }
@@ -340,30 +340,30 @@ $(document).on("change","#coupon",function(){
         $("#coupon_discount_amount_td").html("0.00");
         $("#gross_amount_td").html((parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
         $("#gross_amount").val((parseFloat($("#total_amount").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
-        $("#addition_discount").val($("#gross_amount").val().split(".").length==2?"0."+$("#gross_amount").val().split(".")['1']:"0.00");
-        $("#pay_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()));
+        $("#additional_discount").val($("#gross_amount").val().split(".").length==2?"0."+$("#gross_amount").val().split(".")['1']:"0.00");
+        $("#pay_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#additional_discount").val()));
     }
 });
-$(document).on("keyup","#addition_discount",function(){
+$(document).on("keyup","#additional_discount",function(){
     if($(this).val()!=''){
         if($.isNumeric($(this).val())){
-            if(parseFloat($("#addition_discount").val()) <= parseFloat($("#gross_amount").val())){
-                $("#pay_amount").val((parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val())).toFixed(2));
+            if(parseFloat($("#additional_discount").val()) <= parseFloat($("#gross_amount").val())){
+                $("#pay_amount").val((parseFloat($("#gross_amount").val()) - parseFloat($("#additional_discount").val())).toFixed(2));
             }else{
-                $("#addition_discount").val("0.00");
-                $("#pay_amount").val((parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val())).toFixed(2));
+                $("#additional_discount").val("0.00");
+                $("#pay_amount").val((parseFloat($("#gross_amount").val()) - parseFloat($("#additional_discount").val())).toFixed(2));
             }
         }   
     }
 });
-$(document).on("blur","#addition_discount",function(){
-    if($("#addition_discount").val()==''){
-        $("#addition_discount").val('0.00');
-        $("#pay_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val()));
+$(document).on("blur","#additional_discount",function(){
+    if($("#additional_discount").val()==''){
+        $("#additional_discount").val('0.00');
+        $("#pay_amount").val(parseFloat($("#gross_amount").val()) - parseFloat($("#additional_discount").val()));
     }
 })
 $(document).on("keyup","#pay_amount",function(){
-    var pay_amount = (parseFloat($("#gross_amount").val()) - parseFloat($("#addition_discount").val())).toFixed(2);
+    var pay_amount = (parseFloat($("#gross_amount").val()) - parseFloat($("#additional_discount").val())).toFixed(2);
     if(parseFloat(pay_amount) >= parseFloat($("#pay_amount").val())){
         $("#due_amount").val((parseFloat(pay_amount) - parseFloat($("#pay_amount").val())).toFixed(2));
     }else{

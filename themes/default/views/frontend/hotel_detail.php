@@ -1,6 +1,10 @@
 <?php
 // print_r("<pre>");
-	// print_r($hotel['room_types']);
+// print_r($hotel);
+	echo form_open('checkout', 'id="hotel-form" data-toggle = "validator"');
+    echo form_hidden('hotel_id',$hotel_id);
+    echo form_hidden('checkin_date',$checkInDate);
+    echo form_hidden('checkout_date',$checkOutDate);
 ?>
 <!-- page header -->
 <section class="header" style="background-image: url(https://localhost/HolidayHome/assets/uploads/hotel_image/7065120200206140309.jpeg);">
@@ -63,96 +67,144 @@
                             <h3>Room's</h3>
                         </div>
                         <?php
+                        if(count($hotel['room_types'])>0){
                         	foreach ($hotel['room_types'] as $room_types_key => $room_types_value) {
-                        		// print_r("hello");
+                        		echo form_hidden('roomTypes[' . $room_types_key.'][price]',$room_types_value['price_rule']['new_price']);
+					            echo form_hidden('roomTypes[' . $room_types_key.'][category_id]',$room_types_value['category_detail']['id']);
+					            echo form_hidden('roomTypes[' . $room_types_key.'][hotel_category_id]',$room_types_value['category_detail']['hotel_category_id']);
+					            echo form_hidden('roomTypes[' . $room_types_key.'][adult_capacity]',$room_types_value['category_detail']['adult_capacity']);
+					            echo form_hidden('roomTypes[' . $room_types_key.'][child_capacity]',$room_types_value['category_detail']['child_capacity']);
+					            echo form_hidden('roomTypes[' . $room_types_key.'][base_price]',$room_types_value['category_detail']['price']);
+					            echo form_hidden('roomTypes[' . $room_types_key.'][price_rule_name]',$room_types_value['price_rule']['name']);
+					            echo form_hidden('roomTypes[' . $room_types_key.'][add_discount]',$room_types_value['price_rule']['add_discount']);
+					            echo form_hidden('roomTypes[' . $room_types_key.'][rate_in_amount]',$room_types_value['price_rule']['rate_in_amount']);
+					            echo form_hidden('roomTypes[' . $room_types_key.'][rate_in_percentage]',$room_types_value['price_rule']['rate_in_percentage']);
+					            echo form_hidden('roomTypes[' . $room_types_key.'][available_rooms]',base64_encode(serialize($room_types_value['available_rooms'])));
+					            echo form_hidden('roomTypes[' . $room_types_key.'][name]',$room_types_value['category_detail']['name']);
                         ?>
                         <div class="col-sm-12">
                         	<div class="hotel-list-content">
 	                        	<div class="hotel-item">
 	                        		<div class="hotel-image">
                                         <div class="img">
-                                            <img class="img-thumbnail" src="https://dummyimage.com/100/ede4ed/fff.png">
+                                            <img class="img-thumbnail" src="<?=base_url('assets/uploads/hotel_image/'.$hotel['hotel_images'][0]['image'])?>">
                                         </div>
                                     </div>
 	                        		<div class="hotel-body">
 	                        			<div class="ratting">
-	                        				<h5>Room Type Name</h5>
+	                        				<h5><?=$room_types_value['category_detail']['name']?></h5>
 	                        			</div>
 	                        			<div class="separator" style="margin: 5px auto !important;"></div>
-                        				<p style="margin-bottom: 5px !important;color: #000000;"><strong>Room Facilities : </strong>A.C, T.V, Fan</p>
-                        				<p style="margin-bottom: 5px !important;color: #000000;"><strong>Accommodates : </strong>2 Adult, 2 Child</p>
+                        				<p style="margin-bottom: 5px !important;color: #000000;"><strong>Room Facilities :
+                        					<?php
+                        						$facilities ='';
+                        						foreach ($room_types_value['faclities'] as $room_facility_key => $room_facility_value) {
+                        							$facilities.=$room_facility_value['name'].", ";
+                        						}
+                        						$facilities = empty($facilities)?"":substr($facilities,0,-1);
+				                                $facilities = rtrim($facilities,",");
+                        					?>
+                        				</strong><?=$facilities?></p>
+                        				<p style="margin-bottom: 5px !important;color: #000000;"><strong>Accommodates : </strong><?=$room_types_value['category_detail']['adult_capacity']?> Adult, <?=$room_types_value['category_detail']['child_capacity']?> Child</p>
                         				<div class="form-group">
                         					<label>No. of Room : </label>
-                        					<input type="number" name="" class="form-control input-sm" min="0" max="">
+                        					<input type="number" name="roomTypes[<?=$room_types_key?>][roomCount]" class="form-control input-sm" min="0" max="<?=count($room_types_value['available_rooms'])?>">
                         				</div>
                         			</div>
-                        			<div class="hotel-right"> 
-                                        <div class="hotel-person">from 
-
-                                            <span class="color-blue">&#8377; <?=$hotels_value['min_price']?></span> 
-                                        person</div>
-                                        <button class="thm-btn">Details</button>
+                        			<div class="hotel-right">
+                        				<div class="hotel-person">
+                        				<?php
+					                        if(isset($room_types_value['price_rule']['add_discount']) && $room_types_value['price_rule']['add_discount']=="discount")
+					                        {
+					                        ?>
+					                        	<span class="color-blue">&#8377; <?=$room_types_value['price_rule']['new_price']?></span>
+					                        	<span class="color-blue"><del>&#8377; <?=$room_types_value['price_rule']['price']?></del></span>/Night
+					                        <?php
+					                        }
+					                        else{
+					                        ?>
+					                        	<span class="color-blue">&#8377; <?=$room_types_value['price_rule']['new_price']?></span>/Night
+					                        <?php
+					                        }
+					                    ?>
+					                	</div>
                                     </div>
 	                        	</div>
 	                        </div>
                         </div>
                         <?php
                         	}
+                        }else{
                         ?>
-                        <div class="col-sm-12">
-                        	<div class="hotel-list-content">
-                        		<div class="hotel-item">
-                        			<div class="hotel-body">
-                        				
-                        			</div>
-                        		</div>
-                        	</div>
-                        </div>
-                        <!-- <div class="col-sm-6">
-                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3681.735740226741!2d88.3742239144356!3d22.663639335335578!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f89c4c6d10077f%3A0xf3c88867c57e2f5a!2sKamarhati%20Municipality!5e0!3m2!1sen!2sin!4v1580467803627!5m2!1sen!2sin" width="100%" height="450" frameborder="0" style="border:0;" allowfullscreen="">
-                            	
-                            </iframe>
-                        </div> -->
-                        <!-- <div class="col-sm-6">
-                            <div class="box_map">
-                                <i class="flaticon-car"></i>
-                                <h4>By Train/tube</h4>
-                                <p>Per cu esse assentior delicatissimi, qui adipiscing dissentiunt mediocritatem in, dicat voluptaria no eam. No est alia eloquentiam. Has rebum vulputate adversarium no. Pro cibo delenit scripserit id.</p>
-                            </div>
-                            <div class="box_map">
-                                <i class="flaticon-ship"></i>
-                                <h4>By bus</h4>
-                                <p>Per cu esse assentior delicatissimi, qui adipiscing dissentiunt mediocritatem in, dicat voluptaria no eam. No est alia eloquentiam. Has rebum vulputate adversarium no.</p>
-                            </div>
-                            <div class="box_map">
-                                <i class="flaticon-car"></i>
-                                <h4>By Taxi/cabs</h4>
-                                <p>Per cu esse assentior delicatissimi, qui adipiscing dissentiunt mediocritatem in, dicat voluptaria no eam. No est alia eloquentiam. Has rebum vulputate adversarium no.</p>
-                            </div>
-                        </div> -->
+                        	<h1>No Rooms Found.....</h1>
+                        <?php
+                        }
+                        ?>
                     </div>
                 </div>
 			</div>
 			<div class="col-sm-4">
-                <div class="sidber-box booking_price">
-                    <div class="price">
-                        <strong>$39</strong><small>per person</small>
-                    </div>
-                    <ul class="list-ok">
-                        <li>Lorem ipsum dolor sit amet,</li>
-                        <li>There are many variations</li>
-                        <li>In pellentesque arcu at diam</li>
-                        <li>Quisque nec ex quis </li>
-                    </ul>
-                    <div class="offer">*Free for childs under 8 years old</div>
+                <div class="sidber-box tags-widget">
+                	<div class="cats-title">Amenities</div>
+                	<div class="booking-form tour_booking">
+                		<div class="row">
+                			<ul class="">
+                				<?php
+                					foreach ($hotel['amenities'] as $amenities_key => $amenities_value) {
+                				?>
+                					<li><?=$amenities_value['amenity_name']?></li>
+                				<?php
+                					}
+                				?>
+		                    </ul>
+                		</div>
+                	</div>
                 </div>
                 <!-- booking -->
                 <div class="sidber-box tags-widget">
                     <div class="cats-title">Booking</div>
                     <div class="booking-form tour_booking">
-                        <form>
+                        <!-- <form> -->
                             <div class="row">
-                                <div class="col-sm-6">
+                            	<table class="table table-responsive">
+                            		<tr>
+                            			<td>Total Amount</td>
+                            			<td style="text-align: right;">1000</td>
+                            		</tr>
+                            		<tr>
+                            			<td>GST</td>
+                            			<td style="text-align: right;">100</td>
+                            		</tr>
+                            		<tr>
+                            			<td>Total Service Charge</td>
+                            			<td style="text-align: right;">50</td>
+                            		</tr>
+                            		<tr>
+                            			<td>Coupon</td>
+                            			<td>
+                            				<select name="coupon" id="coupon" class="form-control">
+                            					<option value="">Select Coupon</option>
+                            					<option value="1">Coupon 1</option>
+                            					<option value="2">Coupon 2</option>
+                            					<option value="3">Coupon 3</option>
+                            					<option value="4">Coupon 4</option>
+                            				</select>
+                            			</td>
+                            		</tr>
+                            		<tr>
+                            			<td>Gross Amount</td>
+                            			<td></td>
+                            		</tr>
+                            		<tr>
+                            			<td>Round Off</td>
+                            			<td></td>
+                            		</tr>
+                            		<tr>
+                            			<td>Net Amount</td>
+                            			<td></td>
+                            		</tr>
+                            	</table>
+                                <!-- <div class="col-sm-6">
                                     <div class="form-group">
                                         <label>Check in</label>
                                         <div class="icon-addon">
@@ -160,8 +212,8 @@
                                             <label class="glyphicon fa fa-calendar" title="email"></label>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="col-sm-6">
+                                </div> -->
+                                <!-- <div class="col-sm-6">
                                     <div class="form-group">
                                         <label>Check out</label>
                                         <div class="icon-addon">
@@ -169,8 +221,8 @@
                                             <label class="glyphicon fa fa-calendar" title="email"></label>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="col-sm-6">
+                                </div> -->
+                                <!-- <div class="col-sm-6">
                                     <label>Adults</label>
                                     <div class="input-group number-spinner">
                                         <span class="input-group-btn">
@@ -181,8 +233,8 @@
                                             <a class="btn btn-pm" data-dir="up"><span class="glyphicon glyphicon-plus"></span></a>
                                         </span>
                                     </div>
-                                </div>
-                                <div class=" col-sm-6">
+                                </div> -->
+                                <!-- <div class=" col-sm-6">
                                     <label>Children</label>
                                     <div class="input-group number-spinner">
                                         <span class="input-group-btn">
@@ -193,34 +245,35 @@
                                             <a class="btn btn-pm" data-dir="up"><span class="glyphicon glyphicon-plus"></span></a>
                                         </span>
                                     </div>
-                                </div>
-                                <div class="col-sm-12">
+                                </div> -->
+                                <!-- <div class="col-sm-12">
                                     <div class="form-group">
                                         <label>Name</label>
                                         <input type="text" class="form-control" id="name" name="name" placeholder="Enter your Name">
                                     </div>
-                                </div>
-                                <div class="col-sm-12">
+                                </div> -->
+                                <!-- <div class="col-sm-12">
                                     <div class="form-group">
                                         <label>Email</label>
                                         <input type="text" class="form-control" id="email" name="email" placeholder="Enter Your Email">
                                     </div>
-                                </div>
-                                <div class="col-sm-12">
+                                </div> -->
+                                <!-- <div class="col-sm-12">
                                     <div class="form-group">
                                         <label>Phone</label>
                                         <input type="text" class="form-control" id="phone" name="phone" placeholder="Phone Number">
                                     </div>
-                                </div>
-                                <div class="col-sm-12">
+                                </div> -->
+                                <!-- <div class="col-sm-12">
                                     <div class="form-group">
                                         <label>Human verification</label>
                                         <input type="text" class="form-control" id="verify_booking" name="verify_booking" placeholder="Are you human? 3 + 1 =">
                                     </div>
-                                </div>
+                                </div> -->
                             </div>
-                            <a href="" class="thm-btn btn-block" data-toggle="modal" data-target="#myModal">Book now</a>
-                        </form>
+                            <button type="submit" class="thm-btn btn-block">Book Now</button>
+                            <!-- <a href="" class="thm-btn btn-block" data-toggle="modal" data-target="#myModal">Book now</a> -->
+                        <!-- </form> -->
                     </div>
                 </div>
                 <!-- help center -->
@@ -253,3 +306,4 @@
         </div>
     </div>
 </section>
+<?=form_close()?>
