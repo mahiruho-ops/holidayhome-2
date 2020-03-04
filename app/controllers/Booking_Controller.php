@@ -119,7 +119,7 @@ class Booking_Controller extends MY_Controller
 					'total_amount' 			=> $this->input->post('total_amount'),
 					'coupon_id' 			=> $this->input->post('coupon'),
 					'coupon_discount' 		=> $this->input->post('coupon_discount_amount'),
-					'discount_amount' 		=> $this->input->post('addition_discount'),
+					'discount_amount' 		=> $this->input->post('additional_discount'),
 					'gross_amount' 			=> $this->input->post('gross_amount'),
 					'pay_amount' 			=> $this->input->post('pay_amount'),
 					'create_date' 			=> date("Y-m-d H:i:s"),

@@ -63,6 +63,7 @@ $route['mybooking/(:any)'] = "user/profile/my_booking/$1";
 $route['myprofile/(:any)'] = "user/profile/my_profile/$1";
 $route['changePassword/(:any)'] = "user/profile/change_password/$1";
 // $route['booking/(:any)'] = "user/Home/booking_hotel/$1";
+// $route['booking/(:any)'] = "user/Home/booking_hotel/$1";
 $route['hotel'] = "user/Booking/search_hotel";
 $route['booking/(:any)'] = "user/Booking/booking_hotel/$1";
 $route['checkout'] = "user/Booking/checkout";
