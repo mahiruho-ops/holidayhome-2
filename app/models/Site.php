@@ -121,9 +121,9 @@ class Site extends CI_Model
             $result .= mt_rand(0, 9);
         }
 
-        if ($this->getSaleByReference($result)) {
-            $this->getRandomReference();
-        }
+        // if ($this->getSaleByReference($result)) {
+        //     $this->getRandomReference();
+        // }
 
         return $result;
     }

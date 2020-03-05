@@ -113,7 +113,7 @@ class Auth_model extends CI_Model
         $sq = $this->db->query($statement);
         $sq_result = $sq->result_array();
         $total_id = count($sq_result);
-        $result_return = '';
+        $result_return = array();
         $parent_id = '';
         if($total_id > 0){
             foreach ($sq_result as $key => $value) {
@@ -150,7 +150,7 @@ class Auth_model extends CI_Model
         $sq = $this->db->query($statement);
         $sq_result = $sq->result_array();
         $total_id = count($sq_result);
-        $result_return = '';
+        $result_return = array();
         $parent_id = '';
         if($total_id > 0){
             foreach ($sq_result as $key => $value) {
