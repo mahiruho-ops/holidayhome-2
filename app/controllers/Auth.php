@@ -269,7 +269,7 @@ class Auth extends MY_Controller
                     }
                 }
 
-                if ($this->ion_auth->in_group('customer') || $this->ion_auth->in_group('supplier')) {
+                if ($this->ion_auth->in_group('agency')) {
                     redirect('auth/logout/1');
                 }
                 $this->session->set_flashdata('message', $this->ion_auth->messages());
