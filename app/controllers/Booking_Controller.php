@@ -15,7 +15,7 @@ class Booking_Controller extends MY_Controller
         $this->load->library('form_validation');
         $this->form_validation->set_error_delimiters($this->config->item('error_start_delimiter', 'ion_auth'), $this->config->item('error_end_delimiter', 'ion_auth'));
         $this->load->library('ion_auth');
-        $this->load->model('Payment_Model');
+		$this->load->model('Payment_Model');
         $this->check_permission();
 	}
 
@@ -53,6 +53,9 @@ class Booking_Controller extends MY_Controller
 	
 	public function hotel()
 	{
+		if ( ! $this->loggedIn) {
+            redirect('admin/login');
+		}
 		$this->helper->decrypt_get();
 		$this->helper->getToPost();
 		// $this->data['checkInDate'] = $this->sma->hrsd($_GET['checkin']);
@@ -76,6 +79,9 @@ class Booking_Controller extends MY_Controller
 
 	}
 	public function checkout(){
+		if ( ! $this->loggedIn) {
+            redirect('admin/login');
+		}
 		if($this->session->userdata('failed_booking')){
 			$this->session->unset_userdata(array('failed_booking'));
 			redirect("Booking_Controller/booking_details/");
@@ -102,6 +108,9 @@ class Booking_Controller extends MY_Controller
 	}
 	public function checkout_payment()
 	{
+		if ( ! $this->loggedIn) {
+            redirect('admin/login');
+		}
 		if($this->input->post("hotel_id") && $this->input->post("checkin_date") && $this->input->post("checkout_date")){
 			if($this->input->post("user")["user_id"]==0){
 				$user_data = $this->input->post("user");
@@ -172,8 +181,8 @@ class Booking_Controller extends MY_Controller
 	}
 	public function booking_extra_feature($booking_id){
 		if ( ! $this->loggedIn) {
-            redirect('login');
-        }
+            redirect('admin/login');
+		}
 		if($this->input->post('submit')){
 
 			foreach ($this->input->post('description') as $key => $value) {
@@ -202,7 +211,7 @@ class Booking_Controller extends MY_Controller
 
 	public function edit_booking_extra_feature($booking_id){
 		if ( ! $this->loggedIn) {
-            redirect('login');
+            redirect('admin/login');
 		}
 		$booking_id=$this->helper->decrypt_sha1($booking_id);
 		if($this->input->post('submit') && $this->Booking_Model->insert_extra_expances($booking_id)){
@@ -231,6 +240,9 @@ class Booking_Controller extends MY_Controller
 		echo json_encode($arr_res);
 	}
 	public function booking_detail($id){
+		if ( ! $this->loggedIn) {
+            redirect('admin/login');
+		}
 		$this->data['booking']=$this->Booking_Model->get_booking_detail($this->helper->decrypt_sha1($id));
 		$booking_detail = $this->data['booking'];
 		$this->data['success_room_detail']=$this->Booking_Model->getBookedRoomByBookingId($this->helper->decrypt_sha1($id));
@@ -249,13 +261,9 @@ class Booking_Controller extends MY_Controller
 
 	}
 	public function index(){
-		// echo "<pre>";
-		// print_r($this->session->userdata());
-		// die();
-		// $first_day_this_month = date('Y-m-01'); // hard-coded '01' for first day
-        // $last_day_this_month  = date('Y-m-t');
-        // echo $last_day_this_month;
-        // die();	
+		if ( ! $this->loggedIn) {
+            redirect('admin/login');
+		}
 		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
 		$this->data['hotels'] =  $this->Booking_Model->get_hotels_for_booking_list();
 		$bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => 'List'));

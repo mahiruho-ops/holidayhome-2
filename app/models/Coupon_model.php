@@ -128,7 +128,7 @@ class Coupon_model extends CI_Model
         $where_condition = '(group_id = "'.$user_dtl->group_id.'" OR group_id="0")';
 
         // for normal user and allowed per user is limited
-
+        // $dt='0';
         $this->db->select('*')
         ->from('coupon')
         ->join('groupdepartmentcoupon','groupdepartmentcoupon.coupon_id=coupon.couponId','left')
@@ -142,8 +142,13 @@ class Coupon_model extends CI_Model
         ->where('forNewUser!=',1)
         ->where('allowedPerUser > (select count(*) from mcs_booking where mcs_booking.coupon_id=mcs_coupon.couponId and mcs_booking.user_id="'.$user_dtl->id.'")', NULL, FALSE)
         ->where('coupon.client_id',$client_id);
+        if($user_dtl->group_id!='5'){
+            // $dt="10";
+            $this->db->where('coupon.client_id',$user_dtl->client_id);
+        }
+        // echo $dt;
         $q1=$this->db->get()->result();
-
+        
         // only for new user
 
         $q2=array();
@@ -160,6 +165,9 @@ class Coupon_model extends CI_Model
             ->where('allowedPerUser!=',0)
             ->where('forNewUser',1)
             ->where('coupon.client_id',$client_id);
+            if($user_dtl->group_id!='5'){
+                $this->db->where('coupon.client_id',$user_dtl->client_id);
+            }
             $q2=$this->db->get()->result();
         }
 
@@ -178,6 +186,9 @@ class Coupon_model extends CI_Model
         ->where('allowedPerUser',0)
         ->where('forNewUser!=',1)
         ->where('coupon.client_id',$client_id);
+        if($user_dtl->group_id!='5'){
+            $this->db->where('coupon.client_id',$user_dtl->client_id);
+        }
         $q3=$this->db->get()->result();
         $res=array_merge( $q1, $q2,$q3 );
         return $res;

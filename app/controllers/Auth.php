@@ -15,6 +15,7 @@ class Auth extends MY_Controller
         $this->form_validation->set_error_delimiters($this->config->item('error_start_delimiter', 'ion_auth'), $this->config->item('error_end_delimiter', 'ion_auth'));
         $this->load->model('auth_model');
         $this->load->library('ion_auth');
+        $this->sma->logoutEmployeeExternal();
     }
 
     function index()
@@ -23,32 +24,13 @@ class Auth extends MY_Controller
         if (!$this->loggedIn) {
             redirect('login');
         } else {
-            $this->data['user_permission_id'] = json_decode($this->controller_permission());
+            //$this->data['user_permission_id'] = json_decode($this->controller_permission());
             $this->data['message'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('message');
             redirect($_SERVER['HTTP_REFERER']);
         }
     }
 
-    function vendorusers()
-    {
-         //echo 'customer controller';
-        if ( ! $this->loggedIn) {
-            redirect('login');
-        }
-        if ($this->Owner || $this->Shop_Admin) {
-            
-        }else{
-            $this->session->set_flashdata('warning', lang('access_denied'));
-            redirect(isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : 'welcome');
-        }
-
-        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-
-        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => lang('users')));
-        $meta = array('page_title' => lang('users'), 'bc' => $bc);
-        $this->page_construct('auth/vendorindex', $meta, $this->data);
-    }
-
+    
     function users()
     {
         
@@ -68,20 +50,7 @@ class Auth extends MY_Controller
         $meta = array('page_title' => lang('users'), 'bc' => $bc);
         $this->page_construct('auth/index', $meta, $this->data);
     }
-    function get_shop_user($id){
-            //$this->data['error'] = (validation_errors() ? validation_errors() : $this->session->flashdata('error'));
-        if(empty($id)){
-            $this->session->set_flashdata('warning', lang("access_denied"));
-            redirect('admin/welcome');
-        }
-
-            $this->data['modal_js'] = $this->site->modal_js();
-            
-
-            //$this->data['customer_groups'] = $this->companies_model->getAllCustomerGroups();
-            $this->data['shop_groups'] = $this->ion_auth->selected_shop_user($id)->result_array();
-            $this->load->view($this->theme . 'auth/shopuser', $this->data);
-    }
+    
     function getUsers()
     {
         
@@ -269,11 +238,18 @@ class Auth extends MY_Controller
                     }
                 }
 
-                if ($this->ion_auth->in_group('customer') || $this->ion_auth->in_group('supplier')) {
+                if ($this->ion_auth->in_group('agency')) {
                     redirect('auth/logout/1');
                 }
                 $this->session->set_flashdata('message', $this->ion_auth->messages());
-                $referrer = $this->session->userdata('requested_page') ? $this->session->userdata('requested_page') : 'admin/welcome';
+                if($this->session->userdata('group_id')=='5' || $this->session->userdata('group_id')=='3'){
+                    
+                    $referrer = $this->session->userdata('requested_front_page') ? $this->session->userdata('requested_front_page') : '';
+                }
+                else{
+                    $referrer = $this->session->userdata('requested_page') ? $this->session->userdata('requested_page') : 'admin/welcome';
+                }
+                
                  //var_dump($referrer,$this->session->userdata);die();
                 redirect($referrer);
             } else {
@@ -364,8 +340,8 @@ class Auth extends MY_Controller
 
     function logout($m = NULL)
     {
-        if($this->session->userdata('group_id')=='5'){
-            $redirect='login/';
+        if($this->session->userdata('group_id')=='5' || $this->session->userdata('group_id')=='3'){
+            $redirect=site_url();
         }
         else{
             $redirect='admin/login/';
@@ -716,56 +692,68 @@ class Auth extends MY_Controller
         }
 
         $user = $this->ion_auth->user($id)->row();
-
-        if ($user->username != $this->input->post('username')) {
-            $this->form_validation->set_rules('username', lang("username"), 'trim|is_unique[users.username]');
-        }
-        if ($user->email != $this->input->post('email')) {
-            $this->form_validation->set_rules('email', lang("email"), 'trim|is_unique[users.email]');
-        }
-        
-        
-        if ($this->form_validation->run() === TRUE) {
-           
-            if ($this->Admin) {
-                $data = array(
-                    'first_name' => $this->input->post('first_name'),
-                    'last_name' => $this->input->post('last_name'),
-                    'address' => $this->input->post('address'), //Added By Sangita
-                    'phone' => $this->input->post('phone'),
-                    'email'=>strtolower($this->input->post('email')),
-                    'gender' => $this->input->post('gender'),
-                    'group_id' => $this->input->post('group') ? $this->input->post('group') : '5',
-                	'department_id' => empty($this->input->post('department_id'))?0:$this->input->post('department_id'),
-                    'city'=>$this->input->post('city'),
-                    'state'=>$this->input->post('state'),
-                    'pincode'=>$this->input->post('pincode'),
-                    'd_o_b'=>($this->input->post('d_o_b') ? $this->sma->fsd($this->input->post('d_o_b')):'')
-                );
-               
-            } else {
-                $data = array(
-                    'first_name' => $this->input->post('first_name'),
-                    'last_name' => $this->input->post('last_name'),
-                    'address' => $this->input->post('address'), //Added By Sangita
-                    'phone' => $this->input->post('phone'),
-                    'email'=>strtolower($this->input->post('email')),
-                    'gender' => $this->input->post('gender'),
-                    'city'=>$this->input->post('city'),
-                    'state'=>$this->input->post('state'),
-                    'pincode'=>$this->input->post('pincode'),
-                    'd_o_b'=>($this->input->post('d_o_b') ? $this->sma->fsd($this->input->post('d_o_b')):'')
-                );
+        if (!empty($this->input->post('first_name'))) {
+            if ($user->username != $this->input->post('username')) {
+                $this->form_validation->set_rules('username', lang("username"), 'trim|is_unique[users.username]');
             }
-            // if ($this->Admin) {
-                if ($this->input->post('password')) {
-                    $this->form_validation->set_rules('password', lang('edit_user_validation_password_label'), 'required|min_length[8]|max_length[25]|matches[password_confirm]');
-                    $this->form_validation->set_rules('password_confirm', lang('edit_user_validation_password_confirm_label'), 'required');
-                    $data['password'] = $this->input->post('password');
+            if ($user->email != $this->input->post('email')) {
+                $this->form_validation->set_rules('email', lang("email"), 'trim|is_unique[users.email]');
+            }
+            
+            
+            if ($this->form_validation->run() === true) {
+                if ($this->Admin) {
+                    $data = array(
+                        'first_name' => $this->input->post('first_name'),
+                        'last_name' => $this->input->post('last_name'),
+                        'address' => $this->input->post('address'), //Added By Sangita
+                        'phone' => $this->input->post('phone'),
+                        'email'=>strtolower($this->input->post('email')),
+                        'gender' => $this->input->post('gender'),
+                        'group_id' => $this->input->post('group') ? $this->input->post('group') : '5',
+                        'department_id' => empty($this->input->post('department_id'))?0:$this->input->post('department_id'),
+                        'city'=>$this->input->post('city'),
+                        'state'=>$this->input->post('state'),
+                        'pincode'=>$this->input->post('pincode'),
+                        'd_o_b'=>($this->input->post('d_o_b') ? $this->sma->fsd($this->input->post('d_o_b')):'')
+                    );
+                } else {
+                    $data = array(
+                        'first_name' => $this->input->post('first_name'),
+                        'last_name' => $this->input->post('last_name'),
+                        'address' => $this->input->post('address'), //Added By Sangita
+                        'phone' => $this->input->post('phone'),
+                        'email'=>strtolower($this->input->post('email')),
+                        'gender' => $this->input->post('gender'),
+                        'city'=>$this->input->post('city'),
+                        'state'=>$this->input->post('state'),
+                        'pincode'=>$this->input->post('pincode'),
+                        'd_o_b'=>($this->input->post('d_o_b') ? $this->sma->fsd($this->input->post('d_o_b')):'')
+                    );
                 }
-            // }
-
+            }
         }
+        else{
+                
+                // if ($this->Admin) {
+            if ($this->input->post('password')) {
+                $this->form_validation->set_rules('password', lang('Password'), 'required|min_length[8]|max_length[25]|matches[password_confirm]');
+                $this->form_validation->set_rules('password_confirm', lang('Confirm Password'), 'required');
+                $data['password'] = $this->input->post('password');
+            }
+            if($this->form_validation->run()=== true && $this->ion_auth->change_password($user->username,$this->input->post('old_password'),$this->input->post('password'))){
+                $this->session->set_flashdata('message', lang('password_updated'));
+            // redirect(base_url());
+            redirect($_SERVER["HTTP_REFERER"]);
+            }
+            else {
+                $this->session->set_flashdata('error', validation_errors());
+                redirect($_SERVER["HTTP_REFERER"]);
+            }
+            // }
+        }
+        
+        
         if ($this->form_validation->run() === TRUE && $this->ion_auth->update($user->id, $data)) {
             $this->session->set_flashdata('message', lang('user_updated'));
             // redirect(base_url());

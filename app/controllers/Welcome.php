@@ -15,7 +15,7 @@ class Welcome extends MY_Controller
         }
         $this->load->library('form_validation');
         $this->load->model('db_model');
-        // $this->check_permission();
+        $this->sma->logoutEmployeeExternal();
     }
 
     public function index()

@@ -15,6 +15,7 @@ class Notifications extends MY_Controller
             $this->session->set_flashdata('warning', lang('access_denied'));
             redirect($_SERVER["HTTP_REFERER"]);
         }
+        $this->check_permission();
         $this->lang->load('notifications', $this->Settings->user_language);
         $this->load->library('form_validation');
         $this->load->model('cmt_model');

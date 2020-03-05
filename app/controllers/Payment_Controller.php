@@ -2,6 +2,11 @@
 defined('BASEPATH') or exit('No direct script access allowed');
 class Payment_Controller extends MY_Controller
 {
+    function __construct()
+    {
+        parent::__construct();
+        $this->check_permission();
+    }
     public function payment()
     {
         if (!$this->loggedIn) {

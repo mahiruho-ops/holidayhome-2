@@ -135,12 +135,12 @@ class Home extends MY_Controller
 			// echo "<br>";
 			// print_r($_SERVER['HTTP_REFERER']);
 			// die();
-            $this->session->set_userdata('requested_page', $_SERVER['HTTP_REFERER']);
+            $this->session->set_userdata('requested_front_page', $_SERVER['HTTP_REFERER']);
 		}
 		else{
 			// echo "ddaad";
 			// die();
-			$this->session->set_userdata('requested_page','');
+			$this->session->set_userdata('requested_front_page','');
 		}
 		$this->page_userconstruct('login');
 	}

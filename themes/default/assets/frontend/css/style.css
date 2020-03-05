@@ -763,7 +763,7 @@ blockquote .author,
 
 /*appointment form*/
 
-.panel {
+#search-panel.panel {
     background-color: transparent;
     border-radius: 0;
     z-index: 999;
@@ -773,7 +773,7 @@ blockquote .author,
     border: 0;
     margin-bottom: 0;
 }
-.panel-heading {
+#search-panel .panel-heading {
     padding: 0;
     border: 0;
     border-radius: 0;
@@ -805,7 +805,7 @@ blockquote .author,
     margin-right: 12px;
     font-size: 18px;
 }
-.panel-body {
+#search-panel .panel-body {
     background-color: rgb(254, 193, 7);
     padding: 40px;
 }
@@ -3856,9 +3856,9 @@ a.ui-button:active,
 .dynamic-inner{
     background-color: #a09797;
     min-height: calc(100vh - 70px);
-    color: white;
+    /* color: white; */
 }
 .dynamic-inner .container {
     padding-top: 15px;
 }
-.dynamic-inner label{font-size: 16px;}
+.dynamic-inner label{font-size: 16px; color: white;}

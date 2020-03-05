@@ -856,6 +856,7 @@ public function fb_login(){
     // print_r($this->input->post());
     // die();
     $this->load->library('sma');
+    $this->identity_column ="username";
     $email=$this->input->post('response')['email'];
     $check_user=$this->Login_Model->check_user_exist($email);
     if(!empty($check_user)){
@@ -869,16 +870,16 @@ public function fb_login(){
             'last_name' => $this->input->post('response')['last_name'],
             'gender' => $this->input->post('response')['gender'],
             'd_o_b' => date('Y-m-d',strtotime($this->input->post('response')['birthday'])),
-            'address' => empty($this->input->post('response')['location'])?'':$this->input->post('response')['location'],
+            'address' => empty($this->input->post('response')['location'])?'':$this->input->post('response')['location']['name'],
         );
         // print_r($additional_data);
         // die();
         $res=$this->Booking_Model->add_user($additional_data);
-        $user=$this->Login_Model->get_user_by_user_id($res['user_id']);
+        $user=$this->site->getUser($res['user_id']);
         $this->Auth_model->set_session($user,'fb');
         // die();
     }
-    $referrer = $this->session->userdata('requested_page') ? $this->session->userdata('requested_page') : '';
+    $referrer = $this->session->userdata('requested_front_page') ? $this->session->userdata('requested_front_page') : '';
     echo $referrer;
 }
     

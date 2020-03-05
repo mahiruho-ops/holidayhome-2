@@ -18,6 +18,7 @@ class Calendar extends MY_Controller
 
         $this->load->library('form_validation');
         $this->load->model('calendar_model');
+        //$this->check_permission();
     }
 
     public function index()

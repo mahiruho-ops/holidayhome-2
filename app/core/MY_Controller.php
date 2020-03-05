@@ -42,7 +42,7 @@ class MY_Controller extends CI_Controller
         $this->loggedIn = $this->sma->logged_in();
         //
         if ($this->loggedIn) {
-
+            
             $this->Admin = $this->sma->in_group('admin') ? true : null;
             $this->data['Admin'] = $this->Admin;
             $this->Owner = $this->Admin;
@@ -132,6 +132,12 @@ class MY_Controller extends CI_Controller
     {
         if ($this->session->userdata('user_id') != '') {
             $user_type = $this->session->userdata('group_id');
+            
+            if($user_type==3 || $user_type==5)
+            {
+                redirect(base_url('logout'));
+            }
+           
             if ($this->Owner || $this->Admin) {
             } else {
                 $user_id = $this->session->userdata('user_id');
@@ -162,7 +168,6 @@ class MY_Controller extends CI_Controller
         // die();
         return $row;
     }
-    
     public function page_userconstruct($page, $data = array())
     {
 

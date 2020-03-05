@@ -14,27 +14,11 @@
     <link rel="shortcut icon" href="<?= $assets ?>images/icon.png"/>
     <link href="<?= $assets ?>styles/theme.css?v=1.0.2" rel="stylesheet"/>
     <link href="<?= $assets ?>styles/style.css?v=1.0.3" rel="stylesheet"/>
-     <!-- <link href="<?= $assets ?>styles/bootstrap-treeview.css" rel="stylesheet"/> -->
-     <!-- <link href="<?= $assets ?>styles/tree_view.css" rel="stylesheet"/> -->
-     <!-- <link href="<?= $assets ?>styles/jquery-ui.css" rel="stylesheet"/> -->
-     
-     
-     <link href="<?= $assets ?>styles/toastr.min.css" rel="stylesheet"/>
-     <link rel="stylesheet" type="text/css" href="<?= $assets ?>styles/daterangepicker.css?" />
-
-    
-
-     <script src="https://kit.fontawesome.com/ac7edd64de.js" crossorigin="anonymous"></script>
-    
-
-    
-   
+    <link href="<?= $assets ?>styles/toastr.min.css" rel="stylesheet"/>
+    <link rel="stylesheet" type="text/css" href="<?= $assets ?>styles/daterangepicker.css?" />
+    <script src="https://kit.fontawesome.com/ac7edd64de.js" crossorigin="anonymous"></script>
     <script type="text/javascript" src="<?= $assets ?>js/jquery-2.0.3.min.js"></script>
-    
-
-  
     <script type="text/javascript" src="<?= $assets ?>js/jquery-migrate-1.2.1.min.js"></script>
-    <!-- <script type="text/javascript" src="https://cdn.jsdelivr.net/jquery/latest/jquery.min.js"></script> -->
     <script type="text/javascript" src="<?= $assets ?>js/moment.min.js"></script>
     <script type="text/javascript" src="<?= $assets ?>js/daterangepicker.min.js"></script>  
     <script type="text/javascript" src="<?= $assets ?>js/toastr.min.js"></script>  
