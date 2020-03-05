@@ -52,22 +52,18 @@ class Booking extends MY_Controller
 		$this->page_userconstruct('hotels_list' , $this->data);
 	}
 	public function booking_hotel($data){
+		// print_r("<pre>");
+		// print_r($this->session->userdata());
+		// die();
 		$this->helper->decrypt_get();
 		$this->helper->getToPost();
-		// print_r($_GET);
-		// die();
 		$this->data['checkInDate'] = $_GET['checkin'];
 		$this->data['checkOutDate'] = $_GET['checkout'];
 		$this->data['hotel_id'] = $this->helper->encrypt_sha1($_GET['hotel_id']);
 		$this->data['hotel'] = $this->Booking_Model->hotel_summary($_GET['hotel_id'], $_GET['checkin'], $_GET['checkout']);
 		$this->data['get_users']=$this->Booking_Model->get_user();
 		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-        $this->page_userconstruct('hotel_detail', $this->data);
-		// print_r($_GET);
-		// print_r("<br>");
-		// print_r("<pre>");
-		// print_r($this->data);
-		// die();
+        $this->page_userconstruct('booking_hotel_detail', $this->data);
 	}
 	public function checkout(){
 		// if($this->session->userdata('user_id')==''){

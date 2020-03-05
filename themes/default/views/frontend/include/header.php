@@ -35,7 +35,9 @@
     <script type="text/javascript" src="https://cdn.jsdelivr.net/jquery/latest/jquery.min.js"></script>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
-
+    <script src="<?=base_url('themes/default/assets/js/toastr.min.js')?>" type="text/javascript"></script>
+<!-- <script type="text/javascript" src="<?= $assets ?>js/toastr.min.js"></script>   -->
+<!-- <link href="<?= $assets ?>styles/toastr.min.css" rel="stylesheet"/> -->
 
     </head>
 

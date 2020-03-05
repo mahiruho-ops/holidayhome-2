@@ -6,6 +6,11 @@
     echo form_hidden('checkin_date',$checkInDate);
     echo form_hidden('checkout_date',$checkOutDate);
     echo form_hidden('user_id',$this->session->userdata('user_id'));
+    $date1 = date_create($checkInDate);
+    $date2 = date_create($checkOutDate);
+    $diff = date_diff($date1,$date2);
+    $total_day= $diff->days==0?1:$diff->days;
+    echo $total_day;
 ?>
 <!-- page header -->
 <section class="header" style="background-image: url(https://localhost/HolidayHome/assets/uploads/hotel_image/7065120200206140309.jpeg);">
@@ -54,7 +59,7 @@
                         </div>
                         <?php
                         if(count($hotel['room_types'])>0){
-                        	// $i=0;
+                        	$i=0;
                         	foreach ($hotel['room_types'] as $room_types_key => $room_types_value) {
                         		echo form_input(array("type"=>"hidden","name"=>'roomTypes[' . $room_types_key.'][price]',"value"=>$room_types_value['price_rule']['new_price'],"id"=>"price_".$room_types_key));
 					            echo form_input(array("type"=>"hidden","name"=>'roomTypes[' . $room_types_key.'][category_id]',"value"=>$room_types_value['category_detail']['id'],"id"=>"category_id_".$room_types_key));
@@ -95,7 +100,7 @@
                         				<p style="margin-bottom: 5px !important;color: #000000;"><strong>Accommodates : </strong><?=$room_types_value['category_detail']['adult_capacity']?> Adult, <?=$room_types_value['category_detail']['child_capacity']?> Child</p>
                         				<div class="form-group">
                         					<label>No. of Room : </label>
-                        					<input type="number" name="roomTypes[<?=$room_types_key?>][roomCount]" id="<?=$room_types_key?>" class="form-control input-sm room_count" min="0" max="<?=count($room_types_value['available_rooms'])?>">
+                        					<input type="number" name="roomTypes[<?=$room_types_key?>][roomCount]" id="<?=$room_types_key?>" class="form-control input-sm room_count" min="0" max="<?=count($room_types_value['available_rooms'])?>" value="<?=$i==0?2:""?>">
                         				</div>
                         			</div>
                         			<div class="hotel-right">
@@ -120,7 +125,7 @@
 	                        </div>
                         </div>
                         <?php
-                        		// $i++;
+                        		$i++;
                         	}
                         }else{
                         ?>
@@ -160,13 +165,16 @@
 	                        		<tr>
 	                        			<td>
 	                        				Total Amount
-	                        				<input type="hidden" name="all_room_price" id="all_room_price" value="">
+	                        				<input type="hidden" name="all_room_price" id="all_room_price">
 	                        			</td>
 	                        			<td style="text-align: right;" id="all_room_price_td"></td>
 	                        		</tr>
 	                        		<tr>
-	                        			<td>GST</td>
-	                        			<td style="text-align: right;"></td>
+	                        			<td>
+                                            GST
+                                            <input type="hidden" name="total_gst" id="total_gst">
+                                        </td>
+	                        			<td style="text-align: right;" id="total_gst_td"></td>
 	                        		</tr>
 	                        		<tr>
 	                        			<td>Total Service Charge</td>
@@ -236,7 +244,12 @@
 </section>
 <?=form_close()?>
 <script type="text/javascript">
+var checkin_date = "<?=$checkInDate?>";
+var checkout_date = "<?=$checkOutDate?>";
+var day = <?=$total_day?>;
 $(document).ready(function(){
+    $.fn.calculate_room_price();
+    // console.log(day);
 });
 $.fn.myFunction = function() {
     var array_data={};
@@ -254,15 +267,49 @@ $.fn.myFunction = function() {
         }
     });
 }
-$(document).on("blur",'.room_count',function(){
-	$( ".room_count" ).each(function( index ) {
-		var id = $(this).attr("id");
-		var room_price = parseFloat($("#price_"+id).val());
-		var required_room = parseFloat($(this).val());
-		if(required_room!='' && !isNaN(required_room)){
-			console.log("Room Price = "+room_price);
-			console.log("Required Room = "+required_room);
-		}
-	});
+$(document).on("keyup",'.room_count',function(){
+    var max_val = $(this).attr("max");
+    if($(this).val()!=''){
+        if(max_val >= $(this).val()){
+            $.fn.calculate_room_price();
+        }else{
+            $(this).val('');
+            toastr.error('You can not enter more than value '+max_val);
+        }    
+    }else{
+        $.fn.calculate_room_price();
+    }
+    
+    // $.fn.calculate_room_price();
 });
+$.fn.calculate_room_price = function(){
+    var total_room_price=parseFloat(0);
+    var total = parseFloat(0);
+    var total_gst =parseFloat(0);
+    var total_gst_price=parseFloat(0);
+    var gst_price=parseFloat(0);
+    $(".room_count").each(function(){
+        var id =$(this).attr("id");
+        var room_price = $("#price_"+id).val();
+        var required_room = parseFloat($(this).val());
+        var gst='';
+        if(room_price>0 && room_price<=1000){
+            gst="NIL";
+        }else if(room_price>1000 && room_price<=7500){
+            gst="12";
+        }else if(room_price>7500){
+            gst="18";
+        }
+        if(required_room!='' && !isNaN(required_room)){
+            total = parseFloat(parseFloat(room_price) * parseFloat(required_room) * parseFloat(day));
+            total_room_price += parseFloat(room_price) * parseFloat(required_room) * parseFloat(day) ;
+            total_gst = parseFloat(total) * parseFloat(gst/100);
+            total_gst_price += parseFloat(total_gst);
+        }
+    })
+    $("#all_room_price_td").html(parseFloat(total_room_price));
+    $("#all_room_price").val(parseFloat(total_room_price));
+    $("#total_gst_td").html(total_gst_price);
+    $("#total_gst").val(total_gst_price);
+}
 </script>
