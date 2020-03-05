@@ -15,6 +15,7 @@ class Auth extends MY_Controller
         $this->form_validation->set_error_delimiters($this->config->item('error_start_delimiter', 'ion_auth'), $this->config->item('error_end_delimiter', 'ion_auth'));
         $this->load->model('auth_model');
         $this->load->library('ion_auth');
+        $this->sma->logoutEmployeeExternal();
     }
 
     function index()
@@ -23,32 +24,13 @@ class Auth extends MY_Controller
         if (!$this->loggedIn) {
             redirect('login');
         } else {
-            $this->data['user_permission_id'] = json_decode($this->controller_permission());
+            //$this->data['user_permission_id'] = json_decode($this->controller_permission());
             $this->data['message'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('message');
             redirect($_SERVER['HTTP_REFERER']);
         }
     }
 
-    function vendorusers()
-    {
-         //echo 'customer controller';
-        if ( ! $this->loggedIn) {
-            redirect('login');
-        }
-        if ($this->Owner || $this->Shop_Admin) {
-            
-        }else{
-            $this->session->set_flashdata('warning', lang('access_denied'));
-            redirect(isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : 'welcome');
-        }
-
-        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-
-        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => lang('users')));
-        $meta = array('page_title' => lang('users'), 'bc' => $bc);
-        $this->page_construct('auth/vendorindex', $meta, $this->data);
-    }
-
+    
     function users()
     {
         
@@ -68,20 +50,7 @@ class Auth extends MY_Controller
         $meta = array('page_title' => lang('users'), 'bc' => $bc);
         $this->page_construct('auth/index', $meta, $this->data);
     }
-    function get_shop_user($id){
-            //$this->data['error'] = (validation_errors() ? validation_errors() : $this->session->flashdata('error'));
-        if(empty($id)){
-            $this->session->set_flashdata('warning', lang("access_denied"));
-            redirect('admin/welcome');
-        }
-
-            $this->data['modal_js'] = $this->site->modal_js();
-            
-
-            //$this->data['customer_groups'] = $this->companies_model->getAllCustomerGroups();
-            $this->data['shop_groups'] = $this->ion_auth->selected_shop_user($id)->result_array();
-            $this->load->view($this->theme . 'auth/shopuser', $this->data);
-    }
+    
     function getUsers()
     {
         
@@ -372,7 +341,7 @@ class Auth extends MY_Controller
     function logout($m = NULL)
     {
         if($this->session->userdata('group_id')=='5' || $this->session->userdata('group_id')=='3'){
-            $redirect='login/';
+            $redirect=site_url();
         }
         else{
             $redirect='admin/login/';

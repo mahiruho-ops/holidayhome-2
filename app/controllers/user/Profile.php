@@ -15,6 +15,19 @@ class Profile extends MY_Controller
             redirect('login');
         }
     }
+    function logout()
+    {
+        if($this->session->userdata('group_id')=='5' || $this->session->userdata('group_id')=='3'){
+            $redirect=site_url();
+        }
+        else{
+            $redirect='admin/login/';
+        }
+        $logout = $this->ion_auth->logout();
+        $this->session->set_flashdata('message', $this->ion_auth->messages());
+
+        redirect($redirect);
+    }
     public function my_booking($user_id){
         $data['booking']=$this->Booking_Model->get_user_booking($this->helper->decrypt_sha1($user_id));
         echo "<pre>";

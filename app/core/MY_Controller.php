@@ -43,13 +43,6 @@ class MY_Controller extends CI_Controller
         //
         if ($this->loggedIn) {
             
-            // if($this->session->userdata('group_id')=='3' || $this->session->userdata('group_id')=='5'){
-            //     redirect(base_url());
-            // }
-            // else{
-            //     redirect(base_url('admin/welcome'));
-            // }
-
             $this->Admin = $this->sma->in_group('admin') ? true : null;
             $this->data['Admin'] = $this->Admin;
             $this->Owner = $this->Admin;
@@ -139,6 +132,12 @@ class MY_Controller extends CI_Controller
     {
         if ($this->session->userdata('user_id') != '') {
             $user_type = $this->session->userdata('group_id');
+            
+            if($user_type==3 || $user_type==5)
+            {
+                redirect(base_url('logout'));
+            }
+           
             if ($this->Owner || $this->Admin) {
             } else {
                 $user_id = $this->session->userdata('user_id');
@@ -168,5 +167,46 @@ class MY_Controller extends CI_Controller
         // print_r($row);
         // die();
         return $row;
+    }
+    public function page_userconstruct($page, $data = array())
+    {
+
+        if (isset($data['devMode']) && $data['devMode'] == true) {
+            $data['title'] = "Work is in progress";
+            $this->load->view($this->theme . 'errors/working', $data);
+        } else {
+            $meta['message'] = isset($data['message']) ? $data['message'] : $this->session->flashdata('message');
+            $meta['error'] = isset($data['error']) ? $data['error'] : $this->session->flashdata('error');
+            $meta['warning'] = isset($data['warning']) ? $data['warning'] : $this->session->flashdata('warning');
+            $meta['info'] = $this->site->getNotifications();
+            $meta['events'] = $this->site->getUpcomingEvents();
+            $meta['ip_address'] = $this->input->ip_address();
+            $meta['Admin'] = $data['Admin'];
+            $meta['Settings'] = $data['Settings'];
+            $meta['dateFormats'] = $data['dateFormats'];
+            $meta['assets'] = $data['assets'];
+            $meta['GP'] = $data['GP'];
+            $meta['m'] = $data['m'];
+            $meta['v'] = $data['v'];
+            $meta['menu'] = $this->site->get_menu_dlt();
+            $head = empty($data['header']) ? 'true' : $data['header'];
+            $foot = empty($data['footer']) ? 'true' : $data['footer'];
+            // echo $foot;
+            // if(!empty($data['footer'])){
+            //     echo "string";
+            // }else{
+            //     echo "hfhfhfhf";
+            // }
+            // print_r($data);
+            // die();
+            if ($head == 'true') {
+                $this->load->view(public_view . 'include/header', $meta);
+            }
+
+            $this->load->view(public_view . $page, $data);
+            if ($foot == 'true') {
+                $this->load->view(public_view . 'include/footer');
+            }
+        }
     }
 }

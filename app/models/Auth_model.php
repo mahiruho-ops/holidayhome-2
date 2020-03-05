@@ -660,7 +660,7 @@ class Auth_model extends CI_Model
         $this->identity_column = filter_var($identity, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
         // $query = $this->db->select($this->identity_column . ', username, email, id, password, active, last_login, last_ip_address, avatar, gender, group_id, company_id, department_id, client_id')
         // $this->identity_column = valid_email($identity) ? 'email' : 'username';
-        $query = $this->db->select($this->identity_column . ', username, email, id, password, active, last_login, last_ip_address, avatar, gender, group_id, company_id, department_id, client_id,hotel_id')
+        $query = $this->db->select($this->identity_column . ', username, email, id, password, active, last_login, last_ip_address, avatar, gender, group_id, company_id, department_id, client_id,hotel_id,first_name')
             ->where($this->identity_column, $this->db->escape_str($identity))
             ->limit(1)
             ->get($this->tables['users']);
@@ -1350,7 +1350,8 @@ class Auth_model extends CI_Model
             'company_id' => $user->company_id,
             'department_id'=>$user->department_id,
             'client_id' =>$this->helper->encrypt_sha1($user->client_id),
-            'hotel_id' => isset($user->hotel_id)?$user->hotel_id:null
+            'hotel_id' => isset($user->hotel_id)?$user->hotel_id:null,
+            'first_name'=>$user->first_name
         );
 //var_dump($session_data); die();
         $this->session->set_userdata($session_data);

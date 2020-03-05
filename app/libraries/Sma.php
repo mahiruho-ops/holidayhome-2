@@ -701,4 +701,15 @@ class Sma
         exit;
     }
 
+    public function logoutEmployeeExternal()
+    {
+        if($this->loggedIn)
+        {
+            if($this->session->userdata('group_id')==3 || $this->session->userdata('group_id')==5)
+            {
+                redirect(base_url('logout'));
+            }
+        }
+    }
+
 }

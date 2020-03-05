@@ -72,6 +72,7 @@ $route['checkout'] = "user/Booking/checkout";
 $route['hotel-detail/(:num)'] = "user/home/tour_details/$1";
 // $route['hotels_grid'] = "user/home/hotels_grid";
 $route['login'] = "user/home/user_login";
+$route['logout'] = "user/profile/logout";
 // $route['signup'] = "user/home/user_signup";
 // $route['about'] = "user/home/about";
 //  End Frontend User  //

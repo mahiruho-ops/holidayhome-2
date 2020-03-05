@@ -11,7 +11,7 @@ class Reports extends MY_Controller
             $this->session->set_userdata('requested_page', $this->uri->uri_string());
             $this->sma->md('login');
         }
-
+        $this->check_permission();
         $this->lang->load('reports', $this->Settings->user_language);
         $this->load->library('form_validation');
         $this->load->model('reports_model');
