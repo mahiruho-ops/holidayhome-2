@@ -596,6 +596,8 @@ class Booking_Model extends CI_Model
         $this->db->select('*,booking.id as booking_id')
         ->from('booking')
         ->join('hotel_master','hotel_master.id=booking.hotel_id','left')
+        ->join('state','state.StCode=hotel_master.state','left')
+        ->join('city','city.DistCode=hotel_master.city','left')
         ->where('user_id',$user_id);
         $q=$this->db->get();
         return $q->result();

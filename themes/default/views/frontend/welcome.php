@@ -32,7 +32,7 @@
 <div class="container boking-inner">
     <div class="row">
         <div class="col-sm-12">
-            <div class="panel">
+            <div id="search-panel" class="panel">
                 <div class="panel-heading">
                     <ul class="nav nav-tabs">
                         <li class="active"><a href="#tab2default" data-toggle="tab"> <i class="flaticon-cabin"></i>Hotel</a></li>

@@ -249,6 +249,9 @@ $(document).on("change","#gst",function(){
     if(gst_val==""){
         gst_val = 0.00;
     }
+    $('#coupon').select2("val","");
+    $("#coupon_discount_amount_td").html('0.00');
+    $("#coupon_discount_amount").val("0.00");
     $("#gst_charge").html(((parseFloat(total_room_price) * (parseFloat(gst_val)/100))).toFixed(2));
     $("#gst_price").val(((parseFloat(total_room_price) * (parseFloat(gst_val)/100))).toFixed(2));
     $("#total_amount_td").html((parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val())).toFixed(2));
