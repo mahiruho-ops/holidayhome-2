@@ -100,7 +100,7 @@
                         				<p style="margin-bottom: 5px !important;color: #000000;"><strong>Accommodates : </strong><?=$room_types_value['category_detail']['adult_capacity']?> Adult, <?=$room_types_value['category_detail']['child_capacity']?> Child</p>
                         				<div class="form-group">
                         					<label>No. of Room : </label>
-                        					<input type="number" name="roomTypes[<?=$room_types_key?>][roomCount]" id="<?=$room_types_key?>" class="form-control input-sm room_count" min="0" max="<?=count($room_types_value['available_rooms'])?>" value="<?=$i==0?2:""?>">
+                        					<input type="number" name="roomTypes[<?=$room_types_key?>][roomCount]" id="<?=$room_types_key?>" class="form-control input-sm room_count" min="0" max="<?=count($room_types_value['available_rooms'])?>" value="<?=$i==0?1:""?>">
                         				</div>
                         			</div>
                         			<div class="hotel-right">
@@ -164,11 +164,28 @@
 	                        	<table class="table table-responsive">
 	                        		<tr>
 	                        			<td>
-	                        				Total Amount
+	                        				Total Room Amount
 	                        				<input type="hidden" name="all_room_price" id="all_room_price">
 	                        			</td>
 	                        			<td style="text-align: right;" id="all_room_price_td"></td>
 	                        		</tr>
+                                    <tr>
+                                        <td>
+                                            Coupon
+                                            <select name="coupon" id="coupon" class="form-control">
+                                                <option value="">Select Coupon</option>
+                                            </select>
+                                            <input type="hidden" name="coupon_discount_amount"  id="coupon_discount_amount" value="0.00">
+                                        </td>
+                                        <td style="text-align: right;" id="coupon_discount_amount_td">0.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            Total Amount
+                                            <input type="hidden" name="total_amount" id="total_amount" value="0.00">
+                                        </td>
+                                        <td style="text-align: right;" id="total_amount_td"></td>
+                                    </tr>
 	                        		<tr>
 	                        			<td>
                                             GST
@@ -177,28 +194,32 @@
 	                        			<td style="text-align: right;" id="total_gst_td"></td>
 	                        		</tr>
 	                        		<tr>
-	                        			<td>Total Service Charge</td>
-	                        			<td style="text-align: right;"></td>
-	                        		</tr>
-	                        		<tr>
-	                        			<td>Coupon</td>
 	                        			<td>
-	                        				<select name="coupon" id="coupon" class="form-control">
-	                        					<option value="">Select Coupon</option>
-	                        				</select>
-	                        			</td>
+                                            Service Charge
+                                            <input type="hidden" name="service_charge" id="service_charge">
+                                        </td>
+	                        			<td style="text-align: right;" id="service_charge_td"></td>
 	                        		</tr>
 	                        		<tr>
-	                        			<td>Gross Amount</td>
-	                        			<td></td>
+	                        			<td>
+                                            Gross Amount
+                                            <input type="hidden" name="gross_amount" id="gross_amount" value="0.00">
+                                        </td>
+	                        			<td style="text-align: right;" id="gross_amount_td"></td>
 	                        		</tr>
 	                        		<tr>
-	                        			<td>Round Off</td>
-	                        			<td></td>
+	                        			<td>
+                                            Round Off
+                                            <input type="hidden" name="additional_discount" id="additional_discount" value="0.00">
+                                        </td>
+	                        			<td style="text-align: right;" id="additional_discount_td"></td>
 	                        		</tr>
 	                        		<tr>
-	                        			<td>Net Amount</td>
-	                        			<td></td>
+	                        			<td>
+                                            Net Amount
+                                            <input type="hidden" name="pay_amount" id="pay_amount">
+                                        </td>
+	                        			<td style="text-align: right;" id="pay_amount_td"></td>
 	                        		</tr>
 	                        	</table>
 	                        </div>
@@ -249,13 +270,17 @@ var checkout_date = "<?=$checkOutDate?>";
 var day = <?=$total_day?>;
 $(document).ready(function(){
     $.fn.calculate_room_price();
-    // console.log(day);
+    $.fn.other_charge();
+    $.fn.list_coupon();
+    $("#total_amount_td").html((parseFloat($("#all_room_price").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
+    $("#total_amount").val((parseFloat($("#all_room_price").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
 });
-$.fn.myFunction = function() {
+// Start List all Coupon //
+$.fn.list_coupon = function() {
     var array_data={};
-    array_data['user_id'] = <?=$this->session->userdata('user_id')?>;
-    array_data['hotel_id']= <?=$this->helper->decrypt_sha1($hotel_id)?>;
-    array_data['amount']= $("#total_amount").val();
+    array_data['user_id'] = "<?=$this->session->userdata('user_id')?>";
+    array_data['hotel_id']= "<?=$this->helper->decrypt_sha1($hotel_id)?>";
+    array_data['amount']= $("#all_room_price").val();
     var jsonString = JSON.stringify(array_data);
     $.ajax({
         method:"POST",
@@ -267,20 +292,20 @@ $.fn.myFunction = function() {
         }
     });
 }
+// End List all Coupon //
 $(document).on("keyup",'.room_count',function(){
     var max_val = $(this).attr("max");
     if($(this).val()!=''){
-        if(max_val >= $(this).val()){
+        if(parseFloat(max_val) >= parseFloat($(this).val())){
             $.fn.calculate_room_price();
         }else{
             $(this).val('');
-            toastr.error('You can not enter more than value '+max_val);
+            alert("You can't enter more than value "+max_val);
+            $.fn.calculate_room_price();
         }    
     }else{
         $.fn.calculate_room_price();
     }
-    
-    // $.fn.calculate_room_price();
 });
 $.fn.calculate_room_price = function(){
     var total_room_price=parseFloat(0);
@@ -309,7 +334,80 @@ $.fn.calculate_room_price = function(){
     })
     $("#all_room_price_td").html(parseFloat(total_room_price));
     $("#all_room_price").val(parseFloat(total_room_price));
+    $("#coupon_discount_amount").val("0.00");
+    $("#coupon_discount_amount_td").html("0.00");
+    $("#coupon").val("");
     $("#total_gst_td").html(total_gst_price);
     $("#total_gst").val(total_gst_price);
+    $.fn.other_charge();
+    $("#total_amount_td").html((parseFloat($("#all_room_price").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
+    $("#total_amount").val((parseFloat($("#all_room_price").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
+}
+$.fn.other_charge = function(){
+    var total_room_price = parseFloat($("#all_room_price").val());
+    $.ajax({
+        method:"POST",
+        url:"<?=base_url('Ajax/calculate_other_tax')?>",
+        data:{data:total_room_price,<?= $this->security->get_csrf_token_name() ?>:"<?= $this->security->get_csrf_hash() ?>"},
+        cache: false,
+        success:function(res){
+            $("#service_charge_td").html(res);
+            $("#service_charge").val(res);
+            $.fn.net_amount_calculation();
+        }
+    });
+}
+$(document).on("change","#coupon",function(){
+    $.fn.coupon_charge_calculate();
+});
+$.fn.coupon_charge_calculate = function(){
+    var coupon_id = $("#coupon").val();
+    if(coupon_id!=''){
+        $.ajax({
+            method:"POST",
+            url:"<?=base_url('Ajax/check_coupon_by_id')?>",
+            data:{coupon_id:coupon_id,<?= $this->security->get_csrf_token_name() ?>:"<?= $this->security->get_csrf_hash() ?>"},
+            dataType:"json",
+            success:function(res){
+                if(res.discountType=="flat"){
+                    $("#coupon_discount_amount").val(res.discountValue);
+                    $("#coupon_discount_amount_td").html(res.discountValue);
+                }else{
+                    var discount_val = (parseFloat($("#all_room_price").val()) * (parseFloat(res.discountValue) / 100)).toFixed(2);
+                    if(parseFloat(res.maximumDiscount) >= parseFloat(discount_val)){
+                        $("#coupon_discount_amount").val(parseFloat(discount_val).toFixed(2));
+                        $("#coupon_discount_amount_td").html(parseFloat(discount_val).toFixed(2));
+                    }else{
+                        $("#coupon_discount_amount").val(res.maximumDiscount);
+                        $("#coupon_discount_amount_td").html(res.maximumDiscount);
+                    }
+                }
+                $("#total_amount_td").html((parseFloat($("#all_room_price").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
+                $("#total_amount").val((parseFloat($("#all_room_price").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
+                $.fn.net_amount_calculation();
+            }
+        });
+    }
+    else{
+
+        $("#coupon_discount_amount").val("0.00");
+        $("#coupon_discount_amount_td").html("0.00");
+        $("#total_amount_td").html((parseFloat($("#all_room_price").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
+    }
+}
+$.fn.net_amount_calculation = function(){
+    var total_amount = parseFloat($("#total_amount").val());
+    var gst = parseFloat($("#total_gst").val());
+    var service_charge = parseFloat($("#service_charge").val());
+    var gross_amount=0;
+    var exp_gross_amount=0;
+    gross_amount = (parseFloat(total_amount) + parseFloat(gst) + parseFloat(service_charge)).toFixed(2);
+    $("#gross_amount_td").html(gross_amount);
+    $("#gross_amount").val(gross_amount);
+    exp_gross_amount = gross_amount.split(".");
+    $("#additional_discount_td").html(exp_gross_amount[1]);
+    $("#additional_discount").val(exp_gross_amount[1]);
+    $("#pay_amount_td").html(exp_gross_amount[0]);
+    $("#pay_amount").val(exp_gross_amount[0]);
 }
 </script>

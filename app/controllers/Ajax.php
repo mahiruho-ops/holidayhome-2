@@ -882,6 +882,29 @@ public function fb_login(){
     $referrer = $this->session->userdata('requested_front_page') ? $this->session->userdata('requested_front_page') : '';
     echo $referrer;
 }
+//  Start Other Tax  //
+    public function calculate_other_tax(){
+        $total_room_price = $this->input->post('data');
+        $tax_result = $this->Booking_Model->select_tax();
+        $total_tax_amount =0;
+        if($total_room_price>0){
+            foreach ($tax_result as $tax_key => $tax_value) {
+                if($tax_value->type == "percent"){
+                    $tax_amount = ($total_room_price *  ($tax_value->value/100));
+                    $total_tax_amount +=$tax_amount;
+                }else{
+                    $tax_amount = $tax_value->value;
+                    $total_tax_amount +=$tax_amount;
+                }
+            }
+            echo $total_tax_amount;
+        }else{
+            echo $total_tax_amount;
+        }
+        
+        
+    }
+//  End Other Tax  //
     
 }
 ?>
