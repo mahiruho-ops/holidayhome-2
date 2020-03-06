@@ -332,13 +332,13 @@ $.fn.calculate_room_price = function(){
             total_gst_price += parseFloat(total_gst);
         }
     })
-    $("#all_room_price_td").html(parseFloat(total_room_price));
-    $("#all_room_price").val(parseFloat(total_room_price));
+    $("#all_room_price_td").html((parseFloat(total_room_price)).toFixed(2));
+    $("#all_room_price").val((parseFloat(total_room_price)).toFixed(2));
     $("#coupon_discount_amount").val("0.00");
     $("#coupon_discount_amount_td").html("0.00");
     $("#coupon").val("");
-    $("#total_gst_td").html(total_gst_price);
-    $("#total_gst").val(total_gst_price);
+    $("#total_gst_td").html(total_gst_price.toFixed(2));
+    $("#total_gst").val(total_gst_price.toFixed(2));
     $.fn.other_charge();
     $("#total_amount_td").html((parseFloat($("#all_room_price").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
     $("#total_amount").val((parseFloat($("#all_room_price").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
@@ -351,8 +351,8 @@ $.fn.other_charge = function(){
         data:{data:total_room_price,<?= $this->security->get_csrf_token_name() ?>:"<?= $this->security->get_csrf_hash() ?>"},
         cache: false,
         success:function(res){
-            $("#service_charge_td").html(res);
-            $("#service_charge").val(res);
+            $("#service_charge_td").html(parseFloat(res).toFixed(2));
+            $("#service_charge").val(parseFloat(res).toFixed(2));
             $.fn.net_amount_calculation();
         }
     });
@@ -370,16 +370,16 @@ $.fn.coupon_charge_calculate = function(){
             dataType:"json",
             success:function(res){
                 if(res.discountType=="flat"){
-                    $("#coupon_discount_amount").val(res.discountValue);
-                    $("#coupon_discount_amount_td").html(res.discountValue);
+                    $("#coupon_discount_amount").val(parseFloat(res.discountValue).toFixed(2));
+                    $("#coupon_discount_amount_td").html(parseFloat(res.discountValue).toFixed(2));
                 }else{
                     var discount_val = (parseFloat($("#all_room_price").val()) * (parseFloat(res.discountValue) / 100)).toFixed(2);
                     if(parseFloat(res.maximumDiscount) >= parseFloat(discount_val)){
                         $("#coupon_discount_amount").val(parseFloat(discount_val).toFixed(2));
                         $("#coupon_discount_amount_td").html(parseFloat(discount_val).toFixed(2));
                     }else{
-                        $("#coupon_discount_amount").val(res.maximumDiscount);
-                        $("#coupon_discount_amount_td").html(res.maximumDiscount);
+                        $("#coupon_discount_amount").val(parseFloat(res.maximumDiscount).toFixed(2));
+                        $("#coupon_discount_amount_td").html(parseFloat(res.maximumDiscount).toFixed(2));
                     }
                 }
                 $("#total_amount_td").html((parseFloat($("#all_room_price").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
@@ -405,9 +405,9 @@ $.fn.net_amount_calculation = function(){
     $("#gross_amount_td").html(gross_amount);
     $("#gross_amount").val(gross_amount);
     exp_gross_amount = gross_amount.split(".");
-    $("#additional_discount_td").html(exp_gross_amount[1]);
-    $("#additional_discount").val(exp_gross_amount[1]);
-    $("#pay_amount_td").html(exp_gross_amount[0]);
-    $("#pay_amount").val(exp_gross_amount[0]);
+    $("#additional_discount_td").html("0."+exp_gross_amount[1]);
+    $("#additional_discount").val("0."+exp_gross_amount[1]);
+    $("#pay_amount_td").html(parseFloat(exp_gross_amount[0]).toFixed(2));
+    $("#pay_amount").val(parseFloat(exp_gross_amount[0]).toFixed(2));
 }
 </script>
