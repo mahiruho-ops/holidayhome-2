@@ -356,6 +356,7 @@ class Booking_Model extends CI_Model
                             'order_id' => $booking_id_data['order_id'],
                             'payment_method' => $booking['payment_mode'], 
                             'booking_id' => $booking_id_data['booking_id'] ,
+                            'client_id' => $booking_id_data['client_id']
                         );
                         return $data_result;
                     }
@@ -390,6 +391,7 @@ class Booking_Model extends CI_Model
         $data = array(
             'order_id' => $bookingdata['order_id'] , 
             'booking_id' => $booking_id , 
+            'client_id' => $client_id->client_id
         );
         return $data;
     }

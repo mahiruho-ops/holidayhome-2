@@ -42,7 +42,7 @@
                     	foreach ($hotel['hotel_images'] as $hotel_image_key => $hotel_image_value) {
                     ?>
                     	<div class="item">
-                    		<img style="width: 10%" src="<?=base_url('assets/uploads/hotel_image/'.$hotel_image_value['image'])?>" class="img-responsive" alt="">
+                    		<img src="<?=base_url('assets/uploads/hotel_image/'.$hotel_image_value['image'])?>" class="img-responsive" alt="">
                     	</div>
                     <?php
                     	}
@@ -221,6 +221,16 @@
                                         </td>
 	                        			<td style="text-align: right;" id="pay_amount_td"></td>
 	                        		</tr>
+                                    <tr>
+                                        <td>Payment Mode</td>
+                                        <td style="text-align: right;">
+                                            <select name="payment_mode" id="payment_mode" class="form-control">
+                                                <option value="">Select Payment Mode</option>
+                                                <option value="razorpay">RazorPay</option>
+                                                <option value="paytm">PayTm</option>
+                                            </select>
+                                        </td>
+                                    </tr>
 	                        	</table>
 	                        </div>
 	                        <button type="submit" class="thm-btn btn-block">Book Now</button>
