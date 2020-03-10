@@ -64,6 +64,19 @@
                     <div class="col-sm-4">
                         Booking Amount : <?=$value->gross_amount?>
                     </div>
+                    <?php
+                    //    $this->data['booking']=$this->Booking_Model->get_booking_detail($this->helper->decrypt_sha1($id));
+                       $booking_detail = $this->Booking_Model->get_booking_detail($value->booking_id);
+                       $success_room_detail=$this->Booking_Model->getBookedRoomByBookingId($value->booking_id);
+                       $canceled_room_detail=$this->Booking_Model->getCanceledRoomByBookingId($value->booking_id);
+                       $success_payment_detail=$this->Payment_Model->getSuccessfullPaymentDetail($value->booking_id);
+                       $failed_payment_detail=$this->Payment_Model->getFailedPaymentDetail($value->booking_id);
+                       $booked_for=$this->site->getUser($booking_detail->user_id);
+                       $hotel=$this->Booking_Model->get_hotel_details($booking_detail->hotel_id,1);
+                       $hotel_images=$this->Booking_Model->hotel_images($booking_detail->hotel_id);
+                       print_r($booking_detail);
+                       
+                    ?>
                     <div class="col-sm-4">
                     <button type="button" class="btn btn-info" data-toggle="collapse" data-target="#demo">View Details</button>
                     </div>
