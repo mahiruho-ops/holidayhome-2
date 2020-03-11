@@ -51,11 +51,13 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 */
 // $route['default_controller'] = 'User_Controller';
 
+$route['default_controller'] = "homeIndex";
+$route['user'] = "user/home";
 $route['404_override'] = 'errors/error_404';
 $route['translate_uri_dashes'] = FALSE;
 //  Start Frontend User  //
-$route['default_controller'] = "user/Home";
-$route['destination'] = "user/Home/destination";
+
+$route['destination'] = "user/home/destination";
 // $route['hotels_list'] = "user/home/hotels_list";
 $route['about'] = "user/home/about";
 $route['contact'] = "user/home/contact";
@@ -77,7 +79,7 @@ $route['logout'] = "user/profile/logout";
 // $route['signup'] = "user/home/user_signup";
 // $route['about'] = "user/home/about";
 //  End Frontend User  //
-
+// $this->set_directory( "" );
 $route['admin'] = 'welcome';
 $route['admin/welcome'] = 'welcome';
 $route['admin/users'] = 'auth/users';
