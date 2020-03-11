@@ -6,10 +6,19 @@
                         <div class=" col-md-offset-4 col-md-4">
                             <div class="row">
                                 <div class="col-sm-12">
+                                
                                     <div class="contact-form">
                                     <?php echo form_open("auth/login", 'class="login" data-toggle="validator"'); 
                                       // $this->session->set_userdata('requested_page',$_SERVER['HTTP_REFERER']);
                                     ?>
+                                        <?php
+                                            if($error){
+                                                echo $error;
+                                            }
+                                            if($message){
+                                                echo $message;
+                                            }
+                                        ?>
                                             <h2>Sign in</h2>
                                             <div class="row">
                                                 <div class="col-sm-12">
@@ -27,7 +36,7 @@
                                             </div>
                                             <button type="submit" class="thm-btn btn-block">Sign in</button>
                                             <div class="clearfix">
-                                                <a href="#" class="pull-right">Forgot Password?</a>
+                                                <a href="<?=site_url('forgotPassword')?>" class="pull-right" id="forgot_password">Forgot Password?</a>
                                             </div>
                                         </form>
                                         <p class="text-center"><strong>Or</strong></p>
