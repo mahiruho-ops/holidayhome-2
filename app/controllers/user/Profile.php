@@ -28,8 +28,9 @@ class Profile extends MY_Controller
 
         redirect($redirect);
     }
-    public function my_booking($user_id){
-        $this->data['booking']=$this->Booking_Model->get_user_booking($this->helper->decrypt_sha1($user_id));
+    public function my_booking(){
+        $user_id= $this->session->userdata('user_id');
+        $this->data['booking']=$this->Booking_Model->get_user_booking($user_id);
         // echo "<pre>";
         // print_r($this->data['booking']);
         // die();
@@ -38,7 +39,7 @@ class Profile extends MY_Controller
         $this->page_userconstruct('my_booking',$this->data);
     }
     public function my_profile($user_id){
-        $user_id=$this->helper->decrypt_sha1($user_id);
+        $user_id= $this->session->userdata('user_id');
         $this->data['user'] = $this->ion_auth->user($user_id)->row();
         $this->data['error'] = validation_errors()?validation_errors():$this->session->flashdata('error');
         $this->data['msg'] = $this->session->flashdata('message');
@@ -47,7 +48,7 @@ class Profile extends MY_Controller
         // die();
     }
     public function change_password($user_id){
-        $user_id=$this->helper->decrypt_sha1($user_id);
+        $user_id= $this->session->userdata('user_id');
         $this->data['user'] = $this->ion_auth->user($user_id)->row();
         $this->data['error'] = validation_errors()?validation_errors():$this->session->flashdata('error');
         $this->data['msg'] = $this->session->flashdata('message');

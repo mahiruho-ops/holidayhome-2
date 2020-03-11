@@ -303,7 +303,7 @@ $.fn.list_coupon = function() {
     });
 }
 // End List all Coupon //
-$(document).on("blur",'.room_count',function(){
+$(document).on("change",'.room_count',function(){
     var max_val = $(this).attr("max");
     if($(this).val()!=''){
         if(parseFloat(max_val) >= parseFloat($(this).val())){
