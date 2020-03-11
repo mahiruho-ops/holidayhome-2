@@ -11,12 +11,19 @@ class Profile extends MY_Controller
         // $this->load->library('form_validation');
         // print_r($_SESSION);
         // die();
-        if ( ! $this->loggedIn) {
-            redirect('login');
-        }
+        $this->lang->load('auth', $this->Settings->user_language);
+        $this->load->library('form_validation');
+        $this->form_validation->set_error_delimiters($this->config->item('error_start_delimiter', 'ion_auth'), $this->config->item('error_end_delimiter', 'ion_auth'));
+        $this->load->model('auth_model');
+        $this->load->library('ion_auth');
+        //$this->sma->logoutEmployeeExternal();
+        
     }
     function logout()
     {
+        // if ( ! $this->loggedIn) {
+        //     redirect('login');
+        // }
         if($this->session->userdata('group_id')=='5' || $this->session->userdata('group_id')=='3'){
             $redirect=site_url();
         }
@@ -28,9 +35,13 @@ class Profile extends MY_Controller
 
         redirect($redirect);
     }
-    public function my_booking(){
+    public function my_booking($booking_id=null){
+        if ( ! $this->loggedIn) {
+            redirect('login');
+        }
         $user_id= $this->session->userdata('user_id');
         $this->data['booking']=$this->Booking_Model->get_user_booking($user_id);
+        $this->data['booking_id']=$booking_id;
         // echo "<pre>";
         // print_r($this->data['booking']);
         // die();
@@ -39,6 +50,9 @@ class Profile extends MY_Controller
         $this->page_userconstruct('my_booking',$this->data);
     }
     public function my_profile($user_id){
+        if ( ! $this->loggedIn) {
+            redirect('login');
+        }
         $user_id= $this->session->userdata('user_id');
         $this->data['user'] = $this->ion_auth->user($user_id)->row();
         $this->data['error'] = validation_errors()?validation_errors():$this->session->flashdata('error');
@@ -48,6 +62,9 @@ class Profile extends MY_Controller
         // die();
     }
     public function change_password($user_id){
+        if ( ! $this->loggedIn) {
+            redirect('login');
+        }
         $user_id= $this->session->userdata('user_id');
         $this->data['user'] = $this->ion_auth->user($user_id)->row();
         $this->data['error'] = validation_errors()?validation_errors():$this->session->flashdata('error');
@@ -55,7 +72,15 @@ class Profile extends MY_Controller
         $this->data['purpose'] = 'chng_pass';
         $this->page_userconstruct('edit_profile',$this->data);
     }
+    public function forgot_pass(){
+        $this->data['error'] = validation_errors()?validation_errors():$this->session->flashdata('error');
+        $this->data['msg'] = $this->session->flashdata('message');
+        $this->page_userconstruct('forgot_pass',$this->data);
+    }
     public function view_booking_details($id){
+        if ( ! $this->loggedIn) {
+            redirect('login');
+        }
         $this->data['booking']=$this->Booking_Model->get_booking_detail($this->helper->decrypt_sha1($id));
 		$booking_detail = $this->data['booking'];
 		$this->data['success_room_detail']=$this->Booking_Model->getBookedRoomByBookingId($this->helper->decrypt_sha1($id));
@@ -69,5 +94,137 @@ class Profile extends MY_Controller
         print_r("<pre>");
         print_r($this->data);
         die();
+    }
+
+    function forgot_password()
+    {
+        $this->form_validation->set_rules('forgot_email', lang('email_address'), 'required|valid_email');
+
+        if ($this->form_validation->run() == false) {
+            $error = validation_errors() ? validation_errors() : $this->session->flashdata('error');
+            $this->session->set_flashdata('error', $error);
+            redirect("login");
+        } else {
+
+            $identity = $this->ion_auth->where('email', strtolower($this->input->post('forgot_email')))->users()->row();
+            if (empty($identity)) {
+                $this->ion_auth->set_message('forgot_password_email_not_found');
+                $this->session->set_flashdata('error', $this->ion_auth->messages());
+                redirect("login");
+            }
+
+            $forgotten = $this->ion_auth->forgotten_user_password($identity->email);
+
+            if ($forgotten) {
+                $this->session->set_flashdata('message', 'Link to reset your password send successfully. Please check your Email !!');
+                redirect("login");
+            } else {
+                $this->session->set_flashdata('error', $this->ion_auth->errors());
+                redirect("login");
+            }
+        }
+    }
+
+    public function reset_password($code = NULL)
+    {
+        if (!$code) {
+            show_404();
+        }
+
+        $user = $this->ion_auth->forgotten_password_check($code);
+
+        if ($user) {
+
+            $this->form_validation->set_rules('new', lang('password'), 'required|min_length[8]|max_length[25]|matches[new_confirm]');
+            $this->form_validation->set_rules('new_confirm', lang('confirm_password'), 'required');
+
+            if ($this->form_validation->run() == false) {
+
+                $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+                $this->data['message'] = $this->session->flashdata('message');
+                $this->data['title'] = lang('reset_password');
+                $this->data['min_password_length'] = $this->config->item('min_password_length', 'ion_auth');
+                $this->data['new_password'] = array(
+                    'name' => 'new',
+                    'id' => 'new',
+                    'type' => 'password',
+                    'class' => 'form-control',
+                    'pattern' => '(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}',
+                    'data-bv-regexp-message' => lang('pasword_hint'),
+                    'placeholder' => lang('new_password')
+                );
+                $this->data['new_password_confirm'] = array(
+                    'name' => 'new_confirm',
+                    'id' => 'new_confirm',
+                    'type' => 'password',
+                    'class' => 'form-control',
+                    'data-bv-identical' => 'true',
+                    'data-bv-identical-field' => 'new',
+                    'data-bv-identical-message' => lang('pw_not_same'),
+                    'placeholder' => lang('confirm_password')
+                );
+                $this->data['user_id'] = array(
+                    'name' => 'user_id',
+                    'id' => 'user_id',
+                    'type' => 'hidden',
+                    'value' => $user->id,
+                );
+                $this->data['csrf'] = $this->_get_csrf_nonce();
+                $this->data['code'] = $code;
+                $this->data['identity_label'] = $user->email;
+                //render
+                // $this->load->view($this->theme . 'frontend/reset_password', $this->data);
+                $this->page_userconstruct('reset_password',$this->data);
+            } else {
+                // do we have a valid request?
+                if ($this->_valid_csrf_nonce() === FALSE || $user->id != $this->input->post('user_id')) {
+
+                    //something fishy might be up
+                    $this->ion_auth->clear_forgotten_password_code($code);
+                    show_error(lang('error_csrf'));
+
+                } else {
+                    // finally change the password
+                    $identity = $user->email;
+
+                    $change = $this->ion_auth->reset_password($identity, $this->input->post('new'));
+
+                    if ($change) {
+                        //if the password was successfully changed
+                        $this->session->set_flashdata('message', $this->ion_auth->messages());
+                        //$this->logout();
+                        redirect('login');
+                    } else {
+                        $this->session->set_flashdata('error', $this->ion_auth->errors());
+                        redirect('profile/reset_password/' . $code);
+                    }
+                }
+            }
+        } else {
+            //if the code is invalid then send them back to the forgot password page
+            $this->session->set_flashdata('error', $this->ion_auth->errors());
+            redirect("login#forgot_password");
+        }
+    }
+    function _get_csrf_nonce()
+    {
+        $this->load->helper('string');
+        $key = random_string('alnum', 8);
+        $value = random_string('alnum', 20);
+        $this->session->set_flashdata('csrfkey', $key);
+        $this->session->set_flashdata('csrfvalue', $value);
+
+        return array($key => $value);
+    }
+
+    function _valid_csrf_nonce()
+    {
+        if ($this->input->post($this->session->flashdata('csrfkey')) !== FALSE &&
+            $this->input->post($this->session->flashdata('csrfkey')) == $this->session->flashdata('csrfvalue')
+        ) {
+            return TRUE;
+        } else {
+            return FALSE;
+        }
     }
 }

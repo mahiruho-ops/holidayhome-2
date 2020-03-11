@@ -90,6 +90,54 @@ class Ion_auth
         }
     }
 
+    public function forgotten_user_password($identity)
+    {    //changed $email to $identity
+        if ($this->auth_model->forgotten_password($identity)) {   //changed
+            // Get user information
+            $user = $this->where($this->config->item('identity', 'ion_auth'), $identity)->where('active', 1)->users()->row();  //changed to get_user_by_identity from email
+
+            if ($user) {
+                $data = array(
+                    'identity' => $user->{$this->config->item('identity', 'ion_auth')},
+                    'forgotten_password_code' => $user->forgotten_password_code
+                );
+
+                if (!$this->config->item('use_ci_email', 'ion_auth')) {
+                    $this->set_message('forgot_password_successful');
+                    return $data;
+                } else {
+
+                    $this->load->library('parser');
+                    $parse_data = array(
+                        'user_name' => $user->first_name . ' ' . $user->last_name,
+                        'email' => $user->email,
+                        'reset_password_link' => anchor('user/profile/reset_password/' . $user->forgotten_password_code, lang('reset_password')),
+                        'site_link' => base_url(),
+                        'site_name' => $this->Settings->site_name,
+                        'logo' => '<img src="' . base_url() . 'assets/uploads/logos/' . $this->Settings->logo . '" alt="' . $this->Settings->site_name . '"/>'
+                    );
+                    $msg = file_get_contents('./themes/' . $this->theme . 'email_templates/forgot_password.html');
+                    $message = $this->parser->parse_string($msg, $parse_data);
+                    $message = $message . "<br>" . lang('reset_password_link_alt') . "<br>" . site_url('user/profile/reset_password/' . $user->forgotten_password_code);
+
+                    $subject = lang('email_forgotten_password_subject') . ' - ' . $this->Settings->site_name;
+                    if ($this->sma->send_email($user->email, $subject, $message)) {
+                        $this->set_message('forgot_password_successful');
+                        return TRUE;
+                    } else {
+                        $this->set_error('sending_email_failed');
+                        return FALSE;
+                    }
+                }
+            } else {
+                $this->set_error('forgot_password_unsuccessful');
+                return FALSE;
+            }
+        } else {
+            $this->set_error('forgot_password_unsuccessful');
+            return FALSE;
+        }
+    }
     public function forgotten_password_complete($code)
     {
         $this->auth_model->trigger_events('pre_password_change');

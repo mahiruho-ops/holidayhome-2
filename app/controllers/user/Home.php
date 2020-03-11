@@ -142,7 +142,9 @@ class Home extends MY_Controller
 			// die();
 			$this->session->set_userdata('requested_front_page','');
 		}
-		$this->page_userconstruct('login');
+		$this->data['error'] = validation_errors()?validation_errors():$this->session->flashdata('error');
+        $this->data['message'] = $this->session->flashdata('message');
+		$this->page_userconstruct('login',$this->data);
 	}
 	public function user_signup(){
 		// $data['header']=true;

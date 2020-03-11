@@ -223,7 +223,7 @@ class Sma
             $this->load->library('encrypt');
             $config['smtp_host'] = $this->Settings->smtp_host;
             $config['smtp_user'] = $this->Settings->smtp_user;
-            $config['smtp_pass'] = $this->encrypt->decode($this->Settings->smtp_pass);
+            $config['smtp_pass'] = $this->Settings->smtp_pass;
             $config['smtp_port'] = $this->Settings->smtp_port;
             if (!empty($this->Settings->smtp_crypto)) {
                 $config['smtp_crypto'] = $this->Settings->smtp_crypto;
