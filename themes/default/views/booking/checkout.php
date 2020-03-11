@@ -255,24 +255,6 @@ $(document).ready(function(){
     $.fn.myFunction();
     $.fn.net_amount_calculation();
 });
-// $(document).on("change","#gst",function(){
-//     var gst_val = $(this).val();
-//     var total_room_price = $("#all_room_price").val();
-//     if(gst_val==""){
-//         gst_val = 0.00;
-//     }
-//     $('#coupon').select2("val","");
-//     $("#coupon_discount_amount_td").html('0.00');
-//     $("#coupon_discount_amount").val("0.00");
-//     $("#gst_charge").html(((parseFloat(total_room_price) * (parseFloat(gst_val)/100))).toFixed(2));
-//     $("#gst_price").val(((parseFloat(total_room_price) * (parseFloat(gst_val)/100))).toFixed(2));
-//     $("#total_amount_td").html((parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val())).toFixed(2));
-//     $("#total_amount").val(parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()));
-//     $("#gross_amount_td").html((parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
-//     $("#gross_amount").val((parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) + parseFloat($("#total_tax_charge").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
-//     $("#additional_discount").val($("#gross_amount").val().split(".").length==2?"0."+$("#gross_amount").val().split(".")['1']:"0.00");
-//     $("#pay_amount").val((parseFloat($("#gross_amount").val()) - parseFloat($("#additional_discount").val())));
-// });
 var tax_key = <?=$tax_key?>;
 $(document).on("blur",".tax_charge",function(){
     var sum = 0;
@@ -392,6 +374,5 @@ $.fn.net_amount_calculation = function(){
     $("#additional_discount_td").html("0."+exp_gross_amount[1]);
     $("#additional_discount").val("0."+exp_gross_amount[1]);
     $("#pay_amount").val((parseFloat(gross_amount) - parseFloat($("#additional_discount").val())).toFixed(2));
-    console.log(gross_amount - exp_gross_amount[0]);
 }
 </script>
