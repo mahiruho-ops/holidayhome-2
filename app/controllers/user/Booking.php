@@ -52,6 +52,10 @@ class Booking extends MY_Controller
 		$this->page_userconstruct('hotels_list' , $this->data);
 	}
 	public function booking_hotel($data){
+		if($this->session->userdata('failed_booking')){
+			$this->session->unset_userdata(array('failed_booking'));
+			redirect("mybooking/");
+		}
 		$this->helper->decrypt_get();
 		$this->helper->getToPost();
 		$this->data['checkInDate'] = $_GET['checkin'];
@@ -112,6 +116,8 @@ class Booking extends MY_Controller
 			// print_r($data_result);
 			// die();
 			$this->session->set_userdata(array('failed_booking'=>$result['booking_id']));
+			// print_r($_SESSION);
+			// die();
 			redirect("user/Payment/make_payment/?".$data_result);
 		}
 	}
