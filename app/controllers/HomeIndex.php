@@ -7,6 +7,6 @@ class HomeIndex extends MY_Controller {
         parent::__construct();
     }   
     public function index() {
-        $this->page_userconstruct('welcome', $data);
+        $this->page_userconstruct('welcome');
     }    
 }

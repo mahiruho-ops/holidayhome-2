@@ -13,11 +13,8 @@ class Home extends MY_Controller
 		// die();
     }
 	public function index(){
-		$data['hotel'] = $this->Home_Model->get_hotels();
-		$data['room'] = $this->Home_Model->get_room();
-		$data['room_facility'] = $this->Home_Model->get_room_facility();
-		$data['client_offer'] = $this->Home_Model->get_client_offer();
-		$this->page_userconstruct('welcome', $data);
+		
+		$this->page_userconstruct('welcome');
 		// print_r($_SESSION);
 		// die();
 	}
