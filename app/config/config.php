@@ -17,7 +17,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 | environments.
 |
 */
-$config['base_url'] = 'https://ec2-3-7-23-248.ap-south-1.compute.amazonaws.com/holidayhome/';
+$config['base_url'] = 'https://192.168.0.112/HolidayHome/';
 
 /*
 |--------------------------------------------------------------------------

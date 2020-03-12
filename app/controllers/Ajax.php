@@ -16,7 +16,7 @@ class Ajax extends CI_Controller
         $this->load->library('datatables');
         $this->load->model('Site');
         $this->load->model('Auth_model');
-
+        $this->Client_id = $this->helper->decrypt_sha1($this->session->userdata('client_id'));
 	}
 //  Start Facility  //
     public function get_facility($pdf = NULL, $xls = NULL){
@@ -434,7 +434,7 @@ class Ajax extends CI_Controller
             ->join('state','hotel_master.state=state.StCode','left')
             ->join('city','city.DistCode=hotel_master.city','left')
             ->join('users','users.id=booking.user_id','left')
-            ->where('booking.client_id',$this->helper->decrypt_sha1($this->session->userdata('client_id')))
+            ->where('booking.client_id',$this->Client_id)
             // ->where('booking.from_date>=',$this->input->post('first_date'))
             // ->where('booking.from_date<=',$this->input->post('last_date'));
             ->where('booking.from_date between "'.$this->input->post('first_date').'" and "'.$this->input->post('last_date').'"');
