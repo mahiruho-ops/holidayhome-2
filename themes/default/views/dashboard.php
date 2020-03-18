@@ -1,6 +1,7 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
 
 <?php
+
     // $this->session->userdata('create_right') &&
     // if ($chatData) {
     //     foreach ($chatData as $daily_data) {
@@ -84,60 +85,7 @@
         <div id='calendar'></div>
     </div>
 </div> 
-<!-- <div class="box" style="margin-bottom: 15px;">
-    <div class="box-header">
-        <h2 class="blue"><i class="fa-fw fa fa-bar-chart-o"></i>Current Month Activity</h2>
-    </div>
-    <div class="box-content">
-        <div class="row">
-            <div class="col-md-12">
-                <p class="introtext">Graph shows the tasks created, accepted and forwarded by you this month.</p>
 
-                <div id="cm-chart" style="width:100%; height:450px;"></div>
-                <p class="text-center"><?= lang("chart_lable_toggle"); ?></p>
-            </div>
-        </div>
-    </div>
-</div>
-<?php if($Admin){?>
-<div class="box" style="margin-bottom: 15px;">
-    <div class="box-header">
-        <h2 class="blue"><i class="fa-fw fa fa-bar-chart-o"></i>Overview Chart</h2>
-    </div>
-    <div class="box-content">
-        <div class="row">
-            <div class="col-md-12">
-                <p class="introtext">Graph shows the total tasks count, active task count, in-active task count and completed task count till now.</p>
-
-                <div id="ov-chart" style="width:100%; height:450px;"></div>
-                <p class="text-center"><?= lang("chart_lable_toggle"); ?></p>
-            </div>
-        </div>
-    </div>
-</div>
-<?php } ?> -->
-<!-- <div class="modal fade cal_modal">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">
-                    <i class="fa fa-2x">&times;</i>
-                </button>
-                <h4 class="modal-title"></h4>
-            </div>
-            <div class="modal-body">
-                <div id="day-chart" style="width:100%; height:450px;"></div>
-                <p class="text-center"><?= lang("chart_lable_toggle"); ?></p>
-            </div>
-            <div class="modal-footer">
-                <div class="btn btn-primary download_report">
-                    <input type="hidden" name="current_date" id="current_date" value="">
-                    Download Report
-                </div>
-            </div>
-        </div>
-    </div>
-</div> -->
 <script src="<?= $assets; ?>js/hc/highcharts.js"></script>
 <script type="text/javascript">
     $(function(){

@@ -18,7 +18,7 @@
             },
             "aoColumns": [{
                 "bSortable": false,
-                "mRender": checkbox
+                "bVisible":false,
             }, null, null,null,null,null,{"bSortable":false}],
             'fnRowCallback': function (nRow, aData, iDisplayIndex) {
                 if(aData[5] == 'Deactive')

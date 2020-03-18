@@ -3,8 +3,7 @@
 /* Google Fonts */
 @import url("bootstrap.min.css");
 /* Main Bootstrap */
-@import url("jquery-ui.min.css");
-/* jquery ui css */
+
 @import url("../font-awesome/css/font-awesome.min.css");
 /* font awesome */
 @import url("flaticon.css");
@@ -26,5 +25,9 @@
 @import url("../../styles/daterangepicker.css");
 /* ion rangeSlider skinFlat */
 @import url("../../styles/toast.style.min.css");
+
+@import url("jquery-ui.min.css");
+/* jquery ui css */
+
 @import url("style.css");
 /* Style css  */
