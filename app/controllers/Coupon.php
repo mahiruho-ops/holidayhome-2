@@ -35,8 +35,8 @@
             {
                 $data = array(
                     'couponCode' => strtoupper($this->input->post('coupon_id')) , 
-                    'effectiveDate' => $this->sma->fld($this->input->post('effectiveDate')) , 
-                    'expiryDate' => $this->sma->fld($this->input->post('expiryDate')) , 
+                    'effectiveDate' => $this->sma->cidf($this->input->post('effectiveDate')) , 
+                    'expiryDate' => $this->sma->cidf($this->input->post('expiryDate')) , 
                     'discountType' => $this->input->post('discountType') , 
                     'discountValue' => $this->input->post('discountValue') , 
                     'maximumDiscount' => $this->input->post('maximumDiscount') , 
@@ -50,11 +50,7 @@
                     'updatedOn' =>  date('Y-m-d H:i:s'), 
                     'description' => $this->input->post('description'), 
                     'client_id' => $this->Client_id, 
-                ); 
-                // echo "<pre>";
-                // print_r($data);
-                // print_r($_POST);
-                // die();  
+                );
             }
             if($this->form_validation->run() == true && $this->Coupon_model->insert_coupon($data))
             {
@@ -88,7 +84,6 @@
         {
             $unique='';
             if(!empty($this->input->post('coupon_id'))){
-                // $unique
                 if($this->input->post('coupon_id')!=$this->input->post('old_coupon_code')){
                     $unique='|is_unique[coupon.couponCode]';
                 }
@@ -103,8 +98,8 @@
             {
                 $data = array(
                     'couponCode' => strtoupper($this->input->post('coupon_id')) , 
-                    'effectiveDate' => $this->sma->fld($this->input->post('effectiveDate')) , 
-                    'expiryDate' => $this->sma->fld($this->input->post('expiryDate')) , 
+                    'effectiveDate' => $this->sma->cidf($this->input->post('effectiveDate')) , 
+                    'expiryDate' => $this->sma->cidf($this->input->post('expiryDate')) , 
                     'discountType' => $this->input->post('discountType') , 
                     'discountValue' => $this->input->post('discountValue') , 
                     'maximumDiscount' => $this->input->post('maximumDiscount') , 
@@ -176,13 +171,40 @@
             
             $client_id=$this->Coupon_model->get_client_byHotel($hotel_id);
             $available_coupon=$this->Coupon_model->get_availableCoupon($user_dtl,$client_id,$amount,$new_user);
-            // echo "<pre>";
-            // print_r($available_coupon);
-            // // // print_r($client_id);
-            // die();
             return $available_coupon;
 
         }
-
+        public function delete($id){
+            $data = $this->Coupon_model->delect_coupon($this->helper->decrypt_sha1($id));
+            if($data===false){
+                $this->session->set_flashdata('error', "This coupon can not be deleted. Because it is already used ! ");
+                redirect(AUTHOR_URL.'coupon/list');
+            }else{
+                $this->session->set_flashdata('message', "Coupon Deleted Successfully ! ");
+                redirect(AUTHOR_URL.'coupon/list');
+            }
+        }
+        public function show($id){
+            $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+            $this->data['message'] = $this->session->flashdata('message');
+            $groups = $this->site->getGroups();
+            $group_array = array();
+            foreach($groups as $group)
+            {
+                $group_array[$group->id] = $group->description;
+            }
+            $this->data['groups'] = $group_array;
+            $departments = $this->site->getDepartments();
+            $department_array = array();
+            foreach($departments as $department)
+            {
+                $department_array[$department->id] = $department->name;
+            }
+            $this->data['departments'] = $department_array;
+            $this->data['sel_coupon'] = $this->Coupon_model->select_coupon_by_id($this->helper->decrypt_sha1($id));
+            $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/coupons'), 'page' => lang('Coupons')), array('link' => '#', 'page' => lang('View_Coupon')));
+            $meta = array('page_title' => lang('Coupons'), 'bc' => $bc);
+            $this->page_construct('coupon/view', $meta, $this->data);
+        }
     }
 ?>

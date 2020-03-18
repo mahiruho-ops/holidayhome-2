@@ -208,5 +208,36 @@ class Coupon_model extends CI_Model
     public function check_coupon_details_by_id($id){
         return $this->db->get_where('coupon',array('couponId'=>$id))->row();
     }
+    public function delect_coupon($id){
+        $check_coupen_use = $this->Check_coupon_uses($id);
+        if($check_coupen_use>0){
+            return FALSE;
+        }else{
+            $this->db->delete('coupon',array('couponId'=>$id));
+            return true;
+        }
+    }
+    public function Check_coupon_uses($id){
+        $data = $this->db->get_where('booking',array('coupon_id'=>$id))->num_rows();
+        return $data;
+    }
+    public function select_coupon_by_id($id){
+        $this->db->select()
+        ->from('coupon')
+        ->where('couponId',$id);
+        $query = $this->db->get()->row();
+        $query->coupon_group = $this->coupon_group_department($id);
+        return $query;
+    }
+    public function coupon_group_department($id){
+        $this->db->select('groupdepartmentcoupon.id as id,coupon_id,groups.name as group_name,group_id,group_concat(mcs_departments.name,"") as dept_name,dept_id,')
+        ->from('groupdepartmentcoupon')
+        ->join('groups','groupdepartmentcoupon.group_id=groups.id','left')
+        ->join('departments','groupdepartmentcoupon.dept_id=departments.id','left')
+        ->where('coupon_id',$id)
+        ->group_by('group_id');
+        $query = $this->db->get()->result();
+        return $query;
+    }
 }
 ?>

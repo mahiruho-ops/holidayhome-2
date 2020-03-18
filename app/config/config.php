@@ -17,7 +17,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 | environments.
 |
 */
-$config['base_url'] = 'https://192.168.0.112/HolidayHome/';
+$config['base_url'] = 'https://localhost/HolidayHome/';
 
 /*
 |--------------------------------------------------------------------------

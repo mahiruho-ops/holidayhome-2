@@ -193,4 +193,10 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
         $('#allowed_per_user').attr('readonly',false);
 
     });
+    $("#minimumBillingAmount").keyup(function(){
+        if(!$.isNumeric($(this).val())){
+            $(this).val("");
+            alert("Please Enter Numeric Value !");
+        }
+    });
 </script>

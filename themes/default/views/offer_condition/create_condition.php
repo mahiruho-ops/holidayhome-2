@@ -129,6 +129,18 @@
 
 <script type="text/javascript">
 $(document).ready(function(){
+    $('.datetime').datetimepicker({
+        startDate: new Date(),
+        format: site.dateFormats.js_ldate, 
+        fontAwesome: true, 
+        language: 'sma', 
+        weekStart: 1, 
+        todayBtn: 1, 
+        autoclose: 1, 
+        todayHighlight: 1, 
+        startView: 2, 
+        forceParse: 0
+    });
     if($("#offer_rate_amount").val()!=''){
         $("#offer_rate_percentage").attr('readonly',true);
     }
@@ -150,19 +162,22 @@ var remove_row = function(id){
     $("#row_"+id).remove();
 }
 function process(date){
+    var month_array = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
+    var date = date;
     var dateTime = date.split(" ");
-    var date = dateTime[0].split("/");
-    var time = dateTime[1].split(":");
-
+    var day = dateTime[1];
+    var month = jQuery.inArray( dateTime[2].replace(/,/g , ''), month_array )+1;
+    var year = dateTime[3];
+    var time = dateTime[4].split(":");
     //(year, month, day, hours, minutes, seconds, milliseconds)
     //subtract 1 from month because Jan is 0 and Dec is 11
-    return new Date(date[2], (date[1]-1), date[0], time[0], time[1], 0, 0);
+    return new Date(year, (month-1), day, time[0], time[1], 0, 0);
 }
 $("#offer_to").change(function(){
     var from_date = $("#offer_from").val();
     var to_date =  $(this).val();
     if(from_date!=''){
-        if(process(from_date+':00')>process(to_date+':00')){
+        if(process(from_date)>process(to_date)){
             toastr.error("Offer End Date can't before Offer Start Date !");
             $(this).val('');
         }

@@ -5,7 +5,7 @@
     echo form_hidden('id',$id);
     // print_r($get_offer_room_type);
     
-    // print_r($room_type_value);
+    // print_r($get_offer_condition);
 ?>
 <div class="box">
     <div class="box-header">
@@ -25,7 +25,7 @@
             <div class="col-sm-12">
                 <div class="form-group">
                     <label for="offer_condition">Description</label>
-                    <textarea name="offer_condition" id="offer_condition" class="form-control" value="<?=set_value('offer_condition')?set_value('offer_condition'):$get_offer_condition->description?>" autocomplete="off" placeholder="Short Description"></textarea>
+                    <textarea name="offer_condition" id="offer_condition" class="form-control" autocomplete="off" placeholder="Short Description"><?=set_value('offer_condition')?set_value('offer_condition'):$get_offer_condition->description?></textarea>
                 </div>
             </div>
             <div class="col-sm-12">

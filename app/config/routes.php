@@ -165,3 +165,5 @@ $route['admin/booking/get-paid/(:any)'] = "Booking_Controller/get_booking_due_am
 $route['admin/coupon/list'] = "Coupon/index";
 $route['admin/coupon/create'] = "Coupon/create";
 $route['admin/coupon/edit/(:any)'] = "Coupon/edit/$1";
+$route['admin/coupon/delete/(:any)'] = "Coupon/delete/$1";
+$route['admin/coupon/view/(:any)'] = "Coupon/show/$1";

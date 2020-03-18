@@ -711,5 +711,17 @@ class Sma
             }
         }
     }
+    public function cidf($date){
+        $month = array('01' =>"Jan",'02' =>"Feb",'03' =>"Mar",'04' =>"Apr",'05' =>"May",'06' =>"Jun",'07' =>"Jul",'08' =>"Aug",'09' =>"Sep",'10' =>"Oct",'11' =>"Nov",'12' =>"Dec" );
+        $exp_date = explode(",", $date);
+        $exp_month = explode(" ", trim($exp_date[1]));
+        $exp_year = explode(" ", trim($exp_date[2]));
+        $day = $exp_month['0'];
+        $month = array_search($exp_month[1], $month);
+        $year = trim($exp_year[0]);
+        $time = trim($exp_year[1]);
+        $date =$year.'-'.$month.'-'.$day." ".$time;
+        return $date;
+    }
 
 }

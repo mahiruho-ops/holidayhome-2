@@ -766,26 +766,112 @@ class Ajax extends CI_Controller
 
 // start Coupon Master //
 
-    public function get_coupon(){
-        $edit_link = anchor(AUTHOR_URL.'coupon/edit/$1','<i class="fa fa-edit"></i> Edit');
-        $delete_link = anchor(AUTHOR_URL.'offer-condition/delete-condition/$1', '<i class="fa fa-file-text-o"></i> Delete');
-        $action = '<div class="text-center"><div class="btn-group text-left">'
-        . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
-        . lang('actions') . ' <span class="caret"></span></button>
-        <ul class="dropdown-menu pull-right" role="menu">
-            <li>' . $edit_link . '</li>
-            <li>' . $delete_link . '</li>
-        </ul>
-        </div></div>';
-        $this->datatables
-        ->select('couponId,couponCode,DATE_FORMAT(effectiveDate,"%d-%m-%Y %H:%i:%s") as effectiveDate,DATE_FORMAT(expiryDate,"%d-%m-%Y %H:%i:%s") as expiryDate,if(discountType="percentage","Percentage","Flat Amount"),discountValue,minimumBillingAmount,allowedPerUser')
-        ->from("coupon")
-        // ->join('client_offer_condition_room_type','client_offer_condition.id=client_offer_condition_room_type.offer_id','left')
-        // ->join('category','client_offer_condition_room_type.room_type=category.id','left')
-        ->where('client_id',$this->Client_id);
-        // ->group_by('client_offer_condition.id','asc');
-        $this->datatables->add_column("Actions", $action, "encrypt_sha1(couponId)");
-        echo $this->datatables->generate();
+    public function get_coupon($pdf=null,$xls=null){
+        if($pdf || $xls)
+        {
+            $this->db
+            ->select('couponId,couponCode,DATE_FORMAT(effectiveDate,"%d-%m-%Y %H:%i:%s") as effectiveDate,DATE_FORMAT(expiryDate,"%d-%m-%Y %H:%i:%s") as expiryDate,if(discountType="percentage","Percentage","Flat Amount") as discountType,discountValue,minimumBillingAmount,allowedPerUser')
+            ->from("coupon")
+            ->where('client_id',$this->Client_id);
+            $data = $this->db->get()->result();
+            if(!empty($data)){
+                $this->excel->setActiveSheetIndex(0);
+                $this->excel->getActiveSheet()->setTitle(lang('coupon'));
+                if ($pdf) {
+                    $styleArray = array(
+                        'borders' => array(
+                            'allborders' => array(
+                                'style' => PHPExcel_Style_Border::BORDER_THIN
+                            )
+                        )
+                    );
+                    $this->excel->getDefaultStyle()->applyFromArray($styleArray);
+                }
+                $this->excel->getActiveSheet()->getStyle("A1:G1")->getFont()->setBold( true );
+                $this->excel->getActiveSheet()->SetCellValue('A1', lang('Coupon Code'));
+                $this->excel->getActiveSheet()->SetCellValue('B1', lang('Effective Date'));
+                $this->excel->getActiveSheet()->SetCellValue('C1', lang('Expiry Date'));
+                $this->excel->getActiveSheet()->SetCellValue('D1', lang('Discount Type'));
+                $this->excel->getActiveSheet()->SetCellValue('E1', lang('Discount Value'));
+                $this->excel->getActiveSheet()->SetCellValue('F1', lang('Minimum Billing Amount'));
+                $this->excel->getActiveSheet()->SetCellValue('G1', lang('Allowed Per User'));
+                $row = 2;
+                foreach ($data as $data_row) {
+                    $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->couponCode);
+                    $this->excel->getActiveSheet()->SetCellValue('B' . $row, $data_row->effectiveDate);
+                    $this->excel->getActiveSheet()->SetCellValue('C' . $row, $data_row->expiryDate);
+                    $this->excel->getActiveSheet()->SetCellValue('D' . $row, $data_row->discountType);
+                    $this->excel->getActiveSheet()->SetCellValue('E' . $row, $data_row->discountValue);
+                    $this->excel->getActiveSheet()->SetCellValue('F' . $row, $data_row->minimumBillingAmount);
+                    $this->excel->getActiveSheet()->SetCellValue('G' . $row, $data_row->allowedPerUser);
+                    $row++;
+                }
+                $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(18);
+                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(25);
+                $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(25);
+                $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(20);
+                $this->excel->getActiveSheet()->getColumnDimension('E')->setWidth(20);
+                $this->excel->getActiveSheet()->getColumnDimension('F')->setWidth(30);
+                $this->excel->getActiveSheet()->getColumnDimension('G')->setWidth(21);
+                $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
+                $filename = 'Coupon' . date('Y_m_d_H_i_s');
+                if ($pdf) {
+                    error_reporting(E_STRICT);
+                    $this->excel->getDefaultStyle()->applyFromArray($styleArray);
+                    $this->excel->getActiveSheet()->getPageSetup()->setOrientation(PHPExcel_Worksheet_PageSetup::ORIENTATION_LANDSCAPE);
+                    require_once(APPPATH . "third_party" . DIRECTORY_SEPARATOR . "MPDF" . DIRECTORY_SEPARATOR . "mpdf.php");
+                    $rendererName = PHPExcel_Settings::PDF_RENDERER_MPDF;
+                    $rendererLibrary = 'MPDF';
+                    $rendererLibraryPath = APPPATH . 'third_party' . DIRECTORY_SEPARATOR . $rendererLibrary;
+                    if (!PHPExcel_Settings::setPdfRenderer($rendererName, $rendererLibraryPath)) {
+                        die('Please set the $rendererName: ' . $rendererName . ' and $rendererLibraryPath: ' . $rendererLibraryPath . ' values' .
+                            PHP_EOL . ' as appropriate for your directory structure');
+                    }
+
+                    header('Content-Type: application/pdf');
+                    header('Content-Disposition: attachment;filename="' . $filename . '.pdf"');
+                    header('Cache-Control: max-age=0');
+
+                    $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'PDF');
+                    $objWriter->save('php://output');
+                    exit();
+                }
+                if ($xls) {
+                    $this->excel->getActiveSheet()->getStyle('F2:F' . $row)->getAlignment()->setWrapText(true);
+                    ob_clean();
+                    header('Content-Type: application/vnd.ms-excel');
+                    header('Content-Disposition: attachment;filename="' . $filename . '.xls"');
+                    header('Cache-Control: max-age=0');
+                    ob_clean();
+                    $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'Excel5');
+                    $objWriter->save('php://output');
+                    exit();
+                }
+            }
+            $this->session->set_flashdata('error', lang('nothing_found'));
+            redirect($_SERVER["HTTP_REFERER"]);
+        }else{
+            $edit_link = anchor(AUTHOR_URL.'coupon/edit/$1','<i class="fa fa-edit"></i> Edit');
+            $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>"
+            . lang('r_u_sure') . "</p><a class='btn btn-danger' href='" . AUTHOR_URL.'coupon/delete/$1' . "'>"
+            . lang('i_m_sure') . "</a> <button class='btn po-close'>" . lang('no') . "</button>\"  rel='popover'><i class=\"fa fa-arrow-circle-o-down\"></i>Delete</a>";
+            $view_link = anchor(AUTHOR_URL.'coupon/view/$1','<i class="fa fa-list"></i> View');
+            $action = '<div class="text-center"><div class="btn-group text-left">'
+            . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
+            . lang('actions') . ' <span class="caret"></span></button>
+            <ul class="dropdown-menu pull-right" role="menu">
+                <li>' . $edit_link . '</li>
+                <li>' . $delete_link . '</li>
+                <li>' . $view_link . '</li>
+            </ul>
+            </div></div>';
+            $this->datatables
+            ->select('couponId,couponCode,DATE_FORMAT(effectiveDate,"%d-%m-%Y %H:%i:%s") as effectiveDate,DATE_FORMAT(expiryDate,"%d-%m-%Y %H:%i:%s") as expiryDate,if(discountType="percentage","Percentage","Flat Amount"),discountValue,minimumBillingAmount,allowedPerUser')
+            ->from("coupon")
+            ->where('client_id',$this->Client_id);
+            $this->datatables->add_column("Actions", $action, "encrypt_sha1(couponId)");
+            echo $this->datatables->generate();
+        }
     }
     public function check_coupon_for_user(){
         $data = json_decode(stripslashes($_POST['data']));
