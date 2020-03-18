@@ -25,8 +25,8 @@
             },
             "aoColumns": [{
                 "bSortable": false,
-                "mRender": checkbox
-            }, {"bVisible":false},null, null,null,null,{"bSortable":false}],
+                "bVisible":false,
+            }, {"bVisible":false},null, null,{"bSearchable":false},null,{"bSortable":false}],
             'fnRowCallback': function (nRow, aData, iDisplayIndex) {
                 if(aData[5] == 'Deactive')
                 {
@@ -37,9 +37,7 @@
             // {column_number: 2, filter_default_label: "[Hotel Name]", filter_type: "text", data: []},
             {column_number: 2, filter_default_label: "[Room No]", filter_type: "text", data: []},
             {column_number: 3, filter_default_label: "[Floor No]", filter_type: "text", data: []},
-            // {column_number: 4, filter_default_label: "[Bed Capacity]", filter_type: "text", data: []},
-            // {column_number: 5, filter_default_label: "[Bed Type]", filter_type: "text", data: []},
-            {column_number: 4, filter_default_label: "[Room Type & Price]", filter_type: "text", data: []},
+//            {column_number: 4, filter_default_label: "[Room Type & Price]", filter_type: "text", data: []},
             {column_number: 5, filter_default_label: "[Status]", filter_type: "text", data: []},
         ], "footer");
     });

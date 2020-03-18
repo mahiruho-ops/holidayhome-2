@@ -101,7 +101,6 @@ class MY_Controller extends CI_Controller
 
     public function page_construct($page, $meta = array(), $data = array())
     {
-
         if (isset($data['devMode']) && $data['devMode'] == true) {
 
             $data['title'] = "Work is in progress";
