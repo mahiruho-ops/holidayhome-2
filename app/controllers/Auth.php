@@ -672,7 +672,8 @@ class Auth extends MY_Controller
         }
         if ($this->form_validation->run() === TRUE && $this->ion_auth->update($user->id, $data)) {
             $this->session->set_flashdata('message', lang('user_updated'));
-            redirect("auth/profile/" . $id);
+            // redirect("auth/profile/" . $id);
+            redirect('admin/users');
         } else {
             $this->session->set_flashdata('error', validation_errors());
             redirect($_SERVER["HTTP_REFERER"]);
@@ -1012,7 +1013,7 @@ class Auth extends MY_Controller
 
         if ($this->form_validation->run() == true) {
 
-            if (!empty($_POST['val'])) {
+            // if (!empty($_POST['val'])) {
                 if ($this->input->post('form_action') == 'delete') {
                     foreach ($_POST['val'] as $id) {
                         if ($id != $this->session->userdata('user_id')) {
@@ -1036,19 +1037,23 @@ class Auth extends MY_Controller
                     $this->excel->getActiveSheet()->SetCellValue('F1', lang('status'));
 
                     $row = 2;
-                    foreach ($_POST['val'] as $id) {
-                        $user = $this->site->getUser($id);
+                    $users = $this->site->getUserall();
+                    foreach ($users as $user) {
                         $this->excel->getActiveSheet()->SetCellValue('A' . $row, $user->first_name);
                         $this->excel->getActiveSheet()->SetCellValue('B' . $row, $user->last_name);
                         $this->excel->getActiveSheet()->SetCellValue('C' . $row, $user->email);
                         $this->excel->getActiveSheet()->SetCellValue('D' . $row, $user->company);
-                        $this->excel->getActiveSheet()->SetCellValue('E' . $row, $user->group);
-                        $this->excel->getActiveSheet()->SetCellValue('F' . $row, $user->status);
+                        $this->excel->getActiveSheet()->SetCellValue('E' . $row, $user->name);
+                        $this->excel->getActiveSheet()->SetCellValue('F' . $row, ($user->active==1?"Active":"Deactive"));
                         $row++;
                     }
 
                     $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(20);
                     $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(20);
+                    $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(20);
+                    $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(20);
+                    $this->excel->getActiveSheet()->getColumnDimension('E')->setWidth(20);
+                    $this->excel->getActiveSheet()->getColumnDimension('F')->setWidth(20);
                     $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
                     $filename = 'users_' . date('Y_m_d_H_i_s');
                     if ($this->input->post('form_action') == 'export_pdf') {
@@ -1082,10 +1087,10 @@ class Auth extends MY_Controller
 
                     redirect($_SERVER["HTTP_REFERER"]);
                 }
-            } else {
-                $this->session->set_flashdata('error', lang("no_user_selected"));
-                redirect($_SERVER["HTTP_REFERER"]);
-            }
+            // } else {
+            //     $this->session->set_flashdata('error', lang("no_user_selected"));
+            //     redirect($_SERVER["HTTP_REFERER"]);
+            // }
         } else {
             $this->session->set_flashdata('error', validation_errors());
             redirect($_SERVER["HTTP_REFERER"]);

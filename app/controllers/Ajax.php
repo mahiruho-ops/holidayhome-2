@@ -193,13 +193,19 @@ class Ajax extends CI_Controller
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
             $edit_link = anchor(AUTHOR_URL.'category/update-category/$1','<i class="fa fa-edit"></i> Edit Category');
-            $delete_link = anchor(AUTHOR_URL.'category/delete-category/$1', '<i class="fa fa-file-text-o"></i> Delete Category');
+            // $delete_link = anchor(AUTHOR_URL.'category/delete-category/$1', '<i class="fa fa-file-text-o"></i> Delete Category');
+            // $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>".lang('r_u_sure')."</p><a class='btn btn-danger' href='" . AUTHOR_URL.'category/delete-category/$1' . "'>".lang('i_m_sure')."</a> <button class='btn po-close'>".lang('no')."</button>\"  rel='popover'><i class=\"fa fa-arrow-circle-o-down\"></i>Delete</a>";
+            $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>"
+            . lang('r_u_sure') . "</p><a class='btn btn-danger' href='" . AUTHOR_URL.'category/delete-category/$1' . "'>"
+            . lang('i_m_sure') . "</a> <button class='btn po-close'>" . lang('no') . "</button>\"  rel='popover'><i class=\"fa fa-arrow-circle-o-down\"></i>Delete</a>";
+            $view_link = anchor(AUTHOR_URL.'category/view-category/$1', '<i class="fa fa-file-text-o"></i> View Category');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
             . lang('actions') . ' <span class="caret"></span></button>
             <ul class="dropdown-menu pull-right" role="menu">
                 <li>' . $edit_link . '</li>
                 <li>' . $delete_link . '</li>
+                <li>' . $view_link . '</li>
             </ul>
             </div></div>';
            $this->datatables->select('id,name')
@@ -702,7 +708,7 @@ class Ajax extends CI_Controller
             </ul>
             </div></div>';
             $this->datatables
-            ->select('client_offer_condition.id as id,client_offer_condition.name as offer_name,discount_from,discount_to,rate_in_amount,rate_in_percentage,GROUP_CONCAT(mcs_category.name SEPARATOR " | ") as room_type')
+            ->select('client_offer_condition.id as id,client_offer_condition.name as offer_name,discount_from,discount_to,rate_in_amount,concat(rate_in_percentage," %") as rate_in_percentage,GROUP_CONCAT(mcs_category.name SEPARATOR " | ") as room_type,add_discount,status')
             ->from("client_offer_condition")
             ->join('client_offer_condition_room_type','client_offer_condition.id=client_offer_condition_room_type.offer_id','left')
             ->join('category','client_offer_condition_room_type.room_type=category.id','left')
@@ -915,8 +921,6 @@ public function searchLocationOrHotel(){
         $result = $this->site->search_location($_GET['term'],$this->client_id);
         $res = $this->site->search_state_city($_GET['term']);
         $final_res=array_merge($result,$res);
-        // print_r($res);
-        // die();
         if (count($final_res) > 0) {
             foreach ($final_res as $key=>$row)
              $arr_result[] = array(

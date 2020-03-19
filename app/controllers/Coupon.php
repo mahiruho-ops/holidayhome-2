@@ -19,7 +19,7 @@
         }
         public function index(){
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => 'List'));
+            $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/coupon/list'), 'page' => lang('Coupons')), array('link' => '#', 'page' => 'List'));
             $meta = array('page_title' => 'Coupon List', 'bc' => $bc);
             $this->page_construct('coupon/list', $meta, $this->data);
         }
@@ -75,7 +75,7 @@
                     $department_array[$department->id] = $department->name;
                 }
                 $this->data['departments'] = $department_array;
-                $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/coupons'), 'page' => lang('Coupons')), array('link' => '#', 'page' => lang('Create_Coupon')));
+                $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/coupon/list'), 'page' => lang('Coupons')), array('link' => '#', 'page' => lang('Create_Coupon')));
                 $meta = array('page_title' => lang('Coupons'), 'bc' => $bc);
                 $this->page_construct('coupon/create', $meta, $this->data);
             }

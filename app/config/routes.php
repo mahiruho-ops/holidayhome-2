@@ -119,6 +119,7 @@ $route['admin/category/add'] = "Category_Controller/create_category";
 $route['admin/category'] = "Category_Controller";
 $route['admin/category/update-category/(:any)'] = 'Category_Controller/modify_category/$1';
 $route['admin/category/delete-category/(:any)'] = "Category_Controller/remove_category/$1";
+$route['admin/category/view-category/(:any)'] = 'Category_Controller/show_category/$1';
 
 //  End Category  //
 

@@ -122,7 +122,7 @@ class Booking_Controller extends MY_Controller
 					'from_date' 			=> $this->input->post("checkin_date") ,
 					'to_date' 				=> $this->input->post("checkout_date") ,
 					'total_room_amount' 	=> $this->input->post('all_room_price'),
-					'tax_percentage'		=> $this->input->post('gst'),
+					// 'tax_percentage'		=> $this->input->post('gst'),
 					'tax_amount' 			=> $this->input->post('gst_price'),
 					'additional_tax' 		=> $this->input->post('total_tax_charge'),
 					'total_amount' 			=> $this->input->post('total_amount'),

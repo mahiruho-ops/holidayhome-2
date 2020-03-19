@@ -1707,6 +1707,9 @@ function superEncodeURI(url) {
   
     return encodedStr;
   }
+$(document).on("click",".reset",function(){
+    location.reload(true);
+});
 
 
 // $('input').attr('placeholder','');

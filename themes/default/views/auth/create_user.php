@@ -109,6 +109,7 @@
                             <?= lang("Department", "department_id"); ?>
                             <?php
                             foreach ($departments as $department) {
+                                    $dp[] = "Select Department";
                                     $dp[$department->id] = $department->name;
                             }
 
@@ -158,7 +159,8 @@
                 </div>
             </div>
             
-            <p><?php echo form_submit('add_user', lang('add_user'), 'class="btn btn-primary"'); ?></p>
+            <p><?php echo form_submit('add_user', lang('add_user'), 'class="btn btn-primary"'); ?><button type="reset" class="btn btn-info reset">Reset</button></p>
+            
 
             <?php echo form_close(); ?>
     </div>

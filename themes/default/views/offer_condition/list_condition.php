@@ -19,7 +19,7 @@
             "aoColumns": [{
                 "bSortable": false,
                 "mRender": checkbox
-            }, null, null, null, null, null,null,{"bSortable":false}]
+            }, null, null, null, null, null,null,null,null,{"bSortable":false}]
         }).fnSetFilteringDelay().dtFilter([
             {column_number: 1, filter_default_label: "[Offer Name]", filter_type: "text", data: []},
             {column_number: 2, filter_default_label: "[From]", filter_type: "text", data: []},
@@ -27,6 +27,8 @@
             {column_number: 4, filter_default_label: "[Amount]", filter_type: "text", data: []},
             {column_number: 5, filter_default_label: "[Percantage]", filter_type: "text", data: []},
             {column_number: 6, filter_default_label: "[Room Type]", filter_type: "text", data: []},
+            {column_number: 7, filter_default_label: "[Type]", filter_type: "text", data: []},
+            {column_number: 8, filter_default_label: "[Status]", filter_type: "text", data: []},
         ], "footer");
     });
 </script>
@@ -70,6 +72,8 @@
                             <th class="col-xs-1">Amount</th>
                             <th class="col-xs-1">Percantage</th>
                             <th class="col-xs-2">Room Type</th>
+                            <th class="col-xs-1">Type</th>
+                            <th class="col-xs-2">Status</th>
                             <th style="width:80px;"><?php echo lang('actions'); ?></th>
                         </tr>
                         </thead>
@@ -84,6 +88,8 @@
                             <th style="min-width:30px; width: 30px; text-align: center;">
                                 <input class="checkbox checkft" type="checkbox" name="check"/>
                             </th>
+                            <th></th>
+                            <th></th>
                             <th></th>
                             <th></th>
                             <th></th>

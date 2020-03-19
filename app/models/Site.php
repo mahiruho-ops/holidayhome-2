@@ -60,6 +60,29 @@ class Site extends CI_Model
         }
         return FALSE;
     }
+     public function getUserall($id = NULL) {
+        // if (!$id) {
+        //     $id = $this->session->userdata('user_id');
+        // }
+        // $this->db->select("users.*,users.id as user_id,departments.name as department_name,users.state as stateName,users.city as cityName,groups.name as groupName,concat({$this->db->dbprefix("users")}.first_name,' ',{$this->db->dbprefix("users")}.last_name) as fullName")
+        // ->join('departments','departments.id = users.department_id','left')
+        // ->join('groups','groups.id=users.group_id','left');
+        $this->db->select("users.id as id , first_name, last_name, email,phone,departments.name as department_name, concat(" . $this->db->dbprefix('groups') . ".description,if(".$this->db->dbprefix('users').".id=".ROOT_ADMIN_ID.",' | Site Admin','')) as name, active,company")
+            ->from("users")
+            ->join('groups', 'users.group_id=groups.id', 'left')
+            ->join('departments','departments.id=users.department_id','left')
+            ->group_by('users.id');
+        $q= $this->db->get();
+        // print_r("<pre>");
+        // print_r($q->result());
+        // die();
+        // $q = $this->db->get_where('users', array('users.id' => $id), 1);
+        // if ($q->num_rows() > 0) {
+            // return $q->row();
+        // }
+
+        return $q->result();
+    }
     public function getUserName($id=NULL)   
     {
         $row = $this->getUser($id);
@@ -395,7 +418,7 @@ class Site extends CI_Model
         else {
             $location = strtolower($location);
         }
-		$this->db->select('concat(hotel_name ,"," ,DistrictName,"," ,StateName) as result, hotel_master.id as hotelId,city.DistCode as cityId, state.StCode as stateId');
+		$this->db->select('concat(hotel_name ,",",addrs,"," ,DistrictName,"," ,StateName) as result, hotel_master.id as hotelId,city.DistCode as cityId, state.StCode as stateId');
         $this->db->from('hotel_master');
         $this->db->join('state', 'hotel_master.state=state.StCode');
         $this->db->join('city', 'hotel_master.city=city.DistCode');
@@ -404,6 +427,7 @@ class Site extends CI_Model
             $this->db->where('hotel_master.client_id',$client_id);
         }
         $this->db->like('lower(hotel_name)', $location , 'match')
+        ->or_like('lower(addrs)',$location,'after')
         ->or_like('lower(DistrictName)',$location,'after')
         ->or_like('lower(StateName)',$location,'after');
         $this->db->limit(10);

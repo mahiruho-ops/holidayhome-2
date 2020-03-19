@@ -44,8 +44,8 @@ class Category_Model extends CI_Model
         return $query;
     }
     public function delete_category($id){
-        $this->db->delete('category',array('id'=>$this->helper->decrypt_sha1($id)));
-        $this->db->delete('category_facility',array('cat_id'=>$this->helper->decrypt_sha1($id)));
+        $this->db->delete('category',array('id'=>$id));
+        $this->db->delete('category_facility',array('cat_id'=>$id));
         return true;
     }
     public function select_category_facility_by_cat_id($cat_id){
@@ -66,6 +66,18 @@ class Category_Model extends CI_Model
         ->where('hotel_id',$this->helper->decrypt_sha1($id));
         $q=$this->db->get();
         return $q->result();
-        // return $this->db->get()->result();
+    }
+    public function select_room_category_by_id($id){
+        $query = $this->db->get_where('category',array('client_id'=>$this->Client_id,'id'=>$id))->row();
+        $query->facility = $this->get_category_facility($id,$query->client_id);
+        return $query;
+    }
+    public function get_category_facility($id,$client_id){
+        $this->db->select('name,price')
+        ->from('category_facility')
+        ->join('facility','category_facility.facility_id=facility.id','left')
+        ->where(array('cat_id'=>$id,'category_facility.client_id'=>$client_id));
+        $query = $this->db->get()->result();
+        return $query;
     }
 }

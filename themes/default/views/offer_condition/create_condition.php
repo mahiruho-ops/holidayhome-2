@@ -121,6 +121,7 @@
             <div class="col-sm-12">
                 <input type="hidden" name="total_row_id" id="total_row_id" value="0">
                 <button type="submit" class="btn btn-primary">Sumbit</button>
+                <button type="reset" class="btn btn-info reset">Reset</button>
             </div>
         </div>
     </div>

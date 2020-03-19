@@ -89,9 +89,17 @@ class Category_Controller extends MY_Controller
         }
         if($id!='' && !empty($id))
         {
-            $this->Category_Model->delete_category($id);
+            $this->Category_Model->delete_category($this->helper->decrypt_sha1($id));
             $this->session->set_flashdata("message","Room Type Deleted Successfully !");
             redirect(AUTHOR_URL."category");            
         }
+    }
+    public function show_category($id){
+        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => '#', 'page' => lang('View Room Types')));
+        $meta = array('page_title' => lang('Update Room Type'), 'bc' => $bc);
+        $this->data['id'] = $id;
+        $this->data['sel_category'] = $this->Category_Model->select_room_category_by_id($this->helper->decrypt_sha1($id));
+        $this->page_construct('category/show_category', $meta, $this->data);
     }
 }

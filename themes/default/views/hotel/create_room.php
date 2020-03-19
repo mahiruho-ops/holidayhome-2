@@ -120,7 +120,7 @@
                                 ?>
                                 <tr>
                                     <td>
-                                        <input type="checkbox" name="category[]" value="<?=$value->cat_id?>"> 
+                                        <input type="checkbox" class="reset_val" name="category[]" value="<?=$value->cat_id?>"> 
                                     </td>
                                     <th>
                                         <?=$value->name?>
@@ -145,6 +145,7 @@
                 </div>
                 <div class="col-lg-12">
                     <button type="submit" class="btn btn-primary">Sumbit</button>
+                    <button type="reset" class="btn btn-info reset">Reset</button>
                 </div>
             </div>
         </div>

@@ -239,8 +239,8 @@ class Booking_Model extends CI_Model
     }
     public function get_user(){
         $this->db->select('*')
-        ->from('users')
-        ->where_in('group_id',array('3','5'));
+        ->from('users');
+        // ->where_in('group_id',array('3','5'));
         $q=$this->db->get();
         return $q->result();
     }
@@ -525,13 +525,14 @@ class Booking_Model extends CI_Model
         return $q->row();
     }
     public function getBookedRoomByBookingId($booking_id){
-        $this->db->select('*')
+        $this->db->select('*,count(room_type) as n_o_r')
         ->from('booking_room')
         
         ->join('category','category.id=booking_room.room_type','left')
         ->join('room','room.id=booking_room.room_id','left')
         ->where('booking_id',$booking_id)
-        ->where('canceled',0);
+        ->where('canceled',0)
+        ->group_by('room_type');
         $q=$this->db->get();
         return $q->result();
     }
