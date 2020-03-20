@@ -79,8 +79,6 @@
                             <th class="col-xs-2">Hotel Name</th>
                             <th class="col-xs-2">Room No</th>
                             <th class="col-xs-2">Floor No</th>
-                            <!-- <th class="col-xs-2">Bed Capacity</th> -->
-                            <!-- <th class="col-xs-2">Bed Type</th> -->
                             <th class="col-xs-5">Room Type(Price, Child, Adult) </th>
                             <th class="col-xs-2">Status</th>
                             <th style="width:80px;" class="col-xs-2"><?php echo lang('actions'); ?></th>
@@ -102,9 +100,6 @@
                             <th></th>
                             <th></th>
                             <th></th>
-                            <!-- <th></th>
-                            <th></th>
-                            <th></th> -->
                             <th style="width:85px;"><?= lang("actions"); ?></th>
                         </tr>
                         </tfoot>
@@ -124,12 +119,12 @@
 $(document).ready(function () {
     $('#pdf').click(function (event) {
         event.preventDefault();
-        window.location.href = "<?=site_url('Ajax/get_hotel_room/pdf/?v=1')?>";
+        window.location.href = "<?=site_url('Ajax/get_hotel_room/pdf/?v=')?>"+"<?=$hotel_id?>";
         return false;
     });
     $('#xls').click(function (event) {
         event.preventDefault();
-        window.location.href = "<?=site_url('Ajax/get_hotel_room/0/xls/?v=1')?>";
+        window.location.href = "<?=site_url('Ajax/get_hotel_room/0/xls/?v=<?=$hotel_id?>')?>";
         return false;
     });
 });

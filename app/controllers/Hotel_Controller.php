@@ -321,9 +321,14 @@ class Hotel_Controller extends MY_Controller
         }
         if($id!=''&& !empty($id))
         {
-            $this->Hotel_Model->delete_hotel($id);
-            $this->session->set_flashdata("message","Hotel Deleted Successfully");
-            redirect(AUTHOR_URL."hotel");
+            $result = $this->Hotel_Model->delete_hotel($id);
+            if($result===false){
+                $this->session->set_flashdata("error","Hotel not Deleted ! because hotel already booked !");
+                redirect(AUTHOR_URL."hotel");
+            }else{
+                $this->session->set_flashdata("message","Hotel Deleted Successfully");
+                redirect(AUTHOR_URL."hotel");
+            }
         }
     }
     public function create_room($id){

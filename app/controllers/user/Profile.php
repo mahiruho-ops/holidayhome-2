@@ -42,9 +42,6 @@ class Profile extends MY_Controller
         $user_id= $this->session->userdata('user_id');
         $this->data['booking']=$this->Booking_Model->get_user_booking($user_id);
         $this->data['booking_id']=$booking_id;
-        // echo "<pre>";
-        // print_r($this->data['booking']);
-        // die();
         $this->data['error'] = validation_errors()?validation_errors():$this->session->flashdata('error');
         $this->data['msg'] = $this->session->flashdata('message');
         $this->page_userconstruct('my_booking',$this->data);

@@ -1,6 +1,4 @@
 <?php
-// print_r("<pre>");
-// print_r($hotel);
 	echo form_open('checkout', 'id="hotel-form" data-toggle = "validator"');
     echo form_hidden('hotel_id',$hotel_id);
     echo form_hidden('checkin_date',$checkInDate);
@@ -10,7 +8,6 @@
     $date2 = date_create($checkOutDate);
     $diff = date_diff($date1,$date2);
     $total_day= $diff->days==0?1:$diff->days;
-    echo $total_day;
 ?>
 <!-- page header -->
 <section class="header" style="background-image: url(https://localhost/HolidayHome/assets/uploads/hotel_image/7065120200206140309.jpeg);">

@@ -166,9 +166,21 @@ class Hotel_Model extends CI_Model
         return $this->db->get_where('hotel_master',array('id'=>$this->helper->decrypt_sha1($id)))->row();
     }
     public function delete_hotel($id){
-        $this->db->delete('hotel_master',array('id'=>$this->helper->decrypt_sha1($id),'client_id'=>$this->Client_id));
-        $this->delete_image($id);
-        return true;
+        $row = $this->check_hotel_booked($id);
+        if($row){
+            return false;
+        }else{
+            $this->db->delete('hotel_master',array('id'=>$this->helper->decrypt_sha1($id),'client_id'=>$this->Client_id));
+            $this->delete_image($id);
+            return true;
+        }
+    }
+    public function check_hotel_booked($id){
+        $query = $this->db->get_where('booking',array('hotel_id'=>$this->helper->decrypt_sha1($id)))->num_rows();
+        // print_r($query);
+        // print_r($id);
+        // die();
+        return $query;
     }
     public function delete_image($id){
         $get_image = $this->get_image($id);

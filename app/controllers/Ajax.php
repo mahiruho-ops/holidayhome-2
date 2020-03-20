@@ -226,7 +226,6 @@ class Ajax extends CI_Controller
             ->from("hotel_master")
             ->join('state','hotel_master.state=state.StCode','left')
             ->join('city','city.DistCode=hotel_master.city','left')
-            // ->join('')
             ->where('client_id',$this->Client_id)
             ->order_by('id');
             $data = $this->db->get()->result();
@@ -302,7 +301,10 @@ class Ajax extends CI_Controller
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
             $edit_link = anchor(AUTHOR_URL.'hotel/update-hotel/$1','<i class="fa fa-edit"></i> Update Hotel');
-            $delete_link = anchor(AUTHOR_URL.'hotel/delete-hotel/$1', '<i class="fa fa-trash"></i> Delete Hotel');
+            // $delete_link = anchor(AUTHOR_URL.'hotel/delete-hotel/$1', '<i class="fa fa-trash"></i> Delete Hotel');
+            $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>"
+            . lang('r_u_sure') . "</p><a class='btn btn-danger' href='" . AUTHOR_URL.'hotel/delete-hotel/$1' . "'>"
+            . lang('i_m_sure') . "</a> <button class='btn po-close'>" . lang('no') . "</button>\"  rel='popover'><i class=\"fa fa-arrow-circle-o-down\"></i>Delete</a>";
             $room_link = anchor(AUTHOR_URL.'hotel/add-room/$1', '<i class="fa fa-plus"></i> New Room');
             $list_room_link = anchor(AUTHOR_URL.'hotel/list-room/$1', '<i class="fa fa-list"></i> Rooms');
             $action = '<div class="text-center"><div class="btn-group text-left">'
@@ -326,15 +328,12 @@ class Ajax extends CI_Controller
         }
     }
     public function get_booking_details($pdf=null,$xls=null){
-        // print_r($this->input->post());
-        // die();
         if($pdf || $xls)
         {
             $this->db->select('id,hotel_name, concat(addrs ,"," ,street, "," ,StateName) as address, contact, DistrictName as city,replace(status,"_"," ") as status')
             ->from("hotel_master")
             ->join('state','hotel_master.state=state.StCode','left')
             ->join('city','city.DistCode=hotel_master.city','left')
-            // ->join('')
             ->where('client_id',$this->Client_id)
             ->order_by('id');
             $data = $this->db->get()->result();
@@ -492,17 +491,16 @@ class Ajax extends CI_Controller
         echo $data->price;
     }
     public function get_hotel_room($pdf=null,$xls=null){
-        // print_r($this->input->post('hotel_id'));
-        // echo "hhh";
-        // die();
         if($pdf || $xls)
         {
+            $id = $this->helper->decrypt_sha1($this->input->get('v'));
             $this->db->select('room.id as id,hotel_name,room_no,floor_no,bed_capacity,bed_name,GROUP_CONCAT(name," = ",mcs_room_type.price SEPARATOR " | ") as room_price,room.status as status ')
             ->from('room')
             ->join('hotel_master','room.hotel_id=hotel_master.id','left')
             ->join('bed','room.bed_type=bed.id','left')
             ->join('room_type','room.hotel_id=room_type.hotel_id AND room.id=room_type.room_id','left')
             ->join('category','room_type.room_type=category.id','left')
+            ->where('room.hotel_id',$id)
             ->where('room.client_id',$this->Client_id)
             ->group_by('room.id','asc');
             $data = $this->db->get()->result();
