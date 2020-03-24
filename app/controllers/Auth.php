@@ -69,9 +69,10 @@ class Auth extends MY_Controller
         . lang('actions') . ' <span class="caret"></span></button>
         <ul class="dropdown-menu pull-right" role="menu">
             <li>' . $edit_link . '</li>
+            <li>' . $permission_link . '</li>
         </ul>
         </div></div>';
-        $action = anchor('admin/users/profile/$1','<i class="fa fa-edit"></i>');
+        // $action = anchor('admin/users/profile/$1','<i class="fa fa-edit"></i>');
         $this->datatables
             ->select($this->db->dbprefix('users').".id as id , first_name, last_name, email,phone,departments.name as department_name, concat(" . $this->db->dbprefix('groups') . ".description,if(".$this->db->dbprefix('users').".id=".ROOT_ADMIN_ID.",' | Site Admin','')) as name, active")
             ->from("users")

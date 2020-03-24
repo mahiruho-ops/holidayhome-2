@@ -15,9 +15,6 @@ class Setting extends MY_Controller
 	}
 	public function create_user_permission($id)
     {
-        if ( ! $this->loggedIn) {
-            redirect('login');
-        }
         if ($this->Admin) {
         }else{
             $this->session->set_flashdata('warning', lang('access_denied'));
@@ -31,7 +28,7 @@ class Setting extends MY_Controller
         if($this->form_validation->run() === true && $this->Settings_model->create_user_permission($data,$id))
         {
             $this->session->set_flashdata("message","User Permission Inserted Successfully ");
-            redirect(site_url("users"));
+            redirect(AUTHOR_URL."users");
         }
         else
         {

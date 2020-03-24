@@ -879,7 +879,9 @@ class Settings_model extends CI_Model
             $menu[] = $menu_value;
             $this->db->select('submenu_id,submenu_name')
             ->from('submenu')
-            ->where('menu_id',$menu_value->id);
+            ->where('menu_id',$menu_value->id)
+            ->where('active',1)
+            ->order_by('menu_order','asc');
             $submenu = $this->db->get()->result();
             $menu_value->child = $submenu; 
         }

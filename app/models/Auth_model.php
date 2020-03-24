@@ -1743,32 +1743,22 @@ class Auth_model extends CI_Model
 
     public function check_menu_url_id($url,$user_id)
     {
-        // print_r($user_id);
-        // die();
         $get_url = $url;
         $exp_url = explode("/", $get_url);
-        // if($exp_url[1]!='')
-        // {
-        //     print_r(gettype($exp_url[1]));
-        //     print_r($exp_url[1]);
-        //     die();
-        //     // if($exp_url[1]==)
-        //     $url = $exp_url[0]."/".$exp_url[1];
-        // }
-        // else
-        // {
-            $url = $exp_url[0];
-
-        // }
-        // print_r($url);
-        // die();
+        if($get_url){
+            $exp_url_count = count($exp_url);
+            if($exp_url_count>3){
+                $url = $exp_url[0]."/".$exp_url[1]."/".$exp_url[2];
+            }else{
+                $url = $url;
+            }
+        }else{
+            $url ='';
+        }
         $this->db->select()
         ->from('submenu')
         ->where('href',$url);
         $query = $this->db->get()->row();
-        // print_r($this->db->last_query());
-        // print_r($query);
-        // die();
         if(count($query)>0)
         {
             $menu = $query->menu_id;

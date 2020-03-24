@@ -30,13 +30,13 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
                     <div class="col-sm-3">
                         <div class="form-group">
                             <label for="effectiveDate">Effective Date</label>
-                            <input type="text" name="effectiveDate" id="effectiveDate" class="form-control datetime required" value="<?=set_value('effectiveDate')?>" required>
+                            <input type="text" name="effectiveDate" id="effectiveDate" class="form-control datetime required" value="<?=set_value('effectiveDate')?>" required autocomplete="off">
                         </div>
                     </div>
                     <div class="col-sm-3">
                         <div class="form-group">
                             <label for="expiryDate">Expiry Date</label>
-                            <input type="text" name="expiryDate" id="expiryDate" class="form-control datetime" value="<?=set_value('expiryDate')?>" required>
+                            <input type="text" name="expiryDate" id="expiryDate" class="form-control datetime" value="<?=set_value('expiryDate')?>" required autocomplete="off">
                         </div>
                     </div>
                     <div class="col-sm-12">
@@ -123,9 +123,19 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
 </div>
 <?= form_close() ?>
 <script>
-    // alert();
     $(document).ready(function(){
-        
+        $('.datetime').datetimepicker({
+            startDate: new Date(),
+            format: site.dateFormats.js_ldate, 
+            fontAwesome: true, 
+            language: 'sma', 
+            weekStart: 1, 
+            todayBtn: 1, 
+            autoclose: 1, 
+            todayHighlight: 1, 
+            startView: 2, 
+            forceParse: 0
+        });
     });
     function makeid(length) {
         var result           = '';
@@ -134,41 +144,32 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
         for ( var i = 0; i < length; i++ ) {
             result += characters.charAt(Math.floor(Math.random() * charactersLength));
         }
-        // $.Toast("Toast title","Toast message here");
-        // toastr.error("hi");
         return result;
     }
     $('#generate_button').click(function(){
         var generate_id = makeid(10);
-        // alert(generate_id);
         $('#coupon_id').val(generate_id);
         $('form[data-toggle="validator"]').bootstrapValidator('revalidateField', "coupon_id");
     });
 
     $('#groups').change(function(){
-        // alert($(this).val());
         var val=$(this).val();
         if(val==null){
             $('#departments').select2('val','');
             $('#departments').attr('disabled',true);
         }
         if(val.indexOf('3')!= -1){
-            // alert('hi');
             $('#departments').removeAttr('disabled');
-        }
-        else{
-            // alert('else');
+        }else{
             $('#departments').select2('val','');
             $('#departments').attr('disabled',true);
         }
     });
-
     $('#discountType').change(function(){
         if($(this).val()=='flat'){
             $('#maximumDiscount').val('0');
             $('#maximumDiscount').attr('readonly',true);
-        }
-        else{
+        }else{
             $('#maximumDiscount').removeAttr('readonly');
             $('#discountValue').keyup();
         }
@@ -182,16 +183,11 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
         }
     });
     $('#for_new_user').on('ifChecked', function(event){
-        // $(".hide").toggle();
-        // alert('ck');
         $('#allowed_per_user').val('1');
         $('#allowed_per_user').attr('readonly',true);
     });
     $('#for_new_user').on('ifUnchecked', function(event){
-        // $(".hide").toggle();
-        // alert();
         $('#allowed_per_user').attr('readonly',false);
-
     });
     $("#minimumBillingAmount").keyup(function(){
         if(!$.isNumeric($(this).val())){
@@ -199,4 +195,30 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
             alert("Please Enter Numeric Value !");
         }
     });
+function process(date){
+    var month_array = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
+    var date = date;
+    var dateTime = date.split(" ");
+    var day = dateTime[1];
+    var month = jQuery.inArray( dateTime[2].replace(/,/g , ''), month_array )+1;
+    var year = dateTime[3];
+    var time = dateTime[4].split(":");
+    //(year, month, day, hours, minutes, seconds, milliseconds)
+    //subtract 1 from month because Jan is 0 and Dec is 11
+    return new Date(year, (month-1), day, time[0], time[1], 0, 0);
+}
+$("#expiryDate").change(function(){
+    var from_date = $("#effectiveDate").val();
+    var to_date =  $(this).val();
+    if(from_date!=''){
+        if(process(from_date)>process(to_date)){
+            toastr.error("Expiry Date can't before Effective Date !");
+            $(this).val('');
+        }
+    }else{
+        toastr.error("Please Select Offer Start Date !");
+        $(this).val('');
+        $("#effectiveDate").focus();
+    }
+});  
 </script>

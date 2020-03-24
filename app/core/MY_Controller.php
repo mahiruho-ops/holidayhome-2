@@ -159,12 +159,8 @@ class MY_Controller extends CI_Controller
     }
     public function check_menu_url($url_val, $user_id)
     {
-        // print_r("hello");
-        // die();
         $this->load->model("Auth_model");
         $row = $this->Auth_model->check_menu_url_id($url_val, $user_id);
-        // print_r($row);
-        // die();
         return $row;
     }
     public function page_userconstruct($page, $data = array())

@@ -37,8 +37,8 @@ class Offer_Condition_Controller extends MY_Controller
         {
         	$data = array(
         		'name' 					=> $this->input->post('offer_name') , 
-        		'discount_from' 		=> $this->sma->fld($this->input->post('offer_from')) , 
-        		'discount_to' 			=> $this->sma->fld($this->input->post('offer_to')) , 
+        		'discount_from' 		=> $this->sma->cidf($this->input->post('offer_from')) , 
+        		'discount_to' 			=> $this->sma->cidf($this->input->post('offer_to')) , 
         		'description' 			=> $this->input->post('offer_condition') , 
         		'rate_in_amount' 		=> $this->input->post('offer_rate_amount') , 
         		'rate_in_percentage' 	=> $this->input->post('offer_rate_percentage') , 
@@ -83,8 +83,8 @@ class Offer_Condition_Controller extends MY_Controller
         { 
             $data = array(
                 'name'                  => $this->input->post('offer_name') , 
-                'discount_from'         => $this->sma->fld($this->input->post('offer_from')) , 
-                'discount_to'           => $this->sma->fld($this->input->post('offer_to')) , 
+                'discount_from'         => $this->sma->cidf($this->input->post('offer_from')) , 
+                'discount_to'           => $this->sma->cidf($this->input->post('offer_to')) , 
                 'description'             => $this->input->post('offer_condition') , 
                 'rate_in_amount'        => $this->input->post('offer_rate_amount') , 
                 'rate_in_percentage'    => $this->input->post('offer_rate_percentage') , 

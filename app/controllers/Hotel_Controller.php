@@ -335,19 +335,13 @@ class Hotel_Controller extends MY_Controller
         if ( ! $this->loggedIn) {
             redirect('login');
         }
-        // $this->form_validation->set_rules('hotel_name', lang("Hotel Name"), 'required');
         $this->form_validation->set_rules('room_no', lang("Room No"), 'required');
         if($this->form_validation->run() === true)
         { 
-            // echo "<pre>";
-            // print_r($_POST);
-            // die();
             $data = array(
                 'hotel_id'        => $this->helper->decrypt_sha1($id) , 
                 'room_no'         => $this->input->post('room_no') ,
                 'floor_no'        => $this->input->post('floor_no') ,
-                // 'bed_capacity'    => $this->input->post('bed_capacity') ,
-                // 'bed_type'        => $this->input->post('bed_type') ,
                 'client_id'       => $this->Client_id ,
                 'create_by'       => $this->session->userdata('user_id') ,
                 'create_date'     => date('Y-m-d H:i:s'), 
@@ -369,8 +363,6 @@ class Hotel_Controller extends MY_Controller
             $this->data['id'] = $id;
             $this->data['get_hotel'] = $this->Hotel_Model->select_hotel();
             $this->data['hotel_name'] = $this->Hotel_Model->get_hotel_name($id);
-            // print_r( $this->data['hotel_name'] );
-            // die();
             $this->data['get_category'] = $this->Category_Model->select_category();
             $this->data['get_hotelcategory'] = $this->Category_Model->select_hotel_category($id);
             $this->data['get_bed'] = $this->Hotel_Model->selecty_bed();
@@ -388,63 +380,17 @@ class Hotel_Controller extends MY_Controller
         $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
         $this->page_construct('hotel/list_room', $meta, $this->data);
     }
-    // public function modify_room($id){
-    //     if ( ! $this->loggedIn) {
-    //         redirect('login');
-    //     }
-    //     $this->form_validation->set_rules('hotel_name', lang("Hotel Name"), 'required');
-    //     $this->form_validation->set_rules('room_no', lang("Room No"), 'required');
-    //     if($this->form_validation->run() === true)
-    //     { 
-    //         $data = array(
-    //             'hotel_id'        => $this->input->post('hotel_name') , 
-    //             'room_no'         => $this->input->post('room_no') ,
-    //             'floor_no'        => $this->input->post('floor_no') ,
-    //             'bed_capacity'    => $this->input->post('bed_capacity') ,
-    //             'bed_type'        => $this->input->post('bed_type') ,
-    //             'update_date'     => date('Y-m-d H:i:s'), 
-    //             'update_by'       => $this->session->userdata('user_id') ,
-    //             'status'          => $this->input->post('status') ,
-    //         );
-    //     }
-    //     if($this->form_validation->run() === true && $this->Hotel_Model->update_room($data,$id))
-    //     {
-    //         $this->session->set_flashdata("message","Room Updated Successfully ");
-    //         redirect(AUTHOR_URL."hotel/list-room");
-    //     }
-    //     else
-    //     {
-    //         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-    //         $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => lang('Hotel')));
-    //         $meta = array('page_title' => lang('Update Hotel'), 'bc' => $bc);
-    //         $this->data['id'] = $id;
-    //         $this->data['get_hotel'] = $this->Hotel_Model->select_hotel();
-    //         $this->data['get_category'] = $this->Category_Model->select_category();
-    //         $this->data['get_bed'] = $this->Hotel_Model->selecty_bed();
-    //         $this->data['get_room'] = $this->Hotel_Model->select_room_by_id($id);
-    //         $this->page_construct('hotel/update_room', $meta, $this->data);
-    //     }
-    // }
     public function modify_room($id,$hotel_id){
         if ( ! $this->loggedIn) {
             redirect('login');
         }
-        // print_r($this->helper->decrypt_sha1($hotel_id));
-        // print_r($this->helper->decrypt_sha1($id));
-        // die();
-        // $this->form_validation->set_rules('hotel_name', lang("Hotel Name"), 'required');
         $this->form_validation->set_rules('room_no', lang("Room No"), 'required');
         if($this->form_validation->run() === true)
         { 
-            // echo "<pre>";
-            // print_r($_POST);
-            // die();
             $data = array(
                 'hotel_id'        => $this->helper->decrypt_sha1($hotel_id) , 
                 'room_no'         => $this->input->post('room_no') ,
                 'floor_no'        => $this->input->post('floor_no') ,
-                // 'bed_capacity'    => $this->input->post('bed_capacity') ,
-                // 'bed_type'        => $this->input->post('bed_type') ,
                 'client_id'       => $this->Client_id ,
                 'create_by'       => $this->session->userdata('user_id') ,
                 'create_date'     => date('Y-m-d H:i:s'), 
@@ -478,5 +424,15 @@ class Hotel_Controller extends MY_Controller
         echo "hii";
         print_r($_POST);
         die();
+    }
+    public function delete_room($id,$hotel_id){
+        $result = $this->Hotel_Model->delete_room($this->helper->decrypt_sha1($id),$this->helper->decrypt_sha1($hotel_id));
+        if($result==true){
+            $this->session->set_flashdata("message","Room Deleted Successfully ");
+            redirect(AUTHOR_URL."hotel/list-room/".$hotel_id);
+        }else{
+            $this->session->set_flashdata("error","Room can not Delete ! because This room use already");
+            redirect(AUTHOR_URL."hotel/list-room/".$hotel_id);
+        }
     }
 }

@@ -94,7 +94,10 @@ class Ajax extends CI_Controller
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
             $edit_link = anchor(AUTHOR_URL.'facility/update-facility/$1','<i class="fa fa-edit"></i> Edit Facility');
-            $delete_link = anchor(AUTHOR_URL.'facility/delete-facility/$1', '<i class="fa fa-file-text-o"></i> Delete Facility');
+            // $delete_link = anchor(AUTHOR_URL.'facility/delete-facility/$1', '<i class="fa fa-file-text-o"></i> Delete Facility');
+            $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>"
+            . lang('r_u_sure') . "</p><a class='btn btn-danger' href='" . AUTHOR_URL.'facility/delete-facility/$1' . "'>"
+            . lang('i_m_sure') . "</a> <button class='btn po-close'>" . lang('no') . "</button>\"  rel='popover'><i class=\"fa fa-arrow-circle-o-down\"></i>Delete Facility</a>";
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
             . lang('actions') . ' <span class="caret"></span></button>
@@ -192,13 +195,13 @@ class Ajax extends CI_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor(AUTHOR_URL.'category/update-category/$1','<i class="fa fa-edit"></i> Edit Category');
+            $edit_link = anchor(AUTHOR_URL.'category/update-category/$1','<i class="fa fa-edit"></i> Edit Room Type');
             // $delete_link = anchor(AUTHOR_URL.'category/delete-category/$1', '<i class="fa fa-file-text-o"></i> Delete Category');
             // $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>".lang('r_u_sure')."</p><a class='btn btn-danger' href='" . AUTHOR_URL.'category/delete-category/$1' . "'>".lang('i_m_sure')."</a> <button class='btn po-close'>".lang('no')."</button>\"  rel='popover'><i class=\"fa fa-arrow-circle-o-down\"></i>Delete</a>";
             $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>"
             . lang('r_u_sure') . "</p><a class='btn btn-danger' href='" . AUTHOR_URL.'category/delete-category/$1' . "'>"
             . lang('i_m_sure') . "</a> <button class='btn po-close'>" . lang('no') . "</button>\"  rel='popover'><i class=\"fa fa-arrow-circle-o-down\"></i>Delete</a>";
-            $view_link = anchor(AUTHOR_URL.'category/view-category/$1', '<i class="fa fa-file-text-o"></i> View Category');
+            $view_link = anchor(AUTHOR_URL.'category/view-category/$1', '<i class="fa fa-file-text-o"></i> View Room Type');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
             . lang('actions') . ' <span class="caret"></span></button>
@@ -582,6 +585,9 @@ class Ajax extends CI_Controller
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
             $edit_link = anchor(AUTHOR_URL.'hotel/update-room/$1/$2', '<i class="fa fa-edit"></i> Update');
+            $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>"
+            . lang('r_u_sure') . "</p><a class='btn btn-danger' href='" . AUTHOR_URL.'hotel/delete-room/$1/$2' . "'>"
+            . lang('i_m_sure') . "</a> <button class='btn po-close'>" . lang('no') . "</button>\"  rel='popover'><i class=\"fa fa-arrow-circle-o-down\"></i>Delete Facility</a>";
             // $delete_link = anchor(AUTHOR_URL.'hotel/delete-bed/$1', '<i class="fa fa-file-text-o"></i> Delete Bed');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action<span class="caret"></span></button>
@@ -603,7 +609,7 @@ class Ajax extends CI_Controller
             ->where('room.client_id',$this->Client_id)
             ->where('room.hotel_id',$this->helper->decrypt_sha1($this->input->post('hotel_id')))
             ->group_by('room.id','asc');
-            $this->datatables->add_column("Actions",$edit_link,'encrypt_sha1(id),encrypt_sha1(h_id)');
+            $this->datatables->add_column("Actions",$action,'encrypt_sha1(id),encrypt_sha1(h_id)');
             echo $this->datatables->generate();
         }
     }
@@ -696,7 +702,10 @@ class Ajax extends CI_Controller
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
             $edit_link = anchor(AUTHOR_URL.'offer-condition/update-condition/$1','<i class="fa fa-edit"></i> Edit Offer');
-            $delete_link = anchor(AUTHOR_URL.'offer-condition/delete-condition/$1', '<i class="fa fa-file-text-o"></i> Delete Offer');
+            // $delete_link = anchor(AUTHOR_URL.'offer-condition/delete-condition/$1', '<i class="fa fa-file-text-o"></i> Delete Offer');
+            $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>"
+            . lang('r_u_sure') . "</p><a class='btn btn-danger' href='" . AUTHOR_URL.'offer-condition/delete-condition/$1' . "'>"
+            . lang('i_m_sure') . "</a> <button class='btn po-close'>" . lang('no') . "</button>\"  rel='popover'><i class=\"fa fa-arrow-circle-o-down\"></i>Delete</a>";
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
             . lang('actions') . ' <span class="caret"></span></button>

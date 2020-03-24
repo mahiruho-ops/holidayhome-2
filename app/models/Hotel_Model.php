@@ -355,4 +355,18 @@ class Hotel_Model extends CI_Model
         $q=$this->db->get();
         return $q->row()->hotel_name;
     }
+    public function delete_room($id,$hotel_id){
+        $row = $this->check_room_booking($id,$hotel_id);
+        if($row){
+            return false;
+        }else{
+            $this->db->delete('room',array('hotel_id'=>$hotel_id,"id"=>$id));
+            return true;
+            print_r("else");
+        }
+    }
+    public function check_room_booking($id,$hotel_id){
+        $query = $this->db->get_where('booking_room',array('hotel_id'=>$hotel_id,"room_id"=>$id))->num_rows();
+        return $query;
+    }
 }

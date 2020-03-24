@@ -136,6 +136,7 @@ $route['admin/hotel/delete-hotel/(:any)'] = "Hotel_Controller/remove_hotel/$1";
 $route['admin/hotel/add-room/(:any)'] = "Hotel_Controller/create_room/$1";
 $route['admin/hotel/list-room/(:any)'] = "Hotel_Controller/list_room/$1";
 $route['admin/hotel/update-room/(:any)/(:any)'] = "Hotel_Controller/modify_room/$1/$2";
+$route['admin/hotel/delete-room/(:any)/(:any)'] = "Hotel_Controller/delete_room/$1/$2";
 //  End Hotel Master  //
 
 
@@ -158,8 +159,6 @@ $route['admin/booking/view/(:any)'] = "Booking_Controller/booking_detail/$1";
 $route['admin/booking/cancel/(:any)'] = "Booking_Controller/cancel_booking/$1";
 $route['admin/booking/pay/(:any)/(:any)/(:any)'] = "Booking_Controller/pay_booking_due/$1/$2/$3";
 $route['admin/booking/get-paid/(:any)'] = "Booking_Controller/get_booking_due_amount/$1";
-// $route['admin/booking/hotel/(:any)/(:any)/(:any)'] = "Booking_Controller/hotel/$1/$2/$3";
-// $route['admin/booking/hotel/(:any)/(:any)/(:any)/(:any)/(:any)/(:any)'] = "Booking_Controller/hotel/$1/$2/$3/$4/$5/$6";
 // End Hotel Booking //
 
 // Start Coupon //
@@ -168,3 +167,8 @@ $route['admin/coupon/create'] = "Coupon/create";
 $route['admin/coupon/edit/(:any)'] = "Coupon/edit/$1";
 $route['admin/coupon/delete/(:any)'] = "Coupon/delete/$1";
 $route['admin/coupon/view/(:any)'] = "Coupon/show/$1";
+// End Coupon //
+
+//  Start User Permission  //
+$route['admin/user-permission/(:any)'] = "Setting/create_user_permission/$1";
+//  End User Permission  //

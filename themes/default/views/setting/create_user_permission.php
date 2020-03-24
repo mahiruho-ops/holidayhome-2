@@ -1,12 +1,12 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
    ?>
 <?php
-   echo form_open('user-permission/'.$id, 'id="action-form" data-toggle = "validator"');
+   echo form_open(AUTHOR_URL.'user-permission/'.$id, 'id="action-form" data-toggle = "validator"');
    echo form_hidden('id',$id);
    ?>
 <div class="box">
    <div class="box-header">
-      <h2 class="blue"><i class="fa-fw fa fa-info-circle"></i>Add User</h2>
+      <h2 class="blue"><i class="fa-fw fa fa-info-circle"></i>Add User Permission</h2>
       <div class="box-icon">
          <ul class="btn-tasks">
             <li class="dropdown">
