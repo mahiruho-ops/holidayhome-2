@@ -82,9 +82,6 @@
     height: 20% !important;
 }
 </style>
-
-
-
 <div class="box">
     <div class="box-header">
         <h2 class="blue"><i class="fa-fw fa fa-building"></i>View Hotel</h2>
@@ -94,9 +91,6 @@
             <?= lang('enter_info'); ?>
         </p>
         <div class="row">
-        <?php
-            print_r($sel_hotel);
-        ?>
             <div class="col-sm-12">
                 <div class="form-group">
                     <label for="hotel_name">Name</label>

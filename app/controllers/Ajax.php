@@ -413,28 +413,20 @@ class Ajax extends CI_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor(AUTHOR_URL.'hotel/update-hotel/$1','<i class="fa fa-edit"></i> Edit Hotel');
-            $delete_link = anchor(AUTHOR_URL.'hotel/delete-hotel/$1', '<i class="fa fa-file-text-o"></i> Delete Hotel');
-            $room_link = anchor(AUTHOR_URL.'hotel/add-room/$1', '<i class="fa fa-file-text-o"></i> Add Room');
-            $list_room_link = anchor(AUTHOR_URL.'hotel/list-room/$1', '<i class="fa fa-file-text-o"></i> List Room');
+            $view_link = anchor(AUTHOR_URL.'booking/view/$1','<i class="fa fa-file-text-o"></i> View');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
             . lang('actions') . ' <span class="caret"></span></button>
             <ul class="dropdown-menu pull-right" role="menu">
-                <li>' . $edit_link . '</li>
-                <li>' . $delete_link . '</li>
-                <li class="hotel_room">' . $room_link . '</li>
-                <li class="list_room">' . $list_room_link . '</li>
+                <li>' . $view_link . '</li>
             </ul>
             </div></div>';
-            // $this->db->protect_identifiers('booking');
             if($this->session->userdata('group_id')=='6'){
                 $this->db->select('*')
                 ->from('users')
                 ->where('id',$this->session->userdata('user_id'));
                 $q=$this->db->get();
                 $hotel_id=$q->row()->hotel_id;
-                
             }
             $this->datatables
             ->select('booking.id,DATE_FORMAT(mcs_booking.create_date,"%d-%m-%Y %H:%i:%s") as create_date,DATE_FORMAT(mcs_booking.from_date,"%d-%m-%Y %H:%i:%s") as from_date,DATE_FORMAT(mcs_booking.to_date,"%d-%m-%Y %H:%i:%s") as to_date, concat(hotel_name ,"," ,StateName, "," ,DistrictName) as address,concat(first_name," ",last_name,", ",phone ) as user_dtl, booking.status ')
@@ -444,8 +436,6 @@ class Ajax extends CI_Controller
             ->join('city','city.DistCode=hotel_master.city','left')
             ->join('users','users.id=booking.user_id','left')
             ->where('booking.client_id',$this->Client_id)
-            // ->where('booking.from_date>=',$this->input->post('first_date'))
-            // ->where('booking.from_date<=',$this->input->post('last_date'));
             ->where('booking.from_date between "'.$this->input->post('first_date').'" and "'.$this->input->post('last_date').'"');
             if($this->input->post('hotel_id')!=0 || $this->input->post('hotel_id')!='0'){
                 $this->db->where('booking.hotel_id',$this->input->post('hotel_id'));
@@ -455,9 +445,7 @@ class Ajax extends CI_Controller
                     $this->db->where('booking.hotel_id',$hotel_id);
                 }
             }
-            // ->group_by('booking.id');
-            // ->order_by('id');
-            $this->datatables->add_column("Actions", "$1", "encrypt_sha1(booking.id)");
+            $this->datatables->add_column("Actions", $action, "encrypt_sha1(booking.id)");
             echo $this->datatables->generate();
         }
     }

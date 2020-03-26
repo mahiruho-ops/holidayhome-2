@@ -28,11 +28,11 @@
                 });
                 $.ajax({'dataType': 'json', 'type': 'POST', 'url': sSource, 'data': aoData, 'success': fnCallback});
             },
-            "aoColumns": [{"bVisible":false}, null, null,null,null,null,null,{"bVisible":false}],
+            "aoColumns": [{"bVisible":false}, null, null,null,null,null,null,{"bSortable":false}],
             'fnRowCallback': function (nRow, aData, iDisplayIndex) {
                 nRow.className = 'booking-dtl';
                 $(nRow).attr('data-booking_id',aData[7]);
-                console.log(aData);
+                // console.log(aData);
                 return nRow;
             },
         }).fnSetFilteringDelay().dtFilter([
