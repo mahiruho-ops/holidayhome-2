@@ -369,4 +369,35 @@ class Hotel_Model extends CI_Model
         $query = $this->db->get_where('booking_room',array('hotel_id'=>$hotel_id,"room_id"=>$id))->num_rows();
         return $query;
     }
+    public function select_hotel_details_by_id($id){
+        $this->db->select('hotel_name,description,addrs,StateName as state,DistrictName as city,pin_code,contact,status,latitude,longitude')
+        ->from('hotel_master')
+        ->join('state','hotel_master.state=state.StCode','left')
+        ->join('city','hotel_master.city=city.DistCode','left')
+        ->where('id',$id);
+        $query = $this->db->get()->row();
+        $query->hotel_image=$this->select_hotel_image_by_id($id);
+        $query->hotel_room_type = $this->select_hotel_room_type_by_id($id);
+        $query->hotel_amenities = $this->select_hotel_amenities_by_id($id);
+        return $query;
+    }
+    public function select_hotel_image_by_id($id){
+        return $this->db->get_where('hotel_image',array('hotel_id'=>$id))->result();
+    }
+    public function select_hotel_room_type_by_id($id){
+        $this->db->select('hotel_category.id as id,hotel_id,name as cat_name,adult_capacity,child_capacity,price')
+        ->from('hotel_category')
+        ->join('category','hotel_category.cat_id=category.id','left')
+        ->where('hotel_id',$id);
+        $query = $this->db->get()->result();
+        return $query;
+    }
+    public function select_hotel_amenities_by_id($id){
+        $this->db->select('hotel_amenities.id as id,amenity_name,hotel_amenities.description as description')
+        ->from('hotel_amenities')
+        ->join('amenities','hotel_amenities.amenity_id=amenities.id','left')
+        ->where('hotel_id',$id);
+        $query = $this->db->get()->result();
+        return $query;
+    }
 }
