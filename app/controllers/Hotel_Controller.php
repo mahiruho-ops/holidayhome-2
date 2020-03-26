@@ -435,4 +435,18 @@ class Hotel_Controller extends MY_Controller
             redirect(AUTHOR_URL."hotel/list-room/".$hotel_id);
         }
     }
+    public function view_hotel($id){
+        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => AUTHOR_URL.'hotel', 'page' => lang('Hotel Master')));
+            $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
+            // $this->data['id'] = $id;
+            // $this->data['get_hotel'] = $this->Hotel_Model->select_hotel();
+            // $this->data['hotel_name'] = $this->Hotel_Model->get_hotel_name($hotel_id);
+            // $this->data['get_category'] = $this->Category_Model->select_category();
+            // $this->data['get_hotelcategory'] = $this->Category_Model->select_hotel_category($hotel_id);
+            // $this->data['get_bed'] = $this->Hotel_Model->selecty_bed();
+            // $this->data['get_room'] = $this->Hotel_Model->select_room_by_id($id);
+            // $this->data['room_cat'] = $this->Hotel_Model->get_room_cat($id);
+            $this->page_construct('hotel/view_hotel', $meta, $this->data);
+    }
 }

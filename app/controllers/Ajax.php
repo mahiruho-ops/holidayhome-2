@@ -310,11 +310,13 @@ class Ajax extends CI_Controller
             . lang('i_m_sure') . "</a> <button class='btn po-close'>" . lang('no') . "</button>\"  rel='popover'><i class=\"fa fa-arrow-circle-o-down\"></i>Delete</a>";
             $room_link = anchor(AUTHOR_URL.'hotel/add-room/$1', '<i class="fa fa-plus"></i> New Room');
             $list_room_link = anchor(AUTHOR_URL.'hotel/list-room/$1', '<i class="fa fa-list"></i> Rooms');
+            $view_link = anchor(AUTHOR_URL.'hotel/view-hotel/$1','<i class="fa fa-list"></i> view Hotel');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action<span class="caret"></span></button>
             <ul class="dropdown-menu pull-right" role="menu">
                 <li>' . $edit_link . '</li>
                 <li>' . $delete_link . '</li>
+                <li>' . $view_link . '</li>
                 <li class="hotel_room">' . $room_link . '</li>
                 <li class="list_room">' . $list_room_link . '</li>
             </ul>

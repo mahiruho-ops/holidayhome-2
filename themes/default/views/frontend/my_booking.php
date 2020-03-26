@@ -48,6 +48,8 @@
 				<thead>
 					<tr>
 						<th>Room Description</th>
+						<th>Number Of Rooms</th>
+						<th>Number Of Night</th>
 						<th>Room Number</th>
 						<th>Rate</th>
 						<th>Amount</th>
@@ -57,17 +59,19 @@
 					<?php
 						if(count($success_room_detail) > 0)
 						{
-							$date1 = date_create(date("Y-m-d", strtotime($booking->from_date)));
-                            $date2 = date_create(date("Y-m-d", strtotime($booking->to_date)));
-                            $diff = date_diff($date1,$date2);
-                            $total_room_price=0;
-                            $day= $diff->days==0?1:$diff->days;
 							foreach($success_room_detail as $key=>$room)
 							{
+								$date1 = date_create(date("Y-m-d", strtotime($room->from_date)));
+								$date2 = date_create(date("Y-m-d", strtotime($room->to_date)));
+								$diff = date_diff($date1,$date2);
+								$total_room_price=0;
+								$day= $diff->days==0?1:$diff->days;
 								$total_room_price += $room->rate * $day * $room->n_o_r;
 							?>
 							<tr>
-								<td><?=$room->name?> x <?=$room->n_o_r?> <b>Room(s)</b> <b>For <?=$day?> Night(s)</b></td>
+								<td><?=$room->name?></td>
+								<td><?=$room->n_o_r?></td>
+								<td><?=$day?></td>
 								<td><?=$room->room_no?></td>
 								<td><?=$room->rate?></td>
 								<td><?=$room->rate * $day * $room->n_o_r?></td>
@@ -76,27 +80,27 @@
 							}
 					?>
 						<tr>
-							<td colspan="3" style="text-align: right !important;">Total Room Price</td>
+							<td colspan="5" style="text-align: right !important;">Total Room Price</td>
 							<td><?=$total_room_price?></td>
 						</tr>
 						<tr>
-							<td colspan="3" style="text-align: right !important;">GST@<?=$booking_detail->tax_percentage?>%</td>
+							<td colspan="5" style="text-align: right !important;">GST@<?=$booking_detail->tax_percentage?>%</td>
 							<td><?=$booking_detail->tax_amount?></td>
 						</tr>
 						<tr>
-							<td colspan="3" style="text-align: right !important;">Additional Tax</td>
+							<td colspan="5" style="text-align: right !important;">Additional Tax</td>
 							<td><?=$booking_detail->additional_tax?></td>
 						</tr>
 						<tr>
-							<td colspan="3" style="text-align: right !important;">Coupon Discount</td>
+							<td colspan="5" style="text-align: right !important;">Coupon Discount</td>
 							<td><?=$booking_detail->coupon_discount?></td>
 						</tr>
 						<tr>
-							<td colspan="3" style="text-align: right !important;">Additional Discount</td>
+							<td colspan="5" style="text-align: right !important;">Additional Discount</td>
 							<td><?=$booking_detail->discount_amount?></td>
 						</tr>
 						<tr>
-							<td colspan="3" style="text-align: right !important;">Gross Amount</td>
+							<td colspan="5" style="text-align: right !important;">Gross Amount</td>
 							<td><?=$booking_detail->gross_amount?></td>
 						</tr>
 					<?php

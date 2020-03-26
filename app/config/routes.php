@@ -133,6 +133,7 @@ $route['admin/hotel/add'] = "Hotel_Controller/create_hotel";
 $route['admin/hotel'] = "Hotel_Controller";
 $route['admin/hotel/update-hotel/(:any)'] = 'Hotel_Controller/modify_hotel/$1';
 $route['admin/hotel/delete-hotel/(:any)'] = "Hotel_Controller/remove_hotel/$1";
+$route['admin/hotel/view-hotel/(:any)'] = "Hotel_Controller/view_hotel/$1";
 $route['admin/hotel/add-room/(:any)'] = "Hotel_Controller/create_room/$1";
 $route['admin/hotel/list-room/(:any)'] = "Hotel_Controller/list_room/$1";
 $route['admin/hotel/update-room/(:any)/(:any)'] = "Hotel_Controller/modify_room/$1/$2";
