@@ -577,7 +577,7 @@ class Ajax extends CI_Controller
             $edit_link = anchor(AUTHOR_URL.'hotel/update-room/$1/$2', '<i class="fa fa-edit"></i> Update');
             $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>"
             . lang('r_u_sure') . "</p><a class='btn btn-danger' href='" . AUTHOR_URL.'hotel/delete-room/$1/$2' . "'>"
-            . lang('i_m_sure') . "</a> <button class='btn po-close'>" . lang('no') . "</button>\"  rel='popover'><i class=\"fa fa-arrow-circle-o-down\"></i>Delete Facility</a>";
+            . lang('i_m_sure') . "</a> <button class='btn po-close'>" . lang('no') . "</button>\"  rel='popover'><i class=\"fa fa-arrow-circle-o-down\"></i>Delete Room</a>";
             // $delete_link = anchor(AUTHOR_URL.'hotel/delete-bed/$1', '<i class="fa fa-file-text-o"></i> Delete Bed');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action<span class="caret"></span></button>

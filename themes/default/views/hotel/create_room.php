@@ -13,19 +13,6 @@
         <div class="row">
             <div class="col-lg-12">
                 <p class="introtext"><?= lang('enter_info'); ?></p>
-                <!-- <div class="col-sm-4">
-                    <div class="form-group">
-                        <label for="hotel_name">Hotel Name</label>
-                        <select name="hotel_name" id="hotel_name" class="form-control" readonly>
-                            <option value="0">Select Hotel Name</option>
-                            <?php
-                                foreach ($get_hotel as $key => $value) {
-                                    echo'<option value="'.$value->id.'">'.$value->hotel_name.'</option>';
-                                }
-                            ?>
-                        </select>
-                    </div>
-                </div> -->
                 <div class="col-sm-4">
                     <div class="form-group">
                         <label for="room_no">Room No</label>
@@ -38,32 +25,12 @@
                         <input type="text" name="floor_no" id="floor_no" class="form-control" placeholder="Enter Floor No">
                     </div>
                 </div>
-                <!-- <div class="col-sm-4">
-                    <div class="form-group">
-                        <label for="bed_capacity">Bed Capacity</label>
-                        <input type="text" name="bed_capacity" id="bed_capacity" class="form-control" placeholder="Enter Bed Capacity">
-                    </div>
-                </div>
-                <div class="col-sm-4">
-                    <div class="form-group">
-                        <label for="bed_type">Bed Type</label>
-                        <select name="bed_type" id="bed_type" class="form-control">
-                            <option value="0">Select Bed Type</option>
-                            <?php
-                                foreach ($get_bed as $key => $value) {
-                                    echo'<option value="'.$value->id.'">'.$value->bed_name.'</option>';
-                                }
-                            ?>
-                        </select>
-                    </div>
-                </div> -->
                 <div class="col-sm-4">
                     <div class="form-group">
                         <label for="status">Status</label>
                         <select name="status" id="status" class="form-control">
                             <option value="0">Select Status</option>
                             <option value="Available">Available</option>
-                            <!-- <option value="Booking">Booking</option> -->
                             <option value="Hold">Hold</option>
                             <option value="Blocked">Blocked</option>
                         </select>
@@ -74,37 +41,6 @@
                         <div class="panel-heading mainbg">Category List</div>
                         <div class="panel-body">
                             <table id="myTable" class="table table-bordered">
-                                <!-- <tbody>
-                                    <tr>
-                                        <td class="col-sm-6">
-                                            <label for="room_type">Room Type</label>
-                                        </td>
-                                        <td class="col-sm-6">
-                                            <label for="room_price">Room Price</label>
-                                        </td>
-                                        <td>
-                                            <label>Action</label>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <select name="room_type[]" id="room_type_0" class="form-control room_type">
-                                                <option value="0">Select Room Type</option>
-                                                <?php
-                                                    foreach ($get_category as $key => $value) {
-                                                        echo'<option value="'.$value->id.'">'.$value->name.'</option>';
-                                                    }
-                                                ?>
-                                            </select>
-                                        </td>
-                                        <td>
-                                            <input type="text" name="room_price[]" id="room_price_0" class="form-control" placeholder="Enter Room Price">
-                                        </td>
-                                        <td>
-                                        <button type="button" id="addrow" class="btn btn-default btn-add">+</button>
-                                        </td>
-                                    </tr>
-                                </tbody> -->
                                 <thead>
                                     <tr>
                                         <th>#</th>
@@ -112,6 +48,7 @@
                                         <th>Price</th>
                                         <th>Adult Capacity</th>
                                         <th>Child Capacity</th>
+                                        <th>Parity</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -133,6 +70,9 @@
                                     </td>
                                     <td>
                                         <?=$value->child_capacity?>
+                                    </td>
+                                    <td>
+                                        <input type="text" name='parity[]' class="form-control">
                                     </td>
                                 </tr>
                                 <?php

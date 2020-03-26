@@ -94,6 +94,9 @@ class Booking_Model extends CI_Model
                 $category['faclities'] = $this->get_facility_byCat($category_id);
             }
         }
+        // print_r("<pre>");
+        // print_r($hotel);
+        // die();
         return $hotel;
     }
 
@@ -110,7 +113,9 @@ class Booking_Model extends CI_Model
     {
         $bookedRoomForThisHotel= $this->getBookedRoomForHotel($hotel_id,$checkIn,$checkOut);
         $bookedRoomIds = array_column($bookedRoomForThisHotel,"room_id");
-
+        // print_r("<pre>");
+        // print_r($bookedRoomIds);
+        // die();
         if(count($bookedRoomIds)> 0)
         {
             $this->db->where_not_in('room.id',$bookedRoomIds);
@@ -123,13 +128,22 @@ class Booking_Model extends CI_Model
         ->select('room.*,room_type.room_type as category_id');
         if(!$include_blocked_room)
         {
+            // ,min(mcs_room_type.parity) as room_parity
             $this->db->where('status!=','Blocked');
+            // $this->db->group_by('room_type.room_type');
         }
         if($category_id !=0)
         {
             $this->db->where('room_type.room_type',$category_id);
+            // $this->db->group_by('room_type.room_type');
         }
         $availableRoomsForThisHotel = $this->db->get('room')->result_array();
+        // print_r("<pre>");
+        // print_r($category_id);
+        // print_r($include_blocked_room);
+        // print_r($this->db->last_query($availableRoomsForThisHotel));
+        // print_r($availableRoomsForThisHotel);
+        // die();
         $categories= array();
         if(count($availableRoomsForThisHotel) >0)
         {
@@ -153,9 +167,17 @@ class Booking_Model extends CI_Model
                         $categories[$category_id]['available_rooms'][] = $room;
                     }
                 },$param);
+                // print_r("<pre>");
+                // print_r($categories);
+                // die();
+
+
                 //array_walk($availableRoomsForThisHotel,array($this,"setPriceInAvailableRoom"),array('category_id'=>$category_id,'price_rule'=>$priceRule));
             }
         }
+        // print_r("<pre>");
+        // print_r($categories);
+        // die();
         return $categories;
     }
 

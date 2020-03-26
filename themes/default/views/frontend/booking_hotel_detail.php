@@ -33,7 +33,7 @@
 <section class="tour-details-inner">
 	<div class="container">
 		<div class="row">
-			<div class="col-md-8 col-sm-8">
+			<div class="col-md-7 col-sm-7">
 				<div id="tour-slide" class="owl-carousel owl-theme">
                     <?php
                     	foreach ($hotel['hotel_images'] as $hotel_image_key => $hotel_image_value) {
@@ -81,7 +81,7 @@
                                     </div>
 	                        		<div class="hotel-body">
 	                        			<div class="ratting">
-	                        				<h5><?=$room_types_value['category_detail']['name']?></h5>
+	                        				<h5 id="hotel_name_<?=$i?>"><?=$room_types_value['category_detail']['name']?></h5>
 	                        			</div>
 	                        			<div class="separator" style="margin: 5px auto !important;"></div>
                         				<p style="margin-bottom: 5px !important;color: #000000;"><strong>Room Facilities :
@@ -97,7 +97,7 @@
                         				<p style="margin-bottom: 5px !important;color: #000000;"><strong>Accommodates : </strong><?=$room_types_value['category_detail']['adult_capacity']?> Adult, <?=$room_types_value['category_detail']['child_capacity']?> Child</p>
                         				<div class="form-group">
                         					<label>No. of Room : </label>
-                        					<input type="number" name="roomTypes[<?=$room_types_key?>][roomCount]" id="<?=$room_types_key?>" class="form-control input-sm room_count" min="0" max="<?=count($room_types_value['available_rooms'])?>" value="<?=$i==0?1:""?>">
+                        					<input type="number" name="roomTypes[<?=$room_types_key?>][roomCount]" id="<?=$room_types_key?>" class="form-control input-sm room_count need_room_count_<?=$i?>" min="0" max="<?=count($room_types_value['available_rooms'])?>" value="<?=$i==0?1:""?>">
                         				</div>
                         			</div>
                         			<div class="hotel-right">
@@ -133,7 +133,7 @@
                     </div>
                 </div>
 			</div>
-			<div class="col-sm-4">
+			<div class="col-sm-5">
                 <div class="sidber-box tags-widget">
                 	<div class="cats-title">Amenities</div>
                 	<div class="booking-form tour_booking">
@@ -158,6 +158,7 @@
                     		if($this->session->userdata('user_id')!=''){
                     	?>
 	                    	<div class="row">
+                                <table class="table table-responsive" id='t'></table>
 	                        	<table class="table table-responsive">
 	                        		<tr>
 	                        			<td>
@@ -320,13 +321,14 @@ $.fn.calculate_room_price = function(){
     var total_gst =parseFloat(0);
     var total_gst_price=parseFloat(0);
     var gst_price=parseFloat(0);
-    $(".room_count").each(function(){
+    $("#t").html("");
+    $(".room_count").each(function(index){
         var id =$(this).attr("id");
         var room_price = $("#price_"+id).val();
         var required_room = parseFloat($(this).val());
         var gst='';
         if(room_price>0 && room_price<=1000){
-            gst="NIL";
+            gst="0";
         }else if(room_price>1000 && room_price<=7500){
             gst="12";
         }else if(room_price>7500){
@@ -334,6 +336,7 @@ $.fn.calculate_room_price = function(){
         }
         if(required_room!='' && !isNaN(required_room)){
             total = parseFloat(parseFloat(room_price) * parseFloat(required_room) * parseFloat(day));
+            $("#t").append('<tr><td>'+$("#hotel_name_"+index).text()+' x '+$(".need_room_count_"+index).val()+' For '+day+' Night(s)</td><td style="text-align: right;">'+total.toFixed(2)+'</td></tr>');
             total_room_price += parseFloat(room_price) * parseFloat(required_room) * parseFloat(day) ;
             total_gst = parseFloat(total) * parseFloat(gst/100);
             total_gst_price += parseFloat(total_gst);
