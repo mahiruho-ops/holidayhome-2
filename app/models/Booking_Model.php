@@ -113,9 +113,6 @@ class Booking_Model extends CI_Model
     {
         $bookedRoomForThisHotel= $this->getBookedRoomForHotel($hotel_id,$checkIn,$checkOut);
         $bookedRoomIds = array_column($bookedRoomForThisHotel,"room_id");
-        // print_r("<pre>");
-        // print_r($bookedRoomIds);
-        // die();
         if(count($bookedRoomIds)> 0)
         {
             $this->db->where_not_in('room.id',$bookedRoomIds);
@@ -123,27 +120,17 @@ class Booking_Model extends CI_Model
         $this->db->where('status!=','Hold')
         ->where('room.hotel_id',$hotel_id)
         ->join('room_type','room_type.room_id=room.id')
-        //->group_by('room.id')
-        //->select('room.*,group_concat(room_type) as categories');
-        ->select('room.*,room_type.room_type as category_id');
+        ->select('room.*,MIN(mcs_room_type.parity) AS min_parity,(SELECT mcs_room_type.id FROM mcs_room_type WHERE mcs_room_type.room_id = mcs_room.id AND mcs_room_type.parity =(SELECT MIN(mcs_room_type.parity) FROM mcs_room_type WHERE mcs_room_type.room_id = mcs_room.id)) AS room_type_id,(SELECT room_type FROM `mcs_room_type` WHERE mcs_room_type.id=room_type_id)as category_id');
         if(!$include_blocked_room)
         {
-            // ,min(mcs_room_type.parity) as room_parity
             $this->db->where('status!=','Blocked');
-            // $this->db->group_by('room_type.room_type');
         }
         if($category_id !=0)
         {
             $this->db->where('room_type.room_type',$category_id);
-            // $this->db->group_by('room_type.room_type');
         }
+        $this->db->group_by('room.id');
         $availableRoomsForThisHotel = $this->db->get('room')->result_array();
-        // print_r("<pre>");
-        // print_r($category_id);
-        // print_r($include_blocked_room);
-        // print_r($this->db->last_query($availableRoomsForThisHotel));
-        // print_r($availableRoomsForThisHotel);
-        // die();
         $categories= array();
         if(count($availableRoomsForThisHotel) >0)
         {
@@ -157,7 +144,6 @@ class Booking_Model extends CI_Model
                     'category_id'=>$category_id
                 );
                 array_walk($availableRoomsForThisHotel,function($room,$key,$params){
-                    // extract($params);
                     $categories = &$params['categories'];
                     $priceRule = $params['priceRule'];
                     $category_id = $params['category_id'];
@@ -167,17 +153,8 @@ class Booking_Model extends CI_Model
                         $categories[$category_id]['available_rooms'][] = $room;
                     }
                 },$param);
-                // print_r("<pre>");
-                // print_r($categories);
-                // die();
-
-
-                //array_walk($availableRoomsForThisHotel,array($this,"setPriceInAvailableRoom"),array('category_id'=>$category_id,'price_rule'=>$priceRule));
             }
         }
-        // print_r("<pre>");
-        // print_r($categories);
-        // die();
         return $categories;
     }
 
@@ -316,6 +293,7 @@ class Booking_Model extends CI_Model
         $data = array();
         $rooms_list = array();
         foreach ($room_types as $room_types_key => $room_types_value) {
+            $data[$room_types_key]->category_id = $room_types_value['category_id'];
             $data[$room_types_key]->price = $room_types_value['price'];
             $data[$room_types_key]->roomCount = $room_types_value['roomCount'];
             $data[$room_types_key]->categoryname= $room_types_value['name'];
@@ -429,9 +407,9 @@ class Booking_Model extends CI_Model
                 'room_type'     => $bookingroomdata_value['room_type'] ,
                 'rate'          => $bookingroomdata_value['rate'] ,
                 'canceled'      => $bookingroomdata_value['canceled'] ,
-                'create_date'   => $bookingroomdata_value['create_date'],
+                'create_date'   => $bookingroomdata_value['create_date'] ,
                 'create_by'     => $this->session->userdata('user_id') ,
-                'update_date'   => $bookingroomdata_value['update_date'],
+                'update_date'   => $bookingroomdata_value['update_date'] ,
                 'update_by'     => $this->session->userdata('user_id') ,
                 'client_id'     => $client_id->client_id , 
             );

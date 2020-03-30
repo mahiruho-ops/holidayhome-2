@@ -152,7 +152,7 @@
                 </div>
                 <!-- booking -->
                 <div class="sidber-box tags-widget">
-                    <div class="cats-title">Booking</div>
+                    <div class="cats-title">Booking (<?=$checkInDate." to ".$checkOutDate?>)</div>
                     <div class="booking-form tour_booking">
                     	<?php
                     		if($this->session->userdata('user_id')!=''){
@@ -336,7 +336,7 @@ $.fn.calculate_room_price = function(){
         }
         if(required_room!='' && !isNaN(required_room)){
             total = parseFloat(parseFloat(room_price) * parseFloat(required_room) * parseFloat(day));
-            $("#t").append('<tr><td>'+$("#hotel_name_"+index).text()+' x '+$(".need_room_count_"+index).val()+' For '+day+' Night(s)</td><td style="text-align: right;">'+total.toFixed(2)+'</td></tr>');
+            $("#t").append('<tr><td>'+$("#hotel_name_"+index).text()+' x '+$(".need_room_count_"+index).val()+' Room(s) For '+day+' Night(s)</td><td style="text-align: right;">'+total.toFixed(2)+'</td></tr>');
             total_room_price += parseFloat(room_price) * parseFloat(required_room) * parseFloat(day) ;
             total_gst = parseFloat(total) * parseFloat(gst/100);
             total_gst_price += parseFloat(total_gst);

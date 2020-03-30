@@ -89,11 +89,11 @@
                                 $total = ($room_dtl_value->total_room_price * ($diff->days==0?1:$diff->days));
                                 $total_gst = $total * ($gst/100);
                                 $total_gst_price +=$total_gst;
-                                // print_r($total_gst_price);
                                 $total_room_price+=($room_dtl_value->total_room_price * ($diff->days==0?1:$diff->days));
                         ?>
                             <tr>
                                 <td>
+                                    <input type="hidden" name="room[<?=$room_dtl_key?>][category_id]" value="<?=$room_dtl_value->category_id?>">
                                     <input type="hidden" name="room[<?=$room_dtl_key?>][categoryname]" value="<?=$room_dtl_value->categoryname?>">
                                     <input type="hidden" id="room_count_<?=$room_dtl_key?>" name="room[<?=$room_dtl_key?>][room_count]" value="<?=$room_dtl_value->roomCount?>">
                                     <?=$room_dtl_value->categoryname?> x <?=$room_dtl_value->roomCount?> <b>Room(s)</b> For <?=($diff->days==0?1:$diff->days)?> Night(s)
