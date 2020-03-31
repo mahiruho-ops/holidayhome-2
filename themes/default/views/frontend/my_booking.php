@@ -72,7 +72,7 @@
 								<td><?=$room->name?></td>
 								<td><?=$room->n_o_r?></td>
 								<td><?=$day?></td>
-								<td><?=$room->room_no?></td>
+								<td><?=$room->room_nos?></td>
 								<td><?=$room->rate?></td>
 								<td><?=$room->rate * $day * $room->n_o_r?></td>
 							</tr>

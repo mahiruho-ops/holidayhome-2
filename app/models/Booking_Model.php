@@ -525,9 +525,8 @@ class Booking_Model extends CI_Model
         return $q->row();
     }
     public function getBookedRoomByBookingId($booking_id){
-        $this->db->select('*,count(room_type) as n_o_r')
+        $this->db->select('*,count(room_type) as n_o_r,GROUP_CONCAT(room_no) AS room_nos')
         ->from('booking_room')
-        
         ->join('category','category.id=booking_room.room_type','left')
         ->join('room','room.id=booking_room.room_id','left')
         ->where('booking_id',$booking_id)

@@ -67,6 +67,10 @@ class Booking extends MY_Controller
         $this->page_userconstruct('booking_hotel_detail', $this->data);
 	}
 	public function checkout(){
+		if($this->input->post('total_amount')>0){
+		}else{
+			redirect($_SERVER['HTTP_REFERER']);
+		}
 		$user_data = array(
 			'user_id' => $this->input->post('user_id')
 		);
@@ -89,11 +93,13 @@ class Booking extends MY_Controller
 			'payment_mode' 			=> $this->input->post('payment_mode'),
 		);
 		foreach ($this->input->post('roomTypes') as $room_types_key => $room_types_value) {
+			$exp_not_select_room = explode(',',$room_types_value['not_select_room']);
 			for ($i=0; $i < $room_types_value['roomCount']; $i++) { 
 				$booking_room_data[] = array(
 					'from_date' => $this->input->post("checkin_date") , 
 					'to_date' => $this->input->post("checkout_date") , 
 					'hotel_id' => $this->helper->decrypt_sha1($this->input->post('hotel_id')) , 
+					'room_id' => $exp_not_select_room[$i] , 
 					'room_type' => $room_types_value['category_id'] , 
 					'rate' => $room_types_value['base_price'] , 
 					'canceled' => 0,
@@ -109,15 +115,8 @@ class Booking extends MY_Controller
 		// 		redirect(AUTHOR_URL.'booking/view/'.$this->helper->encrypt_sha1($result['booking_id']));
 		// 	}
 		}else{
-			// print_r("<Pre>");
-			// print_r($result);
-			// die();
 			$data_result = $this->helper->buildGetQuery($result);
-			// print_r($data_result);
-			// die();
 			$this->session->set_userdata(array('failed_booking'=>$result['booking_id']));
-			// print_r($_SESSION);
-			// die();
 			redirect("user/Payment/make_payment/?".$data_result);
 		}
 	}

@@ -58,6 +58,10 @@
                         if(count($hotel['room_types'])>0){
                         	$i=0;
                         	foreach ($hotel['room_types'] as $room_types_key => $room_types_value) {
+                                $not_select_room = array();
+                                foreach ($room_types_value['available_rooms'] as $available_rooms_key => $available_rooms_value) {
+                                    $not_select_room[$available_rooms_value['id']]=$available_rooms_value['id'];
+                                }
                         		echo form_input(array("type"=>"hidden","name"=>'roomTypes[' . $room_types_key.'][price]',"value"=>$room_types_value['price_rule']['new_price'],"id"=>"price_".$room_types_key));
 					            echo form_input(array("type"=>"hidden","name"=>'roomTypes[' . $room_types_key.'][category_id]',"value"=>$room_types_value['category_detail']['id'],"id"=>"category_id_".$room_types_key));
 					            echo form_input(array("type"=>"hidden","name"=>'roomTypes[' . $room_types_key.'][hotel_category_id]',"value"=>$room_types_value['category_detail']['hotel_category_id'],"id"=>"hotel_category_id_".$room_types_key));
@@ -69,7 +73,8 @@
 					            echo form_input(array("type"=>"hidden","name"=>'roomTypes[' . $room_types_key.'][rate_in_amount]',"value"=>$room_types_value['price_rule']['rate_in_amount'],"id"=>"rate_in_amount_".$room_types_key));
 					            echo form_input(array("type"=>"hidden","name"=>'roomTypes[' . $room_types_key.'][rate_in_percentage]',"value"=>$room_types_value['price_rule']['rate_in_percentage'],"id"=>"rate_in_percentage_".$room_types_key));
 					            echo form_input(array("type"=>"hidden","name"=>'roomTypes[' . $room_types_key.'][available_rooms]',"value"=>base64_encode(serialize($room_types_value['available_rooms'])),"id"=>"available_rooms_".$room_types_key));
-					            echo form_input(array("type"=>"hidden","name"=>'roomTypes[' . $room_types_key.'][name]',"value"=>$room_types_value['category_detail']['name'],"id"=>"name_".$room_types_key));
+                                echo form_input(array("type"=>"hidden","name"=>'roomTypes[' . $room_types_key.'][name]',"value"=>$room_types_value['category_detail']['name'],"id"=>"name_".$room_types_key));
+                                echo form_input(array('type'=>"hidden",'name'=>'roomTypes[' . $room_types_key.'][not_select_room]',"value"=>implode($not_select_room,',')));
                         ?>
                         <div class="col-sm-12">
                         	<div class="hotel-list-content">
@@ -152,7 +157,7 @@
                 </div>
                 <!-- booking -->
                 <div class="sidber-box tags-widget">
-                    <div class="cats-title">Booking (<?=$checkInDate." to ".$checkOutDate?>)</div>
+                    <div class="cats-title">Booking (<?=date("d-m-Y", strtotime($checkInDate))." to ".date("d-m-Y", strtotime($checkOutDate))?>)</div>
                     <div class="booking-form tour_booking">
                     	<?php
                     		if($this->session->userdata('user_id')!=''){

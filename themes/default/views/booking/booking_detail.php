@@ -53,15 +53,14 @@
                             $date2 = date_create(date("Y-m-d", strtotime($booking->to_date)));
                             $diff = date_diff($date1,$date2);
                             $total_room_price=0;
-                            $day= $diff->days==0?1:$diff->days;
-                            // print_r($success_room_detail);
+							$day= $diff->days==0?1:$diff->days;
 							foreach($success_room_detail as $key=>$room)
 							{
 								$total_room_price += $room->rate * $day * $room->n_o_r;
 							?>
 							<tr>
 								<td><?=$room->name?> x <?=$room->n_o_r?> <b>Room(s)</b> <b>For <?=$day?> Night(s)</b></td>
-								<td><?=$room->room_no?></td>
+								<td><?=$room->room_nos?></td>
 								<td><?=$room->rate?></td>
 								<td><?=$room->rate * $day * $room->n_o_r?></td>
 							</tr>

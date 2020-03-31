@@ -9,7 +9,6 @@
         
         echo form_input(array("name"=>"checkin","class"=>"daterange-startdate","value"=>set_value("checkin"),"type"=>"hidden"));
         echo form_input(array("name"=>"checkout","class"=>"daterange-enddate","value"=>set_value("checkout"),"type"=>"hidden"));
-        // echo form_input('client_id',$this->client_id);
         
     ?>
         <div class="form-horizontal">

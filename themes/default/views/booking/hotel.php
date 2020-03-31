@@ -1,10 +1,6 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 
 echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "validator"');
-
-    // echo "<pre>";
-    // print_r($hotel);
-    // die();
 ?>
 <div class="panel panel-success">
     <div class="panel-heading">
@@ -24,8 +20,10 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
 <?php
     echo form_open('booking_controller/checkout', 'id="hotel-form" data-toggle = "validator" method="GET"');
     echo form_hidden('hotel_id',$hotel_id);
-    echo form_hidden('checkin_date',$checkInDate);
-    echo form_hidden('checkout_date',$checkOutDate);
+    echo form_hidden('checkin',$checkInDate);
+    echo form_hidden('checkout',$checkOutDate);
+    echo form_hidden('searchString',$_GET['searchString']);
+    echo form_hidden('daterange',$_GET['daterange']);
 ?>
 
 <div class="form-group">
@@ -84,7 +82,6 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                     <?php echo lang('email', 'email'); ?>
                     <div class="controls">
                         <input type="email" id="email" name="user[email]" class="form-control"  disabled>
-                        <?php /* echo form_input('email', '', 'class="form-control" id="email"'); */ ?>
                     </div>
                 </div>
             </div>

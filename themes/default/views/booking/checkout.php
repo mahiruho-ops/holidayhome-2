@@ -1,5 +1,21 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
+echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "validator"');
 ?>
+<div class="panel panel-success">
+<div class="panel-heading">
+    <h4 class="panel-title">
+        
+        <a data-toggle="collapse" href="#searchPanel"><?=$_GET['searchString'] . " | {$this->sma->hrsd($checkin_date)} - {$this->sma->hrsd($checkout_date)}"?></a>
+    </h4>
+    <!-- <span class="pull-right clickable"><i class="fas fa-chevron-up"></i></span> -->
+</div>
+<div class="panel-body panel-collapse collapse" id="searchPanel">
+    <?php
+        $this->load->view($this->theme . 'search');
+    ?>
+</div>
+</div>
+<?=form_close()?>
 <?php
     echo form_open("Booking_Controller/checkout_payment", 'id="action-form" data-toggle = "validator"');
     echo form_hidden("hotel_id",$hotel_id);
@@ -101,7 +117,9 @@
                                 <td>
                                     <select class="form-control room" name="room[<?=$room_dtl_key?>][room_id][]" id="room_<?=$room_dtl_key?>" multiple>
                                         <?php
+                                            $not_select_room = array();
                                             foreach ($room_dtl_value->room as $room_key => $room_value) {
+                                                $not_select_room[$room_value->room_id]=$room_value->room_id;
                                         ?>
                                             <option value="<?=$room_value->room_id?>"><?=$room_value->room_no?></option>
                                         <?php
@@ -109,7 +127,9 @@
                                         ?>
                                     </select>
                                 </td>
-                                <td><input type="hidden" name="room[<?=$room_dtl_key?>][rate]" value="<?=$room_dtl_value->price?>"><?=$room_dtl_value->price?></td>
+                                <td>
+                                <input type="hidden" name="room[<?=$room_dtl_key?>][not_select_room]" value="<?=implode($not_select_room,',')?>">
+                                <input type="hidden" name="room[<?=$room_dtl_key?>][rate]" value="<?=$room_dtl_value->price?>"><?=$room_dtl_value->price?></td>
                                 <td><input type="hidden" name="room[<?=$room_dtl_key?>][cost]" value="<?=$room_dtl_value->total_room_price?>"><?=$room_dtl_value->total_room_price* ($diff->days==0?1:$diff->days)?></td>
                             </tr>
                         <?php
