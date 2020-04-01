@@ -150,6 +150,7 @@
 			if($booking->status!='Canceled'){
 		?>
 			<a href="<?=AUTHOR_URL."booking/cancel/".$id?>" class="btn btn-danger" data-toggle="modal" data-target="#myModal">Cancel Booking</a>
+			<a href="<?=AUTHOR_URL."booking/checkin/".$id?>" class="btn btn-primary" data-toggle="modal" data-target="#myModal">CheckIn</a>
 		<?php
 				if($booking->gross_amount != $total_paid_amount){
 		?>

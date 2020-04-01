@@ -158,7 +158,7 @@ class Booking_Controller extends MY_Controller
 					}
 				}
 			}
-			$hotel = $this->Booking_Model->hotel_summary($this->helper->decrypt_sha1($this->input->post('hotel_id')), $this->input->post('checkin_date'), $this->input->post('checkout_date'));
+			$hotel = $this->Booking_Model->hotel_summary($this->input->post('hotel_id'), $this->input->post('checkin_date'), $this->input->post('checkout_date'));
 			$available_rooms = array();
 			$i=0;
 			foreach ($hotel['room_types'] as $hotel_key => $hotel_value) {
@@ -328,5 +328,9 @@ class Booking_Controller extends MY_Controller
 			$data_result = $this->helper->buildGetQuery($result);
 			redirect("Payment_Controller/make_payment/?".$data_result);
 		}
+	}
+	public function booking_checkin($id){
+		print_r($this->helper->decrypt_sha1($id));
+		die();
 	}
 }
