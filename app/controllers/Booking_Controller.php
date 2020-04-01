@@ -158,16 +158,33 @@ class Booking_Controller extends MY_Controller
 					}
 				}
 			}
-			$result = $this->Booking_Model->booking($user_data,$booking,$booking_room_data);
-			if($this->input->post('payment_mode')=="cash"){
-				if($result['error']==0 && $result['booking_id']!='' && $result['booking_id'] >0){
-					$this->session->set_flashdata('message','Hotel Booked Successfully, Id is'.$result['booking_id'].' !');
-					redirect(AUTHOR_URL.'booking/view/'.$this->helper->encrypt_sha1($result['booking_id']));
+			$hotel = $this->Booking_Model->hotel_summary($this->helper->decrypt_sha1($this->input->post('hotel_id')), $this->input->post('checkin_date'), $this->input->post('checkout_date'));
+			$available_rooms = array();
+			$i=0;
+			foreach ($hotel['room_types'] as $hotel_key => $hotel_value) {
+				foreach ($hotel_value['available_rooms'] as $available_rooms_key => $available_rooms_value) {
+					$available_rooms[$i]=$available_rooms_value['id'];
+					$i++;
+				}
+			}
+			$booking_rooms = array_column($booking_room_data,'room_id');
+			$match = array_intersect($available_rooms, $booking_rooms);
+			if (!array_diff($booking_rooms,$match)) 
+			{
+				$result = $this->Booking_Model->booking($user_data,$booking,$booking_room_data);
+				if($this->input->post('payment_mode')=="cash"){
+					if($result['error']==0 && $result['booking_id']!='' && $result['booking_id'] >0){
+						$this->session->set_flashdata('message','Hotel Booked Successfully, Id is'.$result['booking_id'].' !');
+						redirect(AUTHOR_URL.'booking/view/'.$this->helper->encrypt_sha1($result['booking_id']));
+					}
+				}else{
+					$data_result = $this->helper->buildGetQuery($result);
+					$this->session->set_userdata(array('failed_booking'=>$result['booking_id']));
+					redirect("Payment_Controller/make_payment/?".$data_result);
 				}
 			}else{
-				$data_result = $this->helper->buildGetQuery($result);
-				$this->session->set_userdata(array('failed_booking'=>$result['booking_id']));
-				redirect("Payment_Controller/make_payment/?".$data_result);
+				$this->session->set_flashdata('error','Room is not Available !');
+				redirect(AUTHOR_URL.'booking/search'); 
 			}
 		}
 	}
@@ -245,10 +262,6 @@ class Booking_Controller extends MY_Controller
 		$this->data['hotel']=$this->Booking_Model->get_hotel_details($booking_detail->hotel_id,1);
 		$this->data['hotel_images']=$this->Booking_Model->hotel_images($booking_detail->hotel_id);
 		$this->data['id'] = $id;
-		// print_r("<pre>");
-		// print_r($this->data);
-		// die();
-
 		$bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('Booking_Controller'), 'page' => lang('Bookings')),array('link'=>'#','page'=>$booking_detail->order_id));
 		$meta = array('page_title' => "Booking #$booking_detail->order_id", 'bc' => $bc);
 		

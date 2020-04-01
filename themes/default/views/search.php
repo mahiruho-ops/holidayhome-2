@@ -19,7 +19,6 @@
                 <div class="col-sm-4">
                     <input type="text" class="form-control daterange" name="daterange" value="<?=set_value('daterange')?>" id="daterange"/>
                 </div>
-
                 <div class="col-sm-2">
                     <input type="submit" class="btn btn-primary" value="Go"/>
                 </div>
