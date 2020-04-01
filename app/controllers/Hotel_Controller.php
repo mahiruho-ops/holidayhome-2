@@ -440,6 +440,7 @@ class Hotel_Controller extends MY_Controller
         $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => AUTHOR_URL.'hotel', 'page' => lang('Hotel Master')));
         $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
         $this->data['sel_hotel'] = $this->Hotel_Model->select_hotel_details_by_id($this->helper->decrypt_sha1($id));
+        $this->data['sel_booking'] = $this->Hotel_Model->select_hotel_booking_by_id($this->helper->decrypt_sha1($id));
         $this->page_construct('hotel/view_hotel', $meta, $this->data);
     }
 }

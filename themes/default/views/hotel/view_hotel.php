@@ -266,6 +266,39 @@
                     </tbody>
                 </table>
             </div>
+            <div class="col-md-12" style="max-height:258px;overflow:auto">
+                <table class="table table-bordered table-condensed">
+                    <thead>
+                        <tr>
+                            <th>Booking By</th>
+                            <th>Booking Date</th>
+                            <th>CheckIn Date</th>
+                            <th>CheckOut Date</th>
+                            <th>Room Type</th>
+                            <th>Room No</th>
+                            <th>Rate</th>
+                        </tr>
+                        <?php
+                            foreach ($sel_booking as $sel_booking_key => $sel_booking_value) {
+                        ?>
+                            <tr>
+                                <td><?=$sel_booking_value->user_name?></td>
+                                <td><?=$sel_booking_value->create_date?></td>
+                                <td><?=$sel_booking_value->from_date?></td>
+                                <td><?=$sel_booking_value->to_date?></td>
+                                <td><?=$sel_booking_value->category_name?></td>
+                                <td><?=$sel_booking_value->room_no?></td>
+                                <td><?=$sel_booking_value->rate?></td>
+                            </tr>
+                        <?php
+                            }
+                        ?>
+                    </thead>
+                    <tbody>
+                        
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 </div>
