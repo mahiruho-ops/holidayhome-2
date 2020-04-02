@@ -140,6 +140,18 @@
                                                         echo form_dropdown('department_id', $dp, (isset($_POST['department_id']) ? $_POST['department_id'] : $user->department_id), 'id="department_id" required="required" class="form-control select" style="width:100%;" ' . ($group_id==3?"":"disabled"));
                                                     ?>
                                             </div>
+                                            <div class="form-group">
+                                                <?= lang("Hotel", "hotel_id"); ?>
+                                                <?php
+                                                        $hm[] = "Select Hotel";
+                                                    foreach ($sel_hotel as $hotel) {
+                                                            $hm[$hotel->id] = $hotel->hotel_name;
+                                                    }
+                                                    $hotel_id = (isset($_POST['hotel_id']) ? $_POST['hotel_id'] : $user->hotel_id);
+
+                                                    echo form_dropdown('hotel_id', $hm, $hotel_id, 'id="hotel_id" required="required" class="form-control select" style="width:100%;" ');
+                                                ?>
+                                            </div>
                                             <?php }?>
                                             
                                             
@@ -262,18 +274,29 @@
     <!-- col-sm-10 -->
 </div>
 <script>
+$(document).ready(function(){
+    if($('#group').val()==6){
+        $("#hotel_id").prop('disabled',false);
+    }else{
+        $("#hotel_id").select2('val','');
+        $("#hotel_id").prop('disabled',true);
+    }
+});
     $(function(){
         $('#change-password-form').bootstrapValidator({
                 message: 'Please enter/select a value',
                 submitButtons: 'input[type="submit"]'
         });
-   
-    
-    
         $("#group").change(function(){
             console.log($(this).val());
-            
-            $("#department_id").prop("disabled",$(this).val()!=3)
+            $("#department_id").prop("disabled",$(this).val()!=3);
+            if($('#group').val()==6){
+                
+                $("#hotel_id").prop('disabled',false);
+            }else{
+                $("#hotel_id").select2('val','');
+                $("#hotel_id").prop('disabled',true);
+            }
         });
     });
 

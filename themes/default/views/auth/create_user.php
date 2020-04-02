@@ -7,6 +7,7 @@
         <p class="introtext"><?php echo lang('enter_info'); ?></p>
             <?php $attrib = array( 'data-toggle' => 'validator', 'role' => 'form');
             echo form_open("auth/create_user", $attrib);
+            // print_r($sel_hotel);
             ?>
             <div class="row">
                 <div class="col-md-12">
@@ -75,9 +76,6 @@
                                 
                             </div>
                         </div>
-                        
-
-                        
                     </div>
 
                     <div class="col-md-5 col-md-offset-1">
@@ -114,6 +112,16 @@
                             }
 
                             echo form_dropdown('department_id', $dp, (isset($_POST['department_id']) ? $_POST['department_id'] : ''), 'id="department_id" required="required" class="form-control select" style="width:100%;" ' . ($group_id==3?"":"disabled"));
+                            ?>
+                        </div>
+                        <div class="form-group">
+                            <?= lang("Hotel", "hotel_id"); ?>
+                            <?php
+                                    $hm[] = "Select Hotel";
+                            foreach ($sel_hotel as $hotel) {
+                                    $hm[$hotel->id] = $hotel->hotel_name;
+                            }
+                            echo form_dropdown('hotel_id', $hm, (isset($_POST['hotel_id']) ? $_POST['hotel_id'] : ''), 'id="hotel_id" required="required" class="form-control select" style="width:100%;" ');
                             ?>
                         </div>
 
@@ -167,11 +175,17 @@
 </div>
 
 <script>
+$(document).ready(function(){
+    $("#hotel_id").prop('disabled',true);
+});
     $(function(){
         $("#group").change(function(){
-            console.log($(this).val());
-            
             $("#department_id").prop("disabled",$(this).val()!=3)
+            if($('#group').val()==6){
+                $("#hotel_id").prop('disabled',false);
+            }else{
+                $("#hotel_id").prop('disabled',true);
+            }
         });
     });
 </script>

@@ -192,6 +192,7 @@ class Auth extends MY_Controller
         $this->data['id'] = $id;
         $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/users'), 'page' => lang('users')), array('link' => '#', 'page' => lang('profile')));
         $meta = array('page_title' => lang('profile'), 'bc' => $bc);
+        $this->data['sel_hotel'] = $this->Hotel_Model->select_hotel();
         $this->page_construct('auth/profile', $meta, $this->data);
     }
 
@@ -587,7 +588,8 @@ class Auth extends MY_Controller
                 'state'=> $this->input->post('state'),
                 'city'=>$this->input->post('city'),
                 'pincode'=>$this->input->post('pincode'),
-                'd_o_b'=>($this->input->post('d_o_b') ? $this->sma->fsd($this->input->post('d_o_b')):'')
+                'd_o_b'=>($this->input->post('d_o_b') ? $this->sma->fsd($this->input->post('d_o_b')):''),
+                'hotel_id' => ($this->input->post('hotel_id')?$this->input->post('hotel_id'):0)
             );
             $active = $this->input->post('status');
         }
@@ -601,6 +603,7 @@ class Auth extends MY_Controller
             $this->data['error'] = (validation_errors() ? validation_errors() : ($this->ion_auth->errors() ? $this->ion_auth->errors() : $this->session->flashdata('error')));
             $this->data['groups'] = $this->ion_auth->groups()->result_array();
             $this->data['departments'] = $this->site->getDepartments();
+            $this->data['sel_hotel'] = $this->Hotel_Model->select_hotel();
             $id = $this->session->userdata('user_id');
             $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/users'), 'page' => lang('users')), array('link' => '#', 'page' => lang('create_user')));
             $meta = array('page_title' => lang('users'), 'bc' => $bc);
@@ -645,7 +648,8 @@ class Auth extends MY_Controller
                     'city'=>$this->input->post('city'),
                     'state'=>$this->input->post('state'),
                     'pincode'=>$this->input->post('pincode'),
-                    'd_o_b'=>($this->input->post('d_o_b') ? $this->sma->fsd($this->input->post('d_o_b')):'')
+                    'd_o_b'=>($this->input->post('d_o_b') ? $this->sma->fsd($this->input->post('d_o_b')):''),
+                    'hotel_id' => ($this->input->post('hotel_id')?$this->input->post('hotel_id'):0)
                 );
                
             } else {
