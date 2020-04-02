@@ -261,6 +261,7 @@ class Booking_Controller extends MY_Controller
 		$this->data['booked_for']=$this->site->getUser($booking_detail->user_id);
 		$this->data['hotel']=$this->Booking_Model->get_hotel_details($booking_detail->hotel_id,1);
 		$this->data['hotel_images']=$this->Booking_Model->hotel_images($booking_detail->hotel_id);
+		$this->data['sel_checkin_details'] = $this->Booking_Model->select_booking_checkin_detail_by_id($this->helper->decrypt_sha1($id));
 		$this->data['id'] = $id;
 		$bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('Booking_Controller'), 'page' => lang('Bookings')),array('link'=>'#','page'=>$booking_detail->order_id));
 		$meta = array('page_title' => "Booking #$booking_detail->order_id", 'bc' => $bc);
@@ -330,7 +331,32 @@ class Booking_Controller extends MY_Controller
 		}
 	}
 	public function booking_checkin($id){
-		print_r($this->helper->decrypt_sha1($id));
-		die();
+			$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+			$bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/list'), 'page' => lang('Hotel CheckIn')));
+			$meta = array('page_title' => 'Hotel CheckIn', 'bc' => $bc);
+			$this->data['id'] = $id;
+			$this->data['sel_person'] = $this->Booking_Model->get_total_person_of_booking_rooms($this->helper->decrypt_sha1($id));
+			$this->page_construct('booking/booking_checkin', $meta, $this->data);
+	}
+	public function get_checkin($id){
+		$checkin_date = $this->sma->cidf($this->input->post('checkin_date'));
+		$booking_id = $this->helper->decrypt_sha1($this->input->post('id'));
+		foreach ($this->input->post('name') as $key => $value) {
+			$data[$key] = array(
+				'htoel_id' => $this->input->post('hotel_id'),
+				'booking_id' => $booking_id , 
+				'checkin_date' => $checkin_date , 
+				'name' => $this->input->post('name')[$key] , 
+				'age' => $this->input->post('age')[$key] , 
+				'contact' => $this->input->post('contact')[$key] , 
+				'id_type' => $this->input->post('id_type')[$key] , 
+				'id_no' => $this->input->post('id_no')[$key] , 
+				'create_date' => date('Y-m-d') , 
+				'create_by' => $this->session->userdata('user_id'),
+			);
+		}
+		$this->Booking_Model->insert_checkin_details($checkin_date,$booking_id,$data);
+		$this->session->set_flashdata('message','CheckIn Successfully booking_id '.$booking_id.' !');
+        redirect(AUTHOR_URL.'booking/view/'.$id);
 	}
 }

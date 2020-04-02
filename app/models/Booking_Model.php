@@ -604,5 +604,29 @@ class Booking_Model extends CI_Model
         $q=$this->db->get();
         return $q->result();
     }
-
+    public function get_total_person_of_booking_rooms($id){
+        $this->db->select('*,sum(adult_capacity) as adult,sum(child_capacity) as child,(sum(adult_capacity) + sum(child_capacity)) as total_person,(select sum(amount) from mcs_booking_payment where booking_id='.$id.') as total_pay_amount')
+        ->from('booking_room')
+        ->join('booking','booking_room.booking_id=booking.id','left')
+        ->join('hotel_category','booking_room.hotel_id=hotel_category.hotel_id AND booking_room.room_type=hotel_category.cat_id','left')
+        ->join('hotel_master','booking_room.hotel_id=hotel_master.id','left')
+        ->join('city','hotel_master.city=city.DistCode','left')
+        ->join('state','hotel_master.state=state.StCode','left')
+        ->join('hotel_image','hotel_master.id=hotel_image.hotel_id','left')
+        ->join('users','booking.user_id=users.id','left')
+        ->where('booking_room.booking_id',$id);
+        $query = $this->db->get();
+        return $query->row();
+    }
+    public function insert_checkin_details($checkin_date,$booking_id,$data){
+        if($this->db->update('booking_room',array('checkin_time'=>$checkin_date),array('booking_id'=>$booking_id)))
+        {
+            $this->db->insert_batch('checkin_details',$data);
+            return true;
+        }
+    }
+    public function select_booking_checkin_detail_by_id($id){
+        $query = $this->db->get_where('checkin_details',array('booking_id'=>$id))->result();
+        return $query;
+    }
 }

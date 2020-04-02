@@ -41,7 +41,6 @@
 						<th>Room Description</th>
 						<th>Room Number</th>
 						<th>Rate</th>
-						<!-- <th>Cost</th> -->
 						<th>Amount</th>
 					</tr>
 				</thead>
@@ -111,7 +110,7 @@
 					<?php
 						if(count($success_payment_detail) > 0)
 						{
-							$$total_paid_amount=0;
+							$total_paid_amount=0;
 							foreach($success_payment_detail as $success_payment_detail_key=>$success_payment_detail_value)
 							{
 								$total_paid_amount +=$success_payment_detail_value->amount;
@@ -146,12 +145,55 @@
 				</tbody>
 			</table>
 		</div>
+		<div><h1>CheckIn List</h1></div>
+		<div class="table-responsive">
+			<table class="table table-bordered">
+				<thead>
+					<tr>
+						<th>Person name</th>
+						<th>Age</th>
+						<th>Contact</th>
+						<th>ID Type</th>
+						<th>ID No</th>
+						<th>CheckIn date</th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php
+						if(count($sel_checkin_details)>0){
+							foreach ($sel_checkin_details as $sel_checkin_details_key => $sel_checkin_details_value) {
+					?>
+							<tr>
+								<td><?=$sel_checkin_details_value->name?></td>
+								<td><?=$sel_checkin_details_value->age?></td>
+								<td><?=$sel_checkin_details_value->contact?></td>
+								<td><?=$sel_checkin_details_value->id_type?></td>
+								<td><?=$sel_checkin_details_value->id_no?></td>
+								<td><?=$sel_checkin_details_value->checkin_date?></td>
+							</tr>
+					<?php
+							}
+						}else{
+					?>
+						<tr>
+							<td colspan=6>No Data Found....</td>
+						</tr>
+					<?php
+						}
+					?>
+				</tbody>
+			</table>
+		</div>
 		<?php
 			if($booking->status!='Canceled'){
 		?>
 			<a href="<?=AUTHOR_URL."booking/cancel/".$id?>" class="btn btn-danger" data-toggle="modal" data-target="#myModal">Cancel Booking</a>
-			<a href="<?=AUTHOR_URL."booking/checkin/".$id?>" class="btn btn-primary" data-toggle="modal" data-target="#myModal">CheckIn</a>
 		<?php
+				if($room->checkin_time=='0000-00-00 00:00:00'){
+		?>
+			<a href="<?=AUTHOR_URL."booking/checkin/".$id?>" class="btn btn-primary">CheckIn</a>
+		<?php
+				}
 				if($booking->gross_amount != $total_paid_amount){
 		?>
 			<a href="<?=AUTHOR_URL."booking/pay/".$id.'/'.$this->helper->encrypt_sha1($booking->gross_amount).'/'.$this->helper->encrypt_sha1($total_paid_amount)?>" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Clear Dues</a>
