@@ -8,6 +8,16 @@ class Coupon_model extends CI_Model
     public function insert_coupon($data){
         $this->db->insert('coupon',$data);
         $id=$this->db->insert_id(); 
+        if(!empty($this->input->post('users'))){
+            foreach ($this->input->post('users') as $user_key => $user_value) {
+                $user_info = array(
+                    'coupon_id' => $id , 
+                    'user_id' => $user_value, 
+                    'client_id' => $this->Client_id , 
+                );
+                $this->db->insert('usercoupon',$user_info);
+            }
+        }
         if(!empty($this->input->post('groups'))){
             foreach($this->input->post('groups') as $key => $value){
                 if($value != '3'){
@@ -17,7 +27,7 @@ class Coupon_model extends CI_Model
                         'dept_id' => '0',
                         'client_id' => $this->Client_id,
                     );
-                    $this->db->insert('groupDepartmentCoupon',$info);
+                    $this->db->insert('groupdepartmentcoupon',$info);
                 }
                 else{
                     foreach($this->input->post('departments') as $val){
@@ -27,21 +37,20 @@ class Coupon_model extends CI_Model
                             'dept_id' => $val,
                             'client_id' => $this->Client_id,
                         );
-                        $this->db->insert('groupDepartmentCoupon',$info);
+                        $this->db->insert('groupdepartmentcoupon',$info);
                     }
                     
                 }
                 
             }
-        }
-        else{
+        }else{
             $info=array(
                 'coupon_id' => $id,
                 'group_id' => '0',
                 'dept_id' => '0',
                 'client_id' => $this->Client_id,
             );
-            $this->db->insert('groupDepartmentCoupon',$info);
+            $this->db->insert('groupdepartmentcoupon',$info);
         }
         return true;
     }
@@ -67,9 +76,27 @@ class Coupon_model extends CI_Model
         $q=$this->db->get();
         return $q->result();
     }
+    public function get_coupon_user($id){
+        $this->db->select('user_id')
+        ->from('usercoupon')
+        ->where('coupon_id',$this->helper->decrypt_sha1($id));
+        $q=$this->db->get();
+        return $q->result();
+    }
     public function update_coupon($data,$id){
         if($this->db->update('coupon',$data,array('couponId' => $this->helper->decrypt_sha1($id)))){
             $this->db->delete('groupdepartmentcoupon',array('coupon_id' => $this->helper->decrypt_sha1($id)));
+            $this->db->delete('usercoupon',array('coupon_id' => $this->helper->decrypt_sha1($id)));
+            if(!empty($this->input->post('users'))){
+                foreach ($this->input->post('users') as $user_key => $user_value) {
+                    $user_info = array(
+                        'coupon_id' => $this->helper->decrypt_sha1($id) , 
+                        'user_id' => $user_value, 
+                        'client_id' => $this->Client_id , 
+                    );
+                    $this->db->insert('usercoupon',$user_info);
+                }
+            }
             if(!empty($this->input->post('groups'))){
                 foreach($this->input->post('groups') as $key => $value){
                     if($value != '3'){
@@ -79,7 +106,7 @@ class Coupon_model extends CI_Model
                             'dept_id' => '0',
                             'client_id' => $this->Client_id,
                         );
-                        $this->db->insert('groupDepartmentCoupon',$info);
+                        $this->db->insert('groupdepartmentcoupon',$info);
                     }
                     else{
                         foreach($this->input->post('departments') as $val){
@@ -89,7 +116,7 @@ class Coupon_model extends CI_Model
                                 'dept_id' => $val,
                                 'client_id' => $this->Client_id,
                             );
-                            $this->db->insert('groupDepartmentCoupon',$info);
+                            $this->db->insert('groupdepartmentcoupon',$info);
                         }
                         
                     }
@@ -103,7 +130,7 @@ class Coupon_model extends CI_Model
                     'dept_id' => '0',
                     'client_id' => $this->Client_id,
                 );
-                $this->db->insert('groupDepartmentCoupon',$info);
+                $this->db->insert('groupdepartmentcoupon',$info);
             }
             return true;
         }

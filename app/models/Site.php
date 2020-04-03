@@ -465,4 +465,12 @@ class Site extends CI_Model
         ->from('city');
         return $this->db->get()->row();
     }
+    public function getUsers(){
+        $this->db->select("users.id as user_id,first_name,last_name,groups.name as group_name,departments.name as department_name")
+        ->from('users')
+        ->join('groups','groups.id=users.group_id','left')
+        ->join('departments','departments.id=users.department_id','left');
+        $query = $this->db->get();
+        return $query->result();
+    }
 }

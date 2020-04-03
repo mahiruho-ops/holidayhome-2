@@ -309,7 +309,7 @@ class Ajax extends CI_Controller
             . lang('r_u_sure') . "</p><a class='btn btn-danger' href='" . AUTHOR_URL.'hotel/delete-hotel/$1' . "'>"
             . lang('i_m_sure') . "</a> <button class='btn po-close'>" . lang('no') . "</button>\"  rel='popover'><i class=\"fa fa-arrow-circle-o-down\"></i>Delete</a>";
             $room_link = anchor(AUTHOR_URL.'hotel/add-room/$1', '<i class="fa fa-plus"></i> New Room');
-            $list_room_link = anchor(AUTHOR_URL.'hotel/list-room/$1', '<i class="fa fa-list"></i> Rooms');
+            $list_room_link = anchor(AUTHOR_URL.'hotel/list-room/$1', '<i class="fa fa-list"></i> Room List');
             $view_link = anchor(AUTHOR_URL.'hotel/view-hotel/$1','<i class="fa fa-list"></i> view Hotel');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action<span class="caret"></span></button>
@@ -704,8 +704,7 @@ class Ajax extends CI_Controller
                 <li>' . $delete_link . '</li>
             </ul>
             </div></div>';
-            $this->datatables
-            ->select('client_offer_condition.id as id,client_offer_condition.name as offer_name,discount_from,discount_to,rate_in_amount,concat(rate_in_percentage," %") as rate_in_percentage,GROUP_CONCAT(mcs_category.name SEPARATOR " | ") as room_type,add_discount,status')
+            $this->datatables->select('client_offer_condition.id as id,client_offer_condition.name as offer_name,discount_from,discount_to,rate_in_amount,concat(rate_in_percentage," %") as rate_in_percentage,GROUP_CONCAT(mcs_category.name SEPARATOR " | ") as room_type,add_discount,status')
             ->from("client_offer_condition")
             ->join('client_offer_condition_room_type','client_offer_condition.id=client_offer_condition_room_type.offer_id','left')
             ->join('category','client_offer_condition_room_type.room_type=category.id','left')

@@ -50,6 +50,7 @@
                     'updatedOn' =>  date('Y-m-d H:i:s'), 
                     'description' => $this->input->post('description'), 
                     'client_id' => $this->Client_id, 
+                    'repetition_day' => empty($this->input->post('repetition_day'))?'0':$this->input->post('repetition_day') ,
                 );
             }
             if($this->form_validation->run() == true && $this->Coupon_model->insert_coupon($data))
@@ -75,6 +76,12 @@
                     $department_array[$department->id] = $department->name;
                 }
                 $this->data['departments'] = $department_array;
+                $users = $this->site->getUsers();
+                $user_array = array();
+                foreach ($users as $user_key => $user_value) {
+                    $user_array[$user_value->user_id] = $user_value->first_name." ".$user_value->last_name." ( ".$user_value->group_name." )";
+                }
+                $this->data['users'] = $user_array;
                 $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/coupon/list'), 'page' => lang('Coupons')), array('link' => '#', 'page' => lang('Create_Coupon')));
                 $meta = array('page_title' => lang('Coupons'), 'bc' => $bc);
                 $this->page_construct('coupon/create', $meta, $this->data);
@@ -112,6 +119,7 @@
                     'updatedBy' => $this->session->userdata('user_id') , 
                     'updatedOn' =>  date('Y-m-d H:i:s'), 
                     'description' => $this->input->post('description'), 
+                    'repetition_day' => empty($this->input->post('repetition_day'))?'0':$this->input->post('repetition_day') ,
                     // 'client_id' => $this->Client_id, 
                 ); 
                 // echo "<pre>";
@@ -144,9 +152,16 @@
                     $department_array[$department->id] = $department->name;
                 }
                 $this->data['departments'] = $department_array;
+                $users = $this->site->getUsers();
+                $user_array = array();
+                foreach ($users as $user_key => $user_value) {
+                    $user_array[$user_value->user_id] = $user_value->first_name." ".$user_value->last_name." ( ".$user_value->group_name." )";
+                }
+                $this->data['users'] = $user_array;
                 $this->data['coupon_dtl'] = $this->Coupon_model->get_coupon_detail($id);
                 $this->data['coupon_group'] = $this->Coupon_model->get_coupon_group($id);
                 $this->data['coupon_dept'] = $this->Coupon_model->get_coupon_dept($id);
+                $this->data['coupon_user'] = $this->Coupon_model->get_coupon_user($id);
                 $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => '#', 'page' => lang('Update_Coupon')));
                 $meta = array('page_title' => lang('Coupons'), 'bc' => $bc);
                 $this->page_construct('coupon/edit', $meta, $this->data);

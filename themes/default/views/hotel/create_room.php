@@ -48,7 +48,7 @@
                                         <th>Price</th>
                                         <th>Adult Capacity</th>
                                         <th>Child Capacity</th>
-                                        <th>Parity</th>
+                                        <th>Priority</th>
                                     </tr>
                                 </thead>
                                 <tbody>

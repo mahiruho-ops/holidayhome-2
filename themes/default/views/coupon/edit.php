@@ -2,11 +2,15 @@
 echo form_open('', 'id="action-form" data-toggle = "validator"');
 $c_group=array();
 $c_dept=array();
+$c_user=array();
 foreach($coupon_group as $value){
     array_push($c_group,$value->group_id);
 }
 foreach($coupon_dept as $value){
     array_push($c_dept,$value->dept_id);
+}
+foreach($coupon_user as $value){
+    array_push($c_user,$value->user_id);
 }
 
 echo form_hidden('old_coupon_code', $coupon_dtl->couponCode);
@@ -67,6 +71,12 @@ echo form_hidden('old_coupon_code', $coupon_dtl->couponCode);
                             <?= form_dropdown("departments[]",$departments,$c_dept,'id="departments" class="form-control" placeholder="Select Departments" multiple disabled');?>
                         </div>
                     </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="users">Users</label>
+                            <?= form_dropdown("users[]",$users,$c_user,'id="users" class="form-control" placeholder="Select Users" multiple');?>
+                        </div>
+                    </div>
                     <div class="col-sm-12">
                         <h4>Discount Condition &amp; Amount</h4>
                         <hr class="seperator">
@@ -114,6 +124,13 @@ echo form_hidden('old_coupon_code', $coupon_dtl->couponCode);
                             <input type="checkbox" name="for_new_user" id="for_new_user" value="1" <?=$this->input->post('for_new_user')==1?'checked':($coupon_dtl->forNewUser=='1'?'checked':'')?>>
                         </div>
                     </div>
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <label for="repetition_day">Repetition Day</label>
+                            <!-- <input type="text" name="repetition_day" id="repetition_day"class="form-control" placeholder="please Enter Repetition Day" > -->
+                            <?= form_input("repetition_day",set_value('repetition_day')?set_value('repetition_day'):$coupon_dtl->repetition_day,'class="form-control text-right" id="repetition_day"')?>
+                        </div>
+                    </div>
                     <div class="col-sm-12">
                         <h4>Terms And Condition</h4>
                         <hr class="seperator">
@@ -158,14 +175,30 @@ echo form_hidden('old_coupon_code', $coupon_dtl->couponCode);
         if(val==null){
             $('#departments').select2('val','');
             $('#departments').attr('disabled',true);
+            $("#users").select2("val",'');
+            $("#users").attr('disabled',false);
         }
         if(val.indexOf('3')!= -1){
             // alert('hi');
             $('#departments').removeAttr('disabled');
+            $("#users").select2("val",'');
+            $("#users").attr('disabled',true);
         }
         else{
             $('#departments').select2('val','');
             $('#departments').attr('disabled',true);
+            $("#users").select2("val",'');
+            $("#users").attr('disabled',true);
+        }
+    });
+    $("#users").change(function(){
+        var val = $(this).val();
+        if(val==null){
+            $("#groups").select2('val','');
+            $("#groups").attr('disabled',false);
+        }else{
+            $("#groups").select2('val','');
+            $("#groups").attr('disabled',true);
         }
     });
 
@@ -188,26 +221,36 @@ echo form_hidden('old_coupon_code', $coupon_dtl->couponCode);
         }
     });
     $(document).ready(function(){
-        // alert();
         var val=$('#groups').val();
         if(val==null){
-            // alert();
             $('#departments').select2('val','');
             $('#departments').attr('disabled',true);
+            $("#users").select2("val",'');
+            $("#users").attr('disabled',false);
         }else{
-        // alert(val);
             if(val.indexOf('3')!= -1){
-                // alert('hi');
                 $('#departments').removeAttr('disabled');
+                $("#users").select2("val",'');
+            $("#users").attr('disabled',true);
             }
             else{
                 $('#departments').select2('val','');
                 $('#departments').attr('disabled',true);
+                $("#users").select2("val",'');
+                $("#users").attr('disabled',true);
             }
         }
         $('#discountType').change();
         if($('#for_new_user').val()=='1'){
             $('#allowed_per_user').attr('readonly',true);
+        }
+        var val = $("#users").val();
+        if(val==null){
+            $("#groups").select2('val','');
+            $("#groups").attr('disabled',false);
+        }else{
+            $("#groups").select2('val','');
+            $("#groups").attr('disabled',true);
         }
     });
     $('#for_new_user').on('ifChecked', function(event){
@@ -222,4 +265,11 @@ echo form_hidden('old_coupon_code', $coupon_dtl->couponCode);
         $('#allowed_per_user').attr('readonly',false);
 
     });
+$(document).on('keyup',"#repetition_day",function() {
+    var val = $(this).val();
+    if(!$.isNumeric(val)){
+        $(this).val('');
+        toastr.error('Please enter only number value');
+    }
+});
 </script>

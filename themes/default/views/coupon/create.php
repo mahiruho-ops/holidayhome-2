@@ -56,6 +56,12 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
                             <?= form_dropdown("departments[]",$departments,"",'id="departments" class="form-control" placeholder="Select Departments" multiple disabled');?>
                         </div>
                     </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="users">Users</label>
+                            <?= form_dropdown("users[]",$users,"",'id="users" class="form-control" placeholder="Select Users" multiple');?>
+                        </div>
+                    </div>
                     <div class="col-sm-12">
                         <h4>Discount Condition &amp; Amount</h4>
                         <hr class="seperator">
@@ -103,6 +109,12 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
                             <input type="checkbox" name="for_new_user" id="for_new_user" value="1" <?=$this->input->post('for_new_user')==1?'checked':''?>>
                         </div>
                     </div>
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <label for="repetition_day">Repetition Day</label>
+                            <input type="text" name="repetition_day" id="repetition_day"class="form-control" placeholder="please Enter Repetition Day" >
+                        </div>
+                    </div>
                     <div class="col-sm-12">
                         <h4>Terms And Condition</h4>
                         <hr class="seperator">
@@ -116,6 +128,7 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
                 </div>
                 <div class="col-lg-12">
                   <button type="submit" class="btn btn-primary">Sumbit</button>
+                  <button type="reset" class="btn btn-info reset">Reset</button>
                 </div>
             </div>
         </div>
@@ -157,12 +170,28 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
         if(val==null){
             $('#departments').select2('val','');
             $('#departments').attr('disabled',true);
+            $("#users").select2("val",'');
+            $("#users").attr('disabled',false);
         }
         if(val.indexOf('3')!= -1){
             $('#departments').removeAttr('disabled');
+            $("#users").select2("val",'');
+            $("#users").attr('disabled',true);
         }else{
             $('#departments').select2('val','');
             $('#departments').attr('disabled',true);
+            $("#users").select2("val",'');
+            $("#users").attr('disabled',true);
+        }
+    });
+    $("#users").change(function(){
+        var val = $(this).val();
+        if(val==null){
+            $("#groups").select2('val','');
+            $("#groups").attr('disabled',false);
+        }else{
+            $("#groups").select2('val','');
+            $("#groups").attr('disabled',true);
         }
     });
     $('#discountType').change(function(){
@@ -221,4 +250,11 @@ $("#expiryDate").change(function(){
         $("#effectiveDate").focus();
     }
 });  
+$(document).on('keyup',"#repetition_day",function() {
+    var val = $(this).val();
+    if(!$.isNumeric(val)){
+        $(this).val('');
+        toastr.error('Please enter only number value');
+    }
+});
 </script>

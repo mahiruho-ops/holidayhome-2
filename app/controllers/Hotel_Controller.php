@@ -353,7 +353,7 @@ class Hotel_Controller extends MY_Controller
         if($this->form_validation->run() === true && $this->Hotel_Model->insert_room($data,$id))
         {
             $this->session->set_flashdata("message","Room Inserted Successfully ");
-            redirect(AUTHOR_URL."hotel");
+            redirect(AUTHOR_URL."hotel/list-room/".$id);
         }
         else
         {
