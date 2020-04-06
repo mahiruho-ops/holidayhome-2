@@ -193,12 +193,12 @@ class Booking_Controller extends MY_Controller
             redirect('admin/login');
 		}
 		if($this->input->post('submit')){
-
 			foreach ($this->input->post('description') as $key => $value) {
 				$data[$key]=array(
-					'booking_id'=> $booking_id,
+					'booking_id'=> $this->helper->decrypt_sha1($booking_id),
 					'description'=> $value,
 					'price'=> $this->input->post('price')[$key],
+					'quantity'=> $this->input->post('quantity')[$key],
 					'create_by'=> $this->session->userdata('user_id') ,
 					'create_date'=> date('Y-m-d H:i:s'),
 					'client_id'=> $this->Client_id,
@@ -207,9 +207,10 @@ class Booking_Controller extends MY_Controller
 		}
 		if($this->input->post('submit') && $this->Booking_Model->insert_extra_expances($data)){
 			$this->session->set_flashdata('message','data Inserted Successfully !');
-			redirect($_SERVER['HTTP_REFFERER']);
+			redirect(AUTHOR_URL."booking/view/".$booking_id);
 		}
 		else{
+		$this->data['id'] = $booking_id;
 		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
         $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/details'), 'page' => lang('Hotel Details')));
 		$meta = array('page_title' => 'Hotel Details', 'bc' => $bc);

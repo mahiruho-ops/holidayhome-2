@@ -989,6 +989,30 @@ public function fb_login(){
         
     }
 //  End Other Tax  //
+//  Start Extra Expances  //
+    public function searcExtraExpenses(){
+        if (isset($_GET['term'])) {
+            $term = $_GET['term'];
+            $term ="bre";
+            $result = $this->site->search_extra_expenses($_GET['term'],$this->Client_id);
+            if (count($result) > 0) {
+                foreach ($result as $key=>$row)
+                $arr_result[] = array(
+                    'label'			=> $row['description'],
+                    'detail'        => $row['description']
+                );
+                echo json_encode($arr_result);
+            }
+            else {
+                echo json_encode(array(array(
+                    'label'=>"No result found.",
+                    'value'=>$term,
+                    'detail'=>array('description'=>"")
+                )));
+            }
+        }
+    }
+//  End Extra Expences  //
     
 }
 ?>

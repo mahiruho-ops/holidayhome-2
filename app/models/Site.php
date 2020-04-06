@@ -473,4 +473,20 @@ class Site extends CI_Model
         $query = $this->db->get();
         return $query->result();
     }
+    public function search_extra_expenses($data,$client_id){
+        if(empty($data))
+        {
+            return array();
+        }
+        else {
+            $data = strtolower($data);
+        }
+        $this->db->select('description');
+        $this->db->from('booking_extra_expances');
+        $this->db->where("client_id",$client_id);
+        $this->db->like('lower(description)', $data , 'match');
+        $this->db->limit(10);
+        $result = $this->db->get()->result_array();
+        return $result;
+	}
 }

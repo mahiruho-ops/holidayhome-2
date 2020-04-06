@@ -243,39 +243,43 @@ class Booking_Model extends CI_Model
         $q=$this->db->get();
         return $q->result();
     }
-    public function insert_extra_expances($booking_id){
-        foreach ($this->input->post('description') as $key => $value) {
-            if($this->input->post('expances_id')[$key]=='0'){
-                $data=array(
-                    'booking_id'=> $booking_id,
-                    'description'=> $value,
-                    'price'=> $this->input->post('price')[$key],
-                    'rate'=> $this->input->post('rate')[$key],
-                    'quantity'=> $this->input->post('quantity')[$key],
-                    'create_by'=> $this->session->userdata('user_id') ,
-                    'update_by'=> $this->session->userdata('user_id') ,
-                    'create_date'=> date('Y-m-d H:i:s'),
-                    'update_date'=> date('Y-m-d H:i:s'),
-                    'client_id'=> $this->Client_id,
-                );
-                $this->db->insert('booking_extra_expances',$data);
-            }
-            else{
-                $data=array(
-                    'description'=> $value ,
-                    'price'=> $this->input->post('price')[$key] ,
-                    'rate'=> $this->input->post('rate')[$key] ,
-                    'quantity'=> $this->input->post('quantity')[$key] ,
-                    'update_by'=> $this->session->userdata('user_id') ,
-                    'update_date'=> date('Y-m-d H:i:s') ,
-                    'client_id'=> $this->Client_id ,
-                );
-                $this->db->update('booking_extra_expances',$data,array('booking_id'=> $booking_id,'id' => $this->input->post('expances_id')[$key]));
-            }
-            
-        }
+    public function insert_extra_expances($data){
+        $this->db->insert_batch('booking_extra_expances',$data);
         return true;
     }
+    // public function insert_extra_expances($booking_id){
+    //     foreach ($this->input->post('description') as $key => $value) {
+    //         if($this->input->post('expances_id')[$key]=='0'){
+    //             $data=array(
+    //                 'booking_id'=> $booking_id,
+    //                 'description'=> $value,
+    //                 'price'=> $this->input->post('price')[$key],
+    //                 'rate'=> $this->input->post('rate')[$key],
+    //                 'quantity'=> $this->input->post('quantity')[$key],
+    //                 'create_by'=> $this->session->userdata('user_id') ,
+    //                 'update_by'=> $this->session->userdata('user_id') ,
+    //                 'create_date'=> date('Y-m-d H:i:s'),
+    //                 'update_date'=> date('Y-m-d H:i:s'),
+    //                 'client_id'=> $this->Client_id,
+    //             );
+    //             $this->db->insert('booking_extra_expances',$data);
+    //         }
+    //         else{
+    //             $data=array(
+    //                 'description'=> $value ,
+    //                 'price'=> $this->input->post('price')[$key] ,
+    //                 'rate'=> $this->input->post('rate')[$key] ,
+    //                 'quantity'=> $this->input->post('quantity')[$key] ,
+    //                 'update_by'=> $this->session->userdata('user_id') ,
+    //                 'update_date'=> date('Y-m-d H:i:s') ,
+    //                 'client_id'=> $this->Client_id ,
+    //             );
+    //             $this->db->update('booking_extra_expances',$data,array('booking_id'=> $booking_id,'id' => $this->input->post('expances_id')[$key]));
+    //         }
+            
+    //     }
+    //     return true;
+    // }
     public function get_expances($booking_id){
         $this->db->select('*')
         ->from('booking_extra_expances')

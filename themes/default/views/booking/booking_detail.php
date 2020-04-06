@@ -186,12 +186,14 @@
 		</div>
 		<?php
 			if($booking->status!='Canceled'){
-		?>
-			<a href="<?=AUTHOR_URL."booking/cancel/".$id?>" class="btn btn-danger" data-toggle="modal" data-target="#myModal">Cancel Booking</a>
-		<?php
 				if($room->checkin_time=='0000-00-00 00:00:00'){
 		?>
+			<a href="<?=AUTHOR_URL."booking/cancel/".$id?>" class="btn btn-danger" data-toggle="modal" data-target="#myModal">Cancel Booking</a>
 			<a href="<?=AUTHOR_URL."booking/checkin/".$id?>" class="btn btn-primary">CheckIn</a>
+		<?php
+				}else{
+		?>
+			<a href="<?=AUTHOR_URL."booking/extraCharge/".$id?>" class="btn btn-primary">Extra Exp</a>
 		<?php
 				}
 				if($booking->gross_amount != $total_paid_amount){

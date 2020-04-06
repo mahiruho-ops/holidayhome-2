@@ -889,7 +889,6 @@ $(document).ready(function(){
                 form.find('input[name=state]').val('');
             }
         }
-        
     });
 });
 function refreshPage(start, end) {
