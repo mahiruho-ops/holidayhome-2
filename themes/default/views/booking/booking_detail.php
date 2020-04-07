@@ -184,6 +184,47 @@
 				</tbody>
 			</table>
 		</div>
+		<div><h1>Extra Expenses List</h1></div>
+		<div class="table-responsive">
+			<table class="table table-bordered">
+				<thead>
+					<tr>
+						<th>Room No</th>
+						<th>Item name</th>
+						<th>Rate</th>
+						<th>Quantity</th>
+						<th>GST</th>
+						<th>Order date</th>
+						<th>Total amount</th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php
+						if(count($sel_extea_exp)>0){
+							foreach ($sel_extea_exp as $sel_extea_exp_key => $sel_extea_exp_value) {
+					?>
+							<tr>
+								<td><?=$sel_extea_exp_value->room_no?></td>
+								<td><?=$sel_extea_exp_value->description?></td>
+								<td><?=$sel_extea_exp_value->rate?></td>
+								<td><?=$sel_extea_exp_value->quantity?></td>
+								<td><?=$sel_extea_exp_value->gst." %"?></td>
+								<td><?=$sel_extea_exp_value->order_date?></td>
+								<td><?=($sel_extea_exp_value->rate * $sel_extea_exp_value->quantity)+(($sel_extea_exp_value->rate * $sel_extea_exp_value->quantity)*$sel_extea_exp_value->gst/100)?></td>
+							</tr>
+					<?php
+							}
+						}else{
+					?>
+						<tr>
+							<td colspan=7>No Data Found....</td>
+						</tr>
+					<?php
+						}
+					?>
+				</tbody>
+			</table>
+		</div>
 		<?php
 			if($booking->status!='Canceled'){
 				if($room->checkin_time=='0000-00-00 00:00:00'){
@@ -194,6 +235,7 @@
 				}else{
 		?>
 			<a href="<?=AUTHOR_URL."booking/extraCharge/".$id?>" class="btn btn-primary">Extra Exp</a>
+			<a href="<?=AUTHOR_URL."booking/checkout/".$id?>" class="btn btn-primary">CheckOut</a>
 		<?php
 				}
 				if($booking->gross_amount != $total_paid_amount){

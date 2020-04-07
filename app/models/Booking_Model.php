@@ -633,4 +633,20 @@ class Booking_Model extends CI_Model
         $query = $this->db->get_where('checkin_details',array('booking_id'=>$id))->result();
         return $query;
     }
+    public function select_extra_exp_detail_by_id($id){
+        $this->db->select('booking_extra_expances.id as id,booking_id,room_id,description,price,booking_extra_expances.create_by as create_by,booking_extra_expances.create_date as create_date,booking_extra_expances.client_id as client_id,rate,gst,quantity,order_date,booking_extra_expances.update_by as update_by,booking_extra_expances.update_date as update_date,room_no')
+        ->from('booking_extra_expances')
+        ->join('room','booking_extra_expances.room_id=room.id')
+        ->where('booking_id',$id);
+        $query = $this->db->get()->result();
+        return $query;
+    }
+    public function select_room_by_booking_id($id){
+        $this->db->select('room.id as id,room_no')
+        ->from('booking_room')
+        ->join('room','booking_room.room_id=room.id')
+        ->where('booking_id',$id);
+        $query = $this->db->get()->result();
+        return $query;
+    }
 }

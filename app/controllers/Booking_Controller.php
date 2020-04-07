@@ -196,9 +196,12 @@ class Booking_Controller extends MY_Controller
 			foreach ($this->input->post('description') as $key => $value) {
 				$data[$key]=array(
 					'booking_id'=> $this->helper->decrypt_sha1($booking_id),
+					'room_id'=>$this->input->post('room_no'),
+					'order_date'=>$this->sma->cidf($this->input->post('order_date')),
 					'description'=> $value,
-					'price'=> $this->input->post('price')[$key],
+					'rate'=> $this->input->post('rate')[$key],
 					'quantity'=> $this->input->post('quantity')[$key],
+					'gst'=>$this->input->post('gst')[$key],
 					'create_by'=> $this->session->userdata('user_id') ,
 					'create_date'=> date('Y-m-d H:i:s'),
 					'client_id'=> $this->Client_id,
@@ -211,6 +214,7 @@ class Booking_Controller extends MY_Controller
 		}
 		else{
 		$this->data['id'] = $booking_id;
+		$this->data['sel_room'] = $this->Booking_Model->select_room_by_booking_id($this->helper->decrypt_sha1($booking_id));
 		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
         $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/details'), 'page' => lang('Hotel Details')));
 		$meta = array('page_title' => 'Hotel Details', 'bc' => $bc);
@@ -263,6 +267,7 @@ class Booking_Controller extends MY_Controller
 		$this->data['hotel']=$this->Booking_Model->get_hotel_details($booking_detail->hotel_id,1);
 		$this->data['hotel_images']=$this->Booking_Model->hotel_images($booking_detail->hotel_id);
 		$this->data['sel_checkin_details'] = $this->Booking_Model->select_booking_checkin_detail_by_id($this->helper->decrypt_sha1($id));
+		$this->data['sel_extea_exp'] = $this->Booking_Model->select_extra_exp_detail_by_id($this->helper->decrypt_sha1($id));
 		$this->data['id'] = $id;
 		$bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('Booking_Controller'), 'page' => lang('Bookings')),array('link'=>'#','page'=>$booking_detail->order_id));
 		$meta = array('page_title' => "Booking #$booking_detail->order_id", 'bc' => $bc);
@@ -359,5 +364,25 @@ class Booking_Controller extends MY_Controller
 		$this->Booking_Model->insert_checkin_details($checkin_date,$booking_id,$data);
 		$this->session->set_flashdata('message','CheckIn Successfully booking_id '.$booking_id.' !');
         redirect(AUTHOR_URL.'booking/view/'.$id);
+	}
+	public function booking_checkout($id){
+		$this->form_validation->set_rules('state',"Location",'required',array('required'=>'Please select location from search list.'));
+		$this->form_validation->set_rules('checkin',"Arrival-Departure",'required',array('required'=>"Please select  check in  & check out dates."));
+		if($this->form_validation->run()===true)
+		{
+			// if(!empty($hotel_id))
+			// {
+			// 	redirect("admin/booking/hotel?" . $this->helper->buildGetQuery($_POST));
+			// }
+			// else{
+			// 	$this->data['hotels'] = $this->Booking_Model->search_hotel($stateId,$cityId,$checkin,$checkout,$this->Client_id);
+			// }
+
+		}
+        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/search'), 'page' => lang('Hotel Booking')));
+        $meta = array('page_title' => 'Hotel Booking', 'bc' => $bc);
+        $this->data['state']=$this->Hotel_Model->getStatedata();
+        $this->page_construct('booking/pay_and_checkout', $meta, $this->data);
 	}
 }
