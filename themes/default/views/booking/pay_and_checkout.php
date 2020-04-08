@@ -1,9 +1,15 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
+	echo form_open(AUTHOR_URL."booking/checkout/".$id.'/'.strtotime($checkout_date), 'id="action-form" data-toggle = "validator"');
+    echo form_hidden('id',$id);
+	echo form_hidden("checkout_date",$checkout_date);
+	$total_amount=0;
+	$total_gst_amount =0;
 ?>
 <div class="box">
 	<div class="box-header">
 		<h2 class="blue">
-			<!-- <?="{$this->sma->hrsd($booking->from_date)} to {$this->sma->hrsd($booking->to_date)} | <strong>$booked_for->fullName</strong> | $hotel->hotel_name"?> -->
+		Checkout (<?=$checkout_date?>)
+			<?="{$this->sma->hrsd($booking->from_date)} to {$this->sma->hrsd($booking->to_date)} | <strong>$booked_for->fullName</strong> | $hotel->hotel_name"?>
 		</h2>
 	</div>
 	<div class="box-content">
@@ -39,56 +45,100 @@
 				<thead>
 					<tr>
 						<th>Room Description</th>
+						<th>No Of Rooms</th>
+						<th>For Day(s)</th>
+						<th>Ext Day(s)</th>
 						<th>Room Number</th>
 						<th>Rate</th>
+						<th>GST</th>
+						<th>GST Amount</th>
 						<th>Amount</th>
 					</tr>
 				</thead>
 				<tbody>
 					<?php
-						if(count($success_room_detail) > 0)
+						if(count($room_detail) > 0)
 						{
-							$date1 = date_create(date("Y-m-d", strtotime($booking->from_date)));
-                            $date2 = date_create(date("Y-m-d", strtotime($booking->to_date)));
-                            $diff = date_diff($date1,$date2);
-                            $total_room_price=0;
-							$day= $diff->days==0?1:$diff->days;
-							foreach($success_room_detail as $key=>$room)
+							$total_room_gst_amount=0;
+							$total_room_amount=0;
+							foreach($room_detail as $room_detail_key=>$room_detail_value)
 							{
-								$total_room_price += $room->rate * $day * $room->n_o_r;
-							?>
-							<tr>
-								<td><?=$room->name?> x <?=$room->n_o_r?> <b>Room(s)</b> <b>For <?=$day?> Night(s)</b></td>
-								<td><?=$room->room_nos?></td>
-								<td><?=$room->rate?></td>
-								<td><?=$room->rate * $day * $room->n_o_r?></td>
-							</tr>
-							<?php
+								//  Checkin Time calculation  //
+								if($room_detail_value->hotel_checkin_time > date("H:i:s",strtotime($room_detail_value->checkin_time))){
+									$ext_in_t = 0;
+								}else{
+									$ext_in_t = 1;
+								}
+								//  Checkin Time calculation  //
+								
+								//  Compare date between Booking From Date to booking to Date //
+								$date1 = date_create(date("Y-m-d", strtotime($room_detail_value->from_date)));
+								$date2 = date_create(date("Y-m-d", strtotime($room_detail_value->to_date)));
+								$diff = date_diff($date1,$date2);
+								$day= $diff->days==0?1:$diff->days;
+								//  Compare date between Booking From Date to booking to Date //
+
+								//  Compare Checkout Date  //
+								$timestamp1 = date_create(date("Y-m-d", strtotime($checkout_date)));
+								$timestamp2 = date_create(date("Y-m-d", strtotime($room_detail_value->to_date)));
+								if($timestamp1 > $timestamp2){
+									$checkout_time = date("H:i:s",strtotime($checkout_date));
+									$ext_day_diff = date_diff($date2,$timestamp1);
+									$ext_d= $ext_day_diff->days==0?1:$ext_day_diff->days;
+									$hotel_checkout_time = $room_detail_value->hotel_checkout_time;
+									if($checkout_time>$hotel_checkout_time){
+										$ext_t=1;
+									}else{
+										$ext_t=0;
+									}
+									$ext_day = $ext_d+$ext_t+$ext_in_t;
+								}else{
+									if($date1==$date2){
+										$checkout_time = date("H:i:s",strtotime($checkout_date));
+										$hotel_checkout_time = $room_detail_value->hotel_checkout_time;
+										if($checkout_time>$hotel_checkout_time){
+											$ext_t=1;
+										}else{
+											$ext_t=0;
+										}
+										$ext_day = $ext_d+$ext_t+$ext_in_t;
+									}
+								}
+								//  Compare Checkout Date  //
+
+								//  Calculate Gst  //
+								if($room_detail_value->rate>0 && $room_detail_value->rate<=1000){
+                                    $gst=0;
+                                }elseif ($room_detail_value->rate>1000 && $room_detail_value->rate<=7500) {
+                                    $gst=12;
+                                }elseif ($room_detail_value->rate>7500) {
+                                    $gst=18;
+								}
+								//  Calculate Gst  //
+								$gst_amount = (($day+$ext_day)*($room_detail_value->rate))*($gst/100);
+								$room_amount = (($day+$ext_day)*($room_detail_value->rate));
+								$total_room_gst_amount +=$gst_amount;
+								$total_room_amount +=$room_amount;
+								$total_amount +=$room_amount;
+					?>
+						<tr>
+							<td><?=$room_detail_value->room_type?></td>
+							<td>1</td>
+							<td><?=$day?></td>
+							<td><?=$ext_day?></td>
+							<td><?=$room_detail_value->room_no?></td>
+							<td><?=$room_detail_value->rate?></td>
+							<td><?=$gst." %"?></td>
+							<td><?=$gst_amount?></td>
+							<td><?=$room_amount?></td>
+						</tr>
+					<?php
 							}
 					?>
 						<tr>
-							<td colspan="3" style="text-align: right !important;">Total Room Price</td>
-							<td><?=$total_room_price?></td>
-						</tr>
-						<tr>
-							<td colspan="3" style="text-align: right !important;">GST@<?=$booking->tax_percentage?>%</td>
-							<td><?=$booking->tax_amount?></td>
-						</tr>
-						<tr>
-							<td colspan="3" style="text-align: right !important;">Additional Tax</td>
-							<td><?=$booking->additional_tax?></td>
-						</tr>
-						<tr>
-							<td colspan="3" style="text-align: right !important;">Coupon Discount</td>
-							<td><?=$booking->coupon_discount?></td>
-						</tr>
-						<tr>
-							<td colspan="3" style="text-align: right !important;">Additional Discount</td>
-							<td><?=$booking->discount_amount?></td>
-						</tr>
-						<tr>
-							<td colspan="3" style="text-align: right !important;">Gross Amount</td>
-							<td><?=$booking->gross_amount?></td>
+							<td colspan="7" style="text-align:right;">Total</td>
+							<td><?=$total_room_gst_amount?></td>
+							<td><?=$total_room_amount?></td>
 						</tr>
 					<?php
 						}
@@ -96,7 +146,7 @@
 				</tbody>
 			</table>
 		</div>
-		<div><h1>Payment List</h1></div>
+		<!-- <div><h1>Payment List</h1></div>
 		<div class="table-responsive">
 			<table class="table table-bordered">
 				<thead>
@@ -144,8 +194,8 @@
 					?>
 				</tbody>
 			</table>
-		</div>
-		<div><h1>CheckIn List</h1></div>
+		</div> -->
+		<!-- <div><h1>CheckIn List</h1></div>
 		<div class="table-responsive">
 			<table class="table table-bordered">
 				<thead>
@@ -183,37 +233,54 @@
 					?>
 				</tbody>
 			</table>
-		</div>
+		</div> -->
 		<div><h1>Extra Expenses List</h1></div>
 		<div class="table-responsive">
 			<table class="table table-bordered">
 				<thead>
 					<tr>
+						<th>Order date</th>
 						<th>Room No</th>
 						<th>Item name</th>
 						<th>Rate</th>
 						<th>Quantity</th>
 						<th>GST</th>
-						<th>Order date</th>
+						<th>GST Amount</th>
 						<th>Total amount</th>
 					</tr>
 				</thead>
 				<tbody>
 					<?php
 						if(count($sel_extea_exp)>0){
+							$total_ext_exp_gst_amount=0;
+							$total_ext_exp_amount=0;
 							foreach ($sel_extea_exp as $sel_extea_exp_key => $sel_extea_exp_value) {
+								$ext_exp_gst_val = (($sel_extea_exp_value->rate * $sel_extea_exp_value->quantity)*$sel_extea_exp_value->gst/100);
+								$ext_exp_amount = $sel_extea_exp_value->rate * $sel_extea_exp_value->quantity;
+								$total_ext_exp_gst_amount +=$ext_exp_gst_val; 
+								$total_ext_exp_amount += $ext_exp_amount;
+								$total_amount +=$ext_exp_amount;
 					?>
 							<tr>
+								<td><?=$sel_extea_exp_value->order_date?></td>
 								<td><?=$sel_extea_exp_value->room_no?></td>
 								<td><?=$sel_extea_exp_value->description?></td>
 								<td><?=$sel_extea_exp_value->rate?></td>
 								<td><?=$sel_extea_exp_value->quantity?></td>
 								<td><?=$sel_extea_exp_value->gst." %"?></td>
-								<td><?=$sel_extea_exp_value->order_date?></td>
-								<td><?=($sel_extea_exp_value->rate * $sel_extea_exp_value->quantity)+(($sel_extea_exp_value->rate * $sel_extea_exp_value->quantity)*$sel_extea_exp_value->gst/100)?></td>
+								<td><?=$ext_exp_gst_val?></td>
+								<td><?=$ext_exp_amount?></td>
 							</tr>
 					<?php
 							}
+					?>
+						<tr>
+							<td colspan="6" style="text-align:right;">Total</td>
+							<td><?=$total_ext_exp_gst_amount?></td>
+							<td><?=$total_ext_exp_amount?></td>
+						</tr>
+					<?php
+					print_r($total_amount);
 						}else{
 					?>
 						<tr>
@@ -247,6 +314,7 @@
 		?>
 	</div>
 </div>
+<?= form_close() ?>
 <style type="text/css">
 .mt-2{
 	margin-top: 2% !important;

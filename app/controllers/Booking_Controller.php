@@ -365,7 +365,9 @@ class Booking_Controller extends MY_Controller
 		$this->session->set_flashdata('message','CheckIn Successfully booking_id '.$booking_id.' !');
         redirect(AUTHOR_URL.'booking/view/'.$id);
 	}
-	public function booking_checkout($id){
+	public function booking_checkout($id,$checkout_date){
+		// print_r(date('Y-m-d H:i:s',$checkout_date));
+		// die();
 		$this->form_validation->set_rules('state',"Location",'required',array('required'=>'Please select location from search list.'));
 		$this->form_validation->set_rules('checkin',"Arrival-Departure",'required',array('required'=>"Please select  check in  & check out dates."));
 		if($this->form_validation->run()===true)
@@ -380,9 +382,21 @@ class Booking_Controller extends MY_Controller
 
 		}
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/search'), 'page' => lang('Hotel Booking')));
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/search'), 'page' => lang('Hotel Booking')), array('link' => '#', 'page' => lang('Pay & Checkout')));
         $meta = array('page_title' => 'Hotel Booking', 'bc' => $bc);
-        $this->data['state']=$this->Hotel_Model->getStatedata();
+		$this->data['booking']=$this->Booking_Model->get_booking_detail($this->helper->decrypt_sha1($id));
+		// $booking_detail = $this->data['booking'];
+		$this->data['room_detail']=$this->Booking_Model->get_room_details_by_booking_id($this->helper->decrypt_sha1($id));
+		// $this->data['canceled_room_detail']=$this->Booking_Model->getCanceledRoomByBookingId($this->helper->decrypt_sha1($id));
+		// $this->data['success_payment_detail']=$this->Payment_Model->getSuccessfullPaymentDetail($this->helper->decrypt_sha1($id));
+		// $this->data['failed_payment_detail']=$this->Payment_Model->getFailedPaymentDetail($this->helper->decrypt_sha1($id));
+		// $this->data['booked_for']=$this->site->getUser($booking_detail->user_id);
+		// $this->data['hotel']=$this->Booking_Model->get_hotel_details($booking_detail->hotel_id,1);
+		// $this->data['hotel_images']=$this->Booking_Model->hotel_images($booking_detail->hotel_id);
+		// $this->data['sel_checkin_details'] = $this->Booking_Model->select_booking_checkin_detail_by_id($this->helper->decrypt_sha1($id));
+		$this->data['sel_extea_exp'] = $this->Booking_Model->select_extra_exp_detail_by_id($this->helper->decrypt_sha1($id));
+		$this->data['id'] = $id;
+		$this->data['checkout_date'] = date('Y-m-d H:i:s',$checkout_date);
         $this->page_construct('booking/pay_and_checkout', $meta, $this->data);
 	}
 }

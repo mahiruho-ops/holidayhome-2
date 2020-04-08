@@ -235,7 +235,7 @@
 				}else{
 		?>
 			<a href="<?=AUTHOR_URL."booking/extraCharge/".$id?>" class="btn btn-primary">Extra Exp</a>
-			<a href="<?=AUTHOR_URL."booking/checkout/".$id?>" class="btn btn-primary">CheckOut</a>
+			<a href="<?=AUTHOR_URL."booking/checkout/".$id.'/'.strtotime(date("Y-m-d H:i:s"))?>" class="btn btn-primary">CheckOut</a>
 		<?php
 				}
 				if($booking->gross_amount != $total_paid_amount){
