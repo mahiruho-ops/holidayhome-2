@@ -129,10 +129,16 @@
 							<td colspan="2" style="text-align: right !important;">Total Paid Amount</td>
 							<td><?=$total_paid_amount?></td>
 						</tr>
-						<tr>
-							<td colspan="2" style="text-align: right !important;">Due Amount</td>
-							<td><?=$booking->gross_amount-$total_paid_amount?></td>
-						</tr>
+						<?php
+							if($booking->checkout_status=="No"){
+						?>
+							<tr>
+								<td colspan="2" style="text-align: right !important;">Due Amount</td>
+								<td><?=$booking->gross_amount-$total_paid_amount?></td>
+							</tr>
+						<?php
+							}
+						?>
 					<?php
 						}else{
 					?>
@@ -226,22 +232,28 @@
 			</table>
 		</div>
 		<?php
-			if($booking->status!='Canceled'){
-				if($room->checkin_time=='0000-00-00 00:00:00'){
+			if($booking->checkout_status=="Yes"){
+		?>
+			<a href="<?=AUTHOR_URL."booking/invoice/".$id?>" class="btn btn-primary">View Invoice</a>
+		<?php
+			}else{
+				if($booking->status!='Canceled'){
+					if($room->checkin_time=='0000-00-00 00:00:00'){
 		?>
 			<a href="<?=AUTHOR_URL."booking/cancel/".$id?>" class="btn btn-danger" data-toggle="modal" data-target="#myModal">Cancel Booking</a>
 			<a href="<?=AUTHOR_URL."booking/checkin/".$id?>" class="btn btn-primary">CheckIn</a>
 		<?php
-				}else{
+					}else{
 		?>
 			<a href="<?=AUTHOR_URL."booking/extraCharge/".$id?>" class="btn btn-primary">Extra Exp</a>
 			<a href="<?=AUTHOR_URL."booking/checkout/".$id.'/'.strtotime(date("Y-m-d H:i:s"))?>" class="btn btn-primary">CheckOut</a>
 		<?php
-				}
-				if($booking->gross_amount != $total_paid_amount){
+					}
+					if($booking->gross_amount != $total_paid_amount){
 		?>
 			<a href="<?=AUTHOR_URL."booking/pay/".$id.'/'.$this->helper->encrypt_sha1($booking->gross_amount).'/'.$this->helper->encrypt_sha1($total_paid_amount)?>" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Clear Dues</a>
 		<?php
+					}
 				}
 			}
 		?>

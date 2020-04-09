@@ -659,4 +659,24 @@ class Booking_Model extends CI_Model
         $query = $this->db->get()->result();
         return $query;
     }
+    public function pay_and_checkout($booking_id,$booking_room,$payment){
+        $this->db->update('booking',array('checkout_status'=>'Yes'),array('id'=>$booking_id));
+        if($this->db->affected_rows()>0){
+            $update_room = $this->update_room_checkout($booking_id,$booking_room);
+            if($update_room>0){
+                $this->insert_payment($payment);
+                return true;
+            }
+        }else{
+            return false;
+        }
+    }
+    public function update_room_checkout($booking_id,$booking_room,$payment){
+        $this->db->update('booking_room',$booking_room,array('booking_id'=>$booking_id));
+        return $this->db->affected_rows();
+    }
+    public function insert_payment($payment){
+        $this->db->insert('booking_payment',$payment);
+        return true;
+    }
 }

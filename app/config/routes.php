@@ -163,6 +163,8 @@ $route['admin/booking/get-paid/(:any)'] = "Booking_Controller/get_booking_due_am
 $route['admin/booking/checkin/(:any)'] = "Booking_Controller/booking_checkin/$1";
 $route['admin/booking/getcheckin/(:any)'] = "Booking_Controller/get_checkin/$1";
 $route['admin/booking/checkout/(:any)/(:any)'] = "Booking_Controller/booking_checkout/$1/$2";
+$route['admin/booking/checkout_date/(:any)/(:any)'] = "Booking_Controller/checkout_date/$1/$2";
+$route['admin/booking/invoice/(:any)'] = "Booking_Controller/invoice/$1";
 // End Hotel Booking //
 
 // Start Coupon //

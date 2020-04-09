@@ -120,7 +120,6 @@ $(document).on('keyup',".serach_expe",function(){
     $('#'+ide).autocomplete({
         method : 'POST',
         source: "ajax/searcExtraExpenses",
-        //clearButton: true,
         select: function (event, ui) {            
             var form = $(this).closest('form');
             form.find('input[name=description]').val(ui.item.detail.description);
