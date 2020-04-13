@@ -83,9 +83,9 @@ echo form_hidden("checkout_date",$checkout_date);
 							{
 								//  Checkin Time calculation  //
 								if($room_detail_value->hotel_checkin_time > date("H:i:s",strtotime($room_detail_value->checkin_time))){
-									$ext_in_t = 0;
-								}else{
 									$ext_in_t = 1;
+								}else{
+									$ext_in_t = 0;
 								}
 								//  Checkin Time calculation  //
 								
@@ -320,29 +320,7 @@ echo form_hidden("checkout_date",$checkout_date);
 				</tbody>
 			</table>
 		</div>
-		<!-- <div class="col-sm-12"> -->
 			<button type="submit" name="pay" value="submit" class="btn btn-primary">Pay & CheckOut</button>
-		<!-- </div> -->
-		<?php
-			// if($booking->status!='Canceled'){
-			// 	if($room->checkin_time=='0000-00-00 00:00:00'){
-		?>
-			<!-- <a href="<?=AUTHOR_URL."booking/cancel/".$id?>" class="btn btn-danger" data-toggle="modal" data-target="#myModal">Cancel Booking</a> -->
-			<!-- <a href="<?=AUTHOR_URL."booking/checkin/".$id?>" class="btn btn-primary">CheckIn</a> -->
-		<?php
-				// }else{
-		?>
-			<!-- <a href="<?=AUTHOR_URL."booking/extraCharge/".$id?>" class="btn btn-primary">Extra Exp</a> -->
-			<!-- <a href="<?=AUTHOR_URL."booking/checkout/".$id?>" class="btn btn-primary">CheckOut</a> -->
-		<?php
-				// }
-				// if($booking->gross_amount != $total_paid_amount){
-		?>
-			<!-- <a href="<?=AUTHOR_URL."booking/pay/".$id.'/'.$this->helper->encrypt_sha1($booking->gross_amount).'/'.$this->helper->encrypt_sha1($total_paid_amount)?>" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Clear Dues</a> -->
-		<?php
-				// }
-			// }
-		?>
 	</div>
 </div>
 <?= form_close() ?>

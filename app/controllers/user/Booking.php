@@ -8,6 +8,7 @@ class Booking extends MY_Controller
 
         // load the model
 		$this->load->model('user/Home_Model');
+		$this->load->model('user/Hotel');
 		$this->load->library('form_validation');
     }
 	// public function index(){
@@ -49,6 +50,7 @@ class Booking extends MY_Controller
 			}
 		}
 		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+		$this->data['hotel_category'] = $this->Hotel->get_hotel_category();
 		$this->page_userconstruct('hotels_list' , $this->data);
 	}
 	public function booking_hotel($data){

@@ -11,6 +11,9 @@ class Booking_Controller extends MY_Controller
 	function __construct()
 	{
 		parent :: __construct();
+		if ( ! $this->loggedIn) {
+            redirect('admin/login');
+		}
         $this->lang->load('auth', $this->Settings->user_language);
         $this->load->library('form_validation');
         $this->form_validation->set_error_delimiters($this->config->item('error_start_delimiter', 'ion_auth'), $this->config->item('error_end_delimiter', 'ion_auth'));
@@ -420,7 +423,18 @@ class Booking_Controller extends MY_Controller
         $meta = array('page_title' => 'Hotel Booking', 'bc' => $bc);
         $this->page_construct('booking/checkout', $meta, $this->data);
 	}
-	public function invoice($id){
-		print_r($this->helper->decrypt_sha1($id));
+	public function invoice($id){ 
+		$this->data['booking']=$this->Booking_Model->get_booking_detail($this->helper->decrypt_sha1($id));
+		$booking_detail = $this->data['booking'];
+		$this->data['booked_for']=$this->site->getUser($booking_detail->user_id);
+		$this->data['hotel']=$this->Booking_Model->get_hotel_details($booking_detail->hotel_id,1);
+		$this->data['room_detail']=$this->Booking_Model->get_room_details_by_booking_id($this->helper->decrypt_sha1($id));
+		$this->data['success_payment_detail']=$this->Payment_Model->getSuccessfullPaymentDetail($this->helper->decrypt_sha1($id));
+		$this->data['sel_extea_exp'] = $this->Booking_Model->select_extra_exp_detail_by_id($this->helper->decrypt_sha1($id));
+		$this->data['id'] = $id;
+        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => "#", 'page' => lang('Hotel Booking')), array('link' => "#", 'page' => lang('Invoice')));
+        $meta = array('page_title' => 'Hotel Booking', 'bc' => $bc);
+        $this->page_construct('booking/invoice', $meta, $this->data);
 	}
 }

@@ -40,6 +40,7 @@
                                             echo form_hidden($arr);
                                             echo form_input(array("name"=>"checkin","class"=>"daterange-startdate","value"=>set_value("checkin"),"type"=>"hidden"));
                                             echo form_input(array("name"=>"checkout","class"=>"daterange-enddate","value"=>set_value("checkout"),"type"=>"hidden"));
+                                            echo form_input(array("name"=>"hotel_category","value"=>set_value("hotel_category"),"type"=>"hidden"));
                                         ?>
                                             <div class="row">
                                                 <div class="col-xs-12 col-sm-9 col-md-10">
@@ -130,74 +131,24 @@
                             <!-- star -->
                             <div class="sidber-box cats-star">
                                 <div class="cats-title">
-                                    Star Category
+                                    Hotel Category
                                 </div>
                                 <div class="checkbox-star">
-                                    <div class="checkbox">
-                                        <label>
-                                            <input type="checkbox" value="">
-                                            <span class="cr"><i class="cr-icon glyphicon glyphicon-ok"></i></span>
-                                            <span class="star">
-                                                <i class="fa fa-star"></i>
-                                                <i class="fa fa-star"></i>
-                                                <i class="fa fa-star"></i>
-                                                <i class="fa fa-star"></i>
-                                                <i class="fa fa-star"></i>
-                                            </span>
-                                        </label>
-                                    </div>
-                                    <div class="checkbox">
-                                        <label>
-                                            <input type="checkbox" value="">
-                                            <span class="cr"><i class="cr-icon glyphicon glyphicon-ok"></i></span>
-                                            <span class="star">
-                                                <i class="fa fa-star"></i>
-                                                <i class="fa fa-star"></i>
-                                                <i class="fa fa-star"></i>
-                                                <i class="fa fa-star"></i>
-                                                <i class="fa fa-star-o"></i>
-                                            </span>
-                                        </label>
-                                    </div>
-                                    <div class="checkbox">
-                                        <label>
-                                            <input type="checkbox" value="">
-                                            <span class="cr"><i class="cr-icon glyphicon glyphicon-ok"></i></span>
-                                            <span class="star">
-                                                <i class="fa fa-star"></i>
-                                                <i class="fa fa-star"></i>
-                                                <i class="fa fa-star"></i>
-                                                <i class="fa fa-star-o"></i>
-                                                <i class="fa fa-star-o"></i>
-                                            </span>
-                                        </label>
-                                    </div>
-                                    <div class="checkbox">
-                                        <label>
-                                            <input type="checkbox" value="">
-                                            <span class="cr"><i class="cr-icon glyphicon glyphicon-ok"></i></span>
-                                            <span class="star">
-                                                <i class="fa fa-star"></i>
-                                                <i class="fa fa-star"></i>
-                                                <i class="fa fa-star-o"></i>
-                                                <i class="fa fa-star-o"></i>
-                                                <i class="fa fa-star-o"></i>
-                                            </span>
-                                        </label>
-                                    </div>
-                                    <div class="checkbox">
-                                        <label>
-                                            <input type="checkbox" value="">
-                                            <span class="cr"><i class="cr-icon glyphicon glyphicon-ok"></i></span>
-                                            <span class="star">
-                                                <i class="fa fa-star"></i>
-                                                <i class="fa fa-star-o"></i>
-                                                <i class="fa fa-star-o"></i>
-                                                <i class="fa fa-star-o"></i>
-                                                <i class="fa fa-star-o"></i>
-                                            </span>
-                                        </label>
-                                    </div>
+                                    <?php
+                                        foreach ($hotel_category as $hotel_category_key => $hotel_category_value) {
+                                    ?>
+                                        <div class="checkbox">
+                                            <label>
+                                                <input type="checkbox" class="hotel_category_id" value="<?=$hotel_category_value->id?>">
+                                                <span class="cr"><i class="cr-icon glyphicon glyphicon-ok"></i></span>
+                                                <span class="star">
+                                                <?=$hotel_category_value->name?>
+                                                </span>
+                                            </label>
+                                        </div>
+                                    <?php
+                                        }
+                                    ?>
                                 </div>
                             </div>
                             <!-- Facility -->
@@ -1001,5 +952,13 @@
                 $("#hotel_list").html(result);
             }
         });
+    });
+    $(document).on('click','.hotel_category_id',function(){
+        var category_id = $(this).val();
+        var city = $( "input[name='city']" ).val();
+        var state = $( "input[name='state']" ).val();
+        var checkin = $( "input[name='checkin']" ).val();
+        var checkout = $( "input[name='checkout']" ).val();
+        alert("category id = "+category_id+" City = "+city+" State = "+state+" CheckIn = "+checkin+" CheckOut = "+checkout);
     });
 </script>
