@@ -30,12 +30,12 @@ class Booking_Model extends CI_Model
         return $q->result_array();
     }
 
-    public function search_hotel($state, $city, $CheckIn, $CheckOut,$client_id=0){
-        
+    public function search_hotel($state, $city, $CheckIn, $CheckOut,$client_id=0,$room_category){
         $this->db->select('hotel_master.*,state.stateName,city.DistrictName as cityName')
         ->from('hotel_master')
         ->join('city','city.DistCode=hotel_master.city','left')
-        ->join('state','state.StCode=hotel_master.state','left');
+        ->join('state','state.StCode=hotel_master.state','left')
+        ->join('room_type','room_type.hotel_id=hotel_master.id','inner');
         if(!empty($client_id) && $client_id !=0)
         {
             $this->db->where('client_id',$client_id);
@@ -47,9 +47,12 @@ class Booking_Model extends CI_Model
         else{
             $this->db->where(array('state'=>$state));
         }
+        if(!empty($room_category)){
+            $this->db->where_in('room_type.room_type',$room_category);
+        }
+        $this->db->group_by('hotel_master.id');
         $this->db->where('status','Active');
         $hotels = $this->db->get()->result_array();
-        
         foreach ($hotels as $key => &$hotel) {
             $categories = $this->availbleRoomsForHotel($hotel['id'],$CheckIn, $CheckOut);
             $urlArray = array(
@@ -94,9 +97,6 @@ class Booking_Model extends CI_Model
                 $category['faclities'] = $this->get_facility_byCat($category_id);
             }
         }
-        // print_r("<pre>");
-        // print_r($hotel);
-        // die();
         return $hotel;
     }
 

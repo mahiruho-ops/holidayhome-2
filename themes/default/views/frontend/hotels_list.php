@@ -214,7 +214,7 @@
                                 <div class="tab-pane fade active in" id="hotels_list" role="tabpanel" aria-labelledby="home-tab">
                                     <div class="row">
                                         <div class="col-sm-12">
-                                            <div class="hotel-list-content">
+                                            <div class="hotel-list-content" id="hotel_list">
                                             <?php
                                                 if(count($hotels)>0){
                                                     foreach ($hotels as $hotels_key => $hotels_value) {
@@ -953,12 +953,27 @@
             }
         });
     });
+    var hotel_room_cat = [];
     $(document).on('click','.hotel_category_id',function(){
-        var category_id = $(this).val();
+        hotel_room_cat.length = 0;
         var city = $( "input[name='city']" ).val();
         var state = $( "input[name='state']" ).val();
         var checkin = $( "input[name='checkin']" ).val();
         var checkout = $( "input[name='checkout']" ).val();
-        alert("category id = "+category_id+" City = "+city+" State = "+state+" CheckIn = "+checkin+" CheckOut = "+checkout);
+        $(".hotel_category_id").each(function() {
+            if($(this).is(":checked")){
+                hotel_room_cat.push($(this).val());
+            }
+        });
+        $.ajax({
+            method:"POST",
+            url:"<?=base_url('Ajax/search_hotel_by_room_category')?>",
+            data:{city:city,state:state,checkin:checkin,checkout:checkout,hotel_room_cat:hotel_room_cat,<?= $this->security->get_csrf_token_name() ?>:"<?= $this->security->get_csrf_hash() ?>"},
+            success:function(res){
+                // console.log(res);
+                $("#hotel_list").html(res);
+                
+            }
+        });
     });
 </script>
