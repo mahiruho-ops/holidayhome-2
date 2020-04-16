@@ -970,7 +970,6 @@
             url:"<?=base_url('Ajax/search_hotel_by_room_category')?>",
             data:{city:city,state:state,checkin:checkin,checkout:checkout,hotel_room_cat:hotel_room_cat,<?= $this->security->get_csrf_token_name() ?>:"<?= $this->security->get_csrf_hash() ?>"},
             success:function(res){
-                // console.log(res);
                 $("#hotel_list").html(res);
                 
             }

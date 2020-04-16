@@ -14,7 +14,7 @@
             <div class="col-md-6">
                 <div class="row">
                     <div class="col-md-2">
-                        <img class="img-thumbnail" src = "<?=base_url('assets/uploads/hotel_image/').$sel_person->image?>"/>
+                        <img class="img-thumbnail" src = "<?=base_url('assets/uploads/hotel_image/').$sel_person->image['image']?>"/>
                     </div>
                     <div class="col-md-10">
                         <h3 class="header">Booking Id = <?=$sel_person->order_id?></h3>
@@ -44,7 +44,7 @@
                     <div class="panel-heading">
                         <h4 class="panel-title">CheckIn Detail</h4>
                         <div class="col-sm-4" style="float: right;">
-                            <input type="text" name="checkin_date" class="datetime form-control" id="" placeholder="CheckIn Date" autocomplete="off">
+                            <input type="text" name="checkin_date" class="datetime form-control" id="" placeholder="CheckIn Date" autocomplete="off" require>
                         </div>
                     </div>
                     <table class="table table-responsive">

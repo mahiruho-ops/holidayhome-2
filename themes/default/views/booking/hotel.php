@@ -295,10 +295,17 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
         </div>
         <?php
         }
+?>
+<input type="submit" class="btn btn-primary" value="Book Now"/>
+<?php
+    }else{
+?>
+    <h1>Room Not found</h1>
+<?php
     }
 ?>
 </div>
-<input type="submit" class="btn btn-primary" value="Book Now"/>
+
 <?=form_close()?>
 
             
