@@ -9,11 +9,22 @@ class Hotel_Model extends CI_Model
         $this->db->insert('bed',$data);
         return true;
     }
+    public function insert_amenity($data){
+        $this->db->insert('amenities',$data);
+        return true;
+    }
     public function select_bed_by_id($id){
         return $this->db->get_where('bed',array('id'=>$this->helper->decrypt_sha1($id),"client_id"=>$this->Client_id))->row();
     }
+    public function amenity($id){
+        return $this->db->get_where('amenities',array('id'=>$id,"client_id"=>$this->Client_id))->row();
+    }
     public function update_bed($data,$id){
         $this->db->update("bed",$data,array("id"=>$this->helper->decrypt_sha1($id)));
+        return true;
+    }
+    public function update_aminity($data,$id){
+        $this->db->update("amenities",$data,array("id"=>$id));
         return true;
     }
     public function delete_bed($id){

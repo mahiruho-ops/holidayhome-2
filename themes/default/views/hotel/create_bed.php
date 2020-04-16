@@ -5,7 +5,7 @@
             <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><i class="fa fa-2x">&times;</i>
             </button>
             <h4 class="modal-title" id="myModalLabel">Create Bed</h4>
-            <h4 class="modal-title" id="myModalLabel"></h4>
+            
         </div>
         <?php
             $attrib = array('data-toggle' => 'validator', 'role' => 'form');
@@ -17,14 +17,14 @@
                     <div class="form-group">
                         <?php echo lang('Bed Name', 'bed_name'); ?>
                         <div class="controls">
-                            <?php echo form_input("bed_name","","class='form-control' required autocomplete='off'");?>
+                            <?php echo form_input("bed_name","","class='form-control' id='bed_name' required autocomplete='off'");?>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
         <div class="modal-footer">
-            <?php echo form_submit('forward', 'Add', 'class="btn btn-primary"'); ?>
+            <?php echo form_submit('add', 'Add', 'class="btn btn-primary"'); ?>
         </div>
     </div>
     <?php echo form_close(); ?>

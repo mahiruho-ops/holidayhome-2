@@ -27,7 +27,7 @@
             </div>
           </div> 
           <div class="col-lg-12">
-            <button type="submit" class="btn btn-primary">sumbit</button>
+            <button type="submit" class="btn btn-primary">Sumbit</button>
           </div>
       </div>
     </div>

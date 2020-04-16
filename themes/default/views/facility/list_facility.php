@@ -16,13 +16,10 @@
                 });
                 $.ajax({'dataType': 'json', 'type': 'POST', 'url': sSource, 'data': aoData, 'success': fnCallback});
             },
-            "aoColumns": [{
-                "bSortable": false,
-                "mRender": checkbox
-            }, null, null,{"bSortable":false}]
+            "aoColumns": [null, null,{"bSortable":false}]
         }).fnSetFilteringDelay().dtFilter([
-            {column_number: 1, filter_default_label: "[Facility Name]", filter_type: "text", data: []},
-            {column_number: 2, filter_default_label: "[Price]", filter_type: "text", data: []},
+            {column_number: 0, filter_default_label: "[Facility Name]", filter_type: "text", data: []},
+            {column_number: 1, filter_default_label: "[Price]", filter_type: "text", data: []},
         ], "footer");
     });
 </script>
@@ -31,7 +28,7 @@
 ?>
 <div class="box">
     <div class="box-header">
-        <h2 class="blue"><i class="fa-fw fa fa-info-circle"></i>Facility List</h2>
+        <h2 class="blue"><i class="fa-fw fa fa-bath"></i>Facility List</h2>
         <div class="box-icon">
             <ul class="btn-tasks">
                 <li class="dropdown">
@@ -57,25 +54,21 @@
                            class="table table-bordered table-hover table-striped">
                         <thead>
                         <tr>
-                            <th style="min-width:30px; width: 30px; text-align: center;">
-                                <input class="checkbox checkth" type="checkbox" name="check"/>
-                            </th>
-                            <th class="col-xs-5">Facility Name</th>
-                            <th class="col-xs-5">Price</th>
-                            <th style="width:80px;"><?php echo lang('actions'); ?></th>
+                            
+                            <th class="col-xs-8">Facility Name</th>
+                            <th class="col-xs-2">Price</th>
+                            <th style="width:80px;">Action</th>
                         </tr>
                         </thead>
                         <tbody>
                         <tr>
-                            <td colspan="10" class="dataTables_empty"><?= lang('loading_data_from_server') ?></td>
+                            <td colspan="3" class="dataTables_empty"><?= lang('loading_data_from_server') ?></td>
                             
                         </tr>
                         </tbody>
                         <tfoot class="dtFilter">
                         <tr class="active">
-                            <th style="min-width:30px; width: 30px; text-align: center;">
-                                <input class="checkbox checkft" type="checkbox" name="check"/>
-                            </th>
+                           
                             <th></th>
                             <th></th>
                             <th style="width:85px;"><?= lang("actions"); ?></th>

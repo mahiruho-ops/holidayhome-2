@@ -200,7 +200,7 @@ class Hotel_Controller extends MY_Controller
         else
         {
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => lang('Hotel')));
+            $bc = array(array('link' => base_url('admin'), 'page' => lang('home')),array('link'=>base_url('admin/hotel'),'page'=>'Hotels'), array('link' => '#', 'page' => 'New Hotel'));
             $meta = array('page_title' => lang('Add Hotel'), 'bc' => $bc);
             $this->data['categories'] = $this->Hotel_Model->allRoomTypesForHotel();
             $this->data['amenities'] = $this->Hotel_Model->allAminitiesForHotel();

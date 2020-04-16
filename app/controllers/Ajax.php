@@ -95,12 +95,9 @@ class Ajax extends CI_Controller
         }else{
             $edit_link = anchor(AUTHOR_URL.'facility/update-facility/$1','<i class="fa fa-edit"></i> Edit Facility');
             // $delete_link = anchor(AUTHOR_URL.'facility/delete-facility/$1', '<i class="fa fa-file-text-o"></i> Delete Facility');
-            $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>"
-            . lang('r_u_sure') . "</p><a class='btn btn-danger' href='" . AUTHOR_URL.'facility/delete-facility/$1' . "'>"
-            . lang('i_m_sure') . "</a> <button class='btn po-close'>" . lang('no') . "</button>\"  rel='popover'><i class=\"fa fa-arrow-circle-o-down\"></i>Delete Facility</a>";
+            $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>Are you Sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'facility/delete-facility/$1' . "'>Yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-trash\"></i>Delete Facility</a>";
             $action = '<div class="text-center"><div class="btn-group text-left">'
-            . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
-            . lang('actions') . ' <span class="caret"></span></button>
+            . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action<span class="caret"></span></button>
             <ul class="dropdown-menu pull-right" role="menu">
                 <li>' . $edit_link . '</li>
                 <li>' . $delete_link . '</li>
@@ -109,7 +106,7 @@ class Ajax extends CI_Controller
            $this->datatables->select('id,name,price')
             ->from('facility')
             ->where('client_id',$this->Client_id);
-            $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)");
+            $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)")->unset_column('id');
             echo $this->datatables->generate();
         }
     }
@@ -196,15 +193,11 @@ class Ajax extends CI_Controller
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
             $edit_link = anchor(AUTHOR_URL.'category/update-category/$1','<i class="fa fa-edit"></i> Edit Room Type');
-            // $delete_link = anchor(AUTHOR_URL.'category/delete-category/$1', '<i class="fa fa-file-text-o"></i> Delete Category');
-            // $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>".lang('r_u_sure')."</p><a class='btn btn-danger' href='" . AUTHOR_URL.'category/delete-category/$1' . "'>".lang('i_m_sure')."</a> <button class='btn po-close'>".lang('no')."</button>\"  rel='popover'><i class=\"fa fa-arrow-circle-o-down\"></i>Delete</a>";
-            $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>"
-            . lang('r_u_sure') . "</p><a class='btn btn-danger' href='" . AUTHOR_URL.'category/delete-category/$1' . "'>"
-            . lang('i_m_sure') . "</a> <button class='btn po-close'>" . lang('no') . "</button>\"  rel='popover'><i class=\"fa fa-arrow-circle-o-down\"></i>Delete</a>";
-            $view_link = anchor(AUTHOR_URL.'category/view-category/$1', '<i class="fa fa-file-text-o"></i> View Room Type');
+            
+            $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>Are you sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'category/delete-category/$1' . "'>Yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-trash\"></i> Delete</a>";
+            $view_link = anchor(AUTHOR_URL.'category/view-category/$1', '<i class="fa fa-eye"></i> View Detail');
             $action = '<div class="text-center"><div class="btn-group text-left">'
-            . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
-            . lang('actions') . ' <span class="caret"></span></button>
+            . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action  <span class="caret"></span></button>
             <ul class="dropdown-menu pull-right" role="menu">
                 <li>' . $edit_link . '</li>
                 <li>' . $delete_link . '</li>
@@ -214,7 +207,7 @@ class Ajax extends CI_Controller
            $this->datatables->select('id,name')
             ->from('category')
             ->where('client_id',$this->Client_id);
-            $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)");
+            $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)")->unset_column('id');
             echo $this->datatables->generate();
         }
     }
@@ -307,10 +300,10 @@ class Ajax extends CI_Controller
             // $delete_link = anchor(AUTHOR_URL.'hotel/delete-hotel/$1', '<i class="fa fa-trash"></i> Delete Hotel');
             $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>"
             . lang('r_u_sure') . "</p><a class='btn btn-danger' href='" . AUTHOR_URL.'hotel/delete-hotel/$1' . "'>"
-            . lang('i_m_sure') . "</a> <button class='btn po-close'>" . lang('no') . "</button>\"  rel='popover'><i class=\"fa fa-arrow-circle-o-down\"></i>Delete</a>";
+            . lang('i_m_sure') . "</a> <button class='btn po-close'>" . lang('no') . "</button>\"  rel='popover'><i class=\"fa fa-trash\"></i> Delete</a>";
             $room_link = anchor(AUTHOR_URL.'hotel/add-room/$1', '<i class="fa fa-plus"></i> New Room');
             $list_room_link = anchor(AUTHOR_URL.'hotel/list-room/$1', '<i class="fa fa-list"></i> Room List');
-            $view_link = anchor(AUTHOR_URL.'hotel/view-hotel/$1','<i class="fa fa-list"></i> view Hotel');
+            $view_link = anchor(AUTHOR_URL.'hotel/view-hotel/$1','<i class="fa fa-eye"></i> Detail');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action<span class="caret"></span></button>
             <ul class="dropdown-menu pull-right" role="menu">
@@ -476,6 +469,20 @@ class Ajax extends CI_Controller
         ->where('client_id',$this->Client_id)
         ->order_by('id');
         $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)");
+        echo $this->datatables->generate();
+    }
+
+    public function get_amenities(){
+        $edit_link = anchor(AUTHOR_URL.'amenities/edit/$1', '<i class="fa fa-edit"></i>', 'data-toggle="modal" data-target="#myModal"');
+        
+        
+        $this->datatables
+        ->select('amenity_name,description,id')
+        ->from("amenities")
+        ->where('client_id',$this->Client_id)
+        ->order_by('id');
+        $this->datatables->add_column("Actions", $edit_link, "encrypt_sha1(id)")
+        ->unset_column('id');
         echo $this->datatables->generate();
     }
     public function get_price_by_room_type(){

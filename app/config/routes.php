@@ -175,6 +175,11 @@ $route['admin/coupon/delete/(:any)'] = "Coupon/delete/$1";
 $route['admin/coupon/view/(:any)'] = "Coupon/show/$1";
 // End Coupon //
 
+// Start Amenities //
+$route['admin/amenities/add'] = "Amenities/add";
+$route['admin/amenities'] = "Amenities/index";
+$route['admin/amenities/edit/(:any)'] = "Amenities/edit/$1";
+
 //  Start User Permission  //
 $route['admin/user-permission/(:any)'] = "Setting/create_user_permission/$1";
 //  End User Permission  //
