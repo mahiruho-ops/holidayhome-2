@@ -65,6 +65,10 @@ class Booking_Controller extends MY_Controller
 		$this->data['checkOutDate'] = $_GET['checkout'];
 		$this->data['hotel_id'] = $this->helper->encrypt_sha1($_GET['hotel_id']);
 		$this->data['hotel'] = $this->Booking_Model->hotel_summary($_GET['hotel_id'], $_GET['checkin'], $_GET['checkout']);
+		if($this->data['hotel']['error']==0){
+			$this->session->set_flashdata('error','You can not book ('.$this->data['hotel']['data']->hotel_name.') before '.$this->data['hotel']['data']->booking_before_day.' days  !');
+			redirect($_SERVER['HTTP_REFERER']);
+		}
 		$this->data['get_users']=$this->Booking_Model->get_user();
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
         $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/details'), 'page' => lang('Hotel Details')));
@@ -429,6 +433,7 @@ class Booking_Controller extends MY_Controller
 		$this->data['booked_for']=$this->site->getUser($booking_detail->user_id);
 		$this->data['hotel']=$this->Booking_Model->get_hotel_details($booking_detail->hotel_id,1);
 		$this->data['room_detail']=$this->Booking_Model->get_room_details_by_booking_id($this->helper->decrypt_sha1($id));
+		$this->data['hotel_images'] = $this->Booking_Model->hotel_images($booking_detail->hotel_id);
 		$this->data['success_payment_detail']=$this->Payment_Model->getSuccessfullPaymentDetail($this->helper->decrypt_sha1($id));
 		$this->data['sel_extea_exp'] = $this->Booking_Model->select_extra_exp_detail_by_id($this->helper->decrypt_sha1($id));
 		$this->data['id'] = $id;

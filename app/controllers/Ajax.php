@@ -1020,6 +1020,17 @@ public function fb_login(){
         }
     }
 //  End Extra Expences  //
+    public function search_hotel_by_room_category(){
+        $this->Settings = $this->site->get_setting();
+        $this->theme = $this->Settings->theme . '/views/';
+        $stateId=$this->input->post('state');
+        $cityId=$this->input->post('city');
+        $checkin=$this->input->post('checkin');
+        $checkout=$this->input->post('checkout');
+        $room_category = $this->input->post('hotel_room_cat');
+        $this->data['hotels'] = $this->Booking_Model->search_hotel($stateId,$cityId,$checkin,$checkout,$this->Client_id,$room_category);
+        echo $this->load->view($this->theme.'frontend/search_hotel_view',$this->data);
+    }
     
 }
 ?>

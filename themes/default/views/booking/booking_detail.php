@@ -232,13 +232,13 @@
 			</table>
 		</div>
 		<?php
-			if($booking->checkout_status=="Yes"){
+			if($booking->status=="CheckOut"){
 		?>
 			<a href="<?=AUTHOR_URL."booking/invoice/".$id?>" class="btn btn-primary">View Invoice</a>
 		<?php
 			}else{
 				if($booking->status!='Canceled'){
-					if($room->checkin_time=='0000-00-00 00:00:00'){
+					if($booking->status=='Booked'){
 		?>
 			<a href="<?=AUTHOR_URL."booking/cancel/".$id?>" class="btn btn-danger" data-toggle="modal" data-target="#myModal">Cancel Booking</a>
 			<a href="<?=AUTHOR_URL."booking/checkin/".$id?>" class="btn btn-primary">CheckIn</a>
