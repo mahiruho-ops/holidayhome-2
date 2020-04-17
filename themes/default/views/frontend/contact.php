@@ -57,40 +57,55 @@
                             </div>
                         </div>
                         <div class="col-sm-8">
+                            <?php if ($message || $this->session->flashdata('message')) { ?>
+                                <div class="alert alert-success">
+                                    <button data-dismiss="alert" class="close" type="button">×</button>
+                                    <?= $message ? $message : $this->session->flashdata('message'); ?>
+                                </div>
+                            <?php } ?>
+                            <?php if ($error || $this->session->flashdata('error')) { ?>
+                                <div class="alert alert-danger">
+                                    <button data-dismiss="alert" class="close" type="button">×</button>
+                                    <?= $error ? $error : $this->session->flashdata('error'); ?>
+                                </div>
+                            <?php } ?>
                             <div class="contact-form">
-                                <form>
+                                <!-- <form action="<?=base_url()?>contact" method="post"> -->
+                                <?php echo form_open('contact', 'class="login" data-toggle="validator"'); ?>
                                     <h2>Let's Talk!</h2>
                                     <div class="row">
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label>First Name</label>
-                                                <input type="text" class="form-control" id="f_name" name="f_name" placeholder="Enter your First Name">
+                                                <input type="text" class="form-control" id="f_name" name="f_name" placeholder="Enter your First Name" value="<?=set_value('f_name')?>">
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label>Last Name</label>
-                                                <input type="text" class="form-control" id="l_name" name="l_name" placeholder="Enter Your Last Name">
+                                                <input type="text" class="form-control" id="l_name" name="l_name" placeholder="Enter Your Last Name" value="<?=set_value('l_name')?>">
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label>Email</label>
-                                                <input type="text" class="form-control" id="email" name="email" placeholder="Enter Your Email">
+                                                <input type="text" class="form-control" id="email" name="email" placeholder="Enter Your Email" value="<?=set_value('email')?>">
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label>Phone</label>
-                                                <input type="text" class="form-control" id="phone" name="phone" placeholder="Phone Number">
+                                                <input type="text" class="form-control" id="phone" name="phone" placeholder="Phone Number" value="<?=set_value('phone')?>">
                                             </div>
                                         </div>
                                     </div>
                                     <div class="form-group">
                                         <label></label>
-                                        <textarea class="form-control" id="message" name="message" placeholder="Your Comment" rows="5"></textarea>
+                                        <textarea class="form-control" id="message" name="message" placeholder="Your Comment" rows="5"><?=set_value('message')?></textarea>
                                     </div>
-                                    <a href="#" class="thm-btn">Submit</a>
+                                    <!-- <button type="submit" class="thm-btn">Submit</button> -->
+                                    <button type="submit" class="thm-btn">Submit</button>
+                                    <!-- <a href="#" class="thm-btn">Submit</a> -->
                                 </form>
                             </div>
                         </div>

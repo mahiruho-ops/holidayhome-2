@@ -149,6 +149,12 @@
                         <input type="text" name="status" class="form-control" id="status" value='<?=$sel_hotel->status?>' readonly />
                 </div>
             </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="booking_before_day">Booking Before Day</label>
+                    <input type="text" name="booking_before_day" id="booking_before_day" class="form-control" placeholder="Please Enter Booking Before Day" value="<?=$sel_hotel->booking_before_day?>" readonly >
+                </div>
+            </div>
             <div class="col-sm-12">
                 <h4>Position on Google Map</h4>
                 <hr class="seperator">

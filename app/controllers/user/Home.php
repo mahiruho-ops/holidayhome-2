@@ -23,7 +23,62 @@ class Home extends MY_Controller
         $this->page_userconstruct('about');
 	}
 	public function contact(){
-		$this->page_userconstruct('contact');
+        $this->form_validation->set_rules('f_name', lang("First Name"), 'required');
+        $this->form_validation->set_rules('l_name', lang("Last Name"), 'required');
+        $this->form_validation->set_rules('email', lang("Email Id"), 'required|valid_email');
+        $this->form_validation->set_rules('phone', lang("Contact"), 'required|numeric|max_length[10]');
+        $this->form_validation->set_rules('message', lang("Message"), 'required');
+        if($this->form_validation->run() === true)
+        { 
+			$data = array(
+				'first_name' 		=> $this->input->post('f_name') ,
+				'last_name'		 	=> $this->input->post('l_name') , 
+				'email' 			=> $this->input->post('email') , 
+				'contact' 			=> $this->input->post('phone') , 
+				'query' 			=> $this->input->post('message') , 
+				'create_date' 		=> date("Y-m-d H:i:s") , 
+			);
+        }
+        if($this->form_validation->run() === true && $this->Home_Model->create_contact($data))
+        {
+			$this->send_mail_query($data);
+            $this->session->set_flashdata("message","Create Contact Successfully ");
+            redirect(base_url('contact'));
+        }
+        else
+        {
+			$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+            $this->page_userconstruct('contact',$this->data);
+        }
+		
+	}
+	public function send_mail_query($data){
+		$config = Array(
+			'protocol' => 'smtp',
+			'smtp_host' => 'mahiruho.com',
+			'smtp_port' => 587,
+			'smtp_user' => 'holidayhome@mahiruho.com',
+			'smtp_pass' => 'HolidayHome@1234',
+			'mailtype' => 'html',
+			'charset' => 'iso-8859-1',
+			'wordwrap' => TRUE
+		);
+		$message = "Dear ".$data['first_name'].",
+		<br>Thank you for contacting us, our team will will get back to you soon.";
+		$this->load->library('email', $config);
+		$this->email->set_newline("\r\n");
+		$this->email->from('holidayhome@mahiruho.com');
+		$this->email->to($data['email']);
+		$this->email->subject('Your'."'".'s Query');
+		$this->email->message($message);
+		if($this->email->send())
+		{
+			return true;
+		}
+		else
+		{
+			show_error($this->email->print_debugger());
+		}
 	}
 	public function destination(){
 		$this->page_userconstruct('destination');
