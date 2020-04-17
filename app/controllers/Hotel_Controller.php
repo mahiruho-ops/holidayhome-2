@@ -108,6 +108,7 @@ class Hotel_Controller extends MY_Controller
         $this->form_validation->set_rules('hotel_name', lang("Hotel Name"), 'required');
         $this->form_validation->set_rules('addrs', lang("Address"), 'required');
         $this->form_validation->set_rules('contact', lang('Contact'),'numeric|max_length[10]');
+        $this->form_validation->set_rules('booking_before_day',lang("Booking Before Day"),'required');
         if($this->form_validation->run() === true)
         { 
             $data = array(
@@ -127,6 +128,7 @@ class Hotel_Controller extends MY_Controller
                 'update_by'         => $this->session->userdata('user_id') ,
                 'client_id'         => $this->Client_id,
                 'status'            => $this->input->post('status') ,
+                'booking_before_day'=> $this->input->post('booking_before_day') ,
             );
             $data_image = array();
             $i=0;
@@ -213,12 +215,13 @@ class Hotel_Controller extends MY_Controller
         }
         $this->form_validation->set_rules('hotel_name', lang("Hotel Name"), 'required');
         $this->form_validation->set_rules('addrs', lang("Address"), 'required');
+        $this->form_validation->set_rules('booking_before_day',lang("Booking Before Day"),'required');
         if($this->form_validation->run() === true)
         { 
             $data = array(
                 'hotel_name'        => $this->input->post('hotel_name') , 
                 'addrs'             => $this->input->post('addrs') ,
-                'description'       => $this->input->post("discription"),
+                'description'       => $this->input->post("description"),
                 'city'              => $this->input->post('city') ,
                 'state'             => $this->input->post('state') ,
                 'country'           => 'India',
@@ -229,6 +232,7 @@ class Hotel_Controller extends MY_Controller
                 'update_date'       => date('Y-m-d H:i:s'), 
                 'update_by'         => $this->session->userdata('user_id') ,
                 'status'            => $this->input->post('status') ,
+                'booking_before_day'=> $this->input->post('booking_before_day') ,
             );
             $data_image = array();
             $i=0;

@@ -42,7 +42,7 @@ $pageName = explode('/', $url)[2];
                         data-target="#bs-example-navbar-collapse-1">
                         <span class="sr-only">Toggle navigation</span><i class="fa fa-bars"></i>
                     </button>
-                    <a class="navbar-brand" href="<?=base_url('')?>">
+                    <a class="navbar-brand" href="<?=base_url()?>">
                         <img src="<?=base_url('themes/default/assets/frontend/images/logo.png')?>" class="img-resposive"
                             alt="">
                     </a>

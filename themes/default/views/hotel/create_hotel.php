@@ -161,6 +161,12 @@
                     </div>
                 </div>
             </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="booking_before_day">Booking Before Day</label>
+                    <input type="text" name="booking_before_day" id="booking_before_day" class="form-control" placeholder="Please Enter Booking Before Day" value="<?=set_value('booking_before_day')?>">
+                </div>
+            </div>
             <div class="col-sm-12">
                 <h4>Position on Google Map</h4>
                 <hr class="seperator">
@@ -358,5 +364,14 @@ $(document).ready(function() {
             console.log('Browser not support');
         }
     }
+    $(document).on('keyup','#booking_before_day',function() {
+        if($(this).val()!=''){
+            if(!$.isNumeric($(this).val())){
+                $(this).val('');
+                toastr.error('Please Enter only Numeric value !');
+
+            }
+        }
+    });
 });
 </script>

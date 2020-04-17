@@ -121,6 +121,13 @@ class Home_Model extends CI_Model
 		return $get->result();
 	}
 	// End search hotel //
+	
+	// Start Contact //
+	public function create_contact($data){
+		$this->db->insert('users_query',$data);
+		return true;
+	}
+	// End Contact //
 }
 
 ?>
