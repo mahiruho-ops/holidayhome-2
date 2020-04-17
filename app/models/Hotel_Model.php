@@ -382,7 +382,7 @@ class Hotel_Model extends CI_Model
         return $query;
     }
     public function select_hotel_details_by_id($id){
-        $this->db->select('hotel_name,description,addrs,StateName as state,DistrictName as city,pin_code,contact,status,latitude,longitude')
+        $this->db->select('hotel_name,description,addrs,StateName as state,DistrictName as city,pin_code,contact,status,latitude,longitude,checkin_time,checkout_time')
         ->from('hotel_master')
         ->join('state','hotel_master.state=state.StCode','left')
         ->join('city','hotel_master.city=city.DistCode','left')

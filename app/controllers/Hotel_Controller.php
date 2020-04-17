@@ -436,10 +436,10 @@ class Hotel_Controller extends MY_Controller
         }
     }
     public function view_hotel($id){
-        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => AUTHOR_URL.'hotel', 'page' => lang('Hotel Master')));
-        $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
         $this->data['sel_hotel'] = $this->Hotel_Model->select_hotel_details_by_id($this->helper->decrypt_sha1($id));
+        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => base_url('admin/hotel'), 'page' => lang('Hotels')),array('link'=>'#','page'=>$this->data['sel_hotel']->hotel_name));
+        $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
         $this->data['sel_booking'] = $this->Hotel_Model->select_hotel_booking_by_id($this->helper->decrypt_sha1($id));
         $this->page_construct('hotel/view_hotel', $meta, $this->data);
     }

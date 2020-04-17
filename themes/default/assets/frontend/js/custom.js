@@ -243,7 +243,7 @@ $(document).ready(function () {
 
     $('.locationAutoComplete').autocomplete({
         method : 'POST',
-        source: "ajax/searchLocationOrHotel",
+        source: site.base_url+"ajax/searchLocationOrHotel",
         //clearButton: true,
         select: function (event, ui) {
             // console.log(ui);
