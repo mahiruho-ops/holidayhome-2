@@ -76,6 +76,15 @@ class Helper
 		}
 		return "";
 	}
+	public function generate_token($length){
+		$result = '';
+		$characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+		$charactersLength = strlen($characters);
+		for ( $i = 0; $i < $length; $i++ ) {
+			$result .= $characters[round((rand(0,10) / 10) * $charactersLength)];
+		}
+		return $result;
+	}
 }
 
 ?>

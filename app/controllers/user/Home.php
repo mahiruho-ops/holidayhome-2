@@ -30,16 +30,23 @@ class Home extends MY_Controller
         $this->form_validation->set_rules('message', lang("Message"), 'required');
         if($this->form_validation->run() === true)
         { 
+			$token_id = $this->helper->generate_token(10);
 			$data = array(
+				'token_id'			=> $token_id,
 				'first_name' 		=> $this->input->post('f_name') ,
 				'last_name'		 	=> $this->input->post('l_name') , 
 				'email' 			=> $this->input->post('email') , 
 				'contact' 			=> $this->input->post('phone') , 
+				'create_date' 		=> date("Y-m-d H:i:s") , 
+				'status' 			=> 'Open',
+			);
+			$user_query = array(
+				'token_id' 			=> $token_id , 
 				'query' 			=> $this->input->post('message') , 
 				'create_date' 		=> date("Y-m-d H:i:s") , 
 			);
         }
-        if($this->form_validation->run() === true && $this->Home_Model->create_contact($data))
+        if($this->form_validation->run() === true && $this->Home_Model->create_query($data,$user_query))
         {
 			$this->send_mail_query($data);
             $this->session->set_flashdata("message","Create Contact Successfully ");
