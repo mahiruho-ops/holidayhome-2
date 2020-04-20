@@ -106,6 +106,9 @@
         </footer>
         
   </body>
+        <script type="text/javascript">
+            var site = {base_url:"<?=base_url()?>"};
+        </script>
         <!-- jquery ui js -->
         <script src="<?=base_url('themes/default/assets/frontend/js/jquery-ui.min.js')?>" type="text/javascript"></script>
         <!-- bootstrap js -->
@@ -127,5 +130,6 @@
         <script src="<?=base_url('themes/default/assets/frontend/js/jquery.easing.min.js')?>" type="text/javascript"></script>
         <!-- custom -->
         <script src="<?=base_url('themes/default/assets/frontend/js/custom.js')?>" type="text/javascript"></script>
+
 </html>
    

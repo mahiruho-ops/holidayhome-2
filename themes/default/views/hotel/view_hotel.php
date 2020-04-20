@@ -84,126 +84,82 @@
 </style>
 <div class="box">
     <div class="box-header">
-        <h2 class="blue"><i class="fa-fw fa fa-building"></i>View Hotel</h2>
+        <h2 class="blue"><i class="fa-fw fa fa-building"></i><?=$sel_hotel->hotel_name?></h2>
     </div>
     <div class="box-content">
-        <p class="introtext">
-            <?= lang('enter_info'); ?>
-        </p>
+       
         <div class="row">
-            <div class="col-sm-12">
-                <div class="form-group">
-                    <label for="hotel_name">Name</label>
-                    <input type="text" name="hotel_name" id="hotel_name" class="form-control"
-                        value="<?=$sel_hotel->hotel_name?>" placeholder="Hotel Name" readonly>
-                </div>
+            <div class="col-md-4">
+                <h3 class="header"><?=$sel_hotel->hotel_name?></h3>
+                <address>
+                    <?=$sel_hotel->addrs?><br>
+                    <?=$sel_hotel->city . ", " .  $sel_hotel->state . ", Pin - " . $sel_hotel->pin_code?><br>
+                    <abbr title="Phone">P:</abbr> <?=$sel_hotel->contact?>
+                </address>
+                <P><strong>Status:</strong> <?=$sel_hotel->status;?></P>
+                <P><strong>Check-in:</strong> <?=date('h:i A',strtotime($sel_hotel->checkin_time));?></P>
+                <P><strong>Check-out:</strong> <?=date('h:i A',strtotime($sel_hotel->checkout_time));?></P>
+
             </div>
-            <div class="col-sm-12">
-                <div class="form-group">
-                    <label for="hotel_desc">Description</label>
-                    <textarea name="description" id="hotel_desc" class="form-control"
-                        placeholder="Short Description"><?=$sel_hotel->description?></textarea>
-                </div>
+            <div class="col-md-4">
+                <h3 class="header">Description</h3>
+                <?=$sel_hotel->description?>
             </div>
-            <div class="col-sm-12">
-                <h4>Address, Contact Detail &amp; Status</h4>
-                <hr class="seperator">
-            </div>
-            <div class="col-sm-12">
-                <div class="form-group">
-                    <label for="addrs	">Address</label>
-                    <input type="text" name="addrs" id="addrs" class="form-control" value="<?=$sel_hotel->addrs?>"
-                        placeholder="Address" readonly>
-                </div>
-            </div>
-            <div class="col-sm-4">
-                <div class="form-group">
-                    <label for="state">State</label>
-                    <input type="text" class="form-control" id="state" name="state"
-                        value="<?=$sel_hotel->state?>" readonly>
-                </div>
-            </div>
-            <div class="col-sm-4">
-                <div class="form-group">
-                    <label for="city">City</label>
-                    <input type="text" id="city" class="form-control" name="city" value="<?=$sel_hotel->city?>" readonly/>
-                </div>
-            </div>
-            <div class="col-sm-4">
-                <div class="form-group">
-                    <label for="pin_code">Pin Code</label>
-                    <input type="text" name="pin_code" id="pin_code" class="form-control"
-                        value="<?=$sel_hotel->pin_code?>" placeholder="Pin Code" readonly>
-                </div>
-            </div>
-            <div class="col-sm-4">
-                <div class="form-group">
-                    <label for="contact">Contact</label>
-                    <input type="text" name="contact" id="contact" class="form-control"
-                        value="<?=$sel_hotel->contact?>" placeholder="Contact" readonly>
-                </div>
-            </div>
-            <div class="col-sm-4">
-                <div class="form-group">
-                    <label>Status</label>
-                        <input type="text" name="status" class="form-control" id="status" value='<?=$sel_hotel->status?>' readonly />
-                </div>
-            </div>
-            <div class="col-sm-4">
-                <div class="form-group">
-                    <label for="booking_before_day">Booking Before Day</label>
-                    <input type="text" name="booking_before_day" id="booking_before_day" class="form-control" placeholder="Please Enter Booking Before Day" value="<?=$sel_hotel->booking_before_day?>" readonly >
-                </div>
-            </div>
-            <div class="col-sm-12">
-                <h4>Position on Google Map</h4>
-                <hr class="seperator">
-            </div>
-            <div class="col-sm-4">
-                <div class="form-group">
-                    <label for="latitude">Latitude</label>
-                    <input type="text" name="latitude" id="latitude" class="form-control"
-                        value="<?=$sel_hotel->latitude?>" placeholder="Latitude" readonly>
-                </div>
-            </div>
-            <div class="col-sm-4">
-                <div class="form-group">
-                    <label for="longitude">Longitude</label>
-                    <input type="text" name="longitude" id="longitude" class="form-control"
-                        value="<?=$sel_hotel->longitude?>" placeholder="Longitude" readonly>
-                </div>
-            </div>
-            <div class="col-sm-12">
-                <div class="form-group">
-                    <fieldset class="form-group">
-                    </fieldset>
-                    <div class="preview-images-zone ui-sortable">
-                        <?php
-                            foreach ($sel_hotel->hotel_image as $hotle_image_key => $hotel_image_value) {
+            <div class="col-md-4">
+                <?php
+                    if (count($sel_hotel->hotel_image) <= 1) {
+                        foreach($sel_hotel->hotel_image as $key => $value){
+                            $value = (array)$value;
+                            ?>
+                                <img src="<?=base_url('assets/uploads/hotel_image/').$value['image'];?>" class="img-thumbnail" alt="<?=$hotel['hotel_detail']['hotel_name'];?>" style="width:100%; height:200px;">
+                            <?php
+                        }
+                    }else{
                         ?>
-                            <div class="preview-image">
-                                <div class="image-zone">
-                                    <img src="<?=base_url('assets/uploads/hotel_image/'.$hotel_image_value->image)?>" alt="">
-                                </div>
+                        <div id="myCarousel" class="carousel slide hotel_slider" data-ride="carousel">
+                            <!-- Indicators -->
+                            
+
+                            <!-- Wrapper for slides -->
+                            <div class="carousel-inner">
+                                <?php
+                                    foreach($sel_hotel->hotel_image as $key => $value){
+                                        $value = (array)$value;
+                                        ?>
+                                        <div class="item <?=($key==0?'active':'')?>">
+                                            <img src="<?=base_url('assets/uploads/hotel_image/').$value['image'];?>" style="width:100%">
+                                        </div>
+                                        <?php
+                                    }
+                                ?>
+                            
                             </div>
+
+                            <!-- Left and right controls -->
+                            <a class="left carousel-control" href="#myCarousel" data-slide="prev">
+                            <span class="glyphicon glyphicon-chevron-left"></span>
+                            <span class="sr-only">Previous</span>
+                            </a>
+                            <a class="right carousel-control" href="#myCarousel" data-slide="next">
+                            <span class="glyphicon glyphicon-chevron-right"></span>
+                            <span class="sr-only">Next</span>
+                            </a>
+                        </div>
                         <?php
-                            }
-                        ?>
-                    </div>
-                </div>
+                    }
+                ?>
             </div>
+            
             <div class="col-sm-12">
                 <h4>Room Types &amp; Amenities</h4>
                 <hr class="seperator" />
             </div>
-            <div class="col-md-12">
+            <div class="col-md-6">
                 <table class="table table-bordered table-condensed">
                     <thead>
                         <tr>
                             <th>Room Type</th>
-                            <th>Adult Capacity</th>
-                            <th>Child Capacity</th>
-                            <th>Price</th>
+                            
                         </tr>
                     </thead>
                     <tbody>
@@ -215,24 +171,17 @@
                         ?>
                         <tr>
                             <td>
-                                <label><?=$hotel_room_type_value->cat_name?></label>
+                                <?="<strong>$hotel_room_type_value->cat_name</strong> for <strong>$hotel_room_type_value->adult_capacity</strong> adult and <strong>$hotel_room_type_value->child_capacity</strong> children @ Rs. <strong>$hotel_room_type_value->price / Night</strong>";?> 
+
                             </td>
-                            <td>
-                                <input type="text" value="<?=$hotel_room_type_value->adult_capacity?>" class="form-control" readonly>
-                            </td>
-                            <td>
-                                <input type="text" value="<?=$hotel_room_type_value->child_capacity?>" class="form-control" readonly>
-                            </td>
-                            <td>
-                                <input type="text" value="<?=$hotel_room_type_value->price?>" class="form-control" readonly>
-                            </td>
+                            
                         </tr>
                         <?php
                                 }
                             }else{
                         ?>
                         <tr>
-                            <td colspan="4">Please create some room type first.</td>
+                            <td>No rooms created for this hotel.</td>
                         </tr>
                         <?php
                             }
@@ -240,12 +189,12 @@
                     </tbody>
                 </table>
             </div>
-            <div class="col-md-12" style="max-height:258px;overflow:auto">
+            <div class="col-md-6" style="max-height:258px;overflow:auto">
                 <table class="table table-bordered table-condensed">
                     <thead>
                         <tr>
                             <th>Amenities</th>
-                            <th>Description</th>
+                            
                         </tr>
                     </thead>
                     <tbody>
@@ -256,15 +205,15 @@
                                 {
                         ?>
                         <tr>
-                            <td><label><?=$hotel_amenities_value->amenity_name?></label></td>
-                            <td><input type="text" class="form-control" value="<?=$hotel_amenities_value->description?>" readonly/></td>
+                            <td><?=$hotel_amenities_value->amenity_name?> - <?=$hotel_amenities_value->description?></td>
+                            
                         </tr>
                         <?php
                                 }
                             }else{
                         ?>
                         <tr>
-                            <td colspan="2">Please create some Amenities first.</td>
+                            <td colspan="2">No amenties created for this hotel.</td>
                         </tr>
                         <?php
                             }
