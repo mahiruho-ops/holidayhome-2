@@ -135,4 +135,4 @@ $autoload['language'] = array();
 |	$autoload['model'] = array('first_model' => 'first');
 */
 
-$autoload['model'] = array('site','Facility_Model','Category_Model', 'Hotel_Model','Offer_Condition_Model', 'Booking_Model','Coupon_model','Login_Model','Payment_Model','Settings_model');
+$autoload['model'] = array('site','Facility_Model','Category_Model', 'Hotel_Model','Offer_Condition_Model', 'Booking_Model','Coupon_model','Login_Model','Payment_Model','Settings_model','Userquery_Model');
