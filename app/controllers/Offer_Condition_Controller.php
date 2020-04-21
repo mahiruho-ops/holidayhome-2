@@ -15,18 +15,14 @@ class Offer_Condition_Controller extends MY_Controller
         $this->check_permission();
 	}
 	public function index(){
-        if ( ! $this->loggedIn) {
-            redirect('admin/login');
-        }
+        
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-        $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('offer-condition'), 'page' => lang('Client Offer')), array('link' => '#', 'page' => 'List'));
-        $meta = array('page_title' => 'Client Offer List', 'bc' => $bc);
+        $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => '#', 'page' => 'Price Rules'));
+        $meta = array('page_title' => 'Price Rules', 'bc' => $bc);
         $this->page_construct('offer_condition/list_condition', $meta, $this->data);
     }
     public function create_condition(){
-        if ( ! $this->loggedIn) {
-            redirect('admin/login');
-        }
+        
         
         $this->form_validation->set_rules('offer_name', "Name", 'required');
         $this->form_validation->set_rules('offer_from', "Effective Date", 'required');
@@ -65,7 +61,7 @@ class Offer_Condition_Controller extends MY_Controller
         else
         {
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-            $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => '#', 'page' => lang('Price Rules')));
+            $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => base_url('admin/offer-condition'), 'page' => lang('Price Rules')),array('link'=>'#','page'=>'New Rule'));
             $meta = array('page_title' => lang('Add New Rule'), 'bc' => $bc);
             $this->data['sel_room_type'] = $this->Category_Model->select_category();
             $this->data['hotels'] = $this->Hotel_Model->hotelsLocationWise();
@@ -107,12 +103,13 @@ class Offer_Condition_Controller extends MY_Controller
         }
         else
         {
+            $this->data['get_offer_condition'] = $this->Offer_Condition_Model->select_condition_by_id($id);
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
             $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => '#', 'page' => lang('Price Rule')));
-            $meta = array('page_title' => lang('Add Category'), 'bc' => $bc);
+            $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => base_url('admin/offer-condition'), 'page' => lang('Price Rules')),array('link'=>'#','page'=>$this->data['get_offer_condition']->name));
+            $meta = array('page_title' => $this->data['get_offer_condition']->name, 'bc' => $bc);
             $this->data['id'] = $id;
             $this->data['sel_room_type'] = $this->Category_Model->select_category();
-            $this->data['get_offer_condition'] = $this->Offer_Condition_Model->select_condition_by_id($id);
             $this->data['get_offer_room_type'] = $this->Offer_Condition_Model->selecet_condtion_room_type_by_id($id);
             $this->data['get_hotel'] = $this->Hotel_Model->select_hotel();
             $this->data['hotels'] = $this->Hotel_Model->hotelsLocationWise();

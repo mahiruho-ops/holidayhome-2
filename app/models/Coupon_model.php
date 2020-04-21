@@ -5,11 +5,11 @@ class Coupon_model extends CI_Model
     public function __construct() {
         parent::__construct();
     }
-    public function insert_coupon($data){
+    public function insert_coupon($data,$users,$groups){
         $this->db->insert('coupon',$data);
         $id=$this->db->insert_id(); 
-        if(!empty($this->input->post('users'))){
-            foreach ($this->input->post('users') as $user_key => $user_value) {
+        if(!empty($users)){
+            foreach ($users as $user_key => $user_value) {
                 $user_info = array(
                     'coupon_id' => $id , 
                     'user_id' => $user_value, 
@@ -18,39 +18,31 @@ class Coupon_model extends CI_Model
                 $this->db->insert('usercoupon',$user_info);
             }
         }
-        if(!empty($this->input->post('groups'))){
-            foreach($this->input->post('groups') as $key => $value){
-                if($value != '3'){
-                    $info=array(
-                        'coupon_id' => $id,
-                        'group_id' => $value,
-                        'dept_id' => '0',
-                        'client_id' => $this->Client_id,
-                    );
-                    $this->db->insert('groupdepartmentcoupon',$info);
-                }
-                else{
-                    foreach($this->input->post('departments') as $val){
+        if(!empty($groups)){
+            foreach($groups as $group_id => $value){
+                if(isset($value['departments']))
+                {
+                    foreach ($value['departments'] as $department) {
                         $info=array(
                             'coupon_id' => $id,
-                            'group_id' => $value,
-                            'dept_id' => $val,
+                            'group_id' => $group_id,
+                            'dept_id' => $department,
                             'client_id' => $this->Client_id,
                         );
                         $this->db->insert('groupdepartmentcoupon',$info);
                     }
-                    
                 }
-                
+                else
+                {
+                    $info=array(
+                        'coupon_id' => $id,
+                        'group_id' => $group_id,
+                        'dept_id' => 0,
+                        'client_id' => $this->Client_id,
+                    );
+                    $this->db->insert('groupdepartmentcoupon',$info);
+                }
             }
-        }else{
-            $info=array(
-                'coupon_id' => $id,
-                'group_id' => '0',
-                'dept_id' => '0',
-                'client_id' => $this->Client_id,
-            );
-            $this->db->insert('groupdepartmentcoupon',$info);
         }
         return true;
     }
@@ -154,71 +146,50 @@ class Coupon_model extends CI_Model
     function get_availableCoupon($user_dtl,$client_id,$amount,$new_user){
         $where_condition = '(group_id = "'.$user_dtl->group_id.'" OR group_id="0")';
 
-        // for normal user and allowed per user is limited
-        // $dt='0';
-        $this->db->select('*')
-        ->from('coupon')
-        ->join('groupdepartmentcoupon','groupdepartmentcoupon.coupon_id=coupon.couponId','left')
-        ->or_where($where_condition)    
-        ->where('dept_id',$user_dtl->department_id)
-        ->where('minimumBillingAmount<=',$amount)
+        $this->db->select("coupon.*,group_id,dept_id,usercoupon.user_id,count({$this->db->dbprefix('booking')}.coupon_id) as uses")->from('coupon')
+        ->join('groupdepartmentcoupon','groupdepartmentcoupon.coupon_id=coupon.couponId and groupdepartmentcoupon.client_id=coupon.client_id' ,'left')
+        ->join('usercoupon','usercoupon.coupon_id=coupon.couponId and usercoupon.user_id=' . $user_dtl->id,'left')
+        ->join('booking','booking.coupon_id=coupon.couponId and booking.user_id='. $user_dtl->id,'left')
         ->where('visibleToUser',1)
         ->where('effectiveDate<=',date("Y-m-d H:i:s"))
         ->where('expiryDate>=',date("Y-m-d H:i:s"))
-        ->where('allowedPerUser!=',0)
-        ->where('forNewUser!=',1)
-        ->where('allowedPerUser > (select count(*) from mcs_booking where mcs_booking.coupon_id=mcs_coupon.couponId and mcs_booking.user_id="'.$user_dtl->id.'")', NULL, FALSE)
-        ->where('coupon.client_id',$client_id);
-        if($user_dtl->group_id!='5'){
-            // $dt="10";
-            $this->db->where('coupon.client_id',$user_dtl->client_id);
+        ->where('minimumBillingAmount<=',$amount)
+        ->where('coupon.client_id',$client_id)
+        ->where("(group_id = $user_dtl->group_id or group_id is null)")
+        ->where('(dept_id = '.$user_dtl->department_id.' or dept_id=0 or dept_id is null)')
+        ->group_by('booking.coupon_id');
+        if(!$new_user)
+        {
+            $this->db->where('forNewUser!=',1);
         }
-        // echo $dt;
-        $q1=$this->db->get()->result();
-        
-        // only for new user
-
-        $q2=array();
-        if($new_user){
-            $this->db->select('*')
-            ->from('coupon')
-            ->join('groupdepartmentcoupon','groupdepartmentcoupon.coupon_id=coupon.couponId','left')
-            ->or_where($where_condition)
-            ->where('dept_id',$user_dtl->department_id)
-            ->where('minimumBillingAmount<=',$amount)
-            ->where('visibleToUser',1)
-            ->where('effectiveDate<=',date("Y-m-d H:i:s"))
-            ->where('expiryDate>=',date("Y-m-d H:i:s"))
-            ->where('allowedPerUser!=',0)
-            ->where('forNewUser',1)
-            ->where('coupon.client_id',$client_id);
-            if($user_dtl->group_id!='5'){
-                $this->db->where('coupon.client_id',$user_dtl->client_id);
+        $coupons = $this->db->get()->result();
+        $result = array();
+        if($coupons && count($coupons) >0)
+        {
+            foreach ($coupons as $key => $coupon) {
+                if($coupon->allowedPerUser > $coupon->uses || $coupon->allowedPerUser == 0)
+                {
+                    $result[] = $coupon;
+                }
+                else if($coupon->repetition_day > 0)
+                {
+                    $toDate= date_create(date("Y-m-d 23:59:59"));
+                    $fromDate = date_create(date("Y-m-d"));
+                    date_sub($fromDate,date_interval_create_from_date_string($coupon->repetition_day . " days"));
+                    $this->db->from('booking')
+                    ->where("create_date between '".date_format($fromDate,'Y-m-d H:i:s')."' and '".date_format($toDate,'Y-m-d H:i:s')."'")
+                    ->where("coupon_id",$coupon->couponId)
+                    ->where('user_id',$user_dtl->id);
+                    $uses = $this->db->count_all_results();
+                    if($uses < $coupon->repetition_day)
+                    {
+                        $result[] = $coupon;
+                    }
+                    //var_dump($toDate,$fromDate,$q,$this->db->last_query());
+                }
             }
-            $q2=$this->db->get()->result();
         }
-
-        // for normal user and allowed per user is unlimited
-        
-        $q3=array();
-        $this->db->select('*')
-        ->from('coupon')
-        ->join('groupdepartmentcoupon','groupdepartmentcoupon.coupon_id=coupon.couponId','left')
-        ->or_where($where_condition)
-        ->where('dept_id',$user_dtl->department_id)
-        ->where('minimumBillingAmount<=',$amount)
-        ->where('visibleToUser',1)
-        ->where('effectiveDate<=',date("Y-m-d H:i:s"))
-        ->where('expiryDate>=',date("Y-m-d H:i:s"))
-        ->where('allowedPerUser',0)
-        ->where('forNewUser!=',1)
-        ->where('coupon.client_id',$client_id);
-        if($user_dtl->group_id!='5'){
-            $this->db->where('coupon.client_id',$user_dtl->client_id);
-        }
-        $q3=$this->db->get()->result();
-        $res=array_merge( $q1, $q2,$q3 );
-        return $res;
+        return $result;
     }
     function check_new_user($user_id){
         $this->db->select('*')

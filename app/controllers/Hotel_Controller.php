@@ -364,7 +364,7 @@ class Hotel_Controller extends MY_Controller
             $hotel = $this->Booking_Model->get_hotel_details($this->helper->decrypt_sha1($id),1);
             $this->data['hotel'] = $hotel;
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => base_url('admin/hotel'), 'page' => 'Hotels'),array('link'=>base_url('admin/hotel/view-hotel/'. $id),'page'=>$hotel->hotel_name),array('link'=>'#','page'=>"New Room"));
+            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => base_url('admin/hotel'), 'page' => 'Hotels'),array('link'=>base_url('admin/hotel/view-hotel/'. $id),'page'=>$hotel->hotel_name),array('link'=>base_url('admin/hotel/list-room/' . $id),'page'=>'Rooms'),array('link'=>'#','page'=>"New Room"));
             $meta = array('page_title' => 'New Room', 'bc' => $bc);
             $this->data['id'] = $id;
             $this->data['get_category'] = $this->Category_Model->select_category();
@@ -374,20 +374,16 @@ class Hotel_Controller extends MY_Controller
         }
     }
     public function list_room($hotel_id){
-        if ( ! $this->loggedIn) {
-            redirect('login');
-        }
+        $hotel = $this->Booking_Model->get_hotel_details($this->helper->decrypt_sha1($hotel_id),1);
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
         $this->data['hotel_id']=$hotel_id;
-        $this->data['hotel_name'] = $this->Hotel_Model->get_hotel_name($hotel_id);
-        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => AUTHOR_URL.'hotel/list-room', 'page' => lang('Room Master')), array('link' => '#', 'page' => 'List'));
-        $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
+        $this->data['hotel_name'] = $hotel->hotel_name;
+        $bc = array(array('link' => base_url('admin'), 'page' => lang('home')),array('link'=>base_url('admin/hotel'),'page'=>'Hotels'),array('link'=>base_url('admin/hotel/view-hotel/'.$hotel_id),'page'=>$hotel->hotel_name), array('link' => '#', 'page' => 'Rooms'));
+        $meta = array('page_title' => 'Rooms in ' . $this->data['hotel_name'], 'bc' => $bc);
         $this->page_construct('hotel/list_room', $meta, $this->data);
     }
     public function modify_room($id,$hotel_id){
-        if ( ! $this->loggedIn) {
-            redirect('login');
-        }
+        
         $this->form_validation->set_rules('room_no', lang("Room No"), 'required');
         if($this->form_validation->run() === true)
         { 
@@ -410,16 +406,18 @@ class Hotel_Controller extends MY_Controller
         }
         else
         {
+            $hotel = $this->Booking_Model->get_hotel_details($this->helper->decrypt_sha1($hotel_id),1);
+            $this->data['get_room'] = $this->Hotel_Model->select_room_by_id($id);
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => AUTHOR_URL.'hotel', 'page' => lang('Hotel Master')));
-            $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
+            
+            $bc = array(array('link' => base_url('admin'), 'page' => lang('home')),array('link'=>base_url('admin/hotel'),'page'=>'Hotels'),array('link'=>base_url('admin/hotel/view-hotel/'.$hotel_id),'page'=>$hotel->hotel_name), array('link' => base_url('admin/hotel/list-room/' . $hotel_id), 'page' => 'Rooms'),array('link'=>'#','page'=>$this->data['get_room']->room_no));
+            $meta = array('page_title' => 'Room #' . $this->data['get_room']->room_no . ' of ' . $hotel->hotel_name,'bc'=>$bc);
             $this->data['id'] = $id;
-            $this->data['get_hotel'] = $this->Hotel_Model->select_hotel();
-            $this->data['hotel_name'] = $this->Hotel_Model->get_hotel_name($hotel_id);
+           // $this->data['get_hotel'] = $this->Hotel_Model->select_hotel();
+            $this->data['hotel_name'] = $hotel->hotel_name;
             $this->data['get_category'] = $this->Category_Model->select_category();
             $this->data['get_hotelcategory'] = $this->Category_Model->select_hotel_category($hotel_id);
-            $this->data['get_bed'] = $this->Hotel_Model->selecty_bed();
-            $this->data['get_room'] = $this->Hotel_Model->select_room_by_id($id);
+            //$this->data['get_bed'] = $this->Hotel_Model->selecty_bed();
             $this->data['room_cat'] = $this->Hotel_Model->get_room_cat($id);
             $this->page_construct('hotel/update_room', $meta, $this->data);
         }
@@ -445,6 +443,7 @@ class Hotel_Controller extends MY_Controller
         $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => base_url('admin/hotel'), 'page' => lang('Hotels')),array('link'=>'#','page'=>$this->data['sel_hotel']->hotel_name));
         $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
         $this->data['sel_booking'] = $this->Hotel_Model->select_hotel_booking_by_id($this->helper->decrypt_sha1($id));
+        $this->data['id'] =$id;
         $this->page_construct('hotel/view_hotel', $meta, $this->data);
     }
 }

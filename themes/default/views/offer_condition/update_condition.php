@@ -9,7 +9,7 @@
 ?>
 <div class="box">
     <div class="box-header">
-        <h2 class="blue"><i class="fa-fw fa fa-download"></i><?=$get_offer_condition->name?></h2>
+        <h2 class="blue"><i class="fa-fw fa fa-edit"></i><?=$get_offer_condition->name?></h2>
     </div>
     <div class="box-content">
         <p class="introtext">
@@ -162,7 +162,7 @@
             </div>
             <div class="col-sm-12">
                 <input type="hidden" name="total_row_id" id="total_row_id" value="<?=$key?>">
-                <button type="submit" class="btn btn-primary">Sumbit</button>
+                <button type="submit" class="btn btn-primary">Submit</button>
             </div>
         </div>
     </div>

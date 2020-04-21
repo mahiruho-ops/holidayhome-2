@@ -5,7 +5,7 @@
 ?>
 <div class="box">
     <div class="box-header">
-        <h2 class="blue"><i class="fa-fw fa fa-download"></i>Add New Rule</h2>
+        <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add New Rule</h2>
     </div>
     <div class="box-content">
         <p class="introtext">
@@ -120,7 +120,7 @@
             </div>
             <div class="col-sm-12">
                 <input type="hidden" name="total_row_id" id="total_row_id" value="0">
-                <button type="submit" class="btn btn-primary">Sumbit</button>
+                <button type="submit" class="btn btn-primary">Submit</button>
                 <button type="reset" class="btn btn-info reset">Reset</button>
             </div>
         </div>

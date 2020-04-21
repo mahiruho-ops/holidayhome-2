@@ -6,131 +6,201 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
         <h2 class="blue"><i class="fas fa-tags"></i>Create New Coupon</h2>
     </div>
     <div class="box-content">
+        <p class="introtext">
+            <?= lang('enter_info'); ?>
+        </p>
         <div class="row">
-            <div class="col-lg-12">
-                <p class="introtext">
-                    <?= lang('enter_info'); ?>
-                </p>
-                
-                <div class="row">
-                    <div class="col-sm-12">
-                        <h4>Coupon Validity</h4>
-                        <hr class="seperator">
-                    </div>
-                    <div class="col-sm-5">
-                        <div class="form-group">
-                            <label for="coupon_id">Coupopn Code</label>
-                            <input id="coupon_id" class="form-control" type="text" name="coupon_id" pattern="^[a-zA-Z0-9]{10}$" value="<?=set_value('coupon_id')?>" required>
-                            
-                        </div>
-                    </div>
-                    <div class="col-sm-1">
-                    <button type="button" id="generate_button" class="btn btn-primary" style="margin-top:30px;">Generate</button>
-                    </div>
-                    <div class="col-sm-3">
-                        <div class="form-group">
-                            <label for="effectiveDate">Effective Date</label>
-                            <input type="text" name="effectiveDate" id="effectiveDate" class="form-control datetime required" value="<?=set_value('effectiveDate')?>" required autocomplete="off">
-                        </div>
-                    </div>
-                    <div class="col-sm-3">
-                        <div class="form-group">
-                            <label for="expiryDate">Expiry Date</label>
-                            <input type="text" name="expiryDate" id="expiryDate" class="form-control datetime" value="<?=set_value('expiryDate')?>" required autocomplete="off">
-                        </div>
-                    </div>
-                    <div class="col-sm-12">
-                        <h4>User Group</h4>
-                        <hr class="seperator">
-                    </div>
-                    <div class="col-sm-4">
-                        <div class="form-group">
-                            <label for="groups">Groups</label>
-                            <?= form_dropdown("groups[]",$groups,"",'id="groups" class="form-control" placeholder="Select Groups" multiple ');?>
-
-                        </div>
-                    </div>
-                    <div class="col-sm-4">
-                        <div class="form-group">
-                            <label for="departments">Departments</label>
-                            <?= form_dropdown("departments[]",$departments,"",'id="departments" class="form-control" placeholder="Select Departments" multiple disabled');?>
-                        </div>
-                    </div>
-                    <div class="col-sm-4">
-                        <div class="form-group">
-                            <label for="users">Users</label>
-                            <?= form_dropdown("users[]",$users,"",'id="users" class="form-control" placeholder="Select Users" multiple');?>
-                        </div>
-                    </div>
-                    <div class="col-sm-12">
-                        <h4>Discount Condition &amp; Amount</h4>
-                        <hr class="seperator">
-                    </div>
-                    <div class="col-sm-3">
-                        <div class="form-group">
-                            <label for="minimumBillingAmount">Minimum Bill Amount</label>
-                            <?= form_input("minimumBillingAmount",set_value('minimumBillingAmount'),'class="form-control text-right" id="minimumBillingAmount" required')?>
+            <div class="col-sm-12">
+                <h4>Coupon Validity</h4>
+                <hr class="seperator">
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <label for="coupon_id">Coupopn Code</label>
+                    <div class="input-group">
+                        <input id="coupon_id" class="form-control" type="text" name="coupon_id" pattern="^[a-zA-Z0-9]{10}$" value="<?=set_value('coupon_id')?>" required>
+                        <div class="input-group-btn">
+                            <button type="button" id="generate_button" class="btn btn-primary">Generate</button>
                         </div>
                     </div>
                     
-                    <div class="col-sm-3">
-                        <div class="form-group">
-                            <label for="discountType">Discount Type</label>
-                            <?= form_dropdown("discountType",array("percentage"=>"Percentage","flat"=>"Flat Amount"),"percentage",'class="form-control" id="discountType" required')?>
-                        </div>
-                    </div>
-                    <div class="col-sm-3">
-                        <div class="form-group">
-                            <label for="discountValue">Percentage or Amount</label>
-                            <?= form_input("discountValue",set_value('discountValue')?set_value('discountValue'):'0','class="form-control text-right" id="discountValue" required')?>
-                        </div>
-                    </div>
-                    <div class="col-sm-3">
-                        <div class="form-group">
-                            <label for="maximumDiscount">Maximum Discount</label>
-                            <?= form_input("maximumDiscount",set_value('maximumDiscount')?set_value('maximumDiscount'):'0','class="form-control text-right" id="maximumDiscount" required')?>
-                        </div>
-                    </div>
-                    <div class="col-sm-3">
-                        <div class="form-group">
-                            <label for="allowed_per_user">Allowed Per User</label>
-                            <?= form_input("allowed_per_user",set_value('allowed_per_user'),'class="form-control text-right" id="allowed_per_user"')?>
-                        </div>
-                    </div>
-                    <div class="col-sm-3">
-                        <div class="form-group">
-                            <label for="visible_to_user">Visible To User</label>
-                            <input type="checkbox" name="visible_to_user" id="visible_to_user" value="1" <?=$this->input->post('visible_to_user')==1?'checked':''?>>
-                        </div>
-                    </div>
-                    <div class="col-sm-3">
-                        <div class="form-group">
-                            <label for="for_new_user">For New user</label>
-                            <input type="checkbox" name="for_new_user" id="for_new_user" value="1" <?=$this->input->post('for_new_user')==1?'checked':''?>>
-                        </div>
-                    </div>
-                    <div class="col-sm-3">
-                        <div class="form-group">
-                            <label for="repetition_day">Repetition Day</label>
-                            <input type="text" name="repetition_day" id="repetition_day"class="form-control" placeholder="please Enter Repetition Day" >
-                        </div>
-                    </div>
-                    <div class="col-sm-12">
-                        <h4>Terms And Condition</h4>
-                        <hr class="seperator">
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="form-group">
-                            <label for="description">Description</label>
-                            <textarea name="description" id="description" ><?=set_value('description')?></textarea>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-12">
-                  <button type="submit" class="btn btn-primary">Sumbit</button>
-                  <button type="reset" class="btn btn-info reset">Reset</button>
                 </div>
             </div>
+            
+            <div class="col-sm-3">
+                <div class="form-group">
+                    <label for="effectiveDate">Effective Date</label>
+                    <input type="text" name="effectiveDate" id="effectiveDate" class="form-control datetime required" value="<?=set_value('effectiveDate')?>" required autocomplete="off">
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <div class="form-group">
+                    <label for="expiryDate">Expiry Date</label>
+                    <input type="text" name="expiryDate" id="expiryDate" class="form-control datetime" value="<?=set_value('expiryDate')?>" required autocomplete="off">
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <h4>Users or Groups</h4>
+                <hr class="seperator">
+            </div>
+            <div class="col-sm-12">
+                <div class="form-group">
+                    <label>Coupon for</label>
+                    <?php
+                        $userGroupValue = set_value('userOrGroup','');
+                        $userChecked = "";
+                        $groupChecked = "";
+                        if($userGroupValue == 'group' || $userGroupValue == '')
+                        {
+                            $groupChecked = "checked";
+                        }
+                        else
+                        {
+                            $userChecked = "checked";
+                        }
+                        
+                    ?>
+                    <label class="radio-inline"><input type="radio" name="userOrGroup" value="group" <?=$groupChecked?>> Groups</label>
+                    <label class="radio-inline"><input type="radio" name="userOrGroup" value="user" <?=$userChecked?>> Users</label>
+                </div>
+            </div>
+            
+            <div class="col-sm-12">
+                <div class="table-responsive">
+                    <table class="table table-bordered" id="groupTable">
+                        <thead>
+                            <tr>
+                                <th>Group</th>
+                                <th>Department</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php
+                                if($allGroups && count($allGroups) >0)
+                                {
+                                    foreach ($allGroups as $key => $group) {
+                                        $checked = "";
+                                        $disabled="disabled";
+                                        if(isset($_POST['groups'][$group->id]))
+                                        {
+                                            $checked="checked";
+                                            $disabled="";
+                                        }
+                                    ?>
+                                    <tr>
+                                        <td>
+                                            <label>
+                                                <input type="checkbox" data-gcheck="#department_<?=$group->id?>" value="<?=$group->name?>" name="groups[<?=$group->id?>][name]"  <?=$checked?>/>
+                                                <?=$group->description;?>
+                                            </label>
+                                        </td>
+                                        <td>
+                                            <?php
+                                                if($group->department)
+                                                {
+
+                                                    echo form_multiselect('groups['.$group->id.'][departments][]',$departments,set_value('groups['.$group->id.'][departments]',''),'id="department_'.$group->id.'" class="form-control" placeholder="Select Departments" ' . $disabled);
+                                                }
+                                                else
+                                                {
+                                                ?>
+                                                    <input type="hidden" name="groups[<?=$group->id?>][departments][]" value="0" id="department_<?=$group->id?>"  <?=$disabled?> />
+                                                    NA
+                                                <?php
+                                                }
+                                            ?>
+                                        </td>
+                                    </tr>
+                                    <?php
+                                    }
+                                }
+                            ?>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="form-group">
+                    <label for="users">Users</label>
+                    <?= form_multiselect("users[]",$users,set_value('users',''),'id="users" class="form-control" placeholder="Select Users" required');?>
+                </div>
+            </div>
+            
+            <div class="col-sm-12">
+                <h4>Discount Condition &amp; Amount</h4>
+                <hr class="seperator">
+            </div>
+            <div class="col-sm-3">
+                <div class="form-group">
+                    <label for="minimumBillingAmount">Minimum Bill Amount</label>
+                    <?= form_input("minimumBillingAmount",set_value('minimumBillingAmount'),'class="form-control text-right" id="minimumBillingAmount" required')?>
+                </div>
+            </div>
+            
+            <div class="col-sm-3">
+                <div class="form-group">
+                    <label for="discountType">Discount Type</label>
+                    <?= form_dropdown("discountType",array("percentage"=>"Percentage","flat"=>"Flat Amount"),"percentage",'class="form-control" id="discountType" required')?>
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <div class="form-group">
+                    <label for="discountValue">Percentage or Amount</label>
+                    <?= form_input("discountValue",set_value('discountValue')?set_value('discountValue'):'0','class="form-control text-right" id="discountValue" required')?>
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <div class="form-group">
+                    <label for="maximumDiscount">Maximum Discount</label>
+                    <?= form_input("maximumDiscount",set_value('maximumDiscount')?set_value('maximumDiscount'):'0','class="form-control text-right" id="maximumDiscount" required')?>
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <div class="form-group">
+                    <label for="visible_to_user">Visible To User</label>
+                    <div class="checkbox">
+                        <input type="checkbox" name="visible_to_user" id="visible_to_user" value="1" <?=$this->input->post('visible_to_user')==1?'checked':''?>>
+                    </div>
+                </div>
+            </div>
+            
+            
+            <div class="col-sm-3">
+                <div class="form-group">
+                    <label for="for_new_user">For New user</label>
+                    <div class="checkbox">
+                        <input type="checkbox" name="for_new_user" id="for_new_user" value="1" <?=$this->input->post('for_new_user')==1?'checked':''?>>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <div class="form-group">
+                    <label for="allowed_per_user">Allowed Per User</label>
+                    <?= form_input("allowed_per_user",set_value('allowed_per_user'),'class="form-control text-right" id="allowed_per_user"')?>
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <div class="form-group">
+                    <label for="repetition_day">Repetition Day</label>
+                    <input type="text" name="repetition_day" id="repetition_day"class="form-control" placeholder="Please Enter Repetition Day" >
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <h4>Terms And Condition</h4>
+                <hr class="seperator">
+            </div>
+            <div class="col-sm-12">
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea name="description" id="description" ><?=set_value('description')?></textarea>
+                </div>
+            </div>
+            
+            <div class="col-lg-12">
+              <button type="submit" class="btn btn-primary">Submit</button>
+              <button type="reset" class="btn btn-info reset">Reset</button>
+            </div>
+            
         </div>
     </div>
 </div>
@@ -165,35 +235,36 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
         $('form[data-toggle="validator"]').bootstrapValidator('revalidateField', "coupon_id");
     });
 
-    $('#groups').change(function(){
-        var val=$(this).val();
-        if(val==null){
-            $('#departments').select2('val','');
-            $('#departments').attr('disabled',true);
-            $("#users").select2("val",'');
-            $("#users").attr('disabled',false);
-        }
-        if(val.indexOf('3')!= -1){
-            $('#departments').removeAttr('disabled');
-            $("#users").select2("val",'');
-            $("#users").attr('disabled',true);
-        }else{
-            $('#departments').select2('val','');
-            $('#departments').attr('disabled',true);
-            $("#users").select2("val",'');
-            $("#users").attr('disabled',true);
-        }
+    $(function(){
+        toggleUserGroup("<?=$userGroupValue?>");
+        $("input[type=radio][name=userOrGroup]").on('ifChecked',function(){
+            var active = $("input[type=radio][name=userOrGroup]:checked").val();
+            toggleUserGroup(active);
+        });
     });
-    $("#users").change(function(){
-        var val = $(this).val();
-        if(val==null){
-            $("#groups").select2('val','');
-            $("#groups").attr('disabled',false);
-        }else{
-            $("#groups").select2('val','');
-            $("#groups").attr('disabled',true);
+    
+    function toggleUserGroup(active)
+    {
+        if(active=='group' || active == '')
+        {
+            $("#groupTable input[type=checkbox]").iCheck('enable');
+            $("#groupTable input[type=checkbox]").each(function(){
+                var ele = $(this);
+                var targetEle = $(ele.data('gcheck'));
+                targetEle.prop('disabled',!ele.is(':checked'));
+                $(targetEle[0]).focus();
+            });
+            $('#users').prop('disabled',true);
         }
-    });
+        else if(active =='user')
+        {
+            $('#users').prop('disabled',false).focus();
+            $("#groupTable input[type=checkbox]").iCheck('disable');
+            $("#groupTable input[type=hidden], #groupTable select").prop('disabled',true);
+
+
+        }
+    }
     $('#discountType').change(function(){
         if($(this).val()=='flat'){
             $('#maximumDiscount').val('0');
@@ -214,9 +285,11 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
     $('#for_new_user').on('ifChecked', function(event){
         $('#allowed_per_user').val('1');
         $('#allowed_per_user').attr('readonly',true);
+        $('#repetition_day').prop('readonly',true).val(0);
     });
     $('#for_new_user').on('ifUnchecked', function(event){
         $('#allowed_per_user').attr('readonly',false);
+        $('#repetition_day').prop('readonly',false);
     });
     $("#minimumBillingAmount").keyup(function(){
         if(!$.isNumeric($(this).val())){

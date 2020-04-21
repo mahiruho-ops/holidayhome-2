@@ -10,8 +10,8 @@
     <base href="<?= site_url() ?>"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-    <title>HolidayHome</title>
-    <link rel="shortcut icon" href="<?= $assets ?>images/icon.png"/>
+    <title><?=!empty($page_title)?$page_title . ' - ' : ''?>HolidayHome</title>
+    <link rel="shortcut icon" href="<?= $assets ?>images/favicon.ico"/>
     <link href="<?= $assets ?>styles/theme.css?v=1.0.2" rel="stylesheet"/>
     <link href="<?= $assets ?>styles/style.css?v=1.0.3" rel="stylesheet"/>
     <link href="<?= $assets ?>styles/toastr.min.css" rel="stylesheet"/>

@@ -25,6 +25,8 @@
         }
         public function create()
         {
+            // var_dump($this->input->post());
+            // die();
             $this->form_validation->set_rules('coupon_id', 'Coupon Code', 'required|max_length[10]|is_unique[coupon.couponCode]');
             $this->form_validation->set_rules('effectiveDate', 'Effective Date', 'required');
             $this->form_validation->set_rules('expiryDate', 'Expiry Date', 'required');
@@ -41,7 +43,7 @@
                     'discountValue' => $this->input->post('discountValue') , 
                     'maximumDiscount' => $this->input->post('maximumDiscount') , 
                     'minimumBillingAmount' => $this->input->post('minimumBillingAmount') , 
-                    'visibleToUser' => empty($this->input->post('visible_to_user'))?'0':$this->input->post('visible_to_user') , 
+                    'visibleToUser' => empty($this->input->post('visible_to_user'))?'0':$this->input->post('visible_to_user'), 
                     'allowedPerUser' => $this->input->post('allowed_per_user') , 
                     'forNewUser' => empty($this->input->post('for_new_user'))?'0':$this->input->post('for_new_user') , 
                     'createdBy' => $this->session->userdata('user_id') , 
@@ -52,8 +54,18 @@
                     'client_id' => $this->Client_id, 
                     'repetition_day' => empty($this->input->post('repetition_day'))?'0':$this->input->post('repetition_day') ,
                 );
+                $users = array();
+                $groups = array();
+                if($this->input->post('userOrGroup') == 'user')
+                {
+                    $users = $this->input->post('users');
+                }
+                if($this->input->post('userOrGroup') == 'group')
+                {
+                    $groups = $this->input->post('groups');
+                }
             }
-            if($this->form_validation->run() == true && $this->Coupon_model->insert_coupon($data))
+            if($this->form_validation->run() == true && (count($users) > 0 || count($groups) > 0 ) && $this->Coupon_model->insert_coupon($data,$users,$groups))
             {
                 $this->session->set_flashdata('message', "Coupon Inserted Successfully ! ");
                 redirect(AUTHOR_URL.'coupon/list');
@@ -76,6 +88,7 @@
                     $department_array[$department->id] = $department->name;
                 }
                 $this->data['departments'] = $department_array;
+                $this->data['allGroups'] = $groups;
                 $users = $this->site->getUsers();
                 $user_array = array();
                 foreach ($users as $user_key => $user_value) {
@@ -162,12 +175,15 @@
                 $this->data['coupon_group'] = $this->Coupon_model->get_coupon_group($id);
                 $this->data['coupon_dept'] = $this->Coupon_model->get_coupon_dept($id);
                 $this->data['coupon_user'] = $this->Coupon_model->get_coupon_user($id);
-                $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => '#', 'page' => lang('Update_Coupon')));
+                $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => base_url('admin/coupon/list'), 'page' => 'Coupons'),array('link'=>'#','page'=>$this->data['coupon_dtl']->couponCode));
                 $meta = array('page_title' => lang('Coupons'), 'bc' => $bc);
                 $this->page_construct('coupon/edit', $meta, $this->data);
             }
         }
-        public function check_coupon_for_user($details=array('user_id'=>0,'hotel_id'=>39,'amount'=>1400)){
+        public function check_coupon_for_user(){
+            $details=array('user_id'=>39,'hotel_id'=>39,'amount'=>1400);
+            //var_dump($details);die();
+
             $user_id=$details['user_id'];
             $hotel_id=$details['hotel_id'];
             $amount=$details['amount'];
@@ -186,7 +202,7 @@
             
             $client_id=$this->Coupon_model->get_client_byHotel($hotel_id);
             $available_coupon=$this->Coupon_model->get_availableCoupon($user_dtl,$client_id,$amount,$new_user);
-            return $available_coupon;
+            print_r($available_coupon);
 
         }
         public function delete($id){
