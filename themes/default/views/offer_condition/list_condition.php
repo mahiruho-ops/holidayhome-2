@@ -16,25 +16,20 @@
                 });
                 $.ajax({'dataType': 'json', 'type': 'POST', 'url': sSource, 'data': aoData, 'success': fnCallback});
             },
-            "aoColumns": [{
-                "bSortable": false,
-                "mRender": checkbox
-            }, null, null, null, null, null,null,null,null,{"bSortable":false}]
+            "aoColumns": [null, null, null, null, null,null,null,null,{"bSortable":false}]
         }).fnSetFilteringDelay().dtFilter([
-            {column_number: 1, filter_default_label: "[Offer Name]", filter_type: "text", data: []},
-            {column_number: 2, filter_default_label: "[From]", filter_type: "text", data: []},
-            {column_number: 3, filter_default_label: "[To]", filter_type: "text", data: []},
-            {column_number: 4, filter_default_label: "[Amount]", filter_type: "text", data: []},
-            {column_number: 5, filter_default_label: "[Percantage]", filter_type: "text", data: []},
-            {column_number: 6, filter_default_label: "[Room Type]", filter_type: "text", data: []},
-            {column_number: 7, filter_default_label: "[Type]", filter_type: "text", data: []},
-            {column_number: 8, filter_default_label: "[Status]", filter_type: "text", data: []},
+            {column_number: 0, filter_default_label: "[Offer Name]", filter_type: "text", data: []},
+            {column_number: 1, filter_default_label: "[From]", filter_type: "text", data: []},
+            {column_number: 2, filter_default_label: "[To]", filter_type: "text", data: []},
+            {column_number: 3, filter_default_label: "[Amount]", filter_type: "text", data: []},
+            {column_number: 4, filter_default_label: "[Percantage]", filter_type: "text", data: []},
+            {column_number: 5, filter_default_label: "[Room Type]", filter_type: "text", data: []},
+            {column_number: 6, filter_default_label: "[Type]", filter_type: "text", data: []},
+            {column_number: 7, filter_default_label: "[Status]", filter_type: "text", data: []},
         ], "footer");
     });
 </script>
-<?php
-    echo form_open('', 'id="action-form"');
-?>
+
 <div class="box">
     <div class="box-header">
         <h2 class="blue"><i class="fa-fw fa fa-info-circle"></i>Price Rule List</h2>
@@ -63,9 +58,7 @@
                            class="table table-bordered table-hover table-striped">
                         <thead>
                         <tr>
-                            <th style="min-width:30px; width: 30px; text-align: center;">
-                                <input class="checkbox checkth" type="checkbox" name="check"/>
-                            </th>
+                            
                             <th class="col-xs-2">Offer Name</th>
                             <th class="col-xs-2">From</th>
                             <th class="col-xs-2">To</th>
@@ -79,15 +72,13 @@
                         </thead>
                         <tbody>
                         <tr>
-                            <td colspan="10" class="dataTables_empty"><?= lang('loading_data_from_server') ?></td>
+                            <td colspan="9" class="dataTables_empty"><?= lang('loading_data_from_server') ?></td>
                             
                         </tr>
                         </tbody>
                         <tfoot class="dtFilter">
                         <tr class="active">
-                            <th style="min-width:30px; width: 30px; text-align: center;">
-                                <input class="checkbox checkft" type="checkbox" name="check"/>
-                            </th>
+                            
                             <th></th>
                             <th></th>
                             <th></th>
@@ -106,11 +97,7 @@
         </div>
     </div>
 </div>
-<div style="display: none;">
-        <input type="hidden" name="form_action" value="" id="form_action"/>
-        <?= form_submit('performAction', 'performAction', 'id="action-form-submit"') ?>
-    </div>
-    <?= form_close() ?>
+
 <script type="text/javascript">
 $(document).ready(function () {
     $('#pdf').click(function (event) {

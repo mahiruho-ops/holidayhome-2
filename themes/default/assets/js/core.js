@@ -1711,4 +1711,23 @@ $(document).on("click",".reset",function(){
 });
 
 
+
+  $(document).ready(function(){
+    fix_buttons();
+    $(window).bind("resize", fix_buttons);
+  });
+  function fix_buttons()
+  {
+    $(window).scroll(function(){
+      var bt = $("#bottom-total");
+      var windowpos = $(window).scrollTop();
+      if (windowpos <= ($(document).height() - $(window).height() - 120)) {
+          bt.css('position', 'fixed').css('bottom', 0).css('width', bt.parent('form').width()).css('zIndex', 2);
+      } else {
+          bt.css('position', 'static').css('width', bt.parent('div').width()).css('zIndex', 2);
+      }  
+    });  
+  }
+
+
 // $('input').attr('placeholder','');

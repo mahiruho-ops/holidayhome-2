@@ -16,10 +16,7 @@
                 });
                 $.ajax({'dataType': 'json', 'type': 'POST', 'url': sSource, 'data': aoData, 'success': fnCallback});
             },
-            "aoColumns": [{
-                "bSortable": false,
-                "mRender": checkbox
-            },null,null,null,null,null,null,null,{"bSortable":false}],
+            "aoColumns": [null,null,null,null,null,null,null,{"bSortable":false}],
             'fnRowCallback': function (nRow, aData, iDisplayIndex) {
                 // if(aData[5] == 'Deactive')
                 // {
@@ -27,13 +24,13 @@
                 // }        
             },
         }).fnSetFilteringDelay().dtFilter([
-            {column_number: 1, filter_default_label: "[Coupon Code]", filter_type: "text", data: []},
-            {column_number: 3, filter_default_label: "[DD-MM-YYYY]", filter_type: "text", data: []},
+            {column_number: 0, filter_default_label: "[Coupon Code]", filter_type: "text", data: []},
             {column_number: 2, filter_default_label: "[DD-MM-YYYY]", filter_type: "text", data: []},
-            {column_number: 4, filter_default_label: "[Discount Type]", filter_type: "text", data: []},
-            {column_number: 5, filter_default_label: "[Discount Value]", filter_type: "text", data: []},
-            {column_number: 6, filter_default_label: "[Amount]", filter_type: "text", data: []},
-            {column_number: 7, filter_default_label: "[Allowed Per User]", filter_type: "text", data: []},
+            {column_number: 1, filter_default_label: "[DD-MM-YYYY]", filter_type: "text", data: []},
+            {column_number: 3, filter_default_label: "[Discount Type]", filter_type: "text", data: []},
+            {column_number: 4, filter_default_label: "[Discount Value]", filter_type: "text", data: []},
+            {column_number: 5, filter_default_label: "[Amount]", filter_type: "text", data: []},
+            {column_number: 6, filter_default_label: "[Allowed Per User]", filter_type: "text", data: []},
             // {column_number: 8, filter_default_label: "[Description]", filter_type: "text", data: []},
         ], "footer");
     });
@@ -69,9 +66,7 @@
                            class="table table-bordered table-hover table-striped">
                         <thead>
                         <tr>
-                            <th style="min-width:30px; width: 30px; text-align: center;">
-                                <input class="checkbox checkth col-xs-1" type="checkbox" name="check"/>
-                            </th>
+                            
                             <th class="col-xs-2">Coupon Code</th>
                             <th class="col-xs-2">Effective Date</th>
                             <th class="col-xs-2">Expiry Date</th>
@@ -85,15 +80,13 @@
                         </thead>
                         <tbody>
                         <tr>
-                            <td colspan="10" class="dataTables_empty"><?= lang('loading_data_from_server') ?></td>
+                            <td colspan="8" class="dataTables_empty"><?= lang('loading_data_from_server') ?></td>
                             
                         </tr>
                         </tbody>
                         <tfoot class="dtFilter">
                         <tr class="active">
-                            <th style="min-width:30px; width: 30px; text-align: center;">
-                                <input class="checkbox checkft" type="checkbox" name="check"/>
-                            </th>
+                            
                             <th></th>
                             <th></th>
                             <th></th>
