@@ -183,3 +183,7 @@ $route['admin/amenities/edit/(:any)'] = "Amenities/edit/$1";
 //  Start User Permission  //
 $route['admin/user-permission/(:any)'] = "Setting/create_user_permission/$1";
 //  End User Permission  //
+
+//  Start Contact  //
+$route['admin/query'] = "Userquery_Controller";
+//  End Contactt  //

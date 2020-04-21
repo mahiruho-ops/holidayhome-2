@@ -1023,6 +1023,30 @@ public function fb_login(){
         $this->data['hotels'] = $this->Booking_Model->search_hotel($stateId,$cityId,$checkin,$checkout,$this->Client_id,$room_category);
         echo $this->load->view($this->theme.'frontend/search_hotel_view',$this->data);
     }
+//  Start User Query  //
+    public function get_user_query(){
+        // $edit_link = anchor(AUTHOR_URL.'coupon/edit/$1','<i class="fa fa-edit"></i> Edit');
+        // $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>"
+        // . lang('r_u_sure') . "</p><a class='btn btn-danger' href='" . AUTHOR_URL.'coupon/delete/$1' . "'>"
+        // . lang('i_m_sure') . "</a> <button class='btn po-close'>" . lang('no') . "</button>\"  rel='popover'><i class=\"fa fa-arrow-circle-o-down\"></i>Delete</a>";
+        // $view_link = anchor(AUTHOR_URL.'coupon/view/$1','<i class="fa fa-list"></i> View');
+        // $action = '<div class="text-center"><div class="btn-group text-left">'
+        // . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
+        // . lang('actions') . ' <span class="caret"></span></button>
+        // <ul class="dropdown-menu pull-right" role="menu">
+        //     <li>' . $edit_link . '</li>
+        //     <li>' . $delete_link . '</li>
+        //     <li>' . $view_link . '</li>
+        // </ul>
+        // </div></div>';
+        $this->datatables
+        ->select('id,token_id,first_name,last_name,contact,create_date,update_date,status')
+        ->from("users_query");
+        // ->where('client_id',$this->Client_id);
+        $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)");
+        echo $this->datatables->generate();
+    }
+//  End User Query  //
     
 }
 ?>

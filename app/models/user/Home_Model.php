@@ -123,9 +123,29 @@ class Home_Model extends CI_Model
 	// End search hotel //
 	
 	// Start Contact //
-	public function create_contact($data){
+	public function create_query($data,$user_query){
+		$user = $this->get_user($data['email']);
+		if(!empty($user) && !empty($user->id)){
+			$user_id = $user->id;
+		}else{
+			$user_id=0;
+		}
+		$data['user_id'] = $user_id;
 		$this->db->insert('users_query',$data);
+		$id = $this->db->insert_id();
+		if(!empty($id)){
+			$this->create_query_msg($id,$user_query);
+			return true;
+		}
+	}
+	public function create_query_msg($id,$user_query){
+		$user_query['query_id'] = $id;
+		$this->db->insert("users_query_msg",$user_query);
 		return true;
+	}
+	public function get_user($email){
+		$user = $this->db->get_where("users",array('email'=>$email))->row();
+		return $user;
 	}
 	// End Contact //
 }
