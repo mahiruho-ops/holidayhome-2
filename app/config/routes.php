@@ -78,6 +78,9 @@ $route['hotel-detail/(:num)'] = "user/home/tour_details/$1";
 // $route['hotels_grid'] = "user/home/hotels_grid";
 $route['login'] = "user/home/user_login";
 $route['logout'] = "user/profile/logout";
+$route['query'] = "user/Query";
+$route['query/reply/(:any)/(:any)'] ='user/Query/reply/$1/$2';
+$route['query/view/(:any)/(:any)'] = "user/Query/query_view/$1/$2";
 // $route['signup'] = "user/home/user_signup";
 // $route['about'] = "user/home/about";
 //  End Frontend User  //
@@ -187,4 +190,5 @@ $route['admin/user-permission/(:any)'] = "Setting/create_user_permission/$1";
 //  Start Contact  //
 $route['admin/query'] = "Userquery_Controller";
 $route['admin/query/reply/(:any)/(:any)'] = "Userquery_Controller/query_reply/$1/$2";
+$route['admin/query/view/(:any)/(:any)'] = "Userquery_Controller/query_view/$1/$2";
 //  End Contactt  //

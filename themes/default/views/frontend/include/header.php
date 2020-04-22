@@ -66,9 +66,11 @@ $pageName = explode('/', $url)[2];
                         if (!$this->loggedIn) {
                             ?>
                     <ul class="nav navbar-nav navbar-right hidden-sm">
-                        <li><a class="nav-btn" href="<?=base_url('login'); ?>">
+                        <li>
+                            <a class="nav-btn" href="<?=base_url('login'); ?>">
                                 <div class="thm-btn">Login / Signup</div>
-                            </a></li>
+                            </a>
+                        </li>
                     </ul>
                     <?php
                         }
@@ -89,7 +91,9 @@ $pageName = explode('/', $url)[2];
                                 <li><a class=""
                                         href="<?= site_url('changePassword');?>">Change
                                         Password</a></li>
+                                <li><a class="" href="<?= site_url('query');  ?>">My Query</a></li>
                                 <li><a class="" href="<?= site_url('logout');  ?>">Logout</a></li>
+                                
                             </ul>
                         </li>
                     </ul>

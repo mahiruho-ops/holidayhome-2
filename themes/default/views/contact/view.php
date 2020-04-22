@@ -1,0 +1,29 @@
+<?php defined('BASEPATH') OR exit('No direct script access allowed');
+?>
+<div class="box">
+    <div class="box-header">
+        <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Query View</h2>
+    </div>
+    <div class="box-content">
+        <p class="introtext">
+            <?= lang('enter_info'); ?>
+        </p>
+        <div class="row">
+        <?php
+            foreach ($sel_msgs as $sel_msgs_key => $sel_msgs_value) {
+        ?>
+        <div class="col-sm-12">
+            <div class="panel panel-default">
+              <div class="panel-heading mainbg"><?=$sel_msgs_value->first_name.' '.$sel_msgs_value->last_name.', '.$sel_msgs_value->create_date?></div>
+              <div class="panel-body">
+                <?=$sel_msgs_value->query?>
+              </div>
+            </div>
+          </div>
+        <?php
+            }
+        ?>
+        </div>
+        
+    </div>
+</div>

@@ -1026,6 +1026,7 @@ public function fb_login(){
 //  Start User Query  //
     public function get_user_query(){
         $reply_link = anchor(AUTHOR_URL.'query/reply/$1/$2','<i class="fa fa-edit"></i> Reply');
+        $view_link = anchor(AUTHOR_URL.'query/view/$1/$2','<i class="fa fa-eye"></i> View');
         // $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>"
         // . lang('r_u_sure') . "</p><a class='btn btn-danger' href='" . AUTHOR_URL.'coupon/delete/$1' . "'>"
         // . lang('i_m_sure') . "</a> <button class='btn po-close'>" . lang('no') . "</button>\"  rel='popover'><i class=\"fa fa-arrow-circle-o-down\"></i>Delete</a>";
@@ -1035,7 +1036,6 @@ public function fb_login(){
         . lang('actions') . ' <span class="caret"></span></button>
         <ul class="dropdown-menu pull-right" role="menu">
             <li>' . $reply_link . '</li>
-            <li>' . $delete_link . '</li>
             <li>' . $view_link . '</li>
         </ul>
         </div></div>';
