@@ -71,7 +71,7 @@
                             <?php } ?>
                             <div class="contact-form">
                                 <!-- <form action="<?=base_url()?>contact" method="post"> -->
-                                <?php echo form_open('contact', 'class="login" data-toggle="validator"'); ?>
+                                <?php echo form_open_multipart('contact', 'class="login" data-toggle="validator"'); ?>
                                     <h2>Let's Talk!</h2>
                                     <div class="row">
                                         <div class="col-sm-6">
@@ -102,6 +102,9 @@
                                     <div class="form-group">
                                         <label></label>
                                         <textarea class="form-control" id="message" name="message" placeholder="Your Comment" rows="5"><?=set_value('message')?></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type ="file" name="userfile" />
                                     </div>
                                     <!-- <button type="submit" class="thm-btn">Submit</button> -->
                                     <button type="submit" class="thm-btn">Submit</button>

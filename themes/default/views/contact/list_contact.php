@@ -1,7 +1,6 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 ?>
 <script type="text/javascript">
-    //var dtypes = 
     $(document).ready(function () {
         var oTable = $('#rcvTable').dataTable({
             "aaSorting": [[2, "desc"]],
@@ -19,7 +18,14 @@
             "aoColumns": [{
                 "bSortable": false,
                 "mRender": checkbox
-            }, null, null, null, null, null,null,null,{"bSortable":false}]
+            }, null, null, null, null, null,null,null,{"bSortable":false}],
+            'fnRowCallback': function (nRow, aData, iDisplayIndex) {
+                if(aData[7] == 'Close')
+                {
+                    $(nRow).find('li.reply').remove();
+                    $(nRow).find('li.closed').remove();
+                }        
+            },
         }).fnSetFilteringDelay().dtFilter([
             {column_number: 1, filter_default_label: "[Token Id]", filter_type: "text", data: []},
             {column_number: 2, filter_default_label: "[First Name]", filter_type: "text", data: []},
@@ -69,9 +75,9 @@
                             <th class="col-xs-2">First Name</th>
                             <th class="col-xs-2">Last Name</th>
                             <th class="col-xs-1">Contact</th>
-                            <th class="col-xs-1">Create Date</th>
+                            <th class="col-xs-2">Create Date</th>
                             <th class="col-xs-2">Update Date</th>
-                            <th class="col-xs-2">Status</th>
+                            <th class="col-xs-1">Status</th>
                             <th style="width:80px;"><?php echo lang('actions'); ?></th>
                         </tr>
                         </thead>

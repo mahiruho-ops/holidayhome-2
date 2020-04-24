@@ -146,9 +146,9 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
                     <label for="allowed_per_user">Allowed Per User</label>
                     <div class="input-group">
                         <span class="input-group-addon">
-                            <input type="checkbox" name="allowed_per_user" value="0" <?=set_checkbox('allowed_per_user',0)?>> Unlimited
+                            <input type="checkbox" name="allowed_per_user" class="allowed_per_user_check_box" value="0" <?=set_checkbox('allowed_per_user',0)?>> Unlimited
                         </span>
-                        <input type="number" name="allowed_per_user" value="<?=set_value('allowed_per_user',1)?>" class="form-control text-right" id="allowed_per_user" required <?=set_value('allowed_per_user',1) == 0 ? "disabled":""?> min="1">
+                        <input type="number" name="allowed_per_user" value="<?=set_value('allowed_per_user',1)?>" class="form-control text-right allowed_per_user_input" id="allowed_per_user" required <?=set_value('allowed_per_user',1) == 0 ? "disabled":""?> min="0">
                         
                     </div>
                 </div>
@@ -352,6 +352,15 @@ $(document).on('keyup',"#repetition_day",function() {
     if(!$.isNumeric(val)){
         $(this).val('');
         toastr.error('Please enter only number value');
+    }
+});
+$(".allowed_per_user_input").change(function(){
+    if($(".allowed_per_user_input").val()>0){
+        $(".allowed_per_user_check_box").iCheck('disable');
+    }else{
+        $('.allowed_per_user_check_box').iCheck('check');
+        $(".allowed_per_user_input").val(0)
+        $(".allowed_per_user_check_box").iCheck('enable');
     }
 });
 </script>

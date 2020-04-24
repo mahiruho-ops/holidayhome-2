@@ -1027,22 +1027,21 @@ public function fb_login(){
     public function get_user_query(){
         $reply_link = anchor(AUTHOR_URL.'query/reply/$1/$2','<i class="fa fa-edit"></i> Reply');
         $view_link = anchor(AUTHOR_URL.'query/view/$1/$2','<i class="fa fa-eye"></i> View');
-        // $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>"
-        // . lang('r_u_sure') . "</p><a class='btn btn-danger' href='" . AUTHOR_URL.'coupon/delete/$1' . "'>"
-        // . lang('i_m_sure') . "</a> <button class='btn po-close'>" . lang('no') . "</button>\"  rel='popover'><i class=\"fa fa-arrow-circle-o-down\"></i>Delete</a>";
-        // $view_link = anchor(AUTHOR_URL.'coupon/view/$1','<i class="fa fa-list"></i> View');
+        $close_link = "<a href='#' class='po' title='<b>Close</b>' data-content=\"<p>"
+        . lang('r_u_sure') . "</p><a class='btn btn-danger' href='" . AUTHOR_URL.'query/close/$1/$2' . "'>"
+        . lang('i_m_sure') . "</a> <button class='btn po-close'>" . lang('no') . "</button>\"  rel='popover'><i class=\"fa fa-window-close\"></i>Close</a>";
         $action = '<div class="text-center"><div class="btn-group text-left">'
         . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
         . lang('actions') . ' <span class="caret"></span></button>
         <ul class="dropdown-menu pull-right" role="menu">
-            <li>' . $reply_link . '</li>
+            <li class="reply">' . $reply_link . '</li>
             <li>' . $view_link . '</li>
+            <li class="closed">' . $close_link . '</li>
         </ul>
         </div></div>';
         $this->datatables
         ->select('id,token_id,first_name,last_name,contact,create_date,update_date,status')
         ->from("users_query");
-        // ->where('client_id',$this->Client_id);
         $this->datatables->add_column("Actions", $action, "encrypt_sha1(id),encrypt_sha1(token_id)");
         echo $this->datatables->generate();
     }

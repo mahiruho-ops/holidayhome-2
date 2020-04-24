@@ -21,9 +21,6 @@ echo form_hidden('old_coupon_code', $coupon_dtl->couponCode);
                     <label for="coupon_id">Coupopn Code</label>
                     <div class="input-group">
                         <input id="coupon_id" class="form-control" type="text" name="coupon_id" pattern="^[a-zA-Z0-9]{10}$" value="<?=set_value('coupon_id')?set_value('coupon_id'):$coupon_dtl->couponCode?>" required readonly>
-                        <!-- <div class="input-group-btn">
-                            <button type="button" id="generate_button" class="btn btn-primary">Generate</button>
-                        </div> -->
                     </div>
                     
                 </div>
@@ -45,24 +42,13 @@ echo form_hidden('old_coupon_code', $coupon_dtl->couponCode);
                 <h4>Users or Groups</h4>
                 <hr class="seperator">
             </div>
-            <div class="col-sm-12">
+            <div class="col-sm-9">
                 <div class="form-group">
                     <label>Coupon for</label>
                     <?php
-                    // print_r($coupon_user);
-                    
-                    // print_r($coupon_group);
                         $userGroupValue = $coupon_group;
                         $userChecked = "";
                         $groupChecked = "";
-                        // if($userGroupValue == 'group' || $userGroupValue == '')
-                        // {
-                        //     $groupChecked = "checked";
-                        // }
-                        // else
-                        // {
-                        //     $userChecked = "checked";
-                        // }
                         if(count($coupon_user)>0){
                             $userChecked = "checked";
                         }
@@ -75,7 +61,14 @@ echo form_hidden('old_coupon_code', $coupon_dtl->couponCode);
                     <label class="radio-inline"><input type="radio" name="userOrGroup" value="user" <?=$userChecked?>> Users</label>
                 </div>
             </div>
-            
+            <div class="col-sm-3">
+                <div class="form-group">
+                    <label for="visible_to_user">Visible To User</label>
+                        <input type="checkbox" name="visible_to_user" id="visible_to_user" value="1" <?php echo $this->input->post('visible_to_user')==1?'checked':($coupon_dtl->visibleToUser=='1'?'checked':''); ?>>
+                    <div class="checkbox">
+                    </div>
+                </div>
+            </div>
             <div class="col-sm-12">
                 <div class="table-responsive">
                     <table class="table table-bordered" id="groupTable">
@@ -93,11 +86,6 @@ echo form_hidden('old_coupon_code', $coupon_dtl->couponCode);
                                     foreach ($allGroups as $key => $group) {
                                         $checked = "";
                                         $disabled="disabled";
-                                        // if(isset($_POST['groups'][$group->id]))
-                                        // {
-                                        //     $checked="checked";
-                                        //     $disabled="";
-                                        // }
                                         foreach ($coupon_group_dept as $coupon_group_dept_key => $coupon_group_dept_value) {
                                             if($coupon_group_dept_value->group_id==$group->id){
                                                 $gp_id = $coupon_group_dept_value->group_id;
@@ -151,7 +139,6 @@ echo form_hidden('old_coupon_code', $coupon_dtl->couponCode);
                     <?= form_multiselect("users[]",$users,set_value('users',$c_user),'id="users" class="form-control" placeholder="Select Users" required');?>
                 </div>
             </div>
-            
             <div class="col-sm-12">
                 <h4>Discount Condition &amp; Amount</h4>
                 <hr class="seperator">
@@ -162,7 +149,6 @@ echo form_hidden('old_coupon_code', $coupon_dtl->couponCode);
                     <?= form_input("minimumBillingAmount",set_value('minimumBillingAmount')?set_value('minimumBillingAmount'):$coupon_dtl->minimumBillingAmount,'class="form-control text-right" id="minimumBillingAmount" required')?>
                 </div>
             </div>
-            
             <div class="col-sm-3">
                 <div class="form-group">
                     <label for="discountType">Discount Type</label>
@@ -183,16 +169,6 @@ echo form_hidden('old_coupon_code', $coupon_dtl->couponCode);
             </div>
             <div class="col-sm-3">
                 <div class="form-group">
-                    <label for="visible_to_user">Visible To User</label>
-                    <div class="checkbox">
-                        <input type="checkbox" name="visible_to_user" id="visible_to_user" value="1" <?=$this->input->post('visible_to_user')==1?'checked':($coupon_dtl->visibleToUser=='1'?'checked':'')?>>
-                    </div>
-                </div>
-            </div>
-            
-            
-            <div class="col-sm-3">
-                <div class="form-group">
                     <label for="for_new_user">For New user</label>
                     <div class="checkbox">
                         <input type="checkbox" name="for_new_user" id="for_new_user" value="1" <?=$this->input->post('for_new_user')==1?'checked':($coupon_dtl->forNewUser=='1'?'checked':'')?>>
@@ -202,7 +178,12 @@ echo form_hidden('old_coupon_code', $coupon_dtl->couponCode);
             <div class="col-sm-3">
                 <div class="form-group">
                     <label for="allowed_per_user">Allowed Per User</label>
-                    <?= form_input("allowed_per_user",set_value('allowed_per_user')?set_value('allowed_per_user'):$coupon_dtl->allowedPerUser,'class="form-control text-right" id="allowed_per_user"')?>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+                            <input type="checkbox" name="allowed_per_user" class="allowed_per_user_check_box" value="0" <?=set_checkbox('allowed_per_user',0)?> <?=$coupon_dtl->allowedPerUser==0?"checked":""?>> Unlimited
+                        </span>
+                        <input type="number" name="allowed_per_user" value="<?=set_value('allowed_per_user',($coupon_dtl->allowedPerUser==0?'1':$coupon_dtl->allowedPerUser))?>" class="form-control text-right allowed_per_user_input" id="allowed_per_user" required <?=set_value('allowed_per_user',1) == 0 ? "disabled":""?> min="0">
+                    </div>
                 </div>
             </div>
             <div class="col-sm-3">
@@ -221,17 +202,21 @@ echo form_hidden('old_coupon_code', $coupon_dtl->couponCode);
                     <textarea name="description" id="description" ><?=set_value('description')?set_value('description'):$coupon_dtl->description?></textarea>
                 </div>
             </div>
-            
             <div class="col-lg-12">
               <button type="submit" class="btn btn-primary">Submit</button>
               <button type="reset" class="btn btn-info reset">Reset</button>
             </div>
-            
         </div>
     </div>
 </div>
 <?= form_close() ?>
 <script>
+$(window).load(function() {
+    if($('input[type=checkbox][name=allowed_per_user]').is(':checked')){
+        $(".allowed_per_user_input").attr('disabled',true);
+        $("#repetition_day").attr('disabled',true);
+    }
+});
     $(document).ready(function(){
         var active = $("input[type=radio][name=userOrGroup]:checked").val();
         toggleUserGroup(active);
@@ -320,11 +305,12 @@ echo form_hidden('old_coupon_code', $coupon_dtl->couponCode);
         $('#allowed_per_user').attr('readonly',false);
         $('#repetition_day').prop('readonly',false);
     });
-    $("#minimumBillingAmount").keyup(function(){
-        if(!$.isNumeric($(this).val())){
-            $(this).val("");
-            alert("Please Enter Numeric Value !");
-        }
+    $("input[type=checkbox][name=allowed_per_user]").on("ifToggled",function(){
+        var ele = $(this);
+        var targetEle = $("#repetition_day,.allowed_per_user_input");
+        targetEle.prop('disabled',ele.is(':checked'));
+        $(".allowed_per_user_input").val('');
+        $("#repetition_day").val('');
     });
 function process(date){
     var month_array = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
@@ -357,6 +343,16 @@ $(document).on('keyup',"#repetition_day",function() {
     if(!$.isNumeric(val)){
         $(this).val('');
         toastr.error('Please enter only number value');
+    }
+});
+$(".allowed_per_user_input").change(function(){
+    if($(".allowed_per_user_input").val()>0){
+        $('.allowed_per_user_check_box').iCheck('val',0);
+        $(".allowed_per_user_check_box").iCheck('disable');
+    }else{
+        $('.allowed_per_user_check_box').iCheck('check');
+        $(".allowed_per_user_input").val(0)
+        $(".allowed_per_user_check_box").iCheck('enable');
     }
 });
 </script>

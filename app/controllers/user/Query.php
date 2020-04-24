@@ -29,6 +29,21 @@ class Query extends MY_Controller
                 'query'             => $this->input->post('query') , 
                 'create_date'       => date("Y-m-d H:i:s") , 
             );
+            $config['upload_path']   = 'assets/uploads/user_query_image/'; 
+			$config['allowed_types'] = 'jpg|jpeg|png|gif|xlsx|xls|pdf'; 
+			$config['overwrite'] = FALSE;
+			$config['remove_spaces'] = TRUE;
+			$type_name = explode(".",$_FILES['userfile']['name']);
+			$image_name = rand(0,99999).date('YmdHis').".".$type_name[1];
+			$config['file_name'] = $image_name;
+			$this->load->library('upload', $config);
+			$this->upload->initialize($config);
+			if ( ! $this->upload->do_upload()) {
+				$error = array('error' => $this->upload->display_errors());
+			}
+			else { 
+				$data['upd_file'] = $image_name;
+			}
 		}
 		if($this->form_validation->run()===true && $this->Query_Model->insert_query($id,$token_id,$data)){
             $this->session->set_flashdata('message','Reply Successfully against Token ID ('.$token_id.') !');

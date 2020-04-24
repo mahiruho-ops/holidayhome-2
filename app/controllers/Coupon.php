@@ -127,8 +127,6 @@
                     'visibleToUser' => empty($this->input->post('visible_to_user'))?'0':$this->input->post('visible_to_user'), 
                     'allowedPerUser' => $this->input->post('allowed_per_user') , 
                     'forNewUser' => empty($this->input->post('for_new_user'))?'0':$this->input->post('for_new_user') , 
-                    'createdBy' => $this->session->userdata('user_id') , 
-                    'createdOn' =>  date('Y-m-d H:i:s'), 
                     'updatedBy' => $this->session->userdata('user_id') , 
                     'updatedOn' =>  date('Y-m-d H:i:s'), 
                     'description' => $this->input->post('description'), 

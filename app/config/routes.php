@@ -191,4 +191,5 @@ $route['admin/user-permission/(:any)'] = "Setting/create_user_permission/$1";
 $route['admin/query'] = "Userquery_Controller";
 $route['admin/query/reply/(:any)/(:any)'] = "Userquery_Controller/query_reply/$1/$2";
 $route['admin/query/view/(:any)/(:any)'] = "Userquery_Controller/query_view/$1/$2";
+$route['admin/query/close/(:any)/(:any)'] = "Userquery_Controller/query_close/$1/$2";
 //  End Contactt  //
