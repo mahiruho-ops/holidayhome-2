@@ -13,7 +13,7 @@
     <title><?=!empty($page_title)?$page_title . ' - ' : ''?>HolidayHome</title>
     <link rel="shortcut icon" href="<?= $assets ?>images/favicon.ico"/>
     <link href="<?= $assets ?>styles/theme.css?v=1.0.2" rel="stylesheet"/>
-    <link href="<?= $assets ?>styles/style.css?v=1.0.3" rel="stylesheet"/>
+    <link href="<?= $assets ?>styles/style.css?v=1.0.4" rel="stylesheet"/>
     <link href="<?= $assets ?>styles/toastr.min.css" rel="stylesheet"/>
     <link rel="stylesheet" type="text/css" href="<?= $assets ?>styles/daterangepicker.css?" />
     <script src="https://kit.fontawesome.com/ac7edd64de.js" crossorigin="anonymous"></script>

@@ -2777,4 +2777,7 @@ h2.panel_header{
     tr.booking-dtl td {
         cursor: pointer;
     }
+    .input-group-addon{
+        padding: 4px 12px;
+    }
 /* Gaurav End */
