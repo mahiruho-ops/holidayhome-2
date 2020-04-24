@@ -48,9 +48,11 @@ class Home extends MY_Controller
         }
         if($this->form_validation->run() === true && $this->Home_Model->create_query($data,$user_query))
         {
-			$this->send_mail_query($data);
-            $this->session->set_flashdata("message","Create Contact Successfully ");
-            redirect(base_url('contact'));
+			$result = $this->send_mail_query($data);
+			if($result=='1'){
+				$this->session->set_flashdata("message","Create Contact Successfully ");
+				redirect(base_url('contact'));
+			}
         }
         else
         {

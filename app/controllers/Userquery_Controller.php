@@ -20,6 +20,78 @@ class Userquery_Controller extends MY_Controller
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
         $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/query'), 'page' => lang('User Query')), array('link' => '#', 'page' => 'List'));
         $meta = array('page_title' => 'User Query List', 'bc' => $bc);
-        $this->page_construct('contact/list_ccontact', $meta, $this->data);
+        $this->page_construct('contact/list_contact', $meta, $this->data);
+    }
+    public function query_reply($id,$token_id){
+        $this->form_validation->set_rules('query',"Message",'required');
+		if($this->form_validation->run()===true){
+            $id = $this->helper->decrypt_sha1($id);
+            $token_id = $this->helper->decrypt_sha1($token_id);
+            $data = array(
+                'query_id'          => $id , 
+                'token_id'          => $token_id , 
+                'query'             => $this->input->post('query') , 
+                'create_date'       => date("Y-m-d H:i:s") , 
+                'create_by'         => $this->session->userdata('user_id') , 
+            );
+		}
+		if($this->form_validation->run()===true){
+            $result = $this->Userquery_Model->insert_query($id,$token_id,$data);
+            if($result['status']=='1'){
+                $first_name = $result['result']->first_name;
+                $last_name = $result['result']->last_name;
+                $email = $result['result']->email;
+                $msg = $this->input->post('query');
+                $email_result = $this->send_mail_query($first_name,$last_name,$email,$msg);
+                if($email_result=='1'){
+                    $this->session->set_flashdata('message','Reply Successfully against Token ID ('.$token_id.') !');
+                    redirect(AUTHOR_URL."query");
+                }
+            }
+		}
+		else{
+        $this->data['id'] = $id;
+        $this->data['token_id'] = $token_id;
+        $this->data['sel_msgs'] = $this->Userquery_Model->sel_querys($this->helper->decrypt_sha1($id),$this->helper->decrypt_sha1($token_id));
+		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/query'), 'page' => lang('User Query')), array('link' => '#', 'page' => 'Reply'));
+        $meta = array('page_title' => 'User Query List', 'bc' => $bc);
+		$this->page_construct('contact/reply', $meta, $this->data);
+		}
+    }
+    public function send_mail_query($first_name,$last_name,$email,$msg){
+		$config = Array(
+			'protocol' => 'smtp',
+			'smtp_host' => 'mahiruho.com',
+			'smtp_port' => 587,
+			'smtp_user' => 'holidayhome@mahiruho.com',
+			'smtp_pass' => 'HolidayHome@1234',
+			'mailtype' => 'html',
+			'charset' => 'iso-8859-1',
+			'wordwrap' => TRUE
+		);
+		$message = "Dear ".$first_name." ".$last_name.",
+		<br>".$msg;
+		$this->load->library('email', $config);
+		$this->email->set_newline("\r\n");
+		$this->email->from('holidayhome@mahiruho.com');
+		$this->email->to($email);
+		$this->email->subject('Your'."'".'s Query');
+		$this->email->message($message);
+		if($this->email->send())
+		{
+			return true;
+		}
+		else
+		{
+			show_error($this->email->print_debugger());
+		}
+    }
+    public function query_view($id,$token_id){
+        $this->data['sel_msgs'] = $this->Userquery_Model->sel_querys($this->helper->decrypt_sha1($id),$this->helper->decrypt_sha1($token_id));
+		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/query'), 'page' => lang('User Query')), array('link' => '#', 'page' => 'View'));
+        $meta = array('page_title' => 'User Query View', 'bc' => $bc);
+		$this->page_construct('contact/view', $meta, $this->data);
     }
 }
