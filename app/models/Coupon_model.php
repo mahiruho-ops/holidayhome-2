@@ -61,12 +61,20 @@ class Coupon_model extends CI_Model
         $q=$this->db->get();
         return $q->result();
     }
-    public function get_coupon_dept($id){
-        $this->db->select('dept_id')
+    public function get_coupon_group_dept($id){
+        $this->db->select('group_id')
         ->from('groupdepartmentcoupon')
-        ->where('coupon_id',$this->helper->decrypt_sha1($id));
-        $q=$this->db->get();
-        return $q->result();
+        ->where('coupon_id',$this->helper->decrypt_sha1($id))
+        ->group_by('group_id');
+        $q=$this->db->get()->result();
+        foreach ($q as $key => $value) {
+            $this->db->select('dept_id')
+            ->from('groupdepartmentcoupon')
+            ->where(array('group_id'=>$value->group_id,'coupon_id'=>$this->helper->decrypt_sha1($id)));
+            $dept = $this->db->get()->result_array();
+            $q[$key]->dept = $dept;
+        }
+        return $q;
     }
     public function get_coupon_user($id){
         $this->db->select('user_id')
@@ -75,12 +83,13 @@ class Coupon_model extends CI_Model
         $q=$this->db->get();
         return $q->result();
     }
-    public function update_coupon($data,$id){
+    public function update_coupon($data,$id,$users,$groups){
         if($this->db->update('coupon',$data,array('couponId' => $this->helper->decrypt_sha1($id)))){
             $this->db->delete('groupdepartmentcoupon',array('coupon_id' => $this->helper->decrypt_sha1($id)));
             $this->db->delete('usercoupon',array('coupon_id' => $this->helper->decrypt_sha1($id)));
-            if(!empty($this->input->post('users'))){
-                foreach ($this->input->post('users') as $user_key => $user_value) {
+
+            if(!empty($users)){
+                foreach ($users as $user_key => $user_value) {
                     $user_info = array(
                         'coupon_id' => $this->helper->decrypt_sha1($id) , 
                         'user_id' => $user_value, 
@@ -89,44 +98,34 @@ class Coupon_model extends CI_Model
                     $this->db->insert('usercoupon',$user_info);
                 }
             }
-            if(!empty($this->input->post('groups'))){
-                foreach($this->input->post('groups') as $key => $value){
-                    if($value != '3'){
-                        $info=array(
-                            'coupon_id' => $this->helper->decrypt_sha1($id),
-                            'group_id' => $value,
-                            'dept_id' => '0',
-                            'client_id' => $this->Client_id,
-                        );
-                        $this->db->insert('groupdepartmentcoupon',$info);
-                    }
-                    else{
-                        foreach($this->input->post('departments') as $val){
+            if(!empty($groups)){
+                foreach($groups as $group_id => $value){
+                    if(isset($value['departments']))
+                    {
+                        foreach ($value['departments'] as $department) {
                             $info=array(
                                 'coupon_id' => $this->helper->decrypt_sha1($id),
-                                'group_id' => $value,
-                                'dept_id' => $val,
+                                'group_id' => $group_id,
+                                'dept_id' => $department,
                                 'client_id' => $this->Client_id,
                             );
                             $this->db->insert('groupdepartmentcoupon',$info);
                         }
-                        
                     }
-                    
+                    else
+                    {
+                        $info=array(
+                            'coupon_id' => $this->helper->decrypt_sha1($id),
+                            'group_id' => $group_id,
+                            'dept_id' => 0,
+                            'client_id' => $this->Client_id,
+                        );
+                        $this->db->insert('groupdepartmentcoupon',$info);
+                    }
                 }
-            }
-            else{
-                $info=array(
-                    'coupon_id' => $this->helper->decrypt_sha1($id),
-                    'group_id' => '0',
-                    'dept_id' => '0',
-                    'client_id' => $this->Client_id,
-                );
-                $this->db->insert('groupdepartmentcoupon',$info);
             }
             return true;
         }
-        
     }
 
     function get_user_info($user_id){
