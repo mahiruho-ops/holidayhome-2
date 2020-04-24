@@ -43,7 +43,7 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
                 <h4>Users or Groups</h4>
                 <hr class="seperator">
             </div>
-            <div class="col-sm-12">
+            <div class="col-sm-9">
                 <div class="form-group">
                     <label>Coupon for</label>
                     <?php
@@ -64,7 +64,14 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
                     <label class="radio-inline"><input type="radio" name="userOrGroup" value="user" <?=$userChecked?>> Users</label>
                 </div>
             </div>
-            
+            <div class="col-sm-3">
+                <div class="form-group">
+                    <label for="visible_to_user">Visible To User</label>
+                        <input type="checkbox" name="visible_to_user" id="visible_to_user" value="1" <?php echo set_checkbox('visible_to_user', '1'); ?>>
+                    <div class="checkbox">
+                    </div>
+                </div>
+            </div>
             <div class="col-sm-12">
                 <div class="table-responsive">
                     <table class="table table-bordered" id="groupTable">
@@ -125,6 +132,33 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
                     <?= form_multiselect("users[]",$users,set_value('users',''),'id="users" class="form-control" placeholder="Select Users" required');?>
                 </div>
             </div>
+
+            <div class="col-sm-3">
+                <div class="form-group">
+                    <label for="for_new_user">For New user only</label>
+                    <div class="checkbox">
+                        <input type="checkbox" name="for_new_user" id="for_new_user" value="1" <?php echo set_checkbox('for_new_user', '1'); ?>>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <div class="form-group">
+                    <label for="allowed_per_user">Allowed Per User</label>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+                            <input type="checkbox" name="allowed_per_user" value="0" <?=set_checkbox('allowed_per_user',0)?>> Unlimited
+                        </span>
+                        <input type="number" name="allowed_per_user" value="<?=set_value('allowed_per_user',1)?>" class="form-control text-right" id="allowed_per_user" required <?=set_value('allowed_per_user',1) == 0 ? "disabled":""?> min="1">
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <div class="form-group">
+                    <label for="repetition_day">Repetition Day</label>
+                    <input type="number" name="repetition_day" id="repetition_day"class="form-control" value="<?=set_value('allowed_per_user')?>" min="1" <?=set_value('allowed_per_user',1) ==0 ? "disabled":""?>>
+                </div>
+            </div>
             
             <div class="col-sm-12">
                 <h4>Discount Condition &amp; Amount</h4>
@@ -133,7 +167,7 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
             <div class="col-sm-3">
                 <div class="form-group">
                     <label for="minimumBillingAmount">Minimum Bill Amount</label>
-                    <?= form_input("minimumBillingAmount",set_value('minimumBillingAmount'),'class="form-control text-right" id="minimumBillingAmount" required')?>
+                    <?= form_input(array("name"=>"minimumBillingAmount","value"=>set_value('minimumBillingAmount',0),"class"=>"form-control text-right", "id"=>"minimumBillingAmount", "required"=>"required","type"=>"number","min"=>0))?>
                 </div>
             </div>
             
@@ -146,45 +180,19 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
             <div class="col-sm-3">
                 <div class="form-group">
                     <label for="discountValue">Percentage or Amount</label>
-                    <?= form_input("discountValue",set_value('discountValue')?set_value('discountValue'):'0','class="form-control text-right" id="discountValue" required')?>
+                    <?= form_input(array("name"=>"discountValue","value"=>set_value('discountValue',0),"class"=>"form-control text-right", "id"=>"discountValue", "required"=>"required","type"=>"number","min"=>0))?>
                 </div>
             </div>
             <div class="col-sm-3">
                 <div class="form-group">
                     <label for="maximumDiscount">Maximum Discount</label>
-                    <?= form_input("maximumDiscount",set_value('maximumDiscount')?set_value('maximumDiscount'):'0','class="form-control text-right" id="maximumDiscount" required')?>
-                </div>
-            </div>
-            <div class="col-sm-3">
-                <div class="form-group">
-                    <label for="visible_to_user">Visible To User</label>
-                    <div class="checkbox">
-                        <input type="checkbox" name="visible_to_user" id="visible_to_user" value="1" <?=$this->input->post('visible_to_user')==1?'checked':''?>>
-                    </div>
+                    <?= form_input(array("name"=>"maximumDiscount","value"=>set_value('maximumDiscount',0),"class"=>"form-control text-right", "id"=>"maximumDiscount", "required"=>"required","min"=>0,"type"=>"number"))?>
                 </div>
             </div>
             
             
-            <div class="col-sm-3">
-                <div class="form-group">
-                    <label for="for_new_user">For New user</label>
-                    <div class="checkbox">
-                        <input type="checkbox" name="for_new_user" id="for_new_user" value="1" <?=$this->input->post('for_new_user')==1?'checked':''?>>
-                    </div>
-                </div>
-            </div>
-            <div class="col-sm-3">
-                <div class="form-group">
-                    <label for="allowed_per_user">Allowed Per User</label>
-                    <?= form_input("allowed_per_user",set_value('allowed_per_user'),'class="form-control text-right" id="allowed_per_user"')?>
-                </div>
-            </div>
-            <div class="col-sm-3">
-                <div class="form-group">
-                    <label for="repetition_day">Repetition Day</label>
-                    <input type="text" name="repetition_day" id="repetition_day"class="form-control" placeholder="Please Enter Repetition Day" >
-                </div>
-            </div>
+            
+            
             <div class="col-sm-12">
                 <h4>Terms And Condition</h4>
                 <hr class="seperator">
@@ -274,29 +282,45 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
             $('#discountValue').keyup();
         }
     });
-    $('#discountValue').keyup(function(){
-        var val=parseFloat(this.value);
-        if($('#discountType').val()=='percentage' && val>100){
-            toastr.error('The Value Must Not Exceed more than 100');
-            $(this).focus();
-            $(this).val('0');
+    // $('#discountValue').keyup(function(){
+    //     var val=parseFloat(this.value);
+    //     if($('#discountType').val()=='percentage' && val>100){
+    //         toastr.error('The Value Must Not Exceed more than 100');
+    //         $(this).focus();
+    //         $(this).val('0');
+    //     }
+    // });
+    $("#discountType").change(function(){
+        var ele = $(this);
+        if(ele.val() == 'percentage')
+        {
+            $("#discountValue").attr("max",100);
+        }
+        else
+        {
+            $("#discountValue").removeAttr("max");
         }
     });
     $('#for_new_user').on('ifChecked', function(event){
         $('#allowed_per_user').val('1');
         $('#allowed_per_user').attr('readonly',true);
         $('#repetition_day').prop('readonly',true).val(0);
+        $("input[type=checkbox][name=allowed_per_user]").iCheck("disable");
     });
+    
     $('#for_new_user').on('ifUnchecked', function(event){
         $('#allowed_per_user').attr('readonly',false);
         $('#repetition_day').prop('readonly',false);
+        $("input[type=checkbox][name=allowed_per_user]").iCheck("enable");
     });
-    $("#minimumBillingAmount").keyup(function(){
-        if(!$.isNumeric($(this).val())){
-            $(this).val("");
-            alert("Please Enter Numeric Value !");
-        }
+
+    $("input[type=checkbox][name=allowed_per_user]").on("ifToggled",function(){
+        var ele = $(this);
+        var targetEle = $("#repetition_day,#allowed_per_user");
+        targetEle.prop('disabled',ele.is(':checked'));
+        //$(targetEle[0]).focus();
     });
+    
 function process(date){
     var month_array = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
     var date = date;
