@@ -30,7 +30,8 @@ class Booking_Model extends CI_Model
         return $q->result_array();
     }
 
-    public function search_hotel($state, $city, $CheckIn, $CheckOut,$client_id=0,$room_category){
+    public function search_hotel($state, $city, $CheckIn, $CheckOut,$client_id=0,$filter=null){
+        //var_dump($state, $city, $CheckIn, $CheckOut,$client_id=0,$room_category);die();
         $date1 = date_create(date("Y-m-d", strtotime($CheckIn)));
         $date2 = date_create(date("Y-m-d"));
         $diff = date_diff($date1,$date2);
@@ -51,12 +52,13 @@ class Booking_Model extends CI_Model
         else{
             $this->db->where(array('state'=>$state));
         }
-        if(!empty($room_category)){
-            $this->db->where_in('room_type.room_type',$room_category);
+        if($filter && isset($filter) && !empty($filter['roomType'])){
+            $this->db->where_in('room_type.room_type',$filter['roomType']);
         }
         $this->db->group_by('hotel_master.id');
         $this->db->where('status','Active');
         $hotels = $this->db->get()->result_array();
+        //print_r($this->db->last_query());die();
         foreach ($hotels as $key => &$hotel) {
             $categories = $this->availbleRoomsForHotel($hotel['id'],$CheckIn, $CheckOut);
             $urlArray = array(

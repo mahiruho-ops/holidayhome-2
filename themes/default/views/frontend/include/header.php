@@ -15,6 +15,7 @@
         <link rel="apple-touch-icon" type="image/x-icon" sizes="114x114"
             href="<?=base_url('assets/images/apple-touch-icon-114x114-precomposed.png')?>">
         <!-- Base Css -->
+        <!-- <link href="<?= $assets ?>styles/toastr.min.css" rel="stylesheet"/> -->
     <link href="<?=base_url('themes/default/assets/frontend/css/base.css')?>" rel="stylesheet" type="text/css" />
     
     <script src="<?=base_url('themes/default/assets/js/jquery-2.0.3.min.js')?>" type="text/javascript">
@@ -35,72 +36,124 @@ $pageName = explode('/', $url)[2];
         <div id="page-content">
             <!-- navber -->
             <nav id="mainNav" class="navbar navbar-fixed-top">
-                <div class="container">
+                <div class="container-fluid">
                 <!--Brand and toggle get grouped for better mobile display-->
                 <div class="navbar-header">
-                    <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
-                        data-target="#bs-example-navbar-collapse-1">
-                        <span class="sr-only">Toggle navigation</span><i class="fa fa-bars"></i>
-                    </button>
+                    <?php
+                        if (!$this->loggedIn) {
+                        ?>
+                            <a class="navbar-toggle collapsed" href="<?=base_url('login'); ?>">
+                            
+                                <span class="sr-only">Login / Signup</span><i class="fa fa-user"></i>
+                            </a>
+                        <?php
+                        }
+                        else{
+                        ?>
+                        <ul class="navbar-toggle collapsed">
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button"
+                                    aria-haspopup="true">Hi <?=$this->session->userdata('first_name')?> <span
+                                        class="caret"></span></a>
+                                <ul class="dropdown-menu">
+                                    <li><a class=""
+                                            href="<?= site_url('mybooking')?>">My
+                                            Booking</a></li>
+                                    <li><a class=""
+                                            href="<?= site_url('myprofile');?>">My
+                                            Profile</a></li>
+                                    <li><a class=""
+                                            href="<?= site_url('changePassword');?>">Change
+                                            Password</a></li>
+                                    <li><a class="" href="<?= site_url('query');  ?>">My Query</a></li>
+                                    <li><a class="" href="<?= site_url('logout');  ?>">Logout</a></li>
+                                    
+                                </ul>
+                            </li>
+                        </ul>
+                    
+                        <?php
+                        }
+                    ?>
+                    <button class="navbar-toggle collapsed thm-btn" type="button" data-toggle="collapse" data-target="#filters">Filters</button>
                     <a class="navbar-brand" href="<?=base_url()?>">
                         <img src="<?=base_url('themes/default/assets/frontend/images/logo.png')?>" class="img-resposive"
                             alt="">
                     </a>
                 </div>
                 <!--Collect the nav links, forms, and other content for toggling-->
-                <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
-                    <ul class="nav navbar-nav">
-                        <li class="<?=($pageName=='index.php'?'active':'')?>"><a href="<?=base_url('')?>">Home</a></li>
-                       
-                        <li class="<?=($pageName=='destination.php'?'active':'')?>"><a
-                                href="<?=base_url('destination')?>">Destinations</a></li>
-                        <li class="<?=($pageName=='hotels-list.php'?'active':'')?>"><a
-                                href="<?=base_url('hotel')?>">Holiday Homes</a></li>
-                      
-                        <li class="<?=($pageName=='about.php'?'active':'')?>"><a href="<?=base_url('about')?>">About
-                                Us</a></li>
-                        <li class="<?=($pageName=='contact.php'?'active':'')?>"><a
-                                href="<?=base_url('contact')?>">Contact Us</a></li>
-                    </ul>
+                
+                    <?php echo form_open('hotel', 'data-toggle = "validator" method="GET" class="navbar-form navbar-left nav-btn form-inline hidden-xs hidden-sm"'); 
+                        $arr = array(
+                            "city"=>get_cookie("city"),
+                            "state"=>get_cookie("state"),
+                            "hotel_id"=>empty(get_cookie("hotel_id"))?"":get_cookie("hotel_id")
+                        );
+                        // var_dump($arr);die();
+                        echo form_hidden($arr);
+                        echo form_input(array("name"=>"checkin","class"=>"daterange-startdate","value"=>get_cookie("checkin"),"type"=>"hidden"));
+                        echo form_input(array("name"=>"checkout","class"=>"daterange-enddate","value"=>get_cookie("checkout"),"type"=>"hidden"));
+                    ?>
+                    <!-- <div class="form-group">
+                        
+                    </div> -->
+                    <div class="form-group">
+                        <div class="input-group">
+                            <input type="text" class="form-control locationAutoComplete" autofocus onclick="$(this).select();" placeholder="Search by location, or hotel" name="searchString" value="<?=get_cookie("searchString")?>"/>
+                            <input type="text" class="form-control daterange" name="daterange" value="<?=get_cookie('daterange')?>" id="daterange" autocomplete="off" />
+                            <div class="input-group-btn">
+                                <button type="submit" value="submit" name="submit" role="button" class="thm-btn">Search &amp; book</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    
+                    <?= form_close() ?>
+                    
+
                     <?php
                         if (!$this->loggedIn) {
                             ?>
-                    <ul class="nav navbar-nav navbar-right hidden-sm">
+                    <ul class="nav navbar-nav navbar-right hidden-xs">
                         <li>
                             <a class="nav-btn" href="<?=base_url('login'); ?>">
                                 <div class="thm-btn">Login / Signup</div>
                             </a>
                         </li>
                     </ul>
+                   
                     <?php
                         }
                         else{
                     ?>
-                    <ul class="nav navbar-nav navbar-right hidden-sm">
-                        <li class="dropdown">
-                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button"
-                                aria-haspopup="true">Hi <?=$this->session->userdata('first_name')?> <span
-                                    class="caret"></span></a>
-                            <ul class="dropdown-menu">
-                                <li><a class=""
-                                        href="<?= site_url('mybooking')?>">My
-                                        Booking</a></li>
-                                <li><a class=""
-                                        href="<?= site_url('myprofile');?>">My
-                                        Profile</a></li>
-                                <li><a class=""
-                                        href="<?= site_url('changePassword');?>">Change
-                                        Password</a></li>
-                                <li><a class="" href="<?= site_url('query');  ?>">My Query</a></li>
-                                <li><a class="" href="<?= site_url('logout');  ?>">Logout</a></li>
-                                
-                            </ul>
-                        </li>
-                    </ul>
+                    <div class="collapse navbar-collapse" id="logged-in-menu">
+                        <ul class="nav navbar-nav navbar-right">
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button"
+                                    aria-haspopup="true">Hi <?=$this->session->userdata('first_name')?> <span
+                                        class="caret"></span></a>
+                                <ul class="dropdown-menu">
+                                    <li><a class=""
+                                            href="<?= site_url('mybooking')?>">My
+                                            Booking</a></li>
+                                    <li><a class=""
+                                            href="<?= site_url('myprofile');?>">My
+                                            Profile</a></li>
+                                    <li><a class=""
+                                            href="<?= site_url('changePassword');?>">Change
+                                            Password</a></li>
+                                    <li><a class="" href="<?= site_url('query');  ?>">My Query</a></li>
+                                    <li><a class="" href="<?= site_url('logout');  ?>">Logout</a></li>
+                                    
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
                     <?php
                         }
                     ?>
-                </div> <!-- /.navbar-collapse -->
+                <!-- </div> -->
+                 <!-- /.navbar-collapse -->
                 
                 </div>  
                 <!-- /.container -->

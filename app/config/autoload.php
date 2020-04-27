@@ -86,7 +86,7 @@ $autoload['drivers'] = array();
 |	$autoload['helper'] = array('url', 'file');
 */
 
-$autoload['helper'] = array('url', 'form', 'cookie', 'language', 'file', 'date', 'download','Custom_helper');
+$autoload['helper'] = array('url', 'form', 'cookie', 'language', 'file', 'date', 'download','Custom_helper','update_helper');
 
 
 /*

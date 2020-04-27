@@ -233,4 +233,65 @@ function numberTowords_bk($num)
 		} 
 		return $rettxt; 
 	}
+
+    function set_value_get($field, $default = '', $html_escape = TRUE)
+    {
+        $CI =& get_instance();
+
+        $value = $CI->input->get($field, FALSE);
+
+        isset($value) OR $value = $default;
+        return ($html_escape) ? html_escape($value) : $value;
+    }
+
+
+    if ( ! function_exists('set_checkbox_get'))
+    {
+        /**
+         * Set Checkbox
+         *
+         * Let's you set the selected value of a checkbox via the value in the POST array.
+         * If Form Validation is active it retrieves the info from the validation class
+         *
+         * @param   string
+         * @param   string
+         * @param   bool
+         * @return  string
+         */
+        function set_checkbox_get($field, $value = '', $default = FALSE)
+        {
+            $CI =& get_instance();
+
+            if (isset($CI->form_validation) && is_object($CI->form_validation) && $CI->form_validation->has_rule($field))
+            {
+                return $CI->form_validation->set_checkbox($field, $value, $default);
+            }
+
+            // Form inputs are always strings ...
+            $value = (string) $value;
+            $input = $CI->input->get($field, FALSE);
+
+            if (is_array($input))
+            {
+                // Note: in_array('', array(0)) returns TRUE, do not use it
+                foreach ($input as &$v)
+                {
+                    if ($value === $v)
+                    {
+                        return ' checked="checked"';
+                    }
+                }
+
+                return '';
+            }
+
+            // Unchecked checkbox and radio inputs are not even submitted by browsers ...
+            if ($CI->input->method() === 'get')
+            {
+                return ($input === $value) ? ' checked="checked"' : '';
+            }
+
+            return ($default === TRUE) ? ' checked="checked"' : '';
+        }
+    }
 }

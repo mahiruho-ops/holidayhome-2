@@ -1,14 +1,4 @@
-<?php
-	echo form_open('checkout', 'id="hotel-form" data-toggle = "validator"');
-    echo form_hidden('hotel_id',$hotel_id);
-    echo form_hidden('checkin_date',$checkInDate);
-    echo form_hidden('checkout_date',$checkOutDate);
-    echo form_hidden('user_id',$this->session->userdata('user_id'));
-    $date1 = date_create($checkInDate);
-    $date2 = date_create($checkOutDate);
-    $diff = date_diff($date1,$date2);
-    $total_day= $diff->days==0?1:$diff->days;
-?>
+
 <!-- page header -->
 <section class="header" style="background-image: url(https://localhost/HolidayHome/assets/uploads/hotel_image/7065120200206140309.jpeg);">
 	<div class="container">
@@ -29,6 +19,20 @@
 		</div>
 	</div>
 </section>
+
+<?=$this->load->view(public_view. "include/search")?>
+
+<?php
+    echo form_open('checkout', 'id="hotel-form" data-toggle = "validator"');
+    echo form_hidden('hotel_id',$hotel_id);
+    echo form_hidden('checkin_date',$checkInDate);
+    echo form_hidden('checkout_date',$checkOutDate);
+    echo form_hidden('user_id',$this->session->userdata('user_id'));
+    $date1 = date_create($checkInDate);
+    $date2 = date_create($checkOutDate);
+    $diff = date_diff($date1,$date2);
+    $total_day= $diff->days==0?1:$diff->days;
+?>
 <!-- tour details -->
 <section class="tour-details-inner">
 	<div class="container">
@@ -257,25 +261,7 @@
 		</div>
 	</div>
 </section>
-<!-- Newsletter -->
-<section class="get-offer">
-    <div class="container">
-        <div class="row">
-            <div class="col-sm-5">
-                <span>Subscribe to our Newsletter</span>
-                <h2>& Discover the best offers!</h2>
-            </div>
-            <div class="col-sm-7">
-                <div class="input-group">
-                    <input type="text" class="form-control" placeholder="Enter Your Email" name="q">
-                    <div class="input-group-btn">
-                        <button class="btn btn-default" type="submit"><i class="flaticon-paper-plane"></i> Subscribe</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+
 <?=form_close()?>
 <script type="text/javascript">
 var checkin_date = "<?=$checkInDate?>";

@@ -184,23 +184,26 @@ class MY_Controller extends CI_Controller
             $meta['m'] = $data['m'];
             $meta['v'] = $data['v'];
             $meta['menu'] = $this->site->get_menu_dlt();
-            $head = empty($data['header']) ? 'true' : $data['header'];
-            $foot = empty($data['footer']) ? 'true' : $data['footer'];
-            // echo $foot;
-            // if(!empty($data['footer'])){
-            //     echo "string";
-            // }else{
-            //     echo "hfhfhfhf";
-            // }
-            // print_r($data);
-            // die();
-            if ($head == 'true') {
+            $head = empty($data['header']) ? true : $data['header'];
+            $foot = empty($data['footer']) ? true : $data['footer'];
+            //echo $head; die();
+            if ($head === true) {
                 $this->load->view(public_view . 'include/header', $meta);
+            }
+            else if($head !== false)
+            {
+                $this->load->view(public_view . 'include/' . $head, $meta);
+
             }
 
             $this->load->view(public_view . $page, $data);
-            if ($foot == 'true') {
+            if ($foot === true) {
                 $this->load->view(public_view . 'include/footer');
+            }
+            else if($foot !== false)
+            {
+                $this->load->view(public_view . 'include/'.$foot);
+
             }
         }
     }

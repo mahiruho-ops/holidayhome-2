@@ -11,49 +11,66 @@ class Booking extends MY_Controller
 		$this->load->model('user/Hotel');
 		$this->load->library('form_validation');
     }
-	// public function index(){
-	// 	$data['hotel'] = $this->Home_Model->get_hotels();
-	// 	$data['room'] = $this->Home_Model->get_room();
-	// 	$data['room_facility'] = $this->Home_Model->get_room_facility();
-	// 	$data['client_offer'] = $this->Home_Model->get_client_offer();
- //        $this->page_userconstruct('welcome', $data);
-	// }
-
-	// public function about(){
- //        $this->page_userconstruct('about');
-	// }
-	// public function contact(){
-	// 	$this->page_userconstruct('contact');
-	// }
-	// public function destination(){
-	// 	$this->page_userconstruct('destination');
-	// }
-	public function search_hotel(){
-		$hotel_id = $this->input->post('hotel_id');
-		$cityId = $this->input->post('city');
-		$stateId = $this->input->post('state');
-		$checkin = $this->input->post('checkin');
-		$checkout = $this->input->post('checkout');
-		$searchTerm = $this->input->post('searchString');
-		$dateRange = $this->input->post('daterange');
-		
+	public function search()
+	{
+		$this->helper->decrypt_get();
+		//var_dump(get_cookie("daterange"),$_COOKIE); die();
+		$hotel_id = $this->input->get('hotel_id');
+		$cityId = $this->input->get('city');
+		$stateId = $this->input->get('state');
+		$checkin = $this->input->get('checkin');
+		$checkout = $this->input->get('checkout');
+		$searchTerm = $this->input->get('searchString');
+		$dateRange = $this->input->get('daterange');
+		$filter = $this->input->get('filter');
+		$this->form_validation->set_data($this->input->get());
 		$this->form_validation->set_rules('state',"Location",'required',array('required'=>'Please select location from search list.'));
-		$this->form_validation->set_rules('checkin',"Arrival-Departure",'required',array('required'=>"Please select  check in  & check out dates."));
+		$this->form_validation->set_rules('checkin',"Arrival-Departure",'required',array('required'=>"Please select check in  & check out dates."));
+		// var_dump($this->form_validation->run(),$hotel_id,$cityId);die();
 		if($this->form_validation->run()===true)
 		{
 			if(!empty($hotel_id))
 			{
-				redirect("booking/hotel?" . $this->helper->buildGetQuery($_POST));
+				//var_dump($this->helper->buildGetQuery($_GET));die();
+				redirect("booking/hotel?" . $this->helper->buildGetQuery($_GET));
 			}
 			else{
-				$this->data['hotels'] = $this->Booking_Model->search_hotel($stateId,$cityId,$checkin,$checkout,$this->Client_id);
+				// var_dump($stateId,$cityId,$checkin,$checkout,$this->Client_id);
+				// die();
+				$this->data['hotels'] = $this->Booking_Model->search_hotel($stateId,$cityId,$checkin,$checkout,0,$filter);
 			}
 		}
 		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
 		$this->data['hotel_category'] = $this->Hotel->get_hotel_category();
 		$this->page_userconstruct('hotels_list' , $this->data);
 	}
-	public function booking_hotel($data){
+	public function search_hotel(){
+		//var_dump($this->input->get('filter')['roomType']); die();
+		$hotel_id = $this->input->get('hotel_id');
+		$cityId = $this->input->get('city');
+		$stateId = $this->input->get('state');
+		$checkin = $this->input->get('checkin');
+		$checkout = $this->input->get('checkout');
+		$searchTerm = $this->input->get('searchString');
+		$dateRange = $this->input->get('daterange');
+		$filter = $this->input->get('filter');
+		set_cookie("hotel_id",$hotel_id,86400);
+		set_cookie("city",$cityId,86400);
+		set_cookie("state",$stateId,86400);
+		set_cookie("checkin",$checkin,86400);
+		set_cookie("checkout",$checkout,86400);
+		set_cookie("searchString",$searchTerm,86400);
+		set_cookie("daterange",$dateRange,86400);
+
+		redirect("search?". $this->helper->buildGetQuery($_GET));
+
+		//var_dump(get_cookie("daterange"),$_COOKIE); die();
+		
+		
+	}
+	public function booking_hotel(){
+		// var_dump($_GET);
+		// die();
 		if($this->session->userdata('failed_booking')){
 			$this->session->unset_userdata(array('failed_booking'));
 			redirect("mybooking/");
@@ -64,9 +81,13 @@ class Booking extends MY_Controller
 		$this->data['checkOutDate'] = $_GET['checkout'];
 		$this->data['hotel_id'] = $this->helper->encrypt_sha1($_GET['hotel_id']);
 		$this->data['hotel'] = $this->Booking_Model->hotel_summary($_GET['hotel_id'], $_GET['checkin'], $_GET['checkout']);
-		if($this->data['hotel']['error']==0){
-			$this->session->set_flashdata('error','You can not book ('.$this->data['hotel']['data']->hotel_name.') before '.$this->data['hotel']['data']->booking_before_day.' days  !');
-			redirect($_SERVER['HTTP_REFERER']);
+		if(isset($this->data['hotel']['error'])){
+			
+				if($this->data['hotel']['error']==0){
+					$this->session->set_flashdata('error','You can not book ('.$this->data['hotel']['data']->hotel_name.') before '.$this->data['hotel']['data']->booking_before_day.' days  !');
+					redirect($_SERVER['HTTP_REFERER']);
+				}
+			
 		}
 		$this->data['get_users']=$this->Booking_Model->get_user();
 		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
@@ -144,88 +165,4 @@ class Booking extends MY_Controller
 			redirect($_SERVER['HTTP_REFERER']); 
 		}
 	}
-	// // public function hotels_list(){
-	// // 	// echo "<pre>";
-	// // 	// print_r($_POST);
-	// // 	// die();
-	// // 	// if ($this->input->post('submit')!='') {
-	// // 		// die("HI");
-	// // 		// $date=explode('-',$this->input->post('daterange'));
-	// // 		// $data = array(
-	// // 		// 	'location' => $this->input->post('location'),
-	// // 		// 	'startdate' => $date[0],
-	// // 		// 	'enddate' => $date[1],
-	// // 		// 	'person' => $this->input->post('person'),
-	// // 		// 	'child' => $this->input->post('child'),
- // //   //          );
-	// // 	// echo "<pre>";
-	// // 	// print_r($data);
-	// // 	// die();
-	// // 	// } 
-	// // 	// if(!empty($this->input->post('submit')) && $this->Home_Model->search_hotels($data)){
-	// // 		// echo "dgzdsgvz";
-	// // 		// die();
-	// // 		// redirect('hotels_list');
-	// // 	// }else {
-	// // 		// echo "pages";
-	// // 		// die();
-	// // 		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-	// // 		$this->data['get_hotel'] = $this->Home_Model->get_hotels();
-	// // 		$this->data['get_facilities'] = $this->Home_Model->get_room_facility();
-	// // 		$this->data['get_room'] = $this->Home_Model->get_room();
-	// // 		$this->data['get_category'] = $this->Home_Model->get_category();
-	// // 		// echo "<pre>";
-	// // 		// print_r($this->data['get_hotel']);
-	// // 		// die();
-	// // 		$this->page_userconstruct('hotels_list' , $this->data);
-	// // 	// }
-		
-		
-	// // }
-	// // public function tour_details($id){
-	// // 	// $id = $id;
-	// // 	$this->data['get_hotel_by_id'] = $this->Home_Model->get_hotel_by_id($id);
-	// // 	$this->data['get_facilities'] = $this->Home_Model->get_room_facility();
-	// // 	$this->data['get_room'] = $this->Home_Model->get_room();
-	// // 	$this->data['get_category'] = $this->Home_Model->get_category();
-	// // 	$this->page_userconstruct('tour_details', $this->data);
-	// // }
-	// public function user_login(){
-	// 	// $data['footer']='false';
-	// 	$this->page_userconstruct('login');
-	// }
-	// public function user_signup(){
-	// 	// $data['header']=true;
-	// 	// $data['footer']='false';
-	// 	$this->page_userconstruct('signup');
-	// }
-	// public function get_autocomplete(){
-	// 	if (isset($_GET['term'])) {
-			
-	// 		  $result = $this->site->search_location($_GET['term']);
-	// 		  $res = $this->Home_Model->search_state_city($_GET['term']);
-	// 		  $final_res=array_merge($result,$res);
-	// 		  // echo "<pre>";
-	// 		  // print_r($res);
-	// 		  // die();
-	// 	   	if (count($final_res) > 0) {
-	// 	    foreach ($final_res as $row)
-	// 	     	$arr_result[] = array(
-	// 				'label'			=> $row->address,
-	// 				'id'			=> array('hotel_id'=>$row->hotel_id,'state_id'=>$row->stateID,'city_id'=>$row->cityID),
-	// 			);
-	// 	     	echo json_encode($arr_result);
-	// 	   	}
-	// 	  //  	foreach ($res as $row)
-	// 	  //    	$arr_res[] = array(
-	// 			// 	'label'			=> $row->address,
-	// 			// 	'id'			=> array('hotel_id'=>'','state_id'=>$row->stateID,'city_id'=>$row->cityID),
-	// 			// );
-	// 	  //    	echo json_encode($arr_res);
-	// 	  //  	}
-	// 	  //  	$final_res=array_merge($arr_result,$arr_res);
-	// 	  //  	echo json_encode($final_res);
-	// 	}
-	// }
-
 }

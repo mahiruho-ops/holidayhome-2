@@ -261,9 +261,9 @@ $(document).ready(function () {
                 form.find('input[name=state]').val(ui.item.detail.stateId);
             }
             else{
-                form.find('input[name=hotel_id]').val("");
-                form.find('input[name=city]').val('');
-                form.find('input[name=state]').val('');
+                form.find('input[name=hotel_id]').val(getCookie("mcs_hotel_id"));
+                form.find('input[name=city]').val(getCookie("mcs_city"));
+                form.find('input[name=state]').val(getCookie("mcs_state"));
             }
         }
         
@@ -297,4 +297,20 @@ $(document).ready(function () {
     });
 });
 
+
+function getCookie(cname) {
+  var name = cname + "=";
+  var decodedCookie = decodeURIComponent(document.cookie);
+  var ca = decodedCookie.split(';');
+  for(var i = 0; i <ca.length; i++) {
+    var c = ca[i];
+    while (c.charAt(0) == ' ') {
+      c = c.substring(1);
+    }
+    if (c.indexOf(name) == 0) {
+      return c.substring(name.length, c.length);
+    }
+  }
+  return "";
+}
 

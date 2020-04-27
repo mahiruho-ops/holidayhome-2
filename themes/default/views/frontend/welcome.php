@@ -1,20 +1,12 @@
-<?php
-// echo "<pre>";
-// print_r($client_offer);
-// die();
-?>
-<div class="slider-wrapper">
+
+<!-- <div class="slider-wrapper">
     <div class="responisve-container">
         <div class="slider">
             <div class="fs_loader"></div>
             <div class="slide">
                 <p class="uc" data-position="150,360" data-in="top" data-step="1" data-out="top" data-ease-in="easeOutBounce">Welcome to </p>
                 <p class="slider-titele" data-position="210,200" data-in="left"  data-step="2" data-delay="100">KMC Holiday Home</p>
-                <p class="slider-text" data-position="270,100" data-in="bottom" data-out="right" data-step="2" data-delay="1000">
-                    Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been<br>
-                    the industry's standard dummy text ever since the 1500s, when an unknown printer took  
-                </p>
-                <a href="#" class="thm-btn" data-position="370,435" data-in="bottom" data-out="right" data-step="2" data-delay="1500">Read More</a>
+                
             </div>
             <div class="slide">
                 <p class="uc" data-position="150,360" data-in="top" data-step="1" data-out="top">Welcome to </p>
@@ -27,63 +19,27 @@
             </div>
         </div>
     </div>
-</div>
-<!-- booking -->
-<div class="container boking-inner">
-    <div class="row">
-        <div class="col-sm-12">
-            <div id="search-panel" class="panel">
-                <div class="panel-heading">
-                    <ul class="nav nav-tabs">
-                        <li class="active"><a href="#tab2default" data-toggle="tab"> <i class="flaticon-cabin"></i>Hotel</a></li>
-                        <!-- <li ><a href="#tab1default" data-toggle="tab"><i class="flaticon-paper-plane"></i>Tour</a></li> -->
-                    </ul>
-                </div>
-                <div class="panel-body">
-                    <div class="tab-content">
-                    
-                        <div class="tab-pane fade in active" id="tab2default">
-                            <?php echo form_open('hotel', 'id="action-form" data-toggle = "validator"'); 
-                                $arr = array(
-                                    "city"=>set_value("city"),
-                                    "state"=>set_value("state"),
-                                    "hotel_id"=>set_value("hotel_id")
-                                );
-                                echo form_hidden($arr);
-                                echo form_input(array("name"=>"checkin","class"=>"daterange-startdate","value"=>set_value("checkin"),"type"=>"hidden"));
-                                echo form_input(array("name"=>"checkout","class"=>"daterange-enddate","value"=>set_value("checkout"),"type"=>"hidden"));
-                            ?>
-                                <div class="row">
-                                    <div class="col-xs-12 col-sm-9 col-md-10">
-                                        <div class="row panel-margin">
-                                            <div class="col-xs-6 col-sm-6 col-md-6 panel-padding">
-                                                <label>Search </label>
-                                                <div class="icon-addon">
-                                                    <input type="text" class="form-control locationAutoComplete" autofocus onclick="$(this).select();" placeholder="Search by location, or hotel" name="searchString" value="<?=set_value("searchString")?>"/>
-                                                    <label class="glyphicon fa fa-search"  title="email"></label>
-                                                </div>
-                                            </div>
-                                            
-                                            <div class="col-xs-6 col-sm-6 col-md-6 panel-padding">
-                                                <label>Arrival</label>
-                                                <div class="icon-addon">
-                                                    <input type="text" class="form-control daterange" name="daterange" value="<?=set_value('daterange')?>" id="daterange" autocomplete="off" />
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-xs-12 col-sm-3 col-md-2">
-                                        <button type="submit" value="submit" name="submit" role="button" class="thm-btn">Search book</button>
-                                    </div>
+</div> -->
+
+
+<section class="header header-bg-1 hidden-xs">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-8 col-md-offset-2">
+                            <div class="header-content">
+                                <div class="header-content-inner">
+                                    <h1>Holiday Homes</h1>
+                                    <p>Find hotels and home at best prices</p>
+                                    
                                 </div>
-                            <?= form_close() ?>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </div>
-</div>
+            </section>
+
+<!-- booking -->
+<?=$this->load->view(public_view. "include/search")?>
            
 <!-- service -->
 <section class="service-inner">
@@ -425,19 +381,3 @@
     </div>
 </section>
 </div>
-
-
-<script type="text/javascript">
-
-  // $('input[name="daterange"]').daterangepicker();
-
-    $(document).ready(function(){
-        // $('#location').autocomplete({
-        //     method : 'POST',
-        //     source: "<?php echo site_url('user/Home/get_autocomplete');?>",
-        //     select: function (event, ui) {
-        //         $('[name="location"]').val(ui.item.label);
-        //     }
-        // });
-    });
-</script>

@@ -13,10 +13,9 @@ class Home extends MY_Controller
 		// die();
     }
 	public function index(){
+		$data['header'] = "headerHome";
+		$this->page_userconstruct('welcome',$data);
 		
-		$this->page_userconstruct('welcome');
-		// print_r($_SESSION);
-		// die();
 	}
 
 	public function about(){

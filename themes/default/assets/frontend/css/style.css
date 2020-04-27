@@ -334,20 +334,21 @@ blockquote .author,
 ------------------------------------------------------------------------------*/
 
 .thm-btn {
+    /* width: 100%; */
     padding: 12px 30px;
     color: #333;
     font-weight: 700;
     font-size: 13px;
     border: 0;
     text-align: center;
-    border-radius: 4px;
+    /* border-radius: 4px; */
     text-decoration: none;
-    display: inline-block;
+    /* display: inline-block; */
     vertical-align: middle;
     -webkit-transform: perspective(1px) translateZ(0);
     transform: perspective(1px) translateZ(0);
     box-shadow: 0 0 1px transparent;
-    position: relative;
+    /* position: relative; */
 }
 .thm-btn:before {
     content: '';
@@ -423,8 +424,9 @@ blockquote .author,
     background-color: transparent;
 }
 .nav-btn .thm-btn {
-    padding: 6px 22px;
+    padding: 8px 22px;
     text-transform: capitalize;
+    width: 100%;
 }
 .navbar .navbar-nav>.open>a,
 .navbar .navbar-nav>.open>a:focus,
@@ -490,7 +492,7 @@ blockquote .author,
     }
     .navbar-nav > li > .dropdown-menu::before {
         bottom: 100%;
-        left: 15%;
+        right: 2px;
         border: solid transparent;
         content: " ";
         height: 0;
@@ -694,7 +696,7 @@ blockquote .author,
 }
 .header-content {
     text-align: center;
-    padding: 115px 0 60px;
+    padding: 70px 0 10px;
     position: relative;
 }
 .header-content-inner {
@@ -768,7 +770,7 @@ blockquote .author,
     border-radius: 0;
     z-index: 999;
     position: relative;
-    margin-top: -17.58%;
+    /* margin-top: 70px; */
     width: 100%;
     border: 0;
     margin-bottom: 0;
@@ -848,7 +850,7 @@ blockquote .author,
     line-height: 1.33;
     height: 42px;
     font-size: 14px;
-    padding: 5px 40px 5px 8px;
+    padding: 5px 28px 5px 8px;
     border-radius: 4px;
     box-shadow: none;
     border: 1px solid #fff;
@@ -1377,8 +1379,8 @@ figure.effect-milo:hover .effect-block,
     z-index: 1;
     overflow: hidden;
     margin-bottom: 0;
-    width: 35%;
-    display: table-cell;
+    /* width: 35%; */
+    /* display: table-cell; */
 }
 .hotel-item .hotel-image:before {
     content: '';
@@ -1401,7 +1403,7 @@ figure.effect-milo:hover .effect-block,
 }
 .hotel-item .hotel-image .img img{
     display: block;
-    max-width: 290px;
+    width: 100%;
     height: 200px;
 }
 .hotel-item .hotel-image .img:before,
@@ -1440,7 +1442,7 @@ figure.effect-milo:hover .effect-block,
 }
 .hotel-item .hotel-body {
     padding: 15px;
-    width: 42%;
+    width: 50%;
     display: table-cell;
     vertical-align: middle;
 }
@@ -1469,7 +1471,7 @@ figure.effect-milo:hover .effect-block,
     width: 23%;
     text-align: center;
     background: #fff;
-    padding: 15px;
+    padding: 10px;
     display: table-cell;
     vertical-align: middle;
     border-left: 1px solid #ddd;
@@ -3165,27 +3167,27 @@ footer .footer-title {
     margin: 15px 0;
 }
 .hotel-item .hotel-image {
-    width: 100%;
-    display: inline-block;
+    /* width: 100%; */
+    /* display: inline-block; */
 }
 .hotel-item .hotel-image::before {
     display: none;
 }
 .hotel-item .hotel-image img {
-    width: 100%;
+    /* width: 100%; */
 }
 .hotel-item .hotel-body {
-    width: 100%;
-    display: block;
+    /* width: 100%; */
+    /* display: block; */
 }
 .hotel-right {
     text-align: left;
     border-left: 0;
-    padding-top: 0;
+    /* padding-top: 0; */
 }
 .hotel-person span {
     margin: 0;
-    display: inline-block;
+    /* display: inline-block; */
 }
 .count-content {
     margin-left: 17%;
@@ -3259,7 +3261,7 @@ footer {
 @media (min-width: 768px) {
     .header-content {
         padding: 0;
-        height: 80vh;
+        height: 40vh;
     }
     .header-content-inner {
         max-width: none;
@@ -3794,14 +3796,14 @@ a.ui-button:active,
     font-size: 15px;
     line-height: 25px;
 }
-.hotel-item .hotel-body p.client_view{
-    font-size: 15px;
-    line-height: 25px;
+.hotel-item .hotel-body .client_view{
+    /* font-size: 15px; */
+    /* line-height: 25px; */
     float: left;
     border: 1px solid #fec105;
     margin-top: 14px;
     display: inline-block;
-    padding: 0px 20px;
+    padding: 5px 4px;
     border-radius: 100px;
     color: #c1c1c1;
     text-align: center;
@@ -3862,3 +3864,65 @@ a.ui-button:active,
     padding-top: 15px;
 }
 .dynamic-inner label{font-size: 16px; color: white;}
+.navbar-form{
+    /* margin-top:15px; */
+    /* margin-bottom:15px; */
+    padding: 19px 0px;
+    margin: 0px;
+    width: 65%;
+}
+.navbar-form .form-group, .navbar-form .input-group{
+    width:100%;
+}
+.navbar-header .dropdown-menu {
+    right: 0;
+    left: auto;
+}
+dropdown-menu::before{
+    right: 2px;
+}
+#search-panel.panel{
+    margin-top:70px;
+}
+#filters{
+        display:none;
+    }
+#filters.collapse.in
+{
+    display:block;
+}
+
+.hotel-item .hotel-image {
+    width: 100%;
+    display: inline-block;
+}
+.hotel-person small{
+    color:#373632;
+}
+
+@media (min-width: 768px)
+{
+    .navbar-form .input-group>.form-control {
+        width: 50%;
+    }
+    #search-panel.panel{
+        margin-top:0px;
+    }
+    #filters{
+        display:block;
+    }
+    .hotel-item .hotel-image {
+        width: 35%;
+        display: table-cell;
+    }
+    .hotel-item .hotel-image .img img {
+
+        max-width: 290px;
+        
+    }
+
+}
+@media(max-width:768px)
+{
+    
+}
