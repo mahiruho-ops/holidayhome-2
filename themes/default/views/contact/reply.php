@@ -16,7 +16,14 @@
             <div class="panel panel-default">
               <div class="panel-heading mainbg"><?=$sel_msgs_value->first_name.' '.$sel_msgs_value->last_name.', '.$sel_msgs_value->create_date?></div>
               <div class="panel-body">
-                <?=$sel_msgs_value->query?>
+                <?=$sel_msgs_value->query?><br>
+                <?php
+                    if(!empty($sel_msgs_value->upd_file)){
+                ?>
+                    <a href="<?=base_url('assets/uploads/user_query_image/'.$sel_msgs_value->upd_file)?>" download>Download Attachment</a>
+                <?php
+                    }
+                ?>
               </div>
             </div>
           </div>
@@ -24,12 +31,14 @@
             }
         ?>
         <?php
-            echo form_open(AUTHOR_URL.'query/reply/'.$id.'/'.$token_id, 'id="action-form" data-toggle = "validator"');
+            echo form_open_multipart(AUTHOR_URL.'query/reply/'.$id.'/'.$token_id, 'id="action-form" data-toggle = "validator"');
             echo form_hidden('id',$id);
             echo form_hidden('token_id',$token_id);
         ?>
             <div class="col-sm-12">
                 <textarea name="query" id="query" cols="30" rows="10" placeholder="Write Text"></textarea>
+                <br>
+                    <input type ="file" name="userfile" />
                 <br>
                 <button type="submit" class="btn btn-primary">Submit</button>
             </div>

@@ -46,5 +46,9 @@ class Userquery_Model extends CI_Model
         }
         return $query;
     }
+    public function close_query($id,$token_id){
+        $this->db->update('users_query',array('update_date'=>date("Y-m-d H:i:s"),'status'=>"Close"),array('id'=>$id,'token_id'=>$token_id));
+        return true;
+    }
 }
 

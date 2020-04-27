@@ -124,26 +124,29 @@
                     'discountValue' => $this->input->post('discountValue') , 
                     'maximumDiscount' => $this->input->post('maximumDiscount') , 
                     'minimumBillingAmount' => $this->input->post('minimumBillingAmount') , 
-                    'visibleToUser' => empty($this->input->post('visible_to_user'))?'0':$this->input->post('visible_to_user') , 
+                    'visibleToUser' => empty($this->input->post('visible_to_user'))?'0':$this->input->post('visible_to_user'), 
                     'allowedPerUser' => $this->input->post('allowed_per_user') , 
                     'forNewUser' => empty($this->input->post('for_new_user'))?'0':$this->input->post('for_new_user') , 
-                    // 'createdBy' => $this->session->userdata('user_id') , 
-                    // 'createdOn' =>  date('Y-m-d H:i:s'), 
                     'updatedBy' => $this->session->userdata('user_id') , 
                     'updatedOn' =>  date('Y-m-d H:i:s'), 
                     'description' => $this->input->post('description'), 
+                    'client_id' => $this->Client_id, 
                     'repetition_day' => empty($this->input->post('repetition_day'))?'0':$this->input->post('repetition_day') ,
-                    // 'client_id' => $this->Client_id, 
-                ); 
-                // echo "<pre>";
-                // print_r($data);
-                // print_r($_POST);
-                // die();  
+                );
+                $users = array();
+                $groups = array();
+                if($this->input->post('userOrGroup') == 'user')
+                {
+                    $users = $this->input->post('users');
+                }
+                if($this->input->post('userOrGroup') == 'group')
+                {
+                    $groups = $this->input->post('groups');
+                }
             }
-            if($this->form_validation->run() == true && $this->Coupon_model->update_coupon($data,$id))
+            if($this->form_validation->run() == true && (count($users) > 0 || count($groups) > 0 ) && $this->Coupon_model->update_coupon($data,$id,$users,$groups))
             {
                 $this->session->set_flashdata('message', "Coupon Updated Successfully ! ");
-                // redirect($_SERVER["HTTP_REFERER"]);
                 redirect(AUTHOR_URL.'coupon/list');
             }
             else
@@ -154,8 +157,7 @@
                 $group_array = array();
                 foreach($groups as $group)
                 {
-                    $group_array[$group->id] = $group->description;
-                    
+                    $group_array[$group->id] = $group->description;   
                 }
                 $this->data['groups'] = $group_array;
                 $departments = $this->site->getDepartments();
@@ -165,16 +167,20 @@
                     $department_array[$department->id] = $department->name;
                 }
                 $this->data['departments'] = $department_array;
+                $this->data['allGroups'] = $groups;
                 $users = $this->site->getUsers();
                 $user_array = array();
                 foreach ($users as $user_key => $user_value) {
                     $user_array[$user_value->user_id] = $user_value->first_name." ".$user_value->last_name." ( ".$user_value->group_name." )";
                 }
-                $this->data['users'] = $user_array;
+                $this->data['users'] = $user_array;              
                 $this->data['coupon_dtl'] = $this->Coupon_model->get_coupon_detail($id);
                 $this->data['coupon_group'] = $this->Coupon_model->get_coupon_group($id);
-                $this->data['coupon_dept'] = $this->Coupon_model->get_coupon_dept($id);
+                $this->data['coupon_group_dept'] = $this->Coupon_model->get_coupon_group_dept($id);
                 $this->data['coupon_user'] = $this->Coupon_model->get_coupon_user($id);
+                // print_r("<pre>");
+                // print_r($this->data['coupon_dtl']);
+                // die();
                 $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => base_url('admin/coupon/list'), 'page' => 'Coupons'),array('link'=>'#','page'=>$this->data['coupon_dtl']->couponCode));
                 $meta = array('page_title' => lang('Coupons'), 'bc' => $bc);
                 $this->page_construct('coupon/edit', $meta, $this->data);

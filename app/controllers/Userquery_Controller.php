@@ -34,6 +34,21 @@ class Userquery_Controller extends MY_Controller
                 'create_date'       => date("Y-m-d H:i:s") , 
                 'create_by'         => $this->session->userdata('user_id') , 
             );
+            $config['upload_path']   = 'assets/uploads/user_query_image/'; 
+			$config['allowed_types'] = 'jpg|jpeg|png|gif|xlsx|xls|pdf'; 
+			$config['overwrite'] = FALSE;
+			$config['remove_spaces'] = TRUE;
+			$type_name = explode(".",$_FILES['userfile']['name']);
+			$image_name = rand(0,99999).date('YmdHis').".".$type_name[1];
+			$config['file_name'] = $image_name;
+			$this->load->library('upload', $config);
+			$this->upload->initialize($config);
+			if ( ! $this->upload->do_upload()) {
+				$error = array('error' => $this->upload->display_errors());
+			}
+			else { 
+				$data['upd_file'] = $image_name;
+			}
 		}
 		if($this->form_validation->run()===true){
             $result = $this->Userquery_Model->insert_query($id,$token_id,$data);
@@ -93,5 +108,12 @@ class Userquery_Controller extends MY_Controller
         $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/query'), 'page' => lang('User Query')), array('link' => '#', 'page' => 'View'));
         $meta = array('page_title' => 'User Query View', 'bc' => $bc);
 		$this->page_construct('contact/view', $meta, $this->data);
+    }
+    public function query_close($id,$token_id){
+        if(!empty($id) && !empty($token_id)){
+            $this->Userquery_Model->close_query($this->helper->decrypt_sha1($id),$this->helper->decrypt_sha1($token_id));
+            $this->session->set_flashdata('message','Query Closed Successfully against Token ID ('.$this->helper->decrypt_sha1($token_id).') !');
+            redirect(AUTHOR_URL."query");
+        }
     }
 }
