@@ -109,6 +109,7 @@
         <script type="text/javascript">
             var site = {base_url:"<?=base_url()?>"};
         </script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.min.js" integrity="sha256-0rguYS0qgS6L4qVzANq4kjxPLtvnp5nn2nB5G1lWRv4=" crossorigin="anonymous"></script>
         <!-- jquery ui js -->
         <script src="<?=base_url('themes/default/assets/frontend/js/jquery-ui.min.js')?>" type="text/javascript"></script>
         <!-- bootstrap js -->
@@ -130,6 +131,13 @@
         <script src="<?=base_url('themes/default/assets/frontend/js/jquery.easing.min.js')?>" type="text/javascript"></script>
         <!-- custom -->
         <script src="<?=base_url('themes/default/assets/frontend/js/custom.js')?>" type="text/javascript"></script>
-
+        <script type="text/javascript">
+            $(document).ready(function() {
+                if (Modernizr.touch) {
+                    // Disable keyboard by adding readonly attribute to field
+                    $('[data-disable-touch-keyboard]').attr('readonly', 'readonly');
+                }
+            });
+        </script>
 </html>
    

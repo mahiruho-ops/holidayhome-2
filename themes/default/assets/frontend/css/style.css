@@ -809,7 +809,7 @@ blockquote .author,
 }
 #search-panel .panel-body {
     background-color: rgb(254, 193, 7);
-    padding: 40px;
+    padding: 5px;
 }
 .panel-margin {
     margin-right: -10px;
@@ -865,9 +865,10 @@ blockquote .author,
     height: 40px;
 }
 .panel-body .thm-btn {
-    margin-top: 20px;
+    /* margin-top: 20px; */
     background-color: rgb(249, 65, 65) !important;
     color: #fff;
+    padding: 12px 20px;
 }
 /*calender*/
 
@@ -3149,7 +3150,7 @@ footer .footer-title {
     margin-bottom: 15px;
 }
 .panel-body .thm-btn {
-    margin-top: 25px;
+    /* margin-top: 25px; */
     width: 100%;
 }
 .owl-theme .owl-controls .owl-buttons div {
@@ -3351,7 +3352,7 @@ footer {
         height: 40vh;
     }
     .panel-body .thm-btn {
-        padding: 12px 27px;
+        /* padding: 12px 27px; */
     }
     .ac-items {
         display: block;
@@ -3920,6 +3921,12 @@ dropdown-menu::before{
         max-width: 290px;
         
     }
+
+    #search-panel .panel-body {
+        background-color: rgb(254, 193, 7);
+        padding: 40px;
+    }
+    .panel-body .thm-btn {/* padding: 12px 20px; */margin-top: 20px;}
 
 }
 @media(max-width:768px)

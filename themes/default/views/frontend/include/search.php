@@ -35,7 +35,7 @@
                                             <div class=" col-sm-6 panel-padding">
                                                 <label>Arrival</label>
                                                 <div class="icon-addon">
-                                                    <input type="text" class="form-control daterange" name="daterange" value="<?=get_cookie('mcs_daterange')?>" autocomplete="off" />
+                                                    <input type="text" class="form-control daterange" name="daterange" value="<?=get_cookie('mcs_daterange')?>" autocomplete="off" data-disable-touch-keyboard/>
                                                 </div>
                                             </div>
                                         </div>

@@ -20,6 +20,7 @@
     
     <script src="<?=base_url('themes/default/assets/js/jquery-2.0.3.min.js')?>" type="text/javascript">
         </script>
+        
         <script src="<?=base_url('themes/default/assets/js/moment.min.js')?>" type="text/javascript"></script>
         <script src="<?=base_url('themes/default/assets/js/daterangepicker.min.js')?>" type="text/javascript">
         </script>
@@ -100,7 +101,7 @@ $pageName = explode('/', $url)[2];
                     <div class="form-group">
                         <div class="input-group">
                             <input type="text" class="form-control locationAutoComplete" autofocus onclick="$(this).select();" placeholder="Search by location, or hotel" name="searchString" value="<?=get_cookie("searchString")?>"/>
-                            <input type="text" class="form-control daterange" name="daterange" value="<?=get_cookie('daterange')?>" id="daterange" autocomplete="off" />
+                            <input type="text" class="form-control daterange" name="daterange" value="<?=get_cookie('daterange')?>" id="daterange" autocomplete="off" data-disable-touch-keyboard/>
                             <div class="input-group-btn">
                                 <button type="submit" value="submit" name="submit" role="button" class="thm-btn">Search &amp; book</button>
                             </div>

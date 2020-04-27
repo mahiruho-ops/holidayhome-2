@@ -16,10 +16,11 @@
             href="<?=base_url('assets/images/apple-touch-icon-114x114-precomposed.png')?>">
         <!-- Base Css -->
         <!-- <link href="<?= $assets ?>styles/toastr.min.css" rel="stylesheet"/> -->
-    <link href="<?=base_url('themes/default/assets/frontend/css/base.css')?>" rel="stylesheet" type="text/css" />
+        <link href="<?=base_url('themes/default/assets/frontend/css/base.css')?>" rel="stylesheet" type="text/css" />
     
-    <script src="<?=base_url('themes/default/assets/js/jquery-2.0.3.min.js')?>" type="text/javascript">
+        <script src="<?=base_url('themes/default/assets/js/jquery-2.0.3.min.js')?>" type="text/javascript">
         </script>
+        
         <script src="<?=base_url('themes/default/assets/js/moment.min.js')?>" type="text/javascript"></script>
         <script src="<?=base_url('themes/default/assets/js/daterangepicker.min.js')?>" type="text/javascript">
         </script>
@@ -75,7 +76,7 @@ $pageName = explode('/', $url)[2];
                         <?php
                         }
                     ?>
-                    
+
                     <a class="navbar-brand" href="<?=base_url()?>">
                         <img src="<?=base_url('themes/default/assets/frontend/images/logo.png')?>" class="img-resposive"
                             alt="">
