@@ -1,0 +1,28 @@
+@selectors: 0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 75, 100;
+
+each(range(0,100), {
+  .mt-@{value} {
+    margin-top: @value * 1px;
+  }
+  .mb-@{value} {
+    margin-bottom: @value * 1px;
+  }
+  .ml-@{value} {
+    margin-left: @value * 1px;
+  }
+  .mr-@{value} {
+    margin-right: @value * 1px;
+  }
+  .pt-@{value} {
+    padding-top: @value * 1px;
+  }
+  .pb-@{value} {
+    padding-bottom: @value * 1px;
+  }
+  .pl-@{value} {
+    padding-left: @value * 1px;
+  }
+  .pr-@{value} {
+    padding-right: @value * 1px;
+  }
+});

@@ -166,10 +166,19 @@ $(document).ready(function () {
 
     //tour slide
     $("#tour-slide").owlCarousel({
-        navigation: false, // Show next and prev buttons
+        items:2,
+        itemsDesktop: [1199, 2],
+        itemsDesktopSmall: [980, 2],
+        itemsTablet: [768, 2],
+        //itemsTabletSmall: false,
+        itemsMobile: [479, 1],
+        pagination: true,
+        // navigation: true, // Show next and prev buttons
+        navigationText:["<",">"],
+        // nav:true,
         //slideSpeed: 300,
         paginationSpeed: 400,
-        singleItem: true
+        //singleItem: true
     });
 
     // tooltip
@@ -277,23 +286,47 @@ $(document).ready(function () {
         {
             startDate.val(moment().format("YYYY-MM-DD"));
             endDate.val(moment().add('days', 1).format("YYYY-MM-DD"));
+            $('.daterange').val(moment().format("ddd, DD MMM") + " - " + moment().add('days', 1).format("ddd, DD MMM"));
         }
     }
     $('.daterange').daterangepicker({
         "autoApply": true,
-        "minDate":moment().format("ddd, DD MMM, YYYY"),
+        "minDate":moment().format("ddd, DD MMM"),
         "locale": {
-            "format": "ddd, DD MMM, YYYY"
+            "format": "ddd, DD MMM"
         },
-        // "startDate": moment().format("ddd, DD MMM, YYYY"),
-        // "endDate": moment().add('days', 1).format("ddd, DD MMM, YYYY")
+        // "startDate": moment().format("ddd, DD MMM"),
+        // "endDate": moment().add('days', 1).format("ddd, DD MMM")
     }, function(start, end, label) {
-        console.log("hello");
+        //console.log("hello");
         if(startDate && startDate.length !=0)
         {
             startDate.val(start.format('YYYY-MM-DD'));
             endDate.val(end.format('YYYY-MM-DD'));
         }
+    });
+
+    $("#daterange-opener").click(function(){
+        $("#collapse-search-form").collapse('show');
+        $("#daterange-sm").click();
+    });
+
+    $('#searchString-opener').click(function(){
+        $("#collapse-search-form").collapse('show');
+        $("#searchString-sm").focus();
+    });
+    $(".showLongDesc").click(function(){
+        $(this).slideDown('slow',function(){
+            $(this).closest(".description").find("#long-desc").collapse('show');
+            $(this).hide();
+        });
+        
+    });
+    $(".hideLongDesc").click(function(){
+        var desc = $(this).closest(".description");
+
+        desc.find("#long-desc").collapse('hide');
+        desc.find(".showLongDesc").show();
     });
 });
 

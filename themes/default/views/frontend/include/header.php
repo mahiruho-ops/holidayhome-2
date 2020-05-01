@@ -16,11 +16,19 @@
             href="<?=base_url('assets/images/apple-touch-icon-114x114-precomposed.png')?>">
         <!-- Base Css -->
         <!-- <link href="<?= $assets ?>styles/toastr.min.css" rel="stylesheet"/> -->
-    <link href="<?=base_url('themes/default/assets/frontend/css/base.css')?>" rel="stylesheet" type="text/css" />
+        <link href="<?=base_url('themes/default/assets/frontend/css/base.css')?>" rel="stylesheet" type="text/css" />
+
+        <link href="<?=base_url('themes/default/assets/frontend/css/style.css')?>" rel="stylesheet" type="text/css" />
+        <link href="<?=base_url('themes/default/assets/frontend/css/spacing-helpers.less')?>" rel="stylesheet/less" type="text/css" />
+        <script src="//cdnjs.cloudflare.com/ajax/libs/less.js/3.9.0/less.min.js" ></script>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.min.js" integrity="sha256-0rguYS0qgS6L4qVzANq4kjxPLtvnp5nn2nB5G1lWRv4=" crossorigin="anonymous"></script>
+
     
-    <script src="<?=base_url('themes/default/assets/js/jquery-2.0.3.min.js')?>" type="text/javascript">
+        <!-- <script src="<?=base_url('themes/default/assets/js/jquery-2.0.3.min.js')?>" type="text/javascript">
+        </script> -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js" type="text/javascript">
         </script>
-        
         <script src="<?=base_url('themes/default/assets/js/moment.min.js')?>" type="text/javascript"></script>
         <script src="<?=base_url('themes/default/assets/js/daterangepicker.min.js')?>" type="text/javascript">
         </script>
@@ -76,7 +84,7 @@ $pageName = explode('/', $url)[2];
                         <?php
                         }
                     ?>
-                    <button class="navbar-toggle collapsed thm-btn" type="button" data-toggle="collapse" data-target="#filters">Filters</button>
+                    <!-- <button class="navbar-toggle collapsed thm-btn" type="button" data-toggle="collapse" data-target="#filters">Filters</button> -->
                     <a class="navbar-brand" href="<?=base_url()?>">
                         <img src="<?=base_url('themes/default/assets/frontend/images/logo.png')?>" class="img-resposive"
                             alt="">
@@ -86,22 +94,20 @@ $pageName = explode('/', $url)[2];
                 
                     <?php echo form_open('hotel', 'data-toggle = "validator" method="GET" class="navbar-form navbar-left nav-btn form-inline hidden-xs hidden-sm"'); 
                         $arr = array(
-                            "city"=>get_cookie("city"),
-                            "state"=>get_cookie("state"),
-                            "hotel_id"=>empty(get_cookie("hotel_id"))?"":get_cookie("hotel_id")
+                            "city"=>set_value_get("city",get_cookie("city")),
+                            "state"=>set_value_get("state",get_cookie("state")),
+                            "hotel_id"=>set_value_get("hotel_id",empty(get_cookie("hotel_id"))?"":get_cookie("hotel_id"))
                         );
                         // var_dump($arr);die();
                         echo form_hidden($arr);
-                        echo form_input(array("name"=>"checkin","class"=>"daterange-startdate","value"=>get_cookie("checkin"),"type"=>"hidden"));
-                        echo form_input(array("name"=>"checkout","class"=>"daterange-enddate","value"=>get_cookie("checkout"),"type"=>"hidden"));
+                        echo form_input(array("name"=>"checkin","class"=>"daterange-startdate","value"=>set_value_get("checkin",get_cookie("checkin")),"type"=>"hidden"));
+                        echo form_input(array("name"=>"checkout","class"=>"daterange-enddate","value"=>set_value_get("checkout",get_cookie("checkout")),"type"=>"hidden"));
                     ?>
-                    <!-- <div class="form-group">
-                        
-                    </div> -->
+                    
                     <div class="form-group">
                         <div class="input-group">
-                            <input type="text" class="form-control locationAutoComplete" autofocus onclick="$(this).select();" placeholder="Search by location, or hotel" name="searchString" value="<?=get_cookie("searchString")?>"/>
-                            <input type="text" class="form-control daterange" name="daterange" value="<?=get_cookie('daterange')?>" id="daterange" autocomplete="off" data-disable-touch-keyboard/>
+                            <input type="text" class="form-control locationAutoComplete" autofocus onclick="$(this).select();" placeholder="Search by location, or hotel" id="searchString-md" name="searchString" value="<?=set_value_get("searchString",get_cookie("searchString"))?>"/>
+                            <input type="text" class="form-control daterange" name="daterange" id="daterange-md" value="<?=set_value_get("daterange",get_cookie('mcs_daterange'))?>" autocomplete="off" data-disable-touch-keyboard/>
                             <div class="input-group-btn">
                                 <button type="submit" value="submit" name="submit" role="button" class="thm-btn">Search &amp; book</button>
                             </div>

@@ -17,10 +17,15 @@
         <!-- Base Css -->
         <!-- <link href="<?= $assets ?>styles/toastr.min.css" rel="stylesheet"/> -->
         <link href="<?=base_url('themes/default/assets/frontend/css/base.css')?>" rel="stylesheet" type="text/css" />
-    
-        <script src="<?=base_url('themes/default/assets/js/jquery-2.0.3.min.js')?>" type="text/javascript">
+        <link href="<?=base_url('themes/default/assets/frontend/css/style.css')?>" rel="stylesheet" type="text/css" />
+        <link href="<?=base_url('themes/default/assets/frontend/css/spacing-helpers.less')?>" rel="stylesheet/less" type="text/css" />
+        <script src="//cdnjs.cloudflare.com/ajax/libs/less.js/3.9.0/less.min.js" ></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.min.js" integrity="sha256-0rguYS0qgS6L4qVzANq4kjxPLtvnp5nn2nB5G1lWRv4=" crossorigin="anonymous"></script>
+
+       <!--  <script src="<?=base_url('themes/default/assets/js/jquery-2.0.3.min.js')?>" type="text/javascript">
+        </script> -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js" type="text/javascript">
         </script>
-        
         <script src="<?=base_url('themes/default/assets/js/moment.min.js')?>" type="text/javascript"></script>
         <script src="<?=base_url('themes/default/assets/js/daterangepicker.min.js')?>" type="text/javascript">
         </script>

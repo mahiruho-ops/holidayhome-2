@@ -5,35 +5,72 @@
  */
 class Helper
 {
-	
+	private $ci;
+	public function __construct()
+    {
+        $this->ci =& get_instance();
+        $this->ci->load->library('encrypt');
+    }
+
 	public function encrypt_sha1($data){
-		$data = base64_encode($data);
-	    $data = base64_encode($data);
-	    $data = base64_encode($data);
-	    $data = base64_encode($data);
-	    $data = base64_encode($data);
-	    $data = base64_encode($data);
-	    $data = base64_encode($data);
-	    $data = base64_encode($data);
-	    $data = base64_encode($data);
-	    $data = base64_encode($data);
+		
+		if(empty($data)){
+			return ;
+		}
+
+		if(is_array($data))
+		{
+			foreach ($data as $key => $value) {
+				$data[$key] = $this->encrypt_sha1($value);
+			}
+			return $data;
+		}
+
+		//if string
+		$data = $this->ci->encrypt->encode($data);
 		return $data;
+
+
+		// $data = base64_encode($data);
+		//    $data = base64_encode($data);
+		//    $data = base64_encode($data);
+		//    $data = base64_encode($data);
+		//    $data = base64_encode($data);
+		//    $data = base64_encode($data);
+		//    $data = base64_encode($data);
+		//    $data = base64_encode($data);
+		//    $data = base64_encode($data);
+		//    $data = base64_encode($data);
 	}
 	public function decrypt_sha1($data){
 		if(empty($data)){
 			return ;
 		}
-		$data = base64_decode($data);
-		$data = base64_decode($data);
-		$data = base64_decode($data);
-		$data = base64_decode($data);
-		$data = base64_decode($data);
-		$data = base64_decode($data);
-		$data = base64_decode($data);
-		$data = base64_decode($data);
-		$data = base64_decode($data);
-		$data = base64_decode($data);
-		return $data;
+
+		if(is_array($data))
+		{
+			foreach ($data as $key => $value) {
+				$decoded = $this->decrypt_sha1($value);
+				$data[$key] = $decoded === false ? $value : $decoded;
+			}
+			return $data;
+		}
+
+		//if string
+		$decoded = $this->ci->encrypt->decode($data);
+		return $decoded === false ? $data : $decoded;
+
+		// $data = base64_decode($data);
+		// $data = base64_decode($data);
+		// $data = base64_decode($data);
+		// $data = base64_decode($data);
+		// $data = base64_decode($data);
+		// $data = base64_decode($data);
+		// $data = base64_decode($data);
+		// $data = base64_decode($data);
+		// $data = base64_decode($data);
+		// $data = base64_decode($data);
+
 	}
 
 	public function decrypt_get()
@@ -65,13 +102,11 @@ class Helper
 
 	public function buildGetQuery($data)
 	{
+		//var_dump($data);die();
 		if(is_array($data) && count($data)> 0)
 		{
 			$result = array();
-			foreach($data as $key=>$value)
-			{
-				$result[$key] = $this->encrypt_sha1($value);
-			}
+			$result = $this->encrypt_sha1($data);
 			return http_build_query($result);
 		}
 		return "";

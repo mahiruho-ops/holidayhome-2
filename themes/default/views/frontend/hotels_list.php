@@ -1,6 +1,6 @@
 
             <!-- page header -->
-            <section class="header header-bg-4 hidden-xs">
+            <section class="header header-bg-2 hidden-sm hidden-xs">
                 <div class="container">
                     <div class="row">
                         <div class="col-md-8 col-md-offset-2">
@@ -18,6 +18,10 @@
             </section>
 
             
+
+            
+            <?=$this->load->view(public_view. "include/search")?>
+            
            
             <section class="hotel-inner">
                 <div class="container">
@@ -30,13 +34,13 @@
                                 //var_dump(set_value("city"),set_value_get("city"));die();
                                 echo form_open('hotel', 'id="action-form" data-toggle = "validator" method="GET"'); 
                                 $arr = array(
-                                    "city"=>get_cookie("mcs_city"),
-                                    "state"=>get_cookie("mcs_state"),
-                                    "hotel_id"=>empty(get_cookie("mcs_hotel_id"))?"":get_cookie("mcs_hotel_id"),
-                                    "checkin"=>get_cookie("mcs_checkin"),
-                                    "checkout"=>get_cookie("mcs_checkout"),
-                                    "searchString"=>get_cookie("mcs_searchString"),
-                                    "daterange"=>get_cookie("mcs_daterange"),
+                                    "city"=>set_value_get("city",get_cookie("city")),
+                                    "state"=>set_value_get("state",get_cookie("state")),
+                                    "hotel_id"=>set_value_get("hotel_id",empty(get_cookie("hotel_id"))?"":get_cookie("hotel_id")),
+                                    "checkin"=>set_value_get("checkin",get_cookie("checkin")),
+                                    "checkout"=>set_value_get("checkout",get_cookie("checkout")),
+                                    "searchString"=>set_value_get("searchString",get_cookie("searchString")),
+                                    "daterange"=>set_value_get("daterange",get_cookie('mcs_daterange')),
 
                                 );
                                 // var_dump($arr);die();
@@ -78,7 +82,7 @@
                             
                         </div>
                         <div class="col-sm-8 col-md-9">
-                             <div class="hotel-list-content" id="hotel_list">
+                            <div class="hotel-list-content" id="hotel_list">
                                     <?php
                                         if(count($hotels)>0){
                                             foreach ($hotels as $hotels_key => $hotels_value) {
@@ -155,7 +159,9 @@
                                             <li><a href="#">15</a></li>
                                         </ul>
                                     </div><?php */ ?>
-                           
+                            <div class="filter hidden-lg hidden-md hidden-sm">
+                                <button class="btn btn-block btn-transparent" data-target="#filters" data-toggle="collapse">Filter</button>
+                            </div>
                         </div>
                     </div>
                 </div>

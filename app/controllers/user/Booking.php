@@ -14,7 +14,7 @@ class Booking extends MY_Controller
 	public function search()
 	{
 		$this->helper->decrypt_get();
-		//var_dump(get_cookie("daterange"),$_COOKIE); die();
+		// var_dump($this->input->get()); die();
 		$hotel_id = $this->input->get('hotel_id');
 		$cityId = $this->input->get('city');
 		$stateId = $this->input->get('state');
@@ -45,9 +45,11 @@ class Booking extends MY_Controller
 		$this->page_userconstruct('hotels_list' , $this->data);
 	}
 	public function search_hotel(){
-		//var_dump($this->input->get('filter')['roomType']); die();
+		//var_dump($this->input->get('filter')); die();
 		$hotel_id = $this->input->get('hotel_id');
 		$cityId = $this->input->get('city');
+		// $enc_city = $this->helper->encrypt_sha1($cityId);
+		// var_dump($enc_city,$cityId,$this->helper->decrypt_sha1($enc_city),$this->helper->decrypt_sha1($cityId));die();
 		$stateId = $this->input->get('state');
 		$checkin = $this->input->get('checkin');
 		$checkout = $this->input->get('checkout');

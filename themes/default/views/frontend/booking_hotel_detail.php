@@ -1,26 +1,19 @@
 
-<!-- page header -->
-<section class="header" style="background-image: url(https://localhost/HolidayHome/assets/uploads/hotel_image/7065120200206140309.jpeg);">
-	<div class="container">
-		<div class="row">
-			<div class="col-md-8 col-md-offset-2">
-				<div class="header-content">
-					<div class="header-content-inner">
-						<h1><?=$hotel['hotel_detail']['hotel_name']?></h1>
-						<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since </p>
-                        <div class="ui breadcrumb">
-                        	<a href="<?=base_url()?>" class="section">Home</a>
-                        	<div class="divider"> / </div>
-                        	<div class="active section">Tour details</div>
-                        </div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-</section>
+<?php
+ // var_dump($hotel); die();
+?>
+<div id="tour-slide" class="owl-carousel owl-theme">
+    <?php
+        foreach ($hotel['hotel_images'] as $hotel_image_key => $hotel_image_value) {
+    ?>
+        <div class="item">
+            <img src="<?=base_url('assets/uploads/hotel_image/'.$hotel_image_value['image'])?>" class="img-responsive" alt="">
+        </div>
+    <?php
+        }
+    ?>
+</div>
 
-<?=$this->load->view(public_view. "include/search")?>
 
 <?php
     echo form_open('checkout', 'id="hotel-form" data-toggle = "validator"');
@@ -33,25 +26,32 @@
     $diff = date_diff($date1,$date2);
     $total_day= $diff->days==0?1:$diff->days;
 ?>
+
 <!-- tour details -->
 <section class="tour-details-inner">
-	<div class="container">
+	<div class="container-fluid">
 		<div class="row">
-			<div class="col-md-7 col-sm-7">
-				<div id="tour-slide" class="owl-carousel owl-theme">
+			<div class="col-sm-7 col-md-8">
+			    <h1 class="mt-0 fw-700"><?=$hotel['hotel_detail']['hotel_name']?></h1>
+                <address><?="{$hotel['hotel_detail']['addrs']}, {$hotel['hotel_detail']['street']}, {$hotel['hotel_detail']['cityName']} - {$hotel['hotel_detail']['pin_code']}"?></address>
+                <h3 class="fw-bold">Description</h3>
+                <div class="description">
+                    <div class="short-desc">
+                        <?=$hotel['hotel_detail']['description']?>
+                    </div>
                     <?php
-                    	foreach ($hotel['hotel_images'] as $hotel_image_key => $hotel_image_value) {
-                    ?>
-                    	<div class="item">
-                    		<img src="<?=base_url('assets/uploads/hotel_image/'.$hotel_image_value['image'])?>" class="img-responsive" alt="">
-                    	</div>
-                    <?php
-                    	}
+                        if(!empty($hotel['hotel_detail']['long_description']))
+                        {
+                        ?>
+                            <button type="button" class="btn btn-link showLongDesc pl-0 pt-2 fw-bold" data-target="#long-desc" >Show More</button>
+                            <div class="long-desc collapse" id="long-desc">
+                                <?=$hotel['hotel_detail']['long_description']?>
+                            <button type="button" class="btn btn-link hideLongDesc pl-0 pt-2 fw-bold" data-target="#long-desc" >Show Less</button>
+                            </div>
+                        <?php
+                        }
                     ?>
                 </div>
-                <h3>Overview</h3>
-                <p><?=$hotel['hotel_detail']['description']?>
-                </p>
                 <div class="separator"></div>
                 <div class="tour_view_map">
                     <div class="row">
@@ -142,7 +142,7 @@
                     </div>
                 </div>
 			</div>
-			<div class="col-sm-5">
+			<div class="col-sm-5 col-md-4">
                 <div class="sidber-box tags-widget">
                 	<div class="cats-title">Amenities</div>
                 	<div class="booking-form tour_booking">
