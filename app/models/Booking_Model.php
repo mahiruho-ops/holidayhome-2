@@ -622,13 +622,15 @@ class Booking_Model extends CI_Model
         }
     }
     public function get_user_booking($user_id){
-        $this->db->select('*,booking.id as booking_id')
+        $this->db->select("*,booking.id as booking_id, (select image from {$this->db->dbprefix('hotel_image')} where {$this->db->dbprefix('hotel_image')}.hotel_id={$this->db->dbprefix('booking')}.hotel_id limit 1) as image")
         ->from('booking')
         ->join('hotel_master','hotel_master.id=booking.hotel_id','left')
         ->join('state','state.StCode=hotel_master.state','left')
         ->join('city','city.DistCode=hotel_master.city','left')
+        //->join('hotel_image','hotel_image.hotel_id=hotel_master.id','left')
         ->where('user_id',$user_id);
         $q=$this->db->get();
+        //var_dump($q->result(),$this->db->last_query());die();
         return $q->result();
     }
     public function get_total_person_of_booking_rooms($id){

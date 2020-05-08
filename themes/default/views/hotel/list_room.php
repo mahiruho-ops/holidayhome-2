@@ -23,10 +23,7 @@
                 });
                 $.ajax({'dataType': 'json', 'type': 'POST', 'url': sSource, 'data': aoData, 'success': fnCallback});
             },
-            "aoColumns": [{
-                "bSortable": false,
-                "bVisible":false,
-            }, {"bVisible":false},null, null,{"bSearchable":false},null,{"bSortable":false}],
+            "aoColumns": [null, null,{"bSearchable":false},null,{"bSortable":false}],
             'fnRowCallback': function (nRow, aData, iDisplayIndex) {
                 if(aData[5] == 'Deactive')
                 {
@@ -34,11 +31,10 @@
                 }        
             },
         }).fnSetFilteringDelay().dtFilter([
-            // {column_number: 2, filter_default_label: "[Hotel Name]", filter_type: "text", data: []},
-            {column_number: 2, filter_default_label: "[Room No]", filter_type: "text", data: []},
-            {column_number: 3, filter_default_label: "[Floor No]", filter_type: "text", data: []},
-//            {column_number: 4, filter_default_label: "[Room Type & Price]", filter_type: "text", data: []},
-            {column_number: 5, filter_default_label: "[Status]", filter_type: "text", data: []},
+            
+            {column_number: 0, filter_default_label: "[Room No]", filter_type: "text", data: []},
+            {column_number: 1, filter_default_label: "[Floor No]", filter_type: "text", data: []},
+            {column_number: 3, filter_default_label: "[Status]", filter_type: "text", data: []},
         ], "footer");
     });
 </script>
@@ -73,10 +69,7 @@
                            class="table table-bordered table-hover table-striped">
                         <thead>
                         <tr>
-                            <th style="min-width:30px; width: 30px; text-align: center;">
-                                <input class="checkbox checkth col-xs-1" type="checkbox" name="check"/>
-                            </th>
-                            <th class="col-xs-2">Hotel Name</th>
+                            
                             <th class="col-xs-2">Room No</th>
                             <th class="col-xs-2">Floor No</th>
                             <th class="col-xs-5">Room Type(Price, Child, Adult) </th>
@@ -86,21 +79,18 @@
                         </thead>
                         <tbody>
                         <tr>
-                            <td colspan="10" class="dataTables_empty"><?= lang('loading_data_from_server') ?></td>
+                            <td colspan="6" class="dataTables_empty"><?= lang('loading_data_from_server') ?></td>
                             
                         </tr>
                         </tbody>
                         <tfoot class="dtFilter">
                         <tr class="active">
-                            <th style="min-width:30px; width: 30px; text-align: center;">
-                                <input class="checkbox checkft" type="checkbox" name="check"/>
-                            </th>
+                            
                             <th></th>
                             <th></th>
                             <th></th>
                             <th></th>
-                            <th></th>
-                            <th style="width:85px;"><?= lang("actions"); ?></th>
+                            <th style="width:85px;">Actions</th>
                         </tr>
                         </tfoot>
                     </table>

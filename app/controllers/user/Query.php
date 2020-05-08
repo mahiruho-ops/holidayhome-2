@@ -16,6 +16,7 @@ class Query extends MY_Controller
 	public function index(){
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
         $this->data['list_query'] = $this->Query_Model->query_list();
+        $this->data['header'] = 'headerHome';
 		$this->page_userconstruct('query_list' , $this->data);
     }
     public function reply($id,$token_id){

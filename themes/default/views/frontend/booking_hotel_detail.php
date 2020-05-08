@@ -25,6 +25,19 @@
     $date2 = date_create($checkOutDate);
     $diff = date_diff($date1,$date2);
     $total_day= $diff->days==0?1:$diff->days;
+
+
+    //hidden input for date range change only
+    echo form_input(array("name"=>"checkin","class"=>"daterange-startdate","value"=>set_value_get("checkin",get_cookie("checkin")),"type"=>"hidden"));
+    echo form_input(array("name"=>"checkout","class"=>"daterange-enddate","value"=>set_value_get("checkout",get_cookie("checkout")),"type"=>"hidden"));
+
+    $arr = array(
+        "city"=>set_value_get("city",get_cookie("city")),
+        "state"=>set_value_get("state",get_cookie("state")),
+        "searchString"=>set_value_get("searchString",get_cookie("searchString"))
+    );
+    // var_dump($arr);die();
+    echo form_hidden($arr);
 ?>
 
 <!-- tour details -->
@@ -52,12 +65,23 @@
                         }
                     ?>
                 </div>
+                <h3 class="fw-bold">Amenities</h3>
+                <div class="row">
+                    <?php
+                        foreach ($hotel['amenities'] as $amenities_key => $amenities_value) {
+                    ?>
+                        <div class="col-sm-6 col-md-4">
+                            <p class="mb-2"><?=$amenities_value['amenity_name']?> <?=empty($amenities_value['description'])?"":"(".$amenities_value['description'].")"?></p>
+                        </div>
+
+                    <?php
+                        }
+                    ?>
+                </div>
+                <h3 class="fw-bold">Choose your room</h3>
                 <div class="separator"></div>
                 <div class="tour_view_map">
                     <div class="row">
-                        <div class="col-sm-12">
-                            <h3>Room's</h3>
-                        </div>
                         <?php
                         if(count($hotel['room_types'])>0){
                         	$i=0;
@@ -83,16 +107,14 @@
                         <div class="col-sm-12">
                         	<div class="hotel-list-content">
 	                        	<div class="hotel-item">
-	                        		<div class="hotel-image">
+	                        		<div class="room-image">
                                         <div class="img">
                                             <img class="img-thumbnail" src="<?=base_url('assets/uploads/hotel_image/'.$hotel['hotel_images'][0]['image'])?>">
                                         </div>
                                     </div>
-	                        		<div class="hotel-body">
-	                        			<div class="ratting">
-	                        				<h5 id="hotel_name_<?=$i?>"><?=$room_types_value['category_detail']['name']?></h5>
-	                        			</div>
-	                        			<div class="separator" style="margin: 5px auto !important;"></div>
+	                        		<div class="room-body">
+                        				<h4 class="fw-bold" id="hotel_name_<?=$i?>"><?=$room_types_value['category_detail']['name']?></h4>
+	                        			
                         				<p style="margin-bottom: 5px !important;color: #000000;"><strong>Room Facilities :
                         					<?php
                         						$facilities ='';
@@ -104,27 +126,48 @@
                         					?>
                         				</strong><?=$facilities?></p>
                         				<p style="margin-bottom: 5px !important;color: #000000;"><strong>Accommodates : </strong><?=$room_types_value['category_detail']['adult_capacity']?> Adult, <?=$room_types_value['category_detail']['child_capacity']?> Child</p>
-                        				<div class="form-group">
-                        					<label>No. of Room : </label>
-                        					<input type="number" name="roomTypes[<?=$room_types_key?>][roomCount]" id="<?=$room_types_key?>" class="form-control input-sm room_count need_room_count_<?=$i?>" min="0" max="<?=count($room_types_value['available_rooms'])?>" value="<?=$i==0?1:""?>">
+                        				<div class="form-group form-row">
+                        					<label class="col-xs-3 col-sm-4 pl-0 pt-6 pr-0">No. of Room : </label>
+                        					<div class="col-xs-4 col-sm-6">
+                                                <div class="input-group">
+                                                    <span class="input-group-btn">
+                                                      <button class="btn btn-default" data-target="#<?=$room_types_key?>" data-incdec="dec" type="button">
+                                                        <strong class="font">&minus;</strong>
+                                                      </button>
+                                                    </span>
+                                                    <input type="number" name="roomTypes[<?=$room_types_key?>][roomCount]" id="<?=$room_types_key?>" class="form-control text-center room_count need_room_count_<?=$i?>" min="0" max="<?=count($room_types_value['available_rooms'])?>" value="<?=$i==0?1:""?>" data-disable-touch-keyboard>
+                                                    <span class="input-group-btn">
+                                                      <button class="btn btn-default" data-target="#<?=$room_types_key?>" data-incdec="inc" type="button">
+                                                        <strong>&plus;</strong>
+                                                      </button>
+                                                    </span>
+                                                </div>
+
+                                            </div>
+
+
+                                            
+
+
                         				</div>
                         			</div>
-                        			<div class="hotel-right">
+                        			<div class="room-right">
                         				<div class="hotel-person">
                         				<?php
 					                        if(isset($room_types_value['price_rule']['add_discount']) && $room_types_value['price_rule']['add_discount']=="discount")
 					                        {
 					                        ?>
-					                        	<span class="color-blue">&#8377; <?=$room_types_value['price_rule']['new_price']?></span>
-					                        	<span class="color-blue"><del>&#8377; <?=$room_types_value['price_rule']['price']?></del></span>/Night
+					                        	<span class="color-blue">&#8377;<?=$room_types_value['price_rule']['new_price']?></span>
+					                        	<span class="color-blue"><del>&#8377;<?=$room_types_value['price_rule']['price']?></del></span>
 					                        <?php
 					                        }
 					                        else{
 					                        ?>
-					                        	<span class="color-blue">&#8377; <?=$room_types_value['price_rule']['new_price']?></span>/Night
+					                        	<span class="color-blue">&#8377;<?=$room_types_value['price_rule']['new_price']?></span>
 					                        <?php
 					                        }
 					                    ?>
+                                        <small>per room per night</small>
 					                	</div>
                                     </div>
 	                        	</div>
@@ -135,128 +178,154 @@
                         	}
                         }else{
                         ?>
-                        	<h1>No Rooms Found.....</h1>
+                        	<h1>All rooms are booked on your date.</h1>
                         <?php
                         }
                         ?>
                     </div>
                 </div>
 			</div>
-			<div class="col-sm-5 col-md-4">
-                <div class="sidber-box tags-widget">
-                	<div class="cats-title">Amenities</div>
-                	<div class="booking-form tour_booking">
-                		<div class="row">
-                			<ul class="">
-                				<?php
-                					foreach ($hotel['amenities'] as $amenities_key => $amenities_value) {
-                				?>
-                					<li><?=$amenities_value['amenity_name']?></li>
-                				<?php
-                					}
-                				?>
-		                    </ul>
-                		</div>
-                	</div>
-                </div>
+			<div class="col-sm-5 col-md-4" id="booking-box">
+                
                 <!-- booking -->
-                <div class="sidber-box tags-widget">
-                    <div class="cats-title">Booking (<?=date("d-m-Y", strtotime($checkInDate))." to ".date("d-m-Y", strtotime($checkOutDate))?>)</div>
+                <div class="" >
+                    <div class="panel">
+                        <div class="panel-heading pb-0 pr-0 pl-0 pt-0">
+                            <button type="button" class="btn thm-btn btn-block" data-toggle="collapse" data-target="#collapse-daterange-box" ><?=set_value_get("daterange",get_cookie('mcs_daterange'))?> (<?=$total_day?> Night)</button>
+                        </div>
+                        <div class="panel-body pr-0 pl-0 pt-0 collapse" id="collapse-daterange-box">
+                            <button type="button" class="close" data-target="#collapse-daterange-box" data-toggle="collapse">&times;</button>
+                            <div class="clearfix"></div>
+                            <div class="input-group " >
+                                <input type="text" class="form-control daterange" name="daterange" value="<?=set_value_get("daterange",get_cookie('mcs_daterange'))?>" id="daterange-sm" autocomplete="off" data-disable-touch-keyboard/>
+                                <div class="input-group-btn">
+                                    <button class="btn thm-btn" formaction="hotel" formmethod="get">Change</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <div class="booking-form tour_booking">
-                    	<?php
-                    		if($this->session->userdata('user_id')!=''){
-                    	?>
-	                    	<div class="row">
-                                <table class="table table-responsive" id='t'></table>
-	                        	<table class="table table-responsive">
-	                        		<tr>
-	                        			<td>
-	                        				Total Room Amount
-	                        				<input type="hidden" name="all_room_price" id="all_room_price">
-	                        			</td>
-	                        			<td style="text-align: right;" id="all_room_price_td"></td>
-	                        		</tr>
-                                    <tr>
-                                        <td>
-                                            Coupon
-                                            <select name="coupon" id="coupon" class="form-control">
-                                                <option value="">Select Coupon</option>
-                                            </select>
-                                            <input type="hidden" name="coupon_discount_amount"  id="coupon_discount_amount" value="0.00">
-                                        </td>
-                                        <td style="text-align: right;" id="coupon_discount_amount_td">0.00</td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            Total Amount
-                                            <input type="hidden" name="total_amount" id="total_amount" value="0.00">
-                                        </td>
-                                        <td style="text-align: right;" id="total_amount_td"></td>
-                                    </tr>
-	                        		<tr>
-	                        			<td>
-                                            GST
-                                            <input type="hidden" name="total_gst" id="total_gst">
-                                        </td>
-	                        			<td style="text-align: right;" id="total_gst_td"></td>
-	                        		</tr>
-	                        		<tr>
-	                        			<td>
-                                            Service Charge
-                                            <input type="hidden" name="service_charge" id="service_charge">
-                                        </td>
-	                        			<td style="text-align: right;" id="service_charge_td"></td>
-	                        		</tr>
-	                        		<tr>
-	                        			<td>
-                                            Gross Amount
-                                            <input type="hidden" name="gross_amount" id="gross_amount" value="0.00">
-                                        </td>
-	                        			<td style="text-align: right;" id="gross_amount_td"></td>
-	                        		</tr>
-	                        		<tr>
-	                        			<td>
-                                            Round Off
-                                            <input type="hidden" name="additional_discount" id="additional_discount" value="0.00">
-                                        </td>
-	                        			<td style="text-align: right;" id="additional_discount_td"></td>
-	                        		</tr>
-	                        		<tr>
-	                        			<td>
-                                            Net Amount
-                                            <input type="hidden" name="pay_amount" id="pay_amount">
-                                        </td>
-	                        			<td style="text-align: right;" id="pay_amount_td"></td>
-	                        		</tr>
-                                    <tr>
-                                        <td>Payment Mode</td>
-                                        <td style="text-align: right;">
-                                            <select name="payment_mode" id="payment_mode" class="form-control">
-                                                <option value="">Select Payment Mode</option>
-                                                <option value="razorpay">RazorPay</option>
-                                                <option value="paytm">PayTm</option>
-                                            </select>
-                                        </td>
-                                    </tr>
-	                        	</table>
-	                        </div>
-	                        <button type="submit" class="thm-btn btn-block">Book Now</button>
+                        <!-- <table class="table table-condensed" id='t'>
+                            <thead>
+                                <tr>
+                                    <th colspan="2">
+                                        <?=set_value_get("daterange",get_cookie('mcs_daterange'))?>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table> -->
+                    	<table class="table table-condensed">
+                            <thead id="t">
+                                
+                            </thead>
+                            <tbody>
+                        		<tr>
+                        			<td>
+                        				Room cost
+                        				<input type="hidden" name="all_room_price" id="all_room_price">
+                        			</td>
+                        			<td style="text-align: right;" id="all_room_price_td"></td>
+                        		</tr>
+                                <tr>
+                                    <td>
+                                        
+                                        <select name="coupon" id="coupon" class="form-control">
+                                            <option value="">Select Coupon</option>
+                                        </select>
+                                        <input type="hidden" name="coupon_discount_amount"  id="coupon_discount_amount" value="0.00">
+                                    </td>
+                                    <td style="text-align: right;" id="coupon_discount_amount_td">0.00</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        Room cost after coupon discount
+                                        <input type="hidden" name="total_amount" id="total_amount" value="0.00">
+                                    </td>
+                                    <td style="text-align: right;" id="total_amount_td"></td>
+                                </tr>
+                        		<tr>
+                        			<td>
+                                        GST
+                                        <input type="hidden" name="total_gst" id="total_gst">
+                                    </td>
+                        			<td style="text-align: right;" id="total_gst_td"></td>
+                        		</tr>
+                        		<tr>
+                        			<td>
+                                        Other charges
+                                        <input type="hidden" name="service_charge" id="service_charge">
+                                    </td>
+                        			<td style="text-align: right;" id="service_charge_td"></td>
+                        		</tr>
+                        		<tr>
+                        			<td>
+                                        Total price
+                                        <input type="hidden" name="gross_amount" id="gross_amount" value="0.00">
+                                    </td>
+                        			<td style="text-align: right;" id="gross_amount_td"></td>
+                        		</tr>
+                        		<tr>
+                        			<td>
+                                        Round off
+                                        <input type="hidden" name="additional_discount" id="additional_discount" value="0.00">
+                                    </td>
+                        			<td style="text-align: right;" id="additional_discount_td"></td>
+                        		</tr>
+                        		<tr>
+                        			<td>
+                                        Net price
+                                        <input type="hidden" name="pay_amount" id="pay_amount">
+                                    </td>
+                        			<td style="text-align: right;" id="pay_amount_td"></td>
+                        		</tr>
+                                <tr>
+                                    <td colspan="2" class="clearfix">
+                                        <span class="pull-left">Payment Mode</span>
+                                        
+                                       <div class="pull-right">
+                                            <label class="radio-inline">
+                                               <input type="radio" name="payment_mode" value="razorpay">
+                                               RazorPay
+                                           </label>
+                                       
+                                           <label class="radio-inline">
+                                               <input type="radio" name="payment_mode" value="paytm">
+                                               PayTm
+                                           </label>
+                                        </div>
+                                        
+                                    </td>
+                                    <!-- <td style="text-align: right;">
+                                        <select name="payment_mode" id="payment_mode" class="form-control">
+                                            <option value="">Select Payment Mode</option>
+                                            <option value="razorpay">RazorPay</option>
+                                            <option value="paytm">PayTm</option>
+                                        </select>
+                                    </td> -->
+                                </tr>
+                            </tbody>
+                    	</table>
+                        <?php
+                            if($this->session->userdata('user_id')!=''){
+                        ?>
+	                        <button type="submit" class="btn btn-success btn-block pt-12 pb-12">Proceed to payment</button>
                     	<?php
                     		}else{
                     	?>
-                    		<a href="<?=base_url('login')?>" class="thm-btn btn-block" >Login</a>
+                    		<a href="<?=base_url('login')?>" class="thm-btn btn-block" >Please login to book</a>
                     	<?php
                     		}
                     	?>
                     </div>
                 </div>
                 <!-- help center -->
-                <div class="sidber-box help-widget">
+                <!-- <div class="sidber-box help-widget">
                     <i class="flaticon-photographer-with-cap-and-glasses"></i>
                     <h4>Need <span>Help?</span></h4>
                     <a href="#" class="phone">+001620214460</a>
                     <small>Monday to Friday 9.00am - 7.30pm</small>
-                </div>
+                </div> -->
             </div>
 		</div>
 	</div>
@@ -268,6 +337,32 @@ var checkin_date = "<?=$checkInDate?>";
 var checkout_date = "<?=$checkOutDate?>";
 var day = <?=$total_day?>;
 $(document).ready(function(){
+    
+    $('[data-incdec]').click(function(){
+        var target = $($(this).data('target'));
+        var min = parseInt(target.attr("min"));
+        var max = parseInt(target.attr("max"));
+        var roomCount = parseInt(target.val() ? target.val() : 0);
+        var operation = $(this).data('incdec');
+        if(operation == "inc")
+        {
+            if(roomCount != max)
+            {
+                target.val(roomCount + 1);
+                target.change();
+            }
+            //target.val(roomCount == max ? roomCount : roomCount +1);
+        }
+        else
+        {
+            if(roomCount != min)
+            {
+                target.val(roomCount -1);
+                target.change();
+            }
+            //target.val(roomCount == min ? roomCount : roomCount -1);   
+        }
+    });
     $.fn.calculate_room_price();
     $.fn.other_charge();
     $.fn.list_coupon();
@@ -278,7 +373,7 @@ $(document).ready(function(){
 $.fn.list_coupon = function() {
     var array_data={};
     array_data['user_id'] = "<?=$this->session->userdata('user_id')?>";
-    array_data['hotel_id']= "<?=$this->helper->decrypt_sha1($hotel_id)?>";
+    array_data['hotel_id']= "<?=$hotel_id?>";
     array_data['amount']= $("#all_room_price").val();
     var jsonString = JSON.stringify(array_data);
     $.ajax({
@@ -327,7 +422,7 @@ $.fn.calculate_room_price = function(){
         }
         if(required_room!='' && !isNaN(required_room)){
             total = parseFloat(parseFloat(room_price) * parseFloat(required_room) * parseFloat(day));
-            $("#t").append('<tr><td>'+$("#hotel_name_"+index).text()+' x '+$(".need_room_count_"+index).val()+' Room(s) For '+day+' Night(s)</td><td style="text-align: right;">'+total.toFixed(2)+'</td></tr>');
+            $("#t").append('<tr><th>'+$("#hotel_name_"+index).text()+' x '+$(".need_room_count_"+index).val()+' Room(s)</th><th class="text-right">'+total.toFixed(2)+'</th></tr>');
             total_room_price += parseFloat(room_price) * parseFloat(required_room) * parseFloat(day) ;
             total_gst = parseFloat(total) * parseFloat(gst/100);
             total_gst_price += parseFloat(total_gst);

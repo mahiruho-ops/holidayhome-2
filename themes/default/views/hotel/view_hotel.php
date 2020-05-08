@@ -258,10 +258,10 @@
                 <div id="bottom-total" class="well well-sm no-print" style="margin-bottom: 0; margin-top:10px;">
                     
                     <div class="btn-group btn-group-justified">
-                        <a href="<?=base_url('admin/hotel/update-hotel/'. $id)?>" class="btn btn-primary"><i class="fa fa-edit"></i> Update</a>
+                        <a href="<?=base_url('admin/hotel/update-hotel?id='. $id)?>" class="btn btn-primary"><i class="fa fa-edit"></i> Update</a>
                         
-                        <a href="<?=base_url('admin/hotel/add-room/'. $id)?>" class="btn btn-success"><i class="fa fa-plus"></i> New Room</a>
-                        <a href="<?=base_url('admin/hotel/list-room/'. $id)?>" class="btn btn-primary"><i class="fa fa-list"></i> Rooms</a>
+                        <a href="<?=base_url('admin/hotel/add-room?id='. $id)?>" class="btn btn-success"><i class="fa fa-plus"></i> New Room</a>
+                        <a href="<?=base_url('admin/hotel/list-room?id='. $id)?>" class="btn btn-primary"><i class="fa fa-list"></i> Rooms</a>
                     </div>          
                 </div>
             </div>

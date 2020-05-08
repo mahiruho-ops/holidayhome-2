@@ -1,7 +1,7 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 ?>
     <?php
-    echo form_open_multipart(AUTHOR_URL.'hotel/update-hotel/'.$id, 'id="action-form" data-toggle = "validator"');
+    echo form_open_multipart('', 'id="action-form" data-toggle = "validator"');
     echo form_hidden('id',$id);
     echo form_hidden("img");
     echo form_hidden('img_id');
@@ -83,250 +83,256 @@
         <h2 class="blue"><i class="fa-fw fa fa-download"></i>Update Hotel</h2>
     </div>
     <div class="box-content">
+        <p class="introtext">
+            <?= lang('enter_info'); ?>
+        </p>
         <div class="row">
-            <div class="col-lg-12">
-                <p class="introtext">
-                    <?= lang('enter_info'); ?>
-                </p>
-                <div class="col-sm-12">
-                    <div class="form-group">
-                        <label for="hotel_name">Name</label>
-                        <input type="text" name="hotel_name" id="hotel_name" class="form-control"
-                            value="<?=set_value('hotel_name')?set_value('hotel_name'):$get_hotel->hotel_name?>" placeholder="Hotel Name">
-                    </div>
+            <div class="col-sm-12">
+                <div class="form-group">
+                    <label for="hotel_name">Name</label>
+                    <input type="text" name="hotel_name" id="hotel_name" class="form-control"
+                        value="<?=set_value('hotel_name')?set_value('hotel_name'):$get_hotel->hotel_name?>" placeholder="Hotel Name">
                 </div>
-                <div class="col-sm-12">
-                    <div class="form-group">
-                        <label for="hotel_desc">Description</label>
-                        <textarea name="description" id="hotel_desc" class="form-control"
-                            placeholder="Short Description"><?=set_value('hotel_desc')?set_value('hotel_desc'):$get_hotel->description?></textarea>
-                    </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="form-group">
+                    <label for="hotel_desc">Short Description</label>
+                    <textarea name="description" id="hotel_desc" class="form-control"
+                        placeholder="Short Description" maxlength="400" required><?=set_value('description',$get_hotel->description)?></textarea>
                 </div>
-                <div class="col-sm-12">
-                    <h4>Address, Contact Detail &amp; Status</h4>
-                    <hr class="seperator">
+            </div>
+
+            <div class="col-sm-12">
+                <div class="form-group">
+                    <label for="long_desc">Description</label>
+                    <textarea name="long_description" id="long_desc" class="form-control"
+                        placeholder="Description"><?=set_value('long_description',$get_hotel->long_description)?></textarea>
                 </div>
-                <div class="col-sm-12">
-                    <div class="form-group">
-                        <label for="addrs   ">Address</label>
-                        <input type="text" name="addrs" id="addrs" class="form-control" value="<?=set_value('addrs')?set_value('addrs'):$get_hotel->addrs?>"
-                            placeholder="Address" required>
-                    </div>
+            </div>
+            <div class="col-sm-12">
+                <h4>Address, Contact Detail &amp; Status</h4>
+                <hr class="seperator">
+            </div>
+            <div class="col-sm-12">
+                <div class="form-group">
+                    <label for="addrs   ">Address</label>
+                    <input type="text" name="addrs" id="addrs" class="form-control" value="<?=set_value('addrs')?set_value('addrs'):$get_hotel->addrs?>"
+                        placeholder="Address" required>
                 </div>
-                <div class="col-sm-4">
-                    <div class="form-group">
-                        <label for="state">State</label>
-                        <select name="state" class="form-control" id="state" >
-                            <option value="0">Select State</option>
-                            <?php 
-                                if (count($state) > 0) {
-                                    foreach ($state as $row) {
-                            ?>
-                                <option value="<?php echo $row->StCode; ?>" <?=$get_hotel->state==$row->StCode?'selected':''?>><?php echo $row->StateName; ?></option>
-                            <?php
-                                    }
-                                } else {
-                            ?>
-                                <option value="">No Data</option>
-                            <?php
-                                }
-                            ?>
-                        </select>
-                    </div>
-                </div>
-                <div class="col-sm-4">
-                    <div class="form-group">
-                        <label for="city">City</label>
-                        <select name="city" class="form-control" id="city" >
-                            <option value="">-- Select City --</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="col-sm-4">
-                    <div class="form-group">
-                        <label for="pin_code">Pin Code</label>
-                        <input type="text" name="pin_code" id="pin_code" class="form-control"
-                            value="<?=set_value('pin_code')?set_value('pin_code'):$get_hotel->pin_code?>" placeholder="Pin Code" required>
-                    </div>
-                </div>
-                <div class="col-sm-4">
-                    <div class="form-group">
-                        <label for="contact">Contact</label>
-                        <input type="text" name="contact" id="contact" class="form-control"
-                            value="<?=set_value('contact')?set_value('contact'):$get_hotel->contact?>" placeholder="Contact">
-                    </div>
-                </div>
-                <div class="col-sm-4">
-                    <div class="form-group">
-                        <label>Status</label>
-                        <div class="radio">
-                            <label><input type="radio" name="status" value='Active'
-                                    <?= set_value('status') =="Active" || empty(set_value('status')) ? "checked":""?> />
-                                Active</label>
-                            <label><input type="radio" name="status" value='Inctive'
-                                    <?= set_value('status') =="Inactive" ? "checked":""?> /> Inactive</label>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm-4">
-                    <div class="form-group">
-                        <label for="booking_before_day">Booking Before Day</label>
-                        <input type="text" name="booking_before_day" id="booking_before_day" class="form-control" placeholder="Please Enter Booking Before Day" value="<?=set_value('booking_before_day')?set_value('booking_before_day'):$get_hotel->booking_before_day?>">
-                    </div>
-                </div>
-                <div class="col-sm-12">
-                    <h4>Position on Google Map</h4>
-                    <hr class="seperator">
-                </div>
-                <div class="col-sm-4">
-                    <div class="form-group">
-                        <label for="latitude">Latitude</label>
-                        <input type="text" name="latitude" id="latitude" class="form-control"
-                            value="<?=set_value('latitude')?set_value('latitude'):$get_hotel->latitude?>" placeholder="Latitude">
-                    </div>
-                </div>
-                <div class="col-sm-4">
-                    <div class="form-group">
-                        <label for="longitude">Longitude</label>
-                        <input type="text" name="longitude" id="longitude" class="form-control"
-                            value="<?=set_value('longitude')?set_value('longitude'):$get_hotel->longitude?>" placeholder="Longitude">
-                    </div>
-                </div>
-                <div class="col-sm-12">
-                    <div class="form-group">
-                        <fieldset class="form-group">
-                            <a class="btn btn-primary" href="javascript:void(0)" onclick="$('#pro-image').click()"><i class="fa fa-folder"></i>Upload Image</a>
-                            <input type="file" id="pro-image" name="pro_image[]" style="display: none;" class="form-control" multiple>
-                        </fieldset>
-                        <div class="preview-images-zone">
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="state">State</label>
+                    <select name="state" class="form-control" id="state" >
+                        <option value="0">Select State</option>
+                        <?php 
+                            if (count($state) > 0) {
+                                foreach ($state as $row) {
+                        ?>
+                            <option value="<?php echo $row->StCode; ?>" <?=$get_hotel->state==$row->StCode?'selected':''?>><?php echo $row->StateName; ?></option>
                         <?php
-                            foreach ($get_hotel_image as $get_hotel_image_key => $get_hotel_image_value) {
-                              echo '<div class="preview-image preview-show-'.($get_hotel_image_key + 1).'">
-                                    <div class="image-cancel loop_class" data-no="'.($get_hotel_image_key + 1).'">x</div>
-                                    <div class="image-zone"><img id="pro-img-'.($get_hotel_image_key + 1).'" src="assets/uploads/hotel_image/'.$get_hotel_image_value->image.'">
-                                    <input type="hidden" id="image_id_'.($get_hotel_image_key + 1).'" value="'.$get_hotel_image_value->id.'">
-                                    <input type="hidden" id="image_'.($get_hotel_image_key + 1).'" value="'.$get_hotel_image_value->image.'">
-                                    </div>
-                              </div>';
+                                }
+                            } else {
+                        ?>
+                            <option value="">No Data</option>
+                        <?php
                             }
                         ?>
-                        </div>
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="city">City</label>
+                    <select name="city" class="form-control" id="city" >
+                        <option value="">-- Select City --</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="pin_code">Pin Code</label>
+                    <input type="text" name="pin_code" id="pin_code" class="form-control"
+                        value="<?=set_value('pin_code')?set_value('pin_code'):$get_hotel->pin_code?>" placeholder="Pin Code" required>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="contact">Contact</label>
+                    <input type="text" name="contact" id="contact" class="form-control"
+                        value="<?=set_value('contact')?set_value('contact'):$get_hotel->contact?>" placeholder="Contact">
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label>Status</label>
+                    <div class="radio">
+                        <label><input type="radio" name="status" value='Active'
+                                <?= set_value('status') =="Active" || empty(set_value('status')) ? "checked":""?> />
+                            Active</label>
+                        <label><input type="radio" name="status" value='Inctive'
+                                <?= set_value('status') =="Inactive" ? "checked":""?> /> Inactive</label>
                     </div>
                 </div>
-                <div class="col-sm-12">
-                    <h4>Room Types &amp; Amenities</h4>
-                    <hr class="seperator" />
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="booking_before_day">Booking Before Day</label>
+                    <input type="text" name="booking_before_day" id="booking_before_day" class="form-control" placeholder="Please Enter Booking Before Day" value="<?=set_value('booking_before_day')?set_value('booking_before_day'):$get_hotel->booking_before_day?>">
                 </div>
-                <div class="col-md-12">
-                    <table class="table table-bordered table-condensed">
-                        <thead>
-                            <tr>
-                                <th>Room Type</th>
-                                <th>Adult Capacity</th>
-                                <th>Child Capacity</th>
-                                <th>Price</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <?php
-                            if(count($categories) > 0)
+            </div>
+            <div class="col-sm-12">
+                <h4>Position on Google Map</h4>
+                <hr class="seperator">
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="latitude">Latitude</label>
+                    <input type="text" name="latitude" id="latitude" class="form-control"
+                        value="<?=set_value('latitude')?set_value('latitude'):$get_hotel->latitude?>" placeholder="Latitude">
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="longitude">Longitude</label>
+                    <input type="text" name="longitude" id="longitude" class="form-control"
+                        value="<?=set_value('longitude')?set_value('longitude'):$get_hotel->longitude?>" placeholder="Longitude">
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="form-group">
+                    <fieldset class="form-group">
+                        <a class="btn btn-primary" href="javascript:void(0)" onclick="$('#pro-image').click()"><i class="fa fa-folder"></i>Upload Image</a>
+                        <input type="file" id="pro-image" name="pro_image[]" style="display: none;" class="form-control" multiple>
+                    </fieldset>
+                    <div class="preview-images-zone">
+                    <?php
+                        foreach ($get_hotel_image as $get_hotel_image_key => $get_hotel_image_value) {
+                          echo '<div class="preview-image preview-show-'.($get_hotel_image_key + 1).'">
+                                <div class="image-cancel loop_class" data-no="'.($get_hotel_image_key + 1).'">x</div>
+                                <div class="image-zone"><img id="pro-img-'.($get_hotel_image_key + 1).'" src="assets/uploads/hotel_image/'.$get_hotel_image_value->image.'">
+                                <input type="hidden" id="image_id_'.($get_hotel_image_key + 1).'" value="'.$get_hotel_image_value->id.'">
+                                <input type="hidden" id="image_'.($get_hotel_image_key + 1).'" value="'.$get_hotel_image_value->image.'">
+                                </div>
+                          </div>';
+                        }
+                    ?>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <h4>Room Types &amp; Amenities</h4>
+                <hr class="seperator" />
+            </div>
+            <div class="col-md-12">
+                <table class="table table-bordered table-condensed">
+                    <thead>
+                        <tr>
+                            <th>Room Type</th>
+                            <th>Adult Capacity</th>
+                            <th>Child Capacity</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php
+                        if(count($categories) > 0)
+                        {
+                            foreach($categories as $category)
                             {
-                                foreach($categories as $category)
-                                {
-                                    $checked = "";
-                                    $disabled="disabled";
-                                if(isset($_POST['hotel_category'][$category->id]))
-                                {
-                                    $checked="checked";
-                                    $disabled="";
-                                }
-                                if($category->hotel_category_id!=''){
-                                    $checked="checked";
-                                    $disabled="";
-                                }
-                            ?>
-                      
-                            <tr>
-                                <td>
-                                    <label>
-                                    <input type="checkbox" data-gcheck="#category_adult<?=$category->id?>,#category_price<?=$category->id?>,#category_child<?=$category->id?>"  <?=$checked?>/> <?=$category->name?>
-                                    </label>
-                                </td>
-                                <td>
-                                    <input type="text" id="category_adult<?=$category->id?>"name="hotel_category[<?=$category->id?>][adult_capacity]" value="<?=set_value('hotel_category[' . $category->id . ']')?set_value('hotel_category[' . $category->id . ']'):$category->adult_capacity?>" class="form-control roomType" required <?=$disabled?>>
-                                </td>
-                                <td>
-                                    <input type="text" id="category_child<?=$category->id?>" name="hotel_category[<?=$category->id?>][child_capacity]" value="<?=set_value('hotel_category[' . $category->id . ']')?set_value('hotel_category[' . $category->id . ']'):$category->child_capacity?>" class="form-control roomType" required <?=$disabled?>>
-                                </td>
-                                <td>
-                                    <input type="text" id="category_price<?=$category->id?>"name="hotel_category[<?=$category->id?>][price]" value="<?=set_value('hotel_category[' . $category->id . ']')?set_value('hotel_category[' . $category->id . ']'):$category->categoryPrice?>" class="form-control roomType" required <?=$disabled?>>
-                                </td>
-                            </tr>
-                            <?php
-                      }
+                                $checked = "";
+                                $disabled="disabled";
+                            if(isset($_POST['hotel_category'][$category->id]))
+                            {
+                                $checked="checked";
+                                $disabled="";
+                            }
+                            if($category->hotel_category_id!=''){
+                                $checked="checked";
+                                $disabled="";
+                            }
+                        ?>
+                  
+                        <tr>
+                            <td>
+                                <label>
+                                <input type="checkbox" data-gcheck="#category_adult<?=$category->id?>,#category_price<?=$category->id?>,#category_child<?=$category->id?>"  <?=$checked?>/> <?=$category->name?>
+                                </label>
+                            </td>
+                            <td>
+                                <input type="text" id="category_adult<?=$category->id?>"name="hotel_category[<?=$category->id?>][adult_capacity]" value="<?=set_value('hotel_category[' . $category->id . ']')?set_value('hotel_category[' . $category->id . ']'):$category->adult_capacity?>" class="form-control roomType" required <?=$disabled?>>
+                            </td>
+                            <td>
+                                <input type="text" id="category_child<?=$category->id?>" name="hotel_category[<?=$category->id?>][child_capacity]" value="<?=set_value('hotel_category[' . $category->id . ']')?set_value('hotel_category[' . $category->id . ']'):$category->child_capacity?>" class="form-control roomType" required <?=$disabled?>>
+                            </td>
+                            <td>
+                                <input type="text" id="category_price<?=$category->id?>"name="hotel_category[<?=$category->id?>][price]" value="<?=set_value('hotel_category[' . $category->id . ']')?set_value('hotel_category[' . $category->id . ']'):$category->categoryPrice?>" class="form-control roomType" required <?=$disabled?>>
+                            </td>
+                        </tr>
+                        <?php
+                  }
+                }
+                else{
+                  ?>
+                        <tr>
+                            <td colspan="4">Please create some room type first.</td>
+                        </tr>
+                        <?php
+                }
+              ?>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-md-12" style="max-height:258px;overflow:auto">
+                <table class="table table-bordered table-condensed">
+                    <thead>
+                        <tr>
+                            <th>Amenities</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php
+                if(count($amenities) > 0)
+                {
+                  foreach($amenities as $amenity)
+                  {
+                    $checked = "";
+                    $disabled="disabled";
+                    if(isset($_POST['amenity_description'][$amenity->id]))
+                    {
+                      $checked="checked";
+                      $disabled="";
                     }
-                    else{
-                      ?>
-                            <tr>
-                                <td colspan="4">Please create some room type first.</td>
-                            </tr>
-                            <?php
+                    if($amenity->hotel_amenities_id!=''){
+                        $checked="checked";
+                        $disabled="";   
                     }
                   ?>
-                        </tbody>
-                    </table>
-                </div>
-                <div class="col-md-12" style="max-height:258px;overflow:auto">
-                    <table class="table table-bordered table-condensed">
-                        <thead>
-                            <tr>
-                                <th>Amenities</th>
-                                <th>Description</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <?php
-                    if(count($amenities) > 0)
-                    {
-                      foreach($amenities as $amenity)
-                      {
-                        $checked = "";
-                        $disabled="disabled";
-                        if(isset($_POST['amenity_description'][$amenity->id]))
-                        {
-                          $checked="checked";
-                          $disabled="";
-                        }
-                        if($amenity->hotel_amenities_id!=''){
-                            $checked="checked";
-                            $disabled="";   
-                        }
-                      ?>
-                            <tr>
-                                <td><label><input type="checkbox" data-gcheck="#amenity<?=$amenity->id?>" <?=$checked?>/>
-                                        <?=$amenity->amenity_name?></label></td>
-                                <td><input type="text" id="amenity<?=$amenity->id?>"
-                                        name="amenity_description[<?=$amenity->id?>]"
-                                        value="<?=set_value('amenity_description[' . $amenity->id . ']')?set_value('amenity_description[' . $amenity->id . ']'):$amenity->amenityDescription?>"
-                                        class="form-control" <?=$disabled?>/></td>
-                            </tr>
-                            <?php
-                      }
-                    }
-                    else{
-                      ?>
-                            <tr>
-                                <td colspan="2">Please create some Amenities first.</td>
-                            </tr>
-                            <?php
-                                }
-                            ?>
-                        </tbody>
-                    </table>
-                </div>
-                <div class="col-lg-12">
-                    <button type="submit" class="btn btn-primary">Sumbit</button>
-                </div>
+                        <tr>
+                            <td><label><input type="checkbox" data-gcheck="#amenity<?=$amenity->id?>" <?=$checked?>/>
+                                    <?=$amenity->amenity_name?></label></td>
+                            <td><input type="text" id="amenity<?=$amenity->id?>"
+                                    name="amenity_description[<?=$amenity->id?>]"
+                                    value="<?=set_value('amenity_description[' . $amenity->id . ']')?set_value('amenity_description[' . $amenity->id . ']'):$amenity->amenityDescription?>"
+                                    class="form-control" <?=$disabled?>/></td>
+                        </tr>
+                        <?php
+                  }
+                }
+                else{
+                  ?>
+                        <tr>
+                            <td colspan="2">Please create some Amenities first.</td>
+                        </tr>
+                        <?php
+                            }
+                        ?>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-lg-12">
+                <button type="submit" class="btn btn-primary mt-5">Submit</button>
             </div>
         </div>
     </div>

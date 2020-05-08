@@ -296,12 +296,12 @@ class Ajax extends CI_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor(AUTHOR_URL.'hotel/update-hotel/$1','<i class="fa fa-edit"></i> Update Hotel');
+            $edit_link = anchor(AUTHOR_URL.'hotel/update-hotel?id=$1','<i class="fa fa-edit"></i> Update Hotel');
             // $delete_link = anchor(AUTHOR_URL.'hotel/delete-hotel/$1', '<i class="fa fa-trash"></i> Delete Hotel');
-            $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>Are you sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'hotel/delete-hotel/$1' . "'>yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-trash\"></i> Delete</a>";
-            $room_link = anchor(AUTHOR_URL.'hotel/add-room/$1', '<i class="fa fa-plus"></i> New Room');
-            $list_room_link = anchor(AUTHOR_URL.'hotel/list-room/$1', '<i class="fa fa-list"></i> Rooms');
-            $view_link = anchor(AUTHOR_URL.'hotel/view-hotel/$1','<i class="fa fa-eye"></i> Detail');
+            $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>Are you sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'hotel/delete-hotel?id=$1' . "'>yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-trash\"></i> Delete</a>";
+            $room_link = anchor(AUTHOR_URL.'hotel/add-room?id=$1', '<i class="fa fa-plus"></i> New Room');
+            $list_room_link = anchor(AUTHOR_URL.'hotel/list-room?id=$1', '<i class="fa fa-list"></i> Rooms');
+            $view_link = anchor(AUTHOR_URL.'hotel/view-hotel?id=$1','<i class="fa fa-eye"></i> Detail');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action<span class="caret"></span></button>
             <ul class="dropdown-menu pull-right" role="menu">
@@ -579,10 +579,8 @@ class Ajax extends CI_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor(AUTHOR_URL.'hotel/update-room/$1/$2', '<i class="fa fa-edit"></i> Update');
-            $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>"
-            . lang('r_u_sure') . "</p><a class='btn btn-danger' href='" . AUTHOR_URL.'hotel/delete-room/$1/$2' . "'>"
-            . lang('i_m_sure') . "</a> <button class='btn po-close'>" . lang('no') . "</button>\"  rel='popover'><i class=\"fa fa-arrow-circle-o-down\"></i>Delete Room</a>";
+            $edit_link = anchor(AUTHOR_URL.'hotel/update-room?id=$1&hotel_id=$2', '<i class="fa fa-edit"></i> Update');
+            $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>Are you sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'hotel/delete-room?id=$1&hotel_id=$2' . "'>Yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-arrow-circle-o-down\"></i>Delete Room</a>";
             // $delete_link = anchor(AUTHOR_URL.'hotel/delete-bed/$1', '<i class="fa fa-file-text-o"></i> Delete Bed');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action<span class="caret"></span></button>
@@ -604,7 +602,7 @@ class Ajax extends CI_Controller
             ->where('room.client_id',$this->Client_id)
             ->where('room.hotel_id',$this->helper->decrypt_sha1($this->input->post('hotel_id')))
             ->group_by('room.id','asc');
-            $this->datatables->add_column("Actions",$action,'encrypt_sha1(id),encrypt_sha1(h_id)');
+            $this->datatables->add_column("Actions",$action,'encrypt_sha1(id),encrypt_sha1(h_id)')->unset_column('id')->unset_column('h_id');
             echo $this->datatables->generate();
         }
     }
@@ -874,8 +872,9 @@ class Ajax extends CI_Controller
     }
     public function check_coupon_for_user(){
         $data = json_decode(stripslashes($_POST['data']));
-        $user_id=$data->user_id;
+        $user_id=empty($data->user_id) ? 0 : $data->user_id;
         $hotel_id=$data->hotel_id;
+        //var_dump($data,$user_id);die();
         $amount=$data->amount;
         if($user_id==0){
             $new_user=1;

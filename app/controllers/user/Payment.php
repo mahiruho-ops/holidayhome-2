@@ -99,7 +99,7 @@ class Payment extends MY_Controller
                 
                 $this->session->unset_userdata(array('failed_booking'));
                 $this->session->unset_userdata(array('hotel_client_id'));
-                redirect(base_url('mybooking/').$this->helper->encrypt_sha1($id));
+                redirect(base_url('mybooking?id=').urlencode($this->helper->encrypt_sha1($id)));
                 // redirect(AUTHOR_URL.'booking/view/'.$this->helper->encrypt_sha1($id));
             }
         } else {
@@ -112,7 +112,7 @@ class Payment extends MY_Controller
         if($id){
             $this->session->set_flashdata('messgae','Payment Completed Successfully !');
             $this->session->unset_userdata(array('failed_booking'));
-            redirect(base_url('mybooking/').$this->helper->encrypt_sha1($id));
+            redirect(base_url('mybooking?id=').urlencode($this->helper->encrypt_sha1($id)));
             // redirect(AUTHOR_URL.'booking/view/'.$this->helper->encrypt_sha1($id));
         }
     }

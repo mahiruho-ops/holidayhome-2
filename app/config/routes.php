@@ -61,12 +61,11 @@ $route['destination'] = "user/home/destination";
 // $route['hotels_list'] = "user/home/hotels_list";
 $route['about'] = "user/home/about";
 $route['contact'] = "user/home/contact";
-$route['mybooking/(:any)'] = "user/profile/my_booking/$1";
 $route['mybooking'] = "user/profile/my_booking";
 $route['myprofile'] = "user/profile/my_profile";
 $route['changePassword'] = "user/profile/change_password";
 $route['forgotPassword'] = "user/profile/forgot_pass";
-$route['viewBooking/(:any)'] = "user/profile/view_booking_details/$1";
+$route['viewBooking'] = "user/profile/view_booking_details";
 // $route['booking/(:any)'] = "user/Home/booking_hotel/$1";
 // $route['booking/(:any)'] = "user/Home/booking_hotel/$1";
 $route['hotel'] = "user/Booking/search_hotel";
@@ -135,13 +134,13 @@ $route['admin/hotel/update-bed/(:any)'] = "Hotel_Controller/modify_bed/$1";
 $route['admin/hotel/delete-bed/(:any)'] = "Hotel_Controller/remove_bed/$1";
 $route['admin/hotel/add'] = "Hotel_Controller/create_hotel";
 $route['admin/hotel'] = "Hotel_Controller";
-$route['admin/hotel/update-hotel/(:any)'] = 'Hotel_Controller/modify_hotel/$1';
-$route['admin/hotel/delete-hotel/(:any)'] = "Hotel_Controller/remove_hotel/$1";
-$route['admin/hotel/view-hotel/(:any)'] = "Hotel_Controller/view_hotel/$1";
-$route['admin/hotel/add-room/(:any)'] = "Hotel_Controller/create_room/$1";
-$route['admin/hotel/list-room/(:any)'] = "Hotel_Controller/list_room/$1";
-$route['admin/hotel/update-room/(:any)/(:any)'] = "Hotel_Controller/modify_room/$1/$2";
-$route['admin/hotel/delete-room/(:any)/(:any)'] = "Hotel_Controller/delete_room/$1/$2";
+$route['admin/hotel/update-hotel'] = 'Hotel_Controller/modify_hotel';
+$route['admin/hotel/delete-hotel'] = "Hotel_Controller/remove_hotel";
+$route['admin/hotel/view-hotel'] = "Hotel_Controller/view_hotel";
+$route['admin/hotel/add-room'] = "Hotel_Controller/create_room";
+$route['admin/hotel/list-room'] = "Hotel_Controller/list_room";
+$route['admin/hotel/update-room'] = "Hotel_Controller/modify_room";
+$route['admin/hotel/delete-room'] = "Hotel_Controller/delete_room";
 //  End Hotel Master  //
 
 

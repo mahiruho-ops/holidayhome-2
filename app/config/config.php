@@ -17,7 +17,7 @@ date_default_timezone_set('Asia/Kolkata');
 | environments.
 |
 */
-$config['base_url'] = 'http://192.168.1.105/HolidayHome/';
+$config['base_url'] = 'http://localhost/HolidayHome/';
 
 /*
 |--------------------------------------------------------------------------
@@ -156,7 +156,11 @@ $config['composer_autoload'] = FALSE;
 // $config['permitted_uri_chars'] = 'a-z 0-9~%.:_\-';
 // ,{}"a-z 0-9~%.:_()@\-
 // ,{}"a-z 0-9~%.:_\-@\= // old
-$config['permitted_uri_chars'] = ',{}"a-z 0-9~%.:_\-@\=';
+// $config['permitted_uri_chars'] = ',{}"a-z 0-9~%.:_\-@\=';
+$config['permitted_uri_chars'] = 'a-z 0-9~%.:_-';
+//sqDKsSS4ZFZl5B6XJejq7ZG6d6lDmm0Nby5KVr4Lqd1/+ppA6HjMcD/aM6MItW3wh64OJXnT42x1wvTNDhDaXQ== \/\+=
+
+
 
 
 /*

@@ -1,7 +1,7 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 ?>
 <?php
-    echo form_open_multipart(AUTHOR_URL.'hotel/add', 'id="action-form" data-toggle = "validator"');
+    echo form_open_multipart('', 'id="action-form" data-toggle = "validator"');
 ?>
 
 <style type="text/css">
@@ -106,9 +106,16 @@
             </div>
             <div class="col-sm-12">
                 <div class="form-group">
-                    <label for="hotel_desc">Description</label>
+                    <label for="hotel_desc">Short Description</label>
                     <textarea name="description" id="hotel_desc" class="form-control"
-                        placeholder="Short Description"><?=set_value('hotel_name')?></textarea>
+                        placeholder="Short Description" maxlength="400" required><?=set_value('description')?></textarea>
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="form-group">
+                    <label for="long_desc">Description</label>
+                    <textarea name="long_description" id="long_desc" class="form-control"
+                        placeholder="Description"><?=set_value('long_description')?></textarea>
                 </div>
             </div>
             <div class="col-sm-12">

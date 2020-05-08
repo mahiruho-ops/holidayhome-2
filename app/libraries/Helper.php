@@ -12,7 +12,7 @@ class Helper
         $this->ci->load->library('encrypt');
     }
 
-	public function encrypt_sha1($data){
+	public function encrypt_sha1($data,$urlencode = false){
 		
 		if(empty($data)){
 			return ;
@@ -21,13 +21,17 @@ class Helper
 		if(is_array($data))
 		{
 			foreach ($data as $key => $value) {
-				$data[$key] = $this->encrypt_sha1($value);
+				$data[$key] = $this->encrypt_sha1($value,$urlencode);
 			}
 			return $data;
 		}
 
 		//if string
 		$data = $this->ci->encrypt->encode($data);
+		if($urlencode)
+		{
+			$data = urlencode($data);
+		}
 		return $data;
 
 
@@ -43,6 +47,7 @@ class Helper
 		//    $data = base64_encode($data);
 	}
 	public function decrypt_sha1($data){
+		//var_dump($data);die();
 		if(empty($data)){
 			return ;
 		}

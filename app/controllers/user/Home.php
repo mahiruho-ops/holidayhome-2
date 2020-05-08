@@ -219,11 +219,13 @@ class Home extends MY_Controller
 		}
 		$this->data['error'] = validation_errors()?validation_errors():$this->session->flashdata('error');
         $this->data['message'] = $this->session->flashdata('message');
+        $this->data['header'] = 'headerHome';
 		$this->page_userconstruct('login',$this->data);
 	}
 	public function user_signup(){
 		// $data['header']=true;
 		// $data['footer']='false';
+		$this->data['header'] = 'headerHome';
 		$this->page_userconstruct('signup');
 	}
 	public function get_autocomplete(){

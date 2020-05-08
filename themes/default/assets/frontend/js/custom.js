@@ -299,6 +299,9 @@ $(document).ready(function () {
         // "endDate": moment().add('days', 1).format("ddd, DD MMM")
     }, function(start, end, label) {
         //console.log("hello");
+        var form = $(this.element).closest('form');
+        startDate = form.find(".daterange-startdate");
+        endDate = form.find(".daterange-enddate");
         if(startDate && startDate.length !=0)
         {
             startDate.val(start.format('YYYY-MM-DD'));
@@ -315,6 +318,14 @@ $(document).ready(function () {
         $("#collapse-search-form").collapse('show');
         $("#searchString-sm").focus();
     });
+    
+    
+
+    $("#collapse-daterange-box").on("shown.bs.collapse",function(e){
+        console.log(e);
+        $("#daterange-sm").click();
+    });
+
     $(".showLongDesc").click(function(){
         $(this).slideDown('slow',function(){
             $(this).closest(".description").find("#long-desc").collapse('show');

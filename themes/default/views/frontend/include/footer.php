@@ -128,7 +128,8 @@
         <script src="<?=base_url('themes/default/assets/frontend/owl-carousel/owl.carousel.min.js')?>" type="text/javascript"></script>
         <!-- counter -->
         <script src="<?=base_url('themes/default/assets/frontend/js/jquery.counterup.min.js')?>" type="text/javascript"></script>
-        <script src="<?=base_url('themes/default/assets/frontend/js/waypoints.js')?>" type="text/javascript"></script>
+        <script src="<?=base_url('themes/default/assets/waypoint/jquery.waypoints.min.js')?>" type="text/javascript"></script>
+        <script src="<?=base_url('themes/default/assets/waypoint/shortcuts/inview.min.js')?>" type="text/javascript"></script>
         <!-- filter portfolio -->
         <script src="<?=base_url('themes/default/assets/frontend/js/jquery.shuffle.min.js')?>" type="text/javascript"></script>
         <script src="<?=base_url('themes/default/assets/frontend/js/portfolio.js')?>" type="text/javascript"></script>
@@ -145,6 +146,49 @@
                     // Disable keyboard by adding readonly attribute to field
                     $('[data-disable-touch-keyboard]').attr('readonly', 'readonly');
                 }
+
+                <?php
+                    if($v =='booking_hotel'){
+                ?>
+
+                $('.tour-details-inner').waypoint({
+                  handler: function(direction) {
+                    //console.log(this)
+                    if(direction == "down")
+                    {
+
+                        $('#booking-box').addClass("fixed-booking-box");
+                    }
+                  },
+                  offset: 70 
+                });
+                
+
+                var inview = new Waypoint.Inview({
+                  element: $('footer')[0],
+                  enter: function(direction) {
+                    console.log('Enter triggered with direction ' + direction)
+                    //$('#booking-box').addClass("fixed-booking-box");
+                    $('#booking-box').removeClass("fixed-booking-box").addClass("absolute-booking-box");
+                  },
+                 
+                  exited: function(direction) {
+                    console.log('Exited triggered with direction ' + direction)
+                    $('#booking-box').removeClass("absolute-booking-box").addClass("fixed-booking-box");
+                  }
+                });
+
+                new Waypoint.Inview({
+                  element: $('#tour-slide')[0],
+                  enter: function(direction) {
+                    //console.log('Enter triggered with direction ' + direction)
+                    $('#booking-box').removeClass("fixed-booking-box absolute-booking-box");
+                  },
+                  
+                })
+                <?php
+                    }
+                ?>
             });
         </script>
 </html>

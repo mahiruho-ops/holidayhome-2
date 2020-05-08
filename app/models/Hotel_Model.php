@@ -174,6 +174,7 @@ class Hotel_Model extends CI_Model
         return true;
     }
     public function select_hotel_by_id($id){
+        //var_dump($id); die();
         return $this->db->get_where('hotel_master',array('id'=>$this->helper->decrypt_sha1($id)))->row();
     }
     public function delete_hotel($id){

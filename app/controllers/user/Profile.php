@@ -35,18 +35,20 @@ class Profile extends MY_Controller
 
         redirect($redirect);
     }
-    public function my_booking($booking_id=null){
+    public function my_booking(){
         if ( ! $this->loggedIn) {
             redirect('login');
         }
+        $booking_id = $this->input->get('id');
         $user_id= $this->session->userdata('user_id');
         $this->data['booking']=$this->Booking_Model->get_user_booking($user_id);
-        $this->data['booking_id']=$booking_id;
+        $this->data['booking_id']=$this->helper->decrypt_sha1($booking_id);
         $this->data['error'] = validation_errors()?validation_errors():$this->session->flashdata('error');
         $this->data['msg'] = $this->session->flashdata('message');
+        $this->data['header'] = 'headerHome';
         $this->page_userconstruct('my_booking',$this->data);
     }
-    public function my_profile($user_id){
+    public function my_profile(){
         if ( ! $this->loggedIn) {
             redirect('login');
         }
@@ -54,11 +56,12 @@ class Profile extends MY_Controller
         $this->data['user'] = $this->ion_auth->user($user_id)->row();
         $this->data['error'] = validation_errors()?validation_errors():$this->session->flashdata('error');
         $this->data['msg'] = $this->session->flashdata('message');
+        $this->data['header'] = 'headerHome';
         $this->page_userconstruct('edit_profile',$this->data);
         // print_r($this->data['user']);
         // die();
     }
-    public function change_password($user_id){
+    public function change_password(){
         if ( ! $this->loggedIn) {
             redirect('login');
         }
@@ -67,17 +70,20 @@ class Profile extends MY_Controller
         $this->data['error'] = validation_errors()?validation_errors():$this->session->flashdata('error');
         $this->data['msg'] = $this->session->flashdata('message');
         $this->data['purpose'] = 'chng_pass';
+        $this->data['header'] = 'headerHome';
         $this->page_userconstruct('edit_profile',$this->data);
     }
     public function forgot_pass(){
         $this->data['error'] = validation_errors()?validation_errors():$this->session->flashdata('error');
         $this->data['msg'] = $this->session->flashdata('message');
+        $this->data['header'] = 'headerHome';
         $this->page_userconstruct('forgot_pass',$this->data);
     }
-    public function view_booking_details($id){
+    public function view_booking_details(){
         if ( ! $this->loggedIn) {
             redirect('login');
         }
+        $id = $this->input->get('id');
         $this->data['booking']=$this->Booking_Model->get_booking_detail($this->helper->decrypt_sha1($id));
 		$booking_detail = $this->data['booking'];
 		$this->data['success_room_detail']=$this->Booking_Model->getBookedRoomByBookingId($this->helper->decrypt_sha1($id));

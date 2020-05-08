@@ -108,7 +108,7 @@
                                                         <h3><?=$hotels_value['hotel_name'];?></h3>
                                                         <!-- Text Intro -->
                                                         <p class="addrs"><?=$hotels_value['addrs']?></p>
-                                                        <ul class="facilities">
+                                                        <ul class="facilities hidden-xs">
                                                         <?php
                                                             foreach ($hotels_value['amenities'] as $hotels_amenities_key => $hotels_amenities_value) {
                                                         ?>

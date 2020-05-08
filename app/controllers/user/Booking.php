@@ -24,7 +24,11 @@ class Booking extends MY_Controller
 		$dateRange = $this->input->get('daterange');
 		$filter = $this->input->get('filter');
 		$this->form_validation->set_data($this->input->get());
-		$this->form_validation->set_rules('state',"Location",'required',array('required'=>'Please select location from search list.'));
+		if(empty($hotel_id))
+		{
+
+			$this->form_validation->set_rules('state',"Location",'required',array('required'=>'Please select location from search list.'));
+		}
 		$this->form_validation->set_rules('checkin',"Arrival-Departure",'required',array('required'=>"Please select check in  & check out dates."));
 		// var_dump($this->form_validation->run(),$hotel_id,$cityId);die();
 		if($this->form_validation->run()===true)
@@ -46,25 +50,49 @@ class Booking extends MY_Controller
 	}
 	public function search_hotel(){
 		//var_dump($this->input->get('filter')); die();
-		$hotel_id = $this->input->get('hotel_id');
-		$cityId = $this->input->get('city');
 		// $enc_city = $this->helper->encrypt_sha1($cityId);
 		// var_dump($enc_city,$cityId,$this->helper->decrypt_sha1($enc_city),$this->helper->decrypt_sha1($cityId));die();
-		$stateId = $this->input->get('state');
-		$checkin = $this->input->get('checkin');
-		$checkout = $this->input->get('checkout');
-		$searchTerm = $this->input->get('searchString');
-		$dateRange = $this->input->get('daterange');
+
+
+		$hotel_id = set_value_get('hotel_id',get_cookie('hotel_id'));
+		$cityId = set_value_get('city',get_cookie('city'));
+		$stateId = set_value_get('state',get_cookie('state'));
+		$checkin = set_value_get('checkin',get_cookie('checkin'));
+		$checkout = set_value_get('checkout',get_cookie('checkout'));
+		$searchString = set_value_get('searchString',get_cookie('searchString'));
+		$daterange = set_value_get('daterange',get_cookie('daterange'));
 		$filter = $this->input->get('filter');
+
+		$checkin = empty($checkin) ? date('Y-m-d') : $checkin;
+		$checkout = empty($checkout) ? date('Y-m-d', strtotime(' +1 day')) : $checkout;
+		if(empty($searchString) && !empty($hotel_id))
+		{
+			$searchString = $this->input->get('hotel_name'); 
+		}
+
+		$daterange = empty($daterange) ? date('D, d M', strtotime($checkin)) . ' - ' . date('D, d M', strtotime($checkout)) : $daterange;
+		
+		//var_dump($query);die();
+
 		set_cookie("hotel_id",$hotel_id,86400);
 		set_cookie("city",$cityId,86400);
 		set_cookie("state",$stateId,86400);
 		set_cookie("checkin",$checkin,86400);
 		set_cookie("checkout",$checkout,86400);
-		set_cookie("searchString",$searchTerm,86400);
-		set_cookie("daterange",$dateRange,86400);
+		set_cookie("searchString",$searchString,86400);
+		set_cookie("daterange",$daterange,86400);
 
-		redirect("search?". $this->helper->buildGetQuery($_GET));
+		$query = array(
+			'hotel_id' => $hotel_id,
+			'city' => $cityId,
+			'state' => $stateId,
+			'checkin' => $checkin,
+			'checkout' => $checkout,
+			'searchString'=> $searchString,
+			'daterange' => $daterange,
+			'filter' => $filter
+		);
+		redirect("search?". $this->helper->buildGetQuery($query));
 
 		//var_dump(get_cookie("daterange"),$_COOKIE); die();
 		
@@ -79,10 +107,14 @@ class Booking extends MY_Controller
 		}
 		$this->helper->decrypt_get();
 		$this->helper->getToPost();
-		$this->data['checkInDate'] = $_GET['checkin'];
-		$this->data['checkOutDate'] = $_GET['checkout'];
-		$this->data['hotel_id'] = $this->helper->encrypt_sha1($_GET['hotel_id']);
-		$this->data['hotel'] = $this->Booking_Model->hotel_summary($_GET['hotel_id'], $_GET['checkin'], $_GET['checkout']);
+		$checkin =  set_value_get('checkin',get_cookie('checkin'));
+		$checkout =  set_value_get('checkout',get_cookie('checkout'));
+		$checkin = empty($checkin) ? date('Y-m-d') : $checkin;
+		$checkout = empty($checkout) ? date('Y-m-d', strtotime(' +1 day')) : $checkout;
+		$this->data['checkOutDate'] =$checkout;
+		$this->data['checkInDate'] = $checkin;
+		$this->data['hotel_id'] = $_GET['hotel_id'];
+		$this->data['hotel'] = $this->Booking_Model->hotel_summary($_GET['hotel_id'], $checkin, $checkout);
 		if(isset($this->data['hotel']['error'])){
 			
 				if($this->data['hotel']['error']==0){
@@ -96,15 +128,17 @@ class Booking extends MY_Controller
         $this->page_userconstruct('booking_hotel_detail', $this->data);
 	}
 	public function checkout(){
-		if($this->input->post('total_amount')>0){
-		}else{
+		if ( ! $this->loggedIn) {
+            redirect('login');
+        }
+		if($this->input->post('total_amount')<=0){
 			redirect($_SERVER['HTTP_REFERER']);
 		}
 		$user_data = array(
 			'user_id' => $this->input->post('user_id')
 		);
 		$booking = array(
-			'hotel_id' 				=> $this->helper->decrypt_sha1($this->input->post('hotel_id')) , 
+			'hotel_id' 				=> $this->input->post('hotel_id'), 
 			'from_date' 			=> $this->input->post("checkin_date") ,
 			'to_date' 				=> $this->input->post("checkout_date") ,
 			'total_room_amount' 	=> $this->input->post('all_room_price'),
@@ -127,7 +161,7 @@ class Booking extends MY_Controller
 				$booking_room_data[] = array(
 					'from_date' => $this->input->post("checkin_date") , 
 					'to_date' => $this->input->post("checkout_date") , 
-					'hotel_id' => $this->helper->decrypt_sha1($this->input->post('hotel_id')) , 
+					'hotel_id' => $this->input->post('hotel_id') , 
 					'room_id' => $exp_not_select_room[$i] , 
 					'room_type' => $room_types_value['category_id'] , 
 					'rate' => $room_types_value['base_price'] , 
@@ -137,7 +171,7 @@ class Booking extends MY_Controller
 				);
 			}
 		}
-		$hotel = $this->Booking_Model->hotel_summary($this->helper->decrypt_sha1($this->input->post('hotel_id')), $this->input->post('checkin_date'), $this->input->post('checkout_date'));
+		$hotel = $this->Booking_Model->hotel_summary($this->input->post('hotel_id'), $this->input->post('checkin_date'), $this->input->post('checkout_date'));
 		$available_rooms = array();
 		$i=0;
 		foreach ($hotel['room_types'] as $hotel_key => $hotel_value) {
