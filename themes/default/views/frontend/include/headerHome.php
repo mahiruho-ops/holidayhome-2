@@ -18,6 +18,7 @@
         <!-- <link href="<?= $assets ?>styles/toastr.min.css" rel="stylesheet"/> -->
         <link href="<?=base_url('themes/default/assets/frontend/css/base.css')?>" rel="stylesheet" type="text/css" />
         <link href="<?=base_url('themes/default/assets/frontend/css/style.css')?>" rel="stylesheet" type="text/css" />
+        <link href="<?=base_url('themes/default/assets/frontend/css/responsive.css')?>" rel="stylesheet" type="text/css" />
         <link href="<?=base_url('themes/default/assets/frontend/css/spacing-helpers.less')?>" rel="stylesheet/less" type="text/css" />
         <script src="//cdnjs.cloudflare.com/ajax/libs/less.js/3.9.0/less.min.js" ></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.min.js" integrity="sha256-0rguYS0qgS6L4qVzANq4kjxPLtvnp5nn2nB5G1lWRv4=" crossorigin="anonymous"></script>
@@ -66,10 +67,10 @@ $pageName = explode('/', $url)[2];
                                             href="<?= site_url('mybooking')?>">My
                                             Booking</a></li>
                                     <li><a class=""
-                                            href="<?= site_url('myprofile');?>">My
+                                            href="<?= site_url('myprofile');?>/#profile-edit">My
                                             Profile</a></li>
                                     <li><a class=""
-                                            href="<?= site_url('changePassword');?>">Change
+                                            href="<?= site_url('changePassword');?>/#change-password">Change
                                             Password</a></li>
                                     <li><a class="" href="<?= site_url('query');  ?>">My Query</a></li>
                                     <li><a class="" href="<?= site_url('logout');  ?>">Logout</a></li>
@@ -113,10 +114,10 @@ $pageName = explode('/', $url)[2];
                                             href="<?= site_url('mybooking')?>">My
                                             Booking</a></li>
                                     <li><a class=""
-                                            href="<?= site_url('myprofile');?>">My
+                                            href="<?= site_url('myprofile');?>/#profile-edit">My
                                             Profile</a></li>
                                     <li><a class=""
-                                            href="<?= site_url('changePassword');?>">Change
+                                            href="<?= site_url('changePassword');?>/#change-password">Change
                                             Password</a></li>
                                     <li><a class="" href="<?= site_url('query');  ?>">My Query</a></li>
                                     <li><a class="" href="<?= site_url('logout');  ?>">Logout</a></li>

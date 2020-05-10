@@ -1,0 +1,90 @@
+@media (min-width:1024px)
+{
+    #search-panel.panel{
+        margin-top: 0px;
+    }
+    .popular-inner, .service-inner, .package, .blog-inner, .blog-wrapper, .blog-details-inner, .contact-inner, .destination, .gallery-inner, .hotels-details-inner, .tour-details-inner, .hotel-inner, .tour-inner{
+        padding: 35px 0;
+    }
+    #tour-slide img {
+        max-height: 60vh;
+    }
+    .hotel-item .room-image {
+        
+        width: 33%;
+        display: table-cell;
+    }
+    .hotel-item .room-body{
+        padding:15px
+    }
+    .profile-edit{
+        padding: 55px 70px 30px;
+    }
+}
+@media (min-width: 768px)
+{
+    .hotel-item .room-body {
+        
+width: 50%;
+        
+display: table-cell;
+        
+vertical-align: top;
+    }
+    .room-right {
+        width: 23%;
+        /* text-align: center; */
+        /* background: #fff; */
+        /* padding: 10px; */
+        display: table-cell;
+        vertical-align: middle;
+        border-left: 1px solid #ddd;
+        border-top: none;
+        border-bottom: none;
+    }
+    #tour-slide{
+        margin-top: 70px;
+    }
+    .navbar-form .input-group>.form-control {
+        width: 50%;
+    }
+    
+    #filters{
+        display:block;
+    }
+    .hotel-item .hotel-image {
+        width: 35%;
+        display: table-cell;
+    }
+    .hotel-item .hotel-image .img img, .panel-booking img {
+
+        max-width: 290px;
+        
+    }
+
+    #search-panel .panel-body {
+        /* background-color: rgb(254, 193, 7); */
+        /* padding: 40px; */
+    }
+    .panel-body .thm-btn {/* padding: 12px 20px; */margin-top: 20px;}
+    .hotel-item .hotel-body .client_view{
+        margin-top :14px;
+    }
+
+    .fixed-booking-box{
+        position: fixed;
+        top: 80;
+        right: 0;
+        /* bottom: 35px; */
+    }
+    .absolute-booking-box{
+        position:absolute;
+        right:0;
+        bottom:35;
+    }
+    .dynamic-inner {
+        background-image: url(../images/destination-bg.jpg);
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+}

@@ -19,6 +19,7 @@
         <link href="<?=base_url('themes/default/assets/frontend/css/base.css')?>" rel="stylesheet" type="text/css" />
 
         <link href="<?=base_url('themes/default/assets/frontend/css/style.css')?>" rel="stylesheet" type="text/css" />
+        <link href="<?=base_url('themes/default/assets/frontend/css/responsive.css')?>" rel="stylesheet" type="text/css" />
         <link href="<?=base_url('themes/default/assets/frontend/css/spacing-helpers.less')?>" rel="stylesheet/less" type="text/css" />
         <script src="//cdnjs.cloudflare.com/ajax/libs/less.js/3.9.0/less.min.js" ></script>
 
@@ -69,10 +70,10 @@ $pageName = explode('/', $url)[2];
                                             href="<?= site_url('mybooking')?>">My
                                             Booking</a></li>
                                     <li><a class=""
-                                            href="<?= site_url('myprofile');?>">My
+                                            href="<?= site_url('myprofile');?>/#profile-edit">My
                                             Profile</a></li>
                                     <li><a class=""
-                                            href="<?= site_url('changePassword');?>">Change
+                                            href="<?= site_url('changePassword');?>/#change-password">Change
                                             Password</a></li>
                                     <li><a class="" href="<?= site_url('query');  ?>">My Query</a></li>
                                     <li><a class="" href="<?= site_url('logout');  ?>">Logout</a></li>
@@ -144,10 +145,10 @@ $pageName = explode('/', $url)[2];
                                             href="<?= site_url('mybooking')?>">My
                                             Booking</a></li>
                                     <li><a class=""
-                                            href="<?= site_url('myprofile');?>">My
+                                            href="<?= site_url('myprofile');?>/#profile-edit">My
                                             Profile</a></li>
                                     <li><a class=""
-                                            href="<?= site_url('changePassword');?>">Change
+                                            href="<?= site_url('changePassword');?>/#change-password">Change
                                             Password</a></li>
                                     <li><a class="" href="<?= site_url('query');  ?>">My Query</a></li>
                                     <li><a class="" href="<?= site_url('logout');  ?>">Logout</a></li>

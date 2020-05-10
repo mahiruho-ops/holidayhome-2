@@ -230,4 +230,80 @@ class Profile extends MY_Controller
             return FALSE;
         }
     }
+
+    function update_profile($id = NULL)
+    {
+        // var_dump($this->input->post(),$_POST);die();
+        if ($this->input->post('id')) {
+            $id = $this->input->post('id');
+        }
+        $this->data['title'] = lang("edit_user");
+
+        if (!$this->loggedIn && $id != $this->session->userdata('user_id')) {
+            $this->session->set_flashdata('warning', lang("access_denied"));
+            redirect($_SERVER["HTTP_REFERER"]);
+        }
+
+        $user = $this->ion_auth->user($id)->row();
+        if ($this->input->post('update') != 'password') {
+            if ($user->username != $this->input->post('username')) {
+                $this->form_validation->set_rules('username', lang("username"), 'trim|is_unique[users.username]');
+            }
+            if ($user->email != $this->input->post('email')) {
+                $this->form_validation->set_rules('email', lang("email"), 'trim|is_unique[users.email]');
+            }
+            // var_dump($this->form_validation->run());die();
+            
+            
+            if ($this->form_validation->run() === true) {
+                if($this->input->post('update') == "profile")
+                {
+
+                    $data = array(
+                        'first_name' => $this->input->post('first_name'),
+                        'last_name' => $this->input->post('last_name'),
+                        'phone' => $this->input->post('phone'),
+                        'email'=>strtolower($this->input->post('email')),
+                    );
+                }
+                else if($this->input->post('update') == "address"){
+                    $data = array(
+                        'city'=>$this->input->post('city'),
+                        'state'=>$this->input->post('state'),
+                        'pincode'=>$this->input->post('pincode'),
+                        'address' => $this->input->post('address'), //Added By Sangita
+                    );
+                }
+            }
+        }
+        else{
+                
+                // if ($this->Admin) {
+            if ($this->input->post('password')) {
+                $this->form_validation->set_rules('password', lang('Password'), 'required|min_length[8]|max_length[25]|matches[password_confirm]');
+                $this->form_validation->set_rules('password_confirm', lang('Confirm Password'), 'required');
+                $data['password'] = $this->input->post('password');
+            }
+            if($this->form_validation->run()=== true && $this->ion_auth->change_password($user->username,$this->input->post('old_password'),$this->input->post('password'))){
+                $this->session->set_flashdata('message', lang('password_updated'));
+            // redirect(base_url());
+            redirect($_SERVER["HTTP_REFERER"]);
+            }
+            else {
+                $this->session->set_flashdata('error', validation_errors());
+                redirect($_SERVER["HTTP_REFERER"]);
+            }
+            // }
+        }
+        
+        //var_dump($data);die();
+        if ($this->form_validation->run() === TRUE && $this->ion_auth->update($user->id, $data)) {
+            //$this->session->set_flashdata('message', lang('user_updated'));
+            // redirect(base_url());
+            redirect($_SERVER["HTTP_REFERER"]);
+        } else {
+            $this->session->set_flashdata('error', validation_errors());
+            redirect($_SERVER["HTTP_REFERER"]);
+        }
+    }
 }

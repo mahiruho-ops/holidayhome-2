@@ -54,12 +54,12 @@ class Booking extends MY_Controller
 		// var_dump($enc_city,$cityId,$this->helper->decrypt_sha1($enc_city),$this->helper->decrypt_sha1($cityId));die();
 
 
-		$hotel_id = set_value_get('hotel_id',get_cookie('hotel_id'));
-		$cityId = set_value_get('city',get_cookie('city'));
-		$stateId = set_value_get('state',get_cookie('state'));
+		$hotel_id = set_value_get('hotel_id');
+		$cityId = set_value_get('city');
+		$stateId = set_value_get('state');
 		$checkin = set_value_get('checkin',get_cookie('checkin'));
 		$checkout = set_value_get('checkout',get_cookie('checkout'));
-		$searchString = set_value_get('searchString',get_cookie('searchString'));
+		$searchString = set_value_get('searchString');
 		$daterange = set_value_get('daterange',get_cookie('daterange'));
 		$filter = $this->input->get('filter');
 

@@ -339,7 +339,36 @@ $(document).ready(function () {
         desc.find("#long-desc").collapse('hide');
         desc.find(".showLongDesc").show();
     });
+
+    $(".toggle-input").click(function(){
+        var form = $(this).closest('form');
+        form.find('button:not([type=button]),input[type=submit]').toggleClass('visibile-hidden');
+        form.find('.form-control').toggleClass('non-editable',!form.hasClass('readonly')).prop('readonly',!form.hasClass('readonly')).prop('placeholder',form.hasClass('readonly')?"":"Not available");
+        form.toggleClass('readonly');
+    });
 });
+
+$( document ).ready ( function($) {
+
+var hash= window.location.hash
+
+if ( hash == '' || hash == '#' || hash == undefined ) return false;
+
+        
+      var target = $(hash);
+    
+      headerHeight = 120;
+      
+      target = target.length ? target : $('[name=' + this.hash.slice(1) +']');
+      
+      if (target.length) {
+        $('html,body').stop().animate({
+          scrollTop: target.offset().top - 125 //offsets for fixed header
+        }, 'linear');
+        
+      }
+
+} );
 
 
 function getCookie(cname) {

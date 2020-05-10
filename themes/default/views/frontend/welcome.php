@@ -99,7 +99,6 @@
 </div>
 
 <!-- booking -->
-           
 <!-- service -->
 <section class="service-inner">
     <div class="container">
@@ -152,7 +151,8 @@
             </div>
         </div>
     </div>
-</section>
+</section>   
+
 <!-- destination -->
 <section class="destination">
     <div class="container">
@@ -171,7 +171,7 @@
                     <div class="mask">
                         <h2>Digha</h2>
                         <p>It is a long established fact that a reader will be distracted by the readable content</p>
-                        <a href="#" class="thm-btn">Read More</a>
+                        <a href="<?=base_url('hotel?city=654&state=36&searchString=Digha')?>" class="thm-btn">Hotels</a>
                     </div>
                     <div class="dest-name">
                         <h5>Udaipur Beach</h5>
@@ -180,7 +180,7 @@
                     <div class="dest-icon">
                         <!-- <i class="flaticon-earth-globe" data-toggle="tooltip" data-placement="top" title="15 Tours"></i> -->
                         <!-- <i class="flaticon-ship" data-toggle="tooltip" data-placement="top" title="9 Criuses"></i> -->
-                        <i class="flaticon-transport" data-toggle="tooltip" data-placement="top" title="31 Flights"></i>
+                        <!-- <i class="flaticon-transport" data-toggle="tooltip" data-placement="top" title="31 Flights"></i> -->
                         <i class="flaticon-front" data-toggle="tooltip" data-placement="top" title="83 Hotels"></i>
                     </div>
                 </div>
@@ -191,7 +191,7 @@
                     <div class="mask">
                         <h2>Darjeeling</h2>
                         <p>It is a long established fact that a reader will be distracted by the readable content</p>
-                        <a href="#" class="thm-btn">Read More</a>
+                        <a href="<?=base_url('hotel?city=637&state=36&searchString=Darjeeling')?>" class="thm-btn">Hotels</a>
                     </div>
                     <div class="dest-name">
                         <h5>Rain Clouds Sunset</h5>
@@ -200,7 +200,7 @@
                     <div class="dest-icon">
                         <!-- <i class="flaticon-earth-globe" data-toggle="tooltip" data-placement="top" title="15 Tours"></i>
                         <i class="flaticon-ship" data-toggle="tooltip" data-placement="top" title="9 Criuses"></i> -->
-                        <i class="flaticon-transport" data-toggle="tooltip" data-placement="top" title="31 Flights"></i>
+                        <!-- <i class="flaticon-transport" data-toggle="tooltip" data-placement="top" title="31 Flights"></i> -->
                         <i class="flaticon-front" data-toggle="tooltip" data-placement="top" title="83 Hotels"></i>
                     </div>
                 </div>
@@ -211,7 +211,7 @@
                     <div class="mask">
                         <h2>Jaldapara</h2>
                         <p>It is a long established fact that a reader will be distracted by the readable content</p>
-                        <a href="#" class="thm-btn">Read More</a>
+                        <a href="<?=base_url('hotel?city=651&state=36&searchString=Jaldapara')?>" class="thm-btn">Hotels</a>
                     </div>
                     <div class="dest-name">
                         <h5>Wildlife Sanctuary</h5>
@@ -219,7 +219,7 @@
                     </div>
                     <div class="dest-icon">
                         
-                        <i class="flaticon-transport" data-toggle="tooltip" data-placement="top" title="31 Flights"></i>
+                        <!-- <i class="flaticon-transport" data-toggle="tooltip" data-placement="top" title="31 Flights"></i> -->
                         <i class="flaticon-front" data-toggle="tooltip" data-placement="top" title="83 Hotels"></i>
                     </div>
                 </div>
@@ -230,7 +230,7 @@
                     <div class="mask">
                         <h2>Siliguri</h2>
                         <p>It is a long established fact that a reader will be distracted by the readable content</p>
-                        <a href="#" class="thm-btn">Read More</a>
+                        <a href="<?=base_url('hotel?city=653&state=36&searchString=Siliguri')?>" class="thm-btn">Hotels</a>
                     </div>
                     <div class="dest-name">
                         <h5>Gateway of North East India</h5>
@@ -238,7 +238,7 @@
                     </div>
                     <div class="dest-icon">
                         
-                        <i class="flaticon-transport" data-toggle="tooltip" data-placement="top" title="31 Flights"></i>
+                        <!-- <i class="flaticon-transport" data-toggle="tooltip" data-placement="top" title="31 Flights"></i> -->
                         <i class="flaticon-front" data-toggle="tooltip" data-placement="top" title="83 Hotels"></i>
                     </div>
                 </div>
@@ -249,7 +249,7 @@
                     <div class="mask">
                         <h2>Sundarban</h2>
                         <p>It is a long established fact that a reader will be distracted by the readable content</p>
-                        <a href="#" class="thm-btn">Read More</a>
+                        <a href="<?=base_url('hotel?city=655&state=36&searchString=Sundarbans')?>" class="thm-btn">Hotels</a>
                     </div>
                     <div class="dest-name">
                         <h5>Home of the Bengal Tigers</h5>
@@ -257,7 +257,7 @@
                     </div>
                     <div class="dest-icon">
                        
-                        <i class="flaticon-transport" data-toggle="tooltip" data-placement="top" title="31 Flights"></i>
+                        <!-- <i class="flaticon-transport" data-toggle="tooltip" data-placement="top" title="31 Flights"></i> -->
                         <i class="flaticon-front" data-toggle="tooltip" data-placement="top" title="83 Hotels"></i>
                     </div>
                 </div>
@@ -268,7 +268,7 @@
                     <div class="mask">
                         <h2>Dooars</h2>
                         <p>It is a long established fact that a reader will be distracted by the readable content</p>
-                        <a href="#" class="thm-btn">Read More</a>
+                        <a href="<?=base_url('hotel?city=652&state=36&searchString=Dooars')?>" class="thm-btn">Hotels</a>
                     </div>
                     <div class="dest-name">
                         <h5>Gateway to Bhutan</h5>
@@ -276,7 +276,7 @@
                     </div>
                     <div class="dest-icon">
                         
-                        <i class="flaticon-transport" data-toggle="tooltip" data-placement="top" title="31 Flights"></i>
+                        <!-- <i class="flaticon-transport" data-toggle="tooltip" data-placement="top" title="31 Flights"></i> -->
                         <i class="flaticon-front" data-toggle="tooltip" data-placement="top" title="83 Hotels"></i>
                     </div>
                 </div>
@@ -287,7 +287,7 @@
                     <div class="mask">
                         <h2>Kurseong</h2>
                         <p>It is a long established fact that a reader will be distracted by the readable content</p>
-                        <a href="#" class="thm-btn">Read More</a>
+                        <a href="<?=base_url('hotel?city=657&state=36&searchString=Kurseong')?>" class="thm-btn">Hotels</a>
                     </div>
                     <div class="dest-name">
                         <h5>Land of White Orchids</h5>
@@ -295,7 +295,7 @@
                     </div>
                     <div class="dest-icon">
                         
-                        <i class="flaticon-transport" data-toggle="tooltip" data-placement="top" title="31 Flights"></i>
+                        <!-- <i class="flaticon-transport" data-toggle="tooltip" data-placement="top" title="31 Flights"></i> -->
                         <i class="flaticon-front" data-toggle="tooltip" data-placement="top" title="83 Hotels"></i>
                     </div>
                 </div>
@@ -306,7 +306,7 @@
                     <div class="mask">
                         <h2>Durgapur</h2>
                         <p>It is a long established fact that a reader will be distracted by the readable content</p>
-                        <a href="#" class="thm-btn">Read More</a>
+                        <a href="<?=base_url('hotel?city=658&state=36&searchString=Durgapur')?>" class="thm-btn">Hotels</a>
                     </div>
                     <div class="dest-name">
                         <h5>Steel Capital of East India</h5>
@@ -314,7 +314,7 @@
                     </div>
                     <div class="dest-icon">
                        
-                        <i class="flaticon-transport" data-toggle="tooltip" data-placement="top" title="31 Flights"></i>
+                        <!-- <i class="flaticon-transport" data-toggle="tooltip" data-placement="top" title="31 Flights"></i> -->
                         <i class="flaticon-front" data-toggle="tooltip" data-placement="top" title="83 Hotels"></i>
                     </div>
                 </div>
@@ -421,7 +421,7 @@
 </section>
 
 <!-- Newsletter -->
-<section class="get-offer">
+<!-- <section class="get-offer">
     <div class="container">
         <div class="row">
             <div class="col-sm-5">
@@ -438,5 +438,5 @@
             </div>
         </div>
     </div>
-</section>
+</section> -->
 </div>

@@ -687,6 +687,7 @@ class Auth extends MY_Controller
 
     function edit_frontend_user($id = NULL)
     {
+        var_dump($id);die();
         if ($this->input->post('id')) {
             $id = $this->input->post('id');
         }

@@ -5,13 +5,13 @@
         if($v==null || $v !='search')
         {
         ?>
-            <footer>
+        <footer>
             <div class="container">
                 <div class="row">
                     <!-- Address -->
                     <div class="col-sm-4 col-md-3">
                         <div class="footer-box address-inner">
-                            <p>OFFICE OF THE MUNICIPAL COUNCILLORS, KAMARHATI <?=$v?></p>
+                            <p>OFFICE OF THE MUNICIPAL COUNCILLORS, KAMARHATI </p>
                             <div class="address">
                                 <i class="flaticon-placeholder"></i>
                                 <p>1, M.M. Feeder Road, P.O. Belgharia<br>
@@ -29,62 +29,52 @@
                     </div>
                     <div class="col-sm-8 col-md-6">
                         <div class="row">
-                            <div class="col-md-4 col-sm-4">
+                            <div class="col-sm-offset-2 col-sm-4">
                                 <div class="footer-box">
                                     <h4 class="footer-title">Information</h4>
                                     <ul class="categoty">
                                         
                                         <li><a href="#">About us</a></li>
                                         <li><a href="#">Online Enquiry</a></li>
-                                        <li><a href="#">Call us</a></li>
+                                        <li><a href="#">Contact us</a></li>
                                         <li><a href="#">Terms and Conditions</a></li>
-                                        <li><a href="#">Privacy & Cookies Policy</a></li>
+                                        <li><a href="#">Privacy &amp; Cookies Policy</a></li>
                                         
                                     </ul>
                                 </div>
                             </div>
-                            <div class="col-md-4 col-sm-4">
-                                <div class="footer-box">
-                                    <h4 class="footer-title">Experiences</h4>
-                                    <ul class="categoty">
-                                        <li><a href="#">Epic journeys</a></li>
-                                        
-                                        <li><a href="#">Eco lodges</a></li>
-                                        <li><a href="#">Endangered Wildlife</a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="col-md-4 col-sm-4">
+                            
+                            <div class="col-sm-4">
                                 <div class="footer-box">
                                     <h4 class="footer-title">Destinations</h4>
                                     <ul class="categoty">
-                                        <li><a href="#">Kolkata</a></li>
-                                        <li><a href="#">Darjeeling</a></li>
-                                        <li><a href="#">Jaldapara</a></li>
-                                        <li><a href="#">Dooars</a></li>
-                                        <li><a href="#">Siliguri</a></li>
-                                        <li><a href="#">Digha</a></li>
-                                        <li><a href="#">Sundarbans</a></li>
-                                        <li><a href="#">Murshidabad</a></li>
-                                        <li><a href="#">Raichak</a></li>
+                                        <li><a href="<?=base_url('hotel?city=641&state=36&searchString=kolkata')?>">Kolkata</a></li>
+                                        <li><a href="<?=base_url('hotel?city=637&state=36&searchString=Darjeeling')?>">Darjeeling</a></li>
+                                        <li><a href="<?=base_url('hotel?city=651&state=36&searchString=Jaldapara')?>">Jaldapara</a></li>
+                                        <li><a href="<?=base_url('hotel?city=652&state=36&searchString=Dooars')?>">Dooars</a></li>
+                                        <li><a href="<?=base_url('hotel?city=653&state=36&searchString=Siliguri')?>">Siliguri</a></li>
+                                        <li><a href="<?=base_url('hotel?city=654&state=36&searchString=Digha')?>">Digha</a></li>
+                                        <li><a href="<?=base_url('hotel?city=655&state=36&searchString=Sundarbans')?>">Sundarbans</a></li>
+                                        <li><a href="<?=base_url('hotel?city=643&state=36&searchString=Murshidabad')?>">Murshidabad</a></li>
+                                        <li><a href="<?=base_url('hotel?city=656&state=36&searchString=Raichak')?>">Raichak</a></li>
                                     </ul>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-3 col-sm-6 hidden-sm">
+                    <!-- <div class="col-md-3 col-sm-6 hidden-sm">
                         <div class="footer-box">
                             <h4 class="footer-title">Flickr Gallery</h4>
                             <ul class="gallery-list">
-                                <li> <a href="#"><img src="<?=base_url('themes/default/assets/frontend/images/flickr-1.jpg');?>" alt=""></a></li>
-                                <li> <a href="#"><img src="<?=base_url('themes/default/assets/frontend/images/flickr-2.jpg');?>" alt=""></a></li>
-                                <li> <a href="#"><img src="<?=base_url('themes/default/assets/frontend/images/flickr-3.jpg');?>" alt=""></a></li>
-                                <li> <a href="#"><img src="<?=base_url('themes/default/assets/frontend/images/flickr-4.jpg');?>" alt=""></a></li>
-                                <li> <a href="#"><img src="<?=base_url('themes/default/assets/frontend/images/flickr-5.jpg');?>" alt=""></a></li>
-                                <li> <a href="#"><img src="<?=base_url('themes/default/assets/frontend/images/flickr-6.jpg');?>" alt=""></a></li>
+                                <li> <a href="#"><img src="https://demo.mretailstore.com/holidayhome/themes/default/assets/frontend/images/flickr-1.jpg" alt=""></a></li>
+                                <li> <a href="#"><img src="https://demo.mretailstore.com/holidayhome/themes/default/assets/frontend/images/flickr-2.jpg" alt=""></a></li>
+                                <li> <a href="#"><img src="https://demo.mretailstore.com/holidayhome/themes/default/assets/frontend/images/flickr-3.jpg" alt=""></a></li>
+                                <li> <a href="#"><img src="https://demo.mretailstore.com/holidayhome/themes/default/assets/frontend/images/flickr-4.jpg" alt=""></a></li>
+                                <li> <a href="#"><img src="https://demo.mretailstore.com/holidayhome/themes/default/assets/frontend/images/flickr-5.jpg" alt=""></a></li>
+                                <li> <a href="#"><img src="https://demo.mretailstore.com/holidayhome/themes/default/assets/frontend/images/flickr-6.jpg" alt=""></a></li>
                             </ul>
                         </div>
-                    </div>
+                    </div> -->
                 </div>
             </div>
             <div class="sub-footer">
@@ -98,8 +88,8 @@
                                 <ul>
                                     <li><a href="#">Home</a></li>
                                     <li><a href="#">About</a></li>
-                                    <li><a href="#">Service</a></li>
-                                    <li><a href="#">Blog</a></li>
+                                    <li><a href="#">Contact</a></li>
+                                   <!--  <li><a href="#">Blog</a></li> -->
                                     
                                 </ul>
                             </div>
