@@ -68,10 +68,8 @@ class Offer_Condition_Controller extends MY_Controller
             $this->page_construct('offer_condition/create_condition', $meta, $this->data);
         }
     }
-    public function modify_condition($id){
-        if ( ! $this->loggedIn) {
-            redirect('admin/login');
-        }
+    public function modify_condition(){
+        $id = $this->input->get_post('id');
         $this->form_validation->set_rules('offer_name', lang("Offer Name"), 'required');
         $this->form_validation->set_rules('offer_from', lang("Offer From"), 'required');
         $this->form_validation->set_rules('offer_to', lang("Offer To"), 'required');
@@ -116,10 +114,8 @@ class Offer_Condition_Controller extends MY_Controller
             $this->page_construct('offer_condition/update_condition', $meta, $this->data);
         }
     }
-    public function remove_condition($id){
-        if ( ! $this->loggedIn) {
-            redirect('admin/login');
-        }
+    public function remove_condition(){
+        $id = $this->input->get_post('id');
         if($id!='' && !empty($id))
         {
             $this->Offer_Condition_Model->delete_condition($id);

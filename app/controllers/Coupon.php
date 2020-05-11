@@ -100,8 +100,10 @@
                 $this->page_construct('coupon/create', $meta, $this->data);
             }
         }
-        public function edit($id)
+        public function edit()
         {
+            $id = $this->input->get_post('id');
+            $this->data['id'] = $id;
             $unique='';
             if(!empty($this->input->post('coupon_id'))){
                 if($this->input->post('coupon_id')!=$this->input->post('old_coupon_code')){
@@ -211,7 +213,8 @@
             print_r($available_coupon);
 
         }
-        public function delete($id){
+        public function delete(){
+            $id = $this->input->get_post('id');
             $data = $this->Coupon_model->delect_coupon($this->helper->decrypt_sha1($id));
             if($data===false){
                 $this->session->set_flashdata('error', "This coupon can not be deleted. Because it is already used ! ");
@@ -221,7 +224,8 @@
                 redirect(AUTHOR_URL.'coupon/list');
             }
         }
-        public function show($id){
+        public function show(){
+            $id = $this->input->get_post('id');
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
             $this->data['message'] = $this->session->flashdata('message');
             $groups = $this->site->getGroups();

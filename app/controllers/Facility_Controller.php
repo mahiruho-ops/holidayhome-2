@@ -54,10 +54,8 @@ class Facility_Controller extends MY_Controller
             $this->page_construct('facility/create_facility', $meta, $this->data);
         }
     }
-    public function modify_facility($id){
-        if ( ! $this->loggedIn) {
-            redirect('login');
-        }
+    public function modify_facility(){
+        $id = $this->input->get_post('id');
         $this->form_validation->set_rules('facility_name', lang("Facility Name"), 'required');
         $this->form_validation->set_rules('facility_price', lang("Facility Price"), 'required');
         if($this->form_validation->run() === true)
@@ -84,10 +82,8 @@ class Facility_Controller extends MY_Controller
             $this->page_construct('facility/update_facility', $meta, $this->data);
         }
     }
-    public function remove_facility($id){
-        if ( ! $this->loggedIn) {
-            redirect('login');
-        }
+    public function remove_facility(){
+        $id = $this->input->get_post('id');
         if($id!='' && !empty($id))
         {
             $this->Facility_Model->delete_facility($id);

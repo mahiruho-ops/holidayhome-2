@@ -65,7 +65,7 @@ class Booking_Controller extends MY_Controller
 		$this->data['checkOutDate'] = $_GET['checkout'];
 		$this->data['hotel_id'] = $this->helper->encrypt_sha1($_GET['hotel_id']);
 		$this->data['hotel'] = $this->Booking_Model->hotel_summary($_GET['hotel_id'], $_GET['checkin'], $_GET['checkout']);
-		if($this->data['hotel']['error']==0){
+		if(isset($this->data['hotel']['error']) && $this->data['hotel']['error']==0){
 			$this->session->set_flashdata('error','You can not book ('.$this->data['hotel']['data']->hotel_name.') before '.$this->data['hotel']['data']->booking_before_day.' days  !');
 			redirect($_SERVER['HTTP_REFERER']);
 		}
@@ -196,9 +196,7 @@ class Booking_Controller extends MY_Controller
 		}
 	}
 	public function booking_extra_feature($booking_id){
-		if ( ! $this->loggedIn) {
-            redirect('admin/login');
-		}
+		$booking_id = $this->input->get_post('id');
 		if($this->input->post('submit')){
 			foreach ($this->input->post('description') as $key => $value) {
 				$data[$key]=array(
@@ -217,7 +215,7 @@ class Booking_Controller extends MY_Controller
 		}
 		if($this->input->post('submit') && $this->Booking_Model->insert_extra_expances($data)){
 			$this->session->set_flashdata('message','data Inserted Successfully !');
-			redirect(AUTHOR_URL."booking/view/".$booking_id);
+			redirect(AUTHOR_URL."booking/view?id=".urlencode($booking_id));
 		}
 		else{
 		$this->data['id'] = $booking_id;
@@ -261,9 +259,7 @@ class Booking_Controller extends MY_Controller
 		echo json_encode($arr_res);
 	}
 	public function booking_detail($id){
-		if ( ! $this->loggedIn) {
-            redirect('admin/login');
-		}
+		$id = $this->input->get_post('id');
 		$this->data['booking']=$this->Booking_Model->get_booking_detail($this->helper->decrypt_sha1($id));
 		$booking_detail = $this->data['booking'];
 		$this->data['success_room_detail']=$this->Booking_Model->getBookedRoomByBookingId($this->helper->decrypt_sha1($id));
@@ -275,7 +271,7 @@ class Booking_Controller extends MY_Controller
 		$this->data['hotel_images']=$this->Booking_Model->hotel_images($booking_detail->hotel_id);
 		$this->data['sel_checkin_details'] = $this->Booking_Model->select_booking_checkin_detail_by_id($this->helper->decrypt_sha1($id));
 		$this->data['sel_extea_exp'] = $this->Booking_Model->select_extra_exp_detail_by_id($this->helper->decrypt_sha1($id));
-		$this->data['id'] = $id;
+		$this->data['id'] = urlencode($id);
 		$bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('Booking_Controller'), 'page' => lang('Bookings')),array('link'=>'#','page'=>$booking_detail->order_id));
 		$meta = array('page_title' => "Booking #$booking_detail->order_id", 'bc' => $bc);
 		
@@ -292,10 +288,8 @@ class Booking_Controller extends MY_Controller
 		$meta = array('page_title' => 'Booking List', 'bc' => $bc);
 		$this->page_construct('booking/booking_search', $meta, $this->data);
 	}
-	public function cancel_booking($id){
-		if ( ! $this->loggedIn) {
-            redirect('admin/login');
-        }
+	public function cancel_booking(){
+		$id = $this->input->get_post('id');
         if($_POST['submit']){
         	$booking_id = $this->helper->decrypt_sha1($this->input->post('id'));
         	$status = "Canceled";
@@ -310,10 +304,10 @@ class Booking_Controller extends MY_Controller
             $this->load->view($this->theme . 'booking/booking_cancel', $this->data);
         }
 	}
-	public function pay_booking_due($id,$gross_amount,$paid_amount){
-		if ( ! $this->loggedIn) {
-            redirect('admin/login');
-        }
+	public function pay_booking_due(){
+		$id = $this->input->get_post('id');
+		$gross_amount = $this->input->get_post('gross_amount');
+		$paid_amount = $this->input->get_post('paid_amount');
 		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
         $this->data['id'] = $id;
         $this->data['gross_amount'] = $this->helper->decrypt_sha1($gross_amount);
@@ -322,10 +316,8 @@ class Booking_Controller extends MY_Controller
         $this->data['modal_js'] = $this->site->modal_js();
         $this->load->view($this->theme . 'booking/booking_due_pay', $this->data);
 	}
-	public function get_booking_due_amount($id){
-		if ( ! $this->loggedIn) {
-            redirect('admin/login');
-        }
+	public function get_booking_due_amount(){
+		$id = $this->input->get_post('id');
         $data = array(
         	'booking_id' 	=> $this->helper->decrypt_sha1($this->input->post('id')) , 
         	'amount' 		=> $this->input->post('pay_amount') , 
@@ -336,22 +328,25 @@ class Booking_Controller extends MY_Controller
         if($this->input->post('payment_mode')=="cash"){
 			if($result['error']==0 && $result['booking_id']!='' && $result['booking_id'] >0){
 				$this->session->set_flashdata('message','Hotel Booked Successfully, Id is '.$result['booking_id'].' !');
-				redirect(AUTHOR_URL.'booking/view/'.$this->helper->encrypt_sha1($result['booking_id']));
+				redirect(AUTHOR_URL.'booking/view?id='.$this->helper->encrypt_sha1($result['booking_id']));
 			}
 		}else{
 			$data_result = $this->helper->buildGetQuery($result);
 			redirect("Payment_Controller/make_payment/?".$data_result);
 		}
 	}
-	public function booking_checkin($id){
-			$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-			$bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/list'), 'page' => lang('Hotel CheckIn')));
-			$meta = array('page_title' => 'Hotel CheckIn', 'bc' => $bc);
-			$this->data['id'] = $id;
-			$this->data['sel_person'] = $this->Booking_Model->get_total_person_of_booking_rooms($this->helper->decrypt_sha1($id));
-			$this->page_construct('booking/booking_checkin', $meta, $this->data);
+	public function booking_checkin(){
+		$id = $this->input->get_post('id');
+		//var_dump($this->helper->decrypt_sha1($id),$id);die();
+		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+		$bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/list'), 'page' => lang('Hotel CheckIn')));
+		$meta = array('page_title' => 'Hotel CheckIn', 'bc' => $bc);
+		$this->data['id'] = $id;
+		$this->data['sel_person'] = $this->Booking_Model->get_total_person_of_booking_rooms($this->helper->decrypt_sha1($id));
+		$this->page_construct('booking/booking_checkin', $meta, $this->data);
 	}
-	public function get_checkin($id){
+	public function get_checkin(){
+		$id = $this->input->get_post('id');
 		$checkin_date = $this->sma->cidf($this->input->post('checkin_date'));
 		$booking_id = $this->helper->decrypt_sha1($this->input->post('id'));
 		foreach ($this->input->post('name') as $key => $value) {
@@ -370,9 +365,11 @@ class Booking_Controller extends MY_Controller
 		}
 		$this->Booking_Model->insert_checkin_details($checkin_date,$booking_id,$data);
 		$this->session->set_flashdata('message','CheckIn Successfully booking_id '.$booking_id.' !');
-        redirect(AUTHOR_URL.'booking/view/'.$id);
+        redirect(AUTHOR_URL.'booking/view?id='.urlencode($id));
 	}
-	public function booking_checkout($id,$checkout_date){
+	public function booking_checkout(){
+		$id = $this->input->get_post('id');
+		$checkout_date = $this->input->get_post('checkout_date');
 		$this->form_validation->set_rules('pay_amount',"Pay Amount",'required',array('required'=>"Please Enter Pay Amount."));
 		if($this->form_validation->run()===true)
 		{
@@ -409,14 +406,18 @@ class Booking_Controller extends MY_Controller
 			$this->page_construct('booking/pay_and_checkout', $meta, $this->data);
 		}
 	}
-	public function checkout_date($id,$checkout_date){
+	public function checkout_date(){
+		$id = $this->input->get_post('id');
+		$checkout_date = $this->input->get_post('checkout_date');
+
+		
 		$this->form_validation->set_rules('checkout_date',"Departure Date",'required',array('required'=>"Please select check out date."));
 		if($this->form_validation->run()===true)
 		{
 			if(!empty($id))
 			{
 				$checkout_date = strtotime($this->sma->cidf($this->input->post('checkout_date')));
-				redirect(AUTHOR_URL."booking/checkout/".$id."/".$checkout_date);
+				redirect(AUTHOR_URL."booking/checkout?id=".$id."&checkout_date=".$checkout_date);
 			}
 
 		}
@@ -427,7 +428,8 @@ class Booking_Controller extends MY_Controller
         $meta = array('page_title' => 'Hotel Booking', 'bc' => $bc);
         $this->page_construct('booking/checkout', $meta, $this->data);
 	}
-	public function invoice($id){ 
+	public function invoice(){
+		$id = $this->input->get_post('id'); 
 		$this->data['booking']=$this->Booking_Model->get_booking_detail($this->helper->decrypt_sha1($id));
 		$booking_detail = $this->data['booking'];
 		$this->data['booked_for']=$this->site->getUser($booking_detail->user_id);

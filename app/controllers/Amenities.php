@@ -50,8 +50,8 @@ class Amenities extends MY_Controller
         $meta = array('page_title' => 'Amenities', 'bc' => $bc);
         $this->page_construct('amenities/index', $meta, $this->data);
     }
-    public function edit($id){
-        
+    public function edit(){
+        $id = $this->input->get_post('id');
         $this->form_validation->set_rules('amenity_name', "Name", 'required');
         if($this->form_validation->run() === true)
         { 

@@ -1,7 +1,7 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 ?>
 <?php
-    echo form_open(AUTHOR_URL."booking/getcheckin/".$id, 'id="action-form" data-toggle = "validator"');
+    echo form_open(AUTHOR_URL."booking/getcheckin/", 'id="action-form" data-toggle = "validator"');
     echo form_hidden('id',$id);
     echo form_hidden("hotel_id",$sel_person->hotel_id);
 ?>
@@ -74,7 +74,7 @@
                 </div>
             </div>
             <div class="col-lg-12 clearfix">
-                <button type="submit" class="btn btn-primary pull-right">CheclIn</button>
+                <button type="submit" class="btn btn-primary pull-right">Check In</button>
             </div>
         </div>
     </div>

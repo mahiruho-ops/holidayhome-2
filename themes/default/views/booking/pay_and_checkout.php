@@ -1,5 +1,5 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
-echo form_open(AUTHOR_URL.'booking/checkout_date/'.$id.'/'.strtotime($checkout_date), 'id="search-form" data-toggle = "validator"');
+echo form_open(AUTHOR_URL.'booking/checkout_date', 'id="search-form" data-toggle = "validator"');
 echo form_hidden('id',$id);
 echo form_hidden("checkout_date",$checkout_date);
 ?>
@@ -18,7 +18,7 @@ echo form_hidden("checkout_date",$checkout_date);
 </div>
 <?=form_close()?>
 <?php
-	echo form_open(AUTHOR_URL."booking/checkout/".$id.'/'.strtotime($checkout_date), 'id="action-form" data-toggle = "validator"');
+	echo form_open(AUTHOR_URL."booking/checkout", 'id="action-form" data-toggle = "validator"');
     echo form_hidden('id',$id);
 	echo form_hidden("checkout_date",$checkout_date);
 	$total_amount=0;

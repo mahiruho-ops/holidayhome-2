@@ -1,6 +1,7 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 echo form_open('', 'id="action-form" data-toggle = "validator"');
 echo form_hidden('old_coupon_code', $coupon_dtl->couponCode);
+echo form_hidden('id', $id);
 
 ?>
 <div class="box">

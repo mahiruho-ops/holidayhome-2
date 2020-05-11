@@ -139,7 +139,7 @@ class Payment_Controller extends MY_Controller
                 $this->session->set_flashdata('messgae',$this->input->post('RESPMSG'));
                 
                 $this->session->unset_userdata(array('failed_booking'));
-                redirect(AUTHOR_URL.'booking/view/'.$this->helper->encrypt_sha1($id));
+                redirect(AUTHOR_URL.'booking/view?id='.$this->helper->encrypt_sha1($id,true));
             }
             // echo "<b>Checksum matched and following are the transaction details:</b>" . "<br/>";
             // $booking_dtl=$this->Bookin_Model->get_booking_detail($this->input->post('ORDERID'));
@@ -169,7 +169,7 @@ class Payment_Controller extends MY_Controller
         if($id){
             $this->session->set_flashdata('messgae','Payment Completed Successfully !');
             $this->session->unset_userdata(array('failed_booking'));
-            redirect(AUTHOR_URL.'booking/view/'.$this->helper->encrypt_sha1($id));
+            redirect(AUTHOR_URL.'booking/view?id='.$this->helper->encrypt_sha1($id,true));
         }
     }
     public function create_order($order_dtl){

@@ -8,7 +8,7 @@
         </div>
         <?php
             $attrib = array('data-toggle' => 'validator', 'role' => 'form');
-            echo form_open(AUTHOR_URL."booking/get-paid/".$id); 
+            echo form_open(AUTHOR_URL."booking/get-paid/"); 
             echo form_hidden('id',$id);
         ?>
         <div class="modal-body">

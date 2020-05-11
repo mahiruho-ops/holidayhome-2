@@ -15,25 +15,22 @@
                 });
                 $.ajax({'dataType': 'json', 'type': 'POST', 'url': sSource, 'data': aoData, 'success': fnCallback});
             },
-            "aoColumns": [{
-                "bSortable": false,
-                "mRender": checkbox
-            }, null, null, null, null, null,null,null,{"bSortable":false}],
+            "aoColumns": [null, null, null, null, null,null,null,{"bSortable":false}],
             'fnRowCallback': function (nRow, aData, iDisplayIndex) {
-                if(aData[7] == 'Close')
+                if(aData[6] == 'Close')
                 {
                     $(nRow).find('li.reply').remove();
                     $(nRow).find('li.closed').remove();
                 }        
             },
         }).fnSetFilteringDelay().dtFilter([
-            {column_number: 1, filter_default_label: "[Token Id]", filter_type: "text", data: []},
-            {column_number: 2, filter_default_label: "[First Name]", filter_type: "text", data: []},
-            {column_number: 3, filter_default_label: "[Last Name]", filter_type: "text", data: []},
-            {column_number: 4, filter_default_label: "[Contact]", filter_type: "text", data: []},
-            {column_number: 5, filter_default_label: "[Create Date]", filter_type: "text", data: []},
-            {column_number: 6, filter_default_label: "[Update Date]", filter_type: "text", data: []},
-            {column_number: 7, filter_default_label: "[Status]", filter_type: "text", data: []},
+            {column_number: 0, filter_default_label: "[Token Id]", filter_type: "text", data: []},
+            {column_number: 1, filter_default_label: "[First Name]", filter_type: "text", data: []},
+            {column_number: 2, filter_default_label: "[Last Name]", filter_type: "text", data: []},
+            {column_number: 3, filter_default_label: "[Contact]", filter_type: "text", data: []},
+            {column_number: 4, filter_default_label: "[Create Date]", filter_type: "text", data: []},
+            {column_number: 5, filter_default_label: "[Update Date]", filter_type: "text", data: []},
+            {column_number: 6, filter_default_label: "[Status]", filter_type: "text", data: []},
         ], "footer");
     });
 </script>
@@ -62,15 +59,13 @@
     <div class="box-content">
         <div class="row">
             <div class="col-lg-12">
-                <p class="introtext"><?= lang('list_results'); ?></p>
+                <!-- <p class="introtext"><?= lang('list_results'); ?></p> -->
                 <div class="table-responsive">
                     <table id="rcvTable" cellpadding="0" cellspacing="0" border="0"
                            class="table table-bordered table-hover table-striped">
                         <thead>
                         <tr>
-                            <th style="min-width:30px; width: 30px; text-align: center;">
-                                <input class="checkbox checkth" type="checkbox" name="check"/>
-                            </th>
+                            
                             <th class="col-xs-2">Token Id</th>
                             <th class="col-xs-2">First Name</th>
                             <th class="col-xs-2">Last Name</th>
@@ -78,21 +73,18 @@
                             <th class="col-xs-2">Create Date</th>
                             <th class="col-xs-2">Update Date</th>
                             <th class="col-xs-1">Status</th>
-                            <th style="width:80px;"><?php echo lang('actions'); ?></th>
+                            <th style="width:80px;">Actions</th>
                         </tr>
                         </thead>
                         <tbody>
                         <tr>
-                            <td colspan="10" class="dataTables_empty"><?= lang('loading_data_from_server') ?></td>
+                            <td colspan="8" class="dataTables_empty"><?= lang('loading_data_from_server') ?></td>
                             
                         </tr>
                         </tbody>
                         <tfoot class="dtFilter">
                         <tr class="active">
-                            <th style="min-width:30px; width: 30px; text-align: center;">
-                                <input class="checkbox checkft" type="checkbox" name="check"/>
-                            </th>
-                            <!-- <th></th> -->
+                            
                             <th></th>
                             <th></th>
                             <th></th>
@@ -100,7 +92,7 @@
                             <th></th>
                             <th></th>
                             <th></th>
-                            <th style="width:85px;"><?= lang("actions"); ?></th>
+                            <th style="width:85px;">Actions</th>
                         </tr>
                         </tfoot>
                     </table>

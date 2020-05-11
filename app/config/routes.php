@@ -80,8 +80,8 @@ $route['hotel-detail/(:num)'] = "user/home/tour_details/$1";
 $route['login'] = "user/home/user_login";
 $route['logout'] = "user/profile/logout";
 $route['query'] = "user/Query";
-$route['query/reply/(:any)/(:any)'] ='user/Query/reply/$1/$2';
-$route['query/view/(:any)/(:any)'] = "user/Query/query_view/$1/$2";
+$route['query/reply'] ='user/Query/reply';
+$route['query/view'] = "user/Query/query_view";
 // $route['signup'] = "user/home/user_signup";
 // $route['about'] = "user/home/about";
 //  End Frontend User  //
@@ -97,13 +97,6 @@ $route['admin/logout'] = 'auth/logout';
 $route['logout/(:any)'] = 'auth/logout/$1';
 $route['register'] = 'auth/register';
 $route['forgot_password'] = 'auth/forgot_password';
-$route['sales/(:num)'] = 'sales/index/$1';
-$route['products/(:num)'] = 'products/index/$1';
-$route['purchases/(:num)'] = 'purchases/index/$1';
-$route['quotes/(:num)'] = 'quotes/index/$1';
-$route['tasks/add-file/(:num)/(:num)'] = 'tasks/add_file/$1/$2';
-$route['reports/all-tasks'] = 'reports/all_tasks';
-$route['reports/closed-tasks'] = 'reports/closed_tasks';
 
 
 // ===================  Start my projects
@@ -112,8 +105,8 @@ $route['reports/closed-tasks'] = 'reports/closed_tasks';
 
 $route['admin/facility/add'] = "Facility_Controller/create_facility";
 $route['admin/facility'] = "Facility_Controller";
-$route['admin/facility/update-facility/(:any)'] = 'Facility_Controller/modify_facility/$1';
-$route['admin/facility/delete-facility/(:any)'] = "Facility_Controller/remove_facility/$1";
+$route['admin/facility/update-facility'] = 'Facility_Controller/modify_facility';
+$route['admin/facility/delete-facility'] = "Facility_Controller/remove_facility";
 
 //  End Facility  //
 
@@ -121,9 +114,9 @@ $route['admin/facility/delete-facility/(:any)'] = "Facility_Controller/remove_fa
 
 $route['admin/category/add'] = "Category_Controller/create_category";
 $route['admin/category'] = "Category_Controller";
-$route['admin/category/update-category/(:any)'] = 'Category_Controller/modify_category/$1';
-$route['admin/category/delete-category/(:any)'] = "Category_Controller/remove_category/$1";
-$route['admin/category/view-category/(:any)'] = 'Category_Controller/show_category/$1';
+$route['admin/category/update-category'] = 'Category_Controller/modify_category';
+$route['admin/category/delete-category'] = "Category_Controller/remove_category";
+$route['admin/category/view-category'] = 'Category_Controller/show_category';
 
 //  End Category  //
 
@@ -149,40 +142,40 @@ $route['admin/hotel/delete-room'] = "Hotel_Controller/delete_room";
 
 $route['admin/offer-condition/add'] = "Offer_Condition_Controller/create_condition";
 $route['admin/offer-condition'] = "Offer_Condition_Controller";
-$route['admin/offer-condition/update-condition/(:any)'] = "Offer_Condition_Controller/modify_condition/$1";
-$route['admin/offer-condition/delete-condition/(:any)'] = "Offer_Condition_Controller/remove_condition/$1";
+$route['admin/offer-condition/update-condition'] = "Offer_Condition_Controller/modify_condition";
+$route['admin/offer-condition/delete-condition'] = "Offer_Condition_Controller/remove_condition";
 //  End Offer Condition  //
 
 // Start Hotel Booking //
 $route['admin/booking/search'] = "Booking_Controller/search_hotel";
-$route['admin/booking/extraCharge/(:any)'] = "Booking_Controller/booking_extra_feature/$1";
+$route['admin/booking/extraCharge'] = "Booking_Controller/booking_extra_feature";
 $route['admin/booking/EditExtraCharge/(:any)'] = "Booking_Controller/edit_booking_extra_feature/$1";
 $route['admin/booking/details'] = "Booking_Controller/hotel_details";
 $route['admin/booking/hotel'] = "Booking_Controller/hotel";
 $route['admin/booking/list'] = "Booking_Controller/index";
-$route['admin/booking/view/(:any)'] = "Booking_Controller/booking_detail/$1";
-$route['admin/booking/cancel/(:any)'] = "Booking_Controller/cancel_booking/$1";
-$route['admin/booking/pay/(:any)/(:any)/(:any)'] = "Booking_Controller/pay_booking_due/$1/$2/$3";
-$route['admin/booking/get-paid/(:any)'] = "Booking_Controller/get_booking_due_amount/$1";
-$route['admin/booking/checkin/(:any)'] = "Booking_Controller/booking_checkin/$1";
-$route['admin/booking/getcheckin/(:any)'] = "Booking_Controller/get_checkin/$1";
-$route['admin/booking/checkout/(:any)/(:any)'] = "Booking_Controller/booking_checkout/$1/$2";
-$route['admin/booking/checkout_date/(:any)/(:any)'] = "Booking_Controller/checkout_date/$1/$2";
-$route['admin/booking/invoice/(:any)'] = "Booking_Controller/invoice/$1";
+$route['admin/booking/view'] = "Booking_Controller/booking_detail";
+$route['admin/booking/cancel'] = "Booking_Controller/cancel_booking";
+$route['admin/booking/pay'] = "Booking_Controller/pay_booking_due";
+$route['admin/booking/get-paid'] = "Booking_Controller/get_booking_due_amount";
+$route['admin/booking/checkin'] = "Booking_Controller/booking_checkin";
+$route['admin/booking/getcheckin'] = "Booking_Controller/get_checkin";
+$route['admin/booking/checkout'] = "Booking_Controller/booking_checkout";
+$route['admin/booking/checkout_date'] = "Booking_Controller/checkout_date";
+$route['admin/booking/invoice'] = "Booking_Controller/invoice";
 // End Hotel Booking //
 
 // Start Coupon //
 $route['admin/coupon/list'] = "Coupon/index";
 $route['admin/coupon/create'] = "Coupon/create";
-$route['admin/coupon/edit/(:any)'] = "Coupon/edit/$1";
-$route['admin/coupon/delete/(:any)'] = "Coupon/delete/$1";
-$route['admin/coupon/view/(:any)'] = "Coupon/show/$1";
+$route['admin/coupon/edit'] = "Coupon/edit";
+$route['admin/coupon/delete'] = "Coupon/delete";
+$route['admin/coupon/view'] = "Coupon/show";
 // End Coupon //
 
 // Start Amenities //
 $route['admin/amenities/add'] = "Amenities/add";
 $route['admin/amenities'] = "Amenities/index";
-$route['admin/amenities/edit/(:any)'] = "Amenities/edit/$1";
+$route['admin/amenities/edit'] = "Amenities/edit";
 
 //  Start User Permission  //
 $route['admin/user-permission/(:any)'] = "Setting/create_user_permission/$1";
@@ -190,7 +183,7 @@ $route['admin/user-permission/(:any)'] = "Setting/create_user_permission/$1";
 
 //  Start Contact  //
 $route['admin/query'] = "Userquery_Controller";
-$route['admin/query/reply/(:any)/(:any)'] = "Userquery_Controller/query_reply/$1/$2";
-$route['admin/query/view/(:any)/(:any)'] = "Userquery_Controller/query_view/$1/$2";
-$route['admin/query/close/(:any)/(:any)'] = "Userquery_Controller/query_close/$1/$2";
+$route['admin/query/reply'] = "Userquery_Controller/query_reply";
+$route['admin/query/view'] = "Userquery_Controller/query_view";
+$route['admin/query/close'] = "Userquery_Controller/query_close";
 //  End Contactt  //

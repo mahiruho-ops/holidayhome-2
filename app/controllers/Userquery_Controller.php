@@ -18,11 +18,13 @@ class Userquery_Controller extends MY_Controller
     }
     public function index(){
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-        $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/query'), 'page' => lang('User Query')), array('link' => '#', 'page' => 'List'));
+        $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => '#', 'page' => 'Queries'));
         $meta = array('page_title' => 'User Query List', 'bc' => $bc);
         $this->page_construct('contact/list_contact', $meta, $this->data);
     }
-    public function query_reply($id,$token_id){
+    public function query_reply(){
+        $id = $this->input->get_post('id');
+        $token_id = $this->input->get_post('token_id');
         $this->form_validation->set_rules('query',"Message",'required');
 		if($this->form_validation->run()===true){
             $id = $this->helper->decrypt_sha1($id);
@@ -67,9 +69,9 @@ class Userquery_Controller extends MY_Controller
 		else{
         $this->data['id'] = $id;
         $this->data['token_id'] = $token_id;
-        $this->data['sel_msgs'] = $this->Userquery_Model->sel_querys($this->helper->decrypt_sha1($id),$this->helper->decrypt_sha1($token_id));
+        $this->data['sel_msgs'] = $this->Userquery_Model->sel_querys($id,$token_id);
 		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-        $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/query'), 'page' => lang('User Query')), array('link' => '#', 'page' => 'Reply'));
+        $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/query'), 'page' => 'Queries'), array('link' => '#', 'page' => 'Reply'));
         $meta = array('page_title' => 'User Query List', 'bc' => $bc);
 		$this->page_construct('contact/reply', $meta, $this->data);
 		}
@@ -102,14 +104,18 @@ class Userquery_Controller extends MY_Controller
 			show_error($this->email->print_debugger());
 		}
     }
-    public function query_view($id,$token_id){
+    public function query_view(){
+        $id = $this->input->get_post('id');
+        $token_id = $this->input->get_post('token_id');
         $this->data['sel_msgs'] = $this->Userquery_Model->sel_querys($this->helper->decrypt_sha1($id),$this->helper->decrypt_sha1($token_id));
 		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
         $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/query'), 'page' => lang('User Query')), array('link' => '#', 'page' => 'View'));
         $meta = array('page_title' => 'User Query View', 'bc' => $bc);
 		$this->page_construct('contact/view', $meta, $this->data);
     }
-    public function query_close($id,$token_id){
+    public function query_close(){
+        $id = $this->input->get_post('id');
+        $token_id = $this->input->get_post('token_id');
         if(!empty($id) && !empty($token_id)){
             $this->Userquery_Model->close_query($this->helper->decrypt_sha1($id),$this->helper->decrypt_sha1($token_id));
             $this->session->set_flashdata('message','Query Closed Successfully against Token ID ('.$this->helper->decrypt_sha1($token_id).') !');

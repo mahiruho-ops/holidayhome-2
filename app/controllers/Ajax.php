@@ -93,9 +93,9 @@ class Ajax extends CI_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor(AUTHOR_URL.'facility/update-facility/$1','<i class="fa fa-edit"></i> Edit Facility');
+            $edit_link = anchor(AUTHOR_URL.'facility/update-facility?id=$1','<i class="fa fa-edit"></i> Edit Facility');
             // $delete_link = anchor(AUTHOR_URL.'facility/delete-facility/$1', '<i class="fa fa-file-text-o"></i> Delete Facility');
-            $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>Are you Sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'facility/delete-facility/$1' . "'>Yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-trash\"></i>Delete Facility</a>";
+            $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>Are you Sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'facility/delete-facility?id=$1' . "'>Yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-trash\"></i>Delete Facility</a>";
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action<span class="caret"></span></button>
             <ul class="dropdown-menu pull-right" role="menu">
@@ -192,10 +192,10 @@ class Ajax extends CI_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor(AUTHOR_URL.'category/update-category/$1','<i class="fa fa-edit"></i> Edit Room Type');
+            $edit_link = anchor(AUTHOR_URL.'category/update-category?id=$1','<i class="fa fa-edit"></i> Edit Room Type');
             
-            $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>Are you sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'category/delete-category/$1' . "'>Yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-trash\"></i> Delete</a>";
-            $view_link = anchor(AUTHOR_URL.'category/view-category/$1', '<i class="fa fa-eye"></i> View Detail');
+            $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>Are you sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'category/delete-category?id=$1' . "'>Yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-trash\"></i> Delete</a>";
+            $view_link = anchor(AUTHOR_URL.'category/view-category?id=$1', '<i class="fa fa-eye"></i> View Detail');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action  <span class="caret"></span></button>
             <ul class="dropdown-menu pull-right" role="menu">
@@ -404,7 +404,7 @@ class Ajax extends CI_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $view_link = anchor(AUTHOR_URL.'booking/view/$1','<i class="fa fa-file-text-o"></i> View');
+            $view_link = anchor(AUTHOR_URL.'booking/view?id=$1','<i class="fa fa-file-text-o"></i> View');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
             . lang('actions') . ' <span class="caret"></span></button>
@@ -471,7 +471,7 @@ class Ajax extends CI_Controller
     }
 
     public function get_amenities(){
-        $edit_link = anchor(AUTHOR_URL.'amenities/edit/$1', '<i class="fa fa-edit"></i>', 'data-toggle="modal" data-target="#myModal"');
+        $edit_link = anchor(AUTHOR_URL.'amenities/edit?id=$1', '<i class="fa fa-edit"></i>', 'data-toggle="modal" data-target="#myModal"');
         
         
         $this->datatables
@@ -694,9 +694,9 @@ class Ajax extends CI_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor(AUTHOR_URL.'offer-condition/update-condition/$1','<i class="fa fa-edit"></i> Edit Rule');
+            $edit_link = anchor(AUTHOR_URL.'offer-condition/update-condition?id=$1','<i class="fa fa-edit"></i> Edit Rule');
             
-            $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>Are you sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'offer-condition/delete-condition/$1' . "'>Yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-arrow-circle-o-down\"></i>Delete</a>";
+            $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>Are you sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'offer-condition/delete-condition?id=$1' . "'>Yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-arrow-circle-o-down\"></i>Delete</a>";
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Actions <span class="caret"></span></button>
             <ul class="dropdown-menu pull-right" role="menu">
@@ -851,9 +851,9 @@ class Ajax extends CI_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor(AUTHOR_URL.'coupon/edit/$1','<i class="fa fa-edit"></i> Edit');
-            $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>Are you sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'coupon/delete/$1' . "'>Yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-trash\"></i>Delete</a>";
-            $view_link = anchor(AUTHOR_URL.'coupon/view/$1','<i class="fa fa-list"></i> View');
+            $edit_link = anchor(AUTHOR_URL.'coupon/edit?id=$1','<i class="fa fa-edit"></i> Edit');
+            $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>Are you sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'coupon/delete?id=$1' . "'>Yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-trash\"></i>Delete</a>";
+            $view_link = anchor(AUTHOR_URL.'coupon/view?id=$1','<i class="fa fa-list"></i> View');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Actions <span class="caret"></span></button>
             <ul class="dropdown-menu pull-right" role="menu">
@@ -1024,14 +1024,11 @@ public function fb_login(){
     }
 //  Start User Query  //
     public function get_user_query(){
-        $reply_link = anchor(AUTHOR_URL.'query/reply/$1/$2','<i class="fa fa-edit"></i> Reply');
-        $view_link = anchor(AUTHOR_URL.'query/view/$1/$2','<i class="fa fa-eye"></i> View');
-        $close_link = "<a href='#' class='po' title='<b>Close</b>' data-content=\"<p>"
-        . lang('r_u_sure') . "</p><a class='btn btn-danger' href='" . AUTHOR_URL.'query/close/$1/$2' . "'>"
-        . lang('i_m_sure') . "</a> <button class='btn po-close'>" . lang('no') . "</button>\"  rel='popover'><i class=\"fa fa-window-close\"></i>Close</a>";
+        $reply_link = anchor(AUTHOR_URL.'query/reply?id=$1&token_id=$2','<i class="fa fa-edit"></i> Reply');
+        $view_link = anchor(AUTHOR_URL.'query/view?id=$1&token_id=$2','<i class="fa fa-eye"></i> View');
+        $close_link = "<a href='#' class='po' title='<b>Close</b>' data-content=\"<p>Are you sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'query/close?id=$1&token_id=$2' . "'>Yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-window-close\"></i>Close</a>";
         $action = '<div class="text-center"><div class="btn-group text-left">'
-        . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
-        . lang('actions') . ' <span class="caret"></span></button>
+        . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Actions <span class="caret"></span></button>
         <ul class="dropdown-menu pull-right" role="menu">
             <li class="reply">' . $reply_link . '</li>
             <li>' . $view_link . '</li>
@@ -1041,7 +1038,7 @@ public function fb_login(){
         $this->datatables
         ->select('id,token_id,first_name,last_name,contact,create_date,update_date,status')
         ->from("users_query");
-        $this->datatables->add_column("Actions", $action, "encrypt_sha1(id),encrypt_sha1(token_id)");
+        $this->datatables->add_column("Actions", $action, "id,token_id")->unset_column('id');
         echo $this->datatables->generate();
     }
 //  End User Query  //

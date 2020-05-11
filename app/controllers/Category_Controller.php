@@ -54,10 +54,8 @@ class Category_Controller extends MY_Controller
             $this->page_construct('category/create_category', $meta, $this->data);
         }
     }
-    public function modify_category($id){
-        if ( ! $this->loggedIn) {
-            redirect('admin/login');
-        }
+    public function modify_category(){
+        $id = $this->input->get_post('id');
         $this->form_validation->set_rules('category_name', lang("Facility Name"), 'required');
         if($this->form_validation->run() === true)
         { 
@@ -84,10 +82,8 @@ class Category_Controller extends MY_Controller
             $this->page_construct('category/update_category', $meta, $this->data);
         }
     }
-    public function remove_category($id){
-        if ( ! $this->loggedIn) {
-            redirect('admin/login');
-        }
+    public function remove_category(){
+        $id = $this->input->get_post('id');
         if($id!='' && !empty($id))
         {
             $this->Category_Model->delete_category($this->helper->decrypt_sha1($id));
@@ -95,7 +91,8 @@ class Category_Controller extends MY_Controller
             redirect(AUTHOR_URL."category");            
         }
     }
-    public function show_category($id){
+    public function show_category(){
+        $id = $this->input->get_post('id');
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
         $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => '#', 'page' => lang('View Room Types')));
         $meta = array('page_title' => lang('Update Room Type'), 'bc' => $bc);

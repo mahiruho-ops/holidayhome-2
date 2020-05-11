@@ -1,7 +1,7 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 ?>
     <?php
-    echo form_open(AUTHOR_URL.'facility/update-facility/'.$id, 'id="action-form" data-toggle = "validator"');
+    echo form_open('', 'id="action-form" data-toggle = "validator"');
     echo form_hidden('id',$id);
     // print_r($sel_facility);
 ?>
@@ -27,20 +27,13 @@
             </div>
           </div> 
           <div class="col-lg-12">
-            <button type="submit" class="btn btn-primary">Sumbit</button>
+            <button type="submit" class="btn btn-primary">Submit</button>
           </div>
       </div>
     </div>
 </div>
 <?= form_close() ?>
-<style type="text/css">
-  .display{
-    display: block;
-  }
-  .mar-top{
-    margin-top: 30px;
-  }
-</style>
+
 <script type="text/javascript">
 $(document).on('keyup','#facility_price',function(){
   if($(this).val()!=''){

@@ -1,7 +1,7 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 ?>
 <?php
-echo form_open(AUTHOR_URL.'booking/extraCharge/'.$id, 'id="action-form"');
+echo form_open('', 'id="action-form"');
 echo form_hidden('id',$id);
 // print_r($this->Client_id);
 ?>

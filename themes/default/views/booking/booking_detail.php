@@ -234,24 +234,24 @@
 		<?php
 			if($booking->status=="CheckOut"){
 		?>
-			<a href="<?=AUTHOR_URL."booking/invoice/".$id?>" class="btn btn-primary">View Invoice</a>
+			<a href="<?=AUTHOR_URL."booking/invoice?id=".$id?>" class="btn btn-primary">View Invoice</a>
 		<?php
 			}else{
 				if($booking->status!='Canceled'){
 					if($booking->status=='Booked'){
 		?>
-			<a href="<?=AUTHOR_URL."booking/cancel/".$id?>" class="btn btn-danger" data-toggle="modal" data-target="#myModal">Cancel Booking</a>
-			<a href="<?=AUTHOR_URL."booking/checkin/".$id?>" class="btn btn-primary">CheckIn</a>
+			<a href="<?=AUTHOR_URL."booking/cancel?id=".$id?>" class="btn btn-danger" data-toggle="modal" data-target="#myModal">Cancel Booking</a>
+			<a href="<?=AUTHOR_URL."booking/checkin?id=".$id?>" class="btn btn-primary">CheckIn</a>
 		<?php
 					}else{
 		?>
-			<a href="<?=AUTHOR_URL."booking/extraCharge/".$id?>" class="btn btn-primary">Extra Exp</a>
-			<a href="<?=AUTHOR_URL."booking/checkout/".$id.'/'.strtotime(date("Y-m-d H:i:s"))?>" class="btn btn-primary">CheckOut</a>
+			<a href="<?=AUTHOR_URL."booking/extraCharge?id=".$id?>" class="btn btn-primary">Extra Exp</a>
+			<a href="<?=AUTHOR_URL."booking/checkout?id=".$id.'&checkout_date='.strtotime(date("Y-m-d H:i:s"))?>" class="btn btn-primary">CheckOut</a>
 		<?php
 					}
 					if($booking->gross_amount != $total_paid_amount){
 		?>
-			<a href="<?=AUTHOR_URL."booking/pay/".$id.'/'.$this->helper->encrypt_sha1($booking->gross_amount).'/'.$this->helper->encrypt_sha1($total_paid_amount)?>" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Clear Dues</a>
+			<a href="<?=AUTHOR_URL."booking/pay?id=".$id.'&gross_amount='.$this->helper->encrypt_sha1($booking->gross_amount).'&paid_amount='.$this->helper->encrypt_sha1($total_paid_amount)?>" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Clear Dues</a>
 		<?php
 					}
 				}

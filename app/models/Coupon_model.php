@@ -84,6 +84,7 @@ class Coupon_model extends CI_Model
         return $q->result();
     }
     public function update_coupon($data,$id,$users,$groups){
+        //var_dump($data,$id,$users,$groups);die();
         if($this->db->update('coupon',$data,array('couponId' => $this->helper->decrypt_sha1($id)))){
             $this->db->delete('groupdepartmentcoupon',array('coupon_id' => $this->helper->decrypt_sha1($id)));
             $this->db->delete('usercoupon',array('coupon_id' => $this->helper->decrypt_sha1($id)));

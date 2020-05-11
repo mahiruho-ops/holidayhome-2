@@ -108,16 +108,14 @@
                         <h4>Terms And Condition</h4>
                         <hr class="seperator">
                     </div>
-                    <div class="col-sm-6">
+                    <div class="col-sm-12">
                         <div class="form-group">
                             <label for="description">Description</label>
-                            <textarea name="description" id="description" ><?=$sel_coupon->description?></textarea>
+                            <textarea name="description" id="description" disabled><?=$sel_coupon->description?></textarea>
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-12">
-                  <button type="submit" class="btn btn-primary">Sumbit</button>
-                </div>
+                
             </div>
         </div>
     </div>
