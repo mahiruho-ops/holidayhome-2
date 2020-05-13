@@ -163,8 +163,6 @@ class Payment_Controller extends MY_Controller
         }
     }
     public function razorpay_success(){
-        // print_r($this->input->post());
-        // die();
         $id=$this->Booking_Model->razorpapy_transaction_control();
         if($id){
             $this->session->set_flashdata('messgae','Payment Completed Successfully !');

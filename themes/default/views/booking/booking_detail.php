@@ -71,7 +71,7 @@
 							<td><?=$total_room_price?></td>
 						</tr>
 						<tr>
-							<td colspan="3" style="text-align: right !important;">GST@<?=$booking->tax_percentage?>%</td>
+							<td colspan="3" style="text-align: right !important;">GST Amount</td>
 							<td><?=$booking->tax_amount?></td>
 						</tr>
 						<tr>
@@ -117,7 +117,7 @@
 					?>
 							<tr>
 								<td>
-									<?=$success_payment_detail_value->create_date?>
+									<?=date("D, d M Y, h:i A",strtotime($success_payment_detail_value->create_date))?>
 								</td>
 								<td><?=$success_payment_detail_value->payment_mode?></td>
 								<td><?=$success_payment_detail_value->amount?></td>
@@ -175,7 +175,7 @@
 								<td><?=$sel_checkin_details_value->contact?></td>
 								<td><?=$sel_checkin_details_value->id_type?></td>
 								<td><?=$sel_checkin_details_value->id_no?></td>
-								<td><?=$sel_checkin_details_value->checkin_date?></td>
+								<td><?=date("D, d M Y, h:i A",strtotime($sel_checkin_details_value->checkin_date))?></td>
 							</tr>
 					<?php
 							}
@@ -202,6 +202,7 @@
 						<th>GST</th>
 						<th>Order date</th>
 						<th>Total amount</th>
+						<th>Action</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -215,15 +216,18 @@
 								<td><?=$sel_extea_exp_value->rate?></td>
 								<td><?=$sel_extea_exp_value->quantity?></td>
 								<td><?=$sel_extea_exp_value->gst." %"?></td>
-								<td><?=$sel_extea_exp_value->order_date?></td>
-								<td><?=($sel_extea_exp_value->rate * $sel_extea_exp_value->quantity)+(($sel_extea_exp_value->rate * $sel_extea_exp_value->quantity)*$sel_extea_exp_value->gst/100)?></td>
+								<td><?=date("D, d M Y, h:i A",strtotime($sel_extea_exp_value->order_date))?></td>
+								<td><?=$sel_extea_exp_value->total_amount?></td>
+								<td>
+									<a href="<?=AUTHOR_URL."booking/update_extraCharge?id=".$this->helper->encrypt_sha1($sel_extea_exp_value->id)?>" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Edit</a>
+								</td>
 							</tr>
 					<?php
 							}
 						}else{
 					?>
 						<tr>
-							<td colspan=7>No Data Found....</td>
+							<td colspan=8>No Data Found....</td>
 						</tr>
 					<?php
 						}
@@ -238,20 +242,20 @@
 		<?php
 			}else{
 				if($booking->status!='Canceled'){
-					if($booking->status=='Booked'){
+					if($booking->status=='Booked' || $booking->status=="Hold"){
 		?>
-			<a href="<?=AUTHOR_URL."booking/cancel?id=".$id?>" class="btn btn-danger" data-toggle="modal" data-target="#myModal">Cancel Booking</a>
-			<a href="<?=AUTHOR_URL."booking/checkin?id=".$id?>" class="btn btn-primary">CheckIn</a>
+						<a href="<?=AUTHOR_URL."booking/cancel?id=".$id?>" class="btn btn-danger" data-toggle="modal" data-target="#myModal">Cancel Booking</a>
+						<a href="<?=AUTHOR_URL."booking/checkin?id=".$id?>" class="btn btn-primary">CheckIn</a>
 		<?php
 					}else{
 		?>
-			<a href="<?=AUTHOR_URL."booking/extraCharge?id=".$id?>" class="btn btn-primary">Extra Exp</a>
-			<a href="<?=AUTHOR_URL."booking/checkout?id=".$id.'&checkout_date='.strtotime(date("Y-m-d H:i:s"))?>" class="btn btn-primary">CheckOut</a>
+						<a href="<?=AUTHOR_URL."booking/extraCharge?id=".$id?>" class="btn btn-primary">Extra Exp</a>
+						<a href="<?=AUTHOR_URL."booking/checkout?id=".$id.'&checkout_date='.strtotime(date("Y-m-d H:i:s"))?>" class="btn btn-primary">CheckOut</a>
 		<?php
 					}
 					if($booking->gross_amount != $total_paid_amount){
 		?>
-			<a href="<?=AUTHOR_URL."booking/pay?id=".$id.'&gross_amount='.$this->helper->encrypt_sha1($booking->gross_amount).'&paid_amount='.$this->helper->encrypt_sha1($total_paid_amount)?>" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Clear Dues</a>
+						<a href="<?=AUTHOR_URL."booking/pay?id=".$id.'&gross_amount='.$this->helper->encrypt_sha1($booking->gross_amount,true).'&paid_amount='.$this->helper->encrypt_sha1($total_paid_amount,true)?>" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Clear Dues</a>
 		<?php
 					}
 				}

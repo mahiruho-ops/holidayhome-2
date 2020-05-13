@@ -6,7 +6,6 @@ echo form_hidden("checkout_date",$checkout_date);
 <div class="panel panel-success">
 <div class="panel-heading">
     <h4 class="panel-title">
-        
         <a data-toggle="collapse" href="#searchPanel">CheckOut Date (<?=$this->sma->hrld($checkout_date)?>)</a>
     </h4>
 </div>
@@ -21,7 +20,7 @@ echo form_hidden("checkout_date",$checkout_date);
 	echo form_open(AUTHOR_URL."booking/checkout", 'id="action-form" data-toggle = "validator"');
     echo form_hidden('id',$id);
 	echo form_hidden("checkout_date",$checkout_date);
-	$total_amount=0;
+	$total_amount=$booking->additional_tax-$booking->discount_amount;
 	$total_gst_amount =0;
 ?>
 <div class="box">
@@ -31,7 +30,7 @@ echo form_hidden("checkout_date",$checkout_date);
 		</h2>
 	</div>
 	<div class="box-content">
-		<!-- <div class="row">
+		<div class="row">
 			<div class="col-md-6">
                 <div class="row">
                     <div class="col-md-2">
@@ -57,7 +56,7 @@ echo form_hidden("checkout_date",$checkout_date);
                     <abbr title="Phone">P:</abbr> <?=$booked_for->phone?>
                 </address>
             </div>
-		</div> -->
+		</div>
 		<div class="table-responsive">
 			<table class="table table-bordered">
 				<thead>
@@ -65,7 +64,7 @@ echo form_hidden("checkout_date",$checkout_date);
 						<th>Room Description</th>
 						<th>No Of Rooms</th>
 						<th>For Day(s)</th>
-						<th>Ext Day(s)</th>
+						<th>Extra Day(s)</th>
 						<th>Room Number</th>
 						<th>Rate</th>
 						<th>GST</th>
@@ -186,7 +185,7 @@ echo form_hidden("checkout_date",$checkout_date);
 							$total_ext_exp_gst_amount=0;
 							$total_ext_exp_amount=0;
 							foreach ($sel_extea_exp as $sel_extea_exp_key => $sel_extea_exp_value) {
-								$ext_exp_gst_val = (($sel_extea_exp_value->rate * $sel_extea_exp_value->quantity)*$sel_extea_exp_value->gst/100);
+								$ext_exp_gst_val = number_format((($sel_extea_exp_value->rate * $sel_extea_exp_value->quantity)*$sel_extea_exp_value->gst/100),2);
 								$ext_exp_amount = $sel_extea_exp_value->rate * $sel_extea_exp_value->quantity;
 								$total_ext_exp_gst_amount +=$ext_exp_gst_val; 
 								$total_ext_exp_amount += $ext_exp_amount;
@@ -194,7 +193,7 @@ echo form_hidden("checkout_date",$checkout_date);
 								$total_gst_amount +=$ext_exp_gst_val;
 					?>
 							<tr>
-								<td><?=$sel_extea_exp_value->order_date?></td>
+								<td><?=date("D, d M Y, h:i A",strtotime($sel_extea_exp_value->order_date))?></td>
 								<td><?=$sel_extea_exp_value->room_no?></td>
 								<td><?=$sel_extea_exp_value->description?></td>
 								<td><?=$sel_extea_exp_value->rate?></td>
@@ -215,7 +214,7 @@ echo form_hidden("checkout_date",$checkout_date);
 						}else{
 					?>
 						<tr>
-							<td colspan=7>No Data Found....</td>
+							<td colspan=8>No Data Found....</td>
 						</tr>
 					<?php
 						}
@@ -244,7 +243,7 @@ echo form_hidden("checkout_date",$checkout_date);
 					?>
 							<tr>
 								<td>
-									<?=$success_payment_detail_value->create_date?>
+									<?=date("D, d M Y, h:i A",strtotime($success_payment_detail_value->create_date))?>
 								</td>
 								<td><?=$success_payment_detail_value->payment_mode?></td>
 								<td><?=$success_payment_detail_value->amount?></td>
@@ -290,6 +289,10 @@ echo form_hidden("checkout_date",$checkout_date);
 						<td><?=$total_gst_amount/2?></td>
 					</tr>
 					<tr>
+						<td style="text-align:right;">Additional Charge</td>
+						<td><?=$booking->additional_tax-$booking->discount_amount?></td>
+					</tr>
+					<tr>
 						<td style="text-align:right">Total Expenses</td>
 						<td><?=$total_amount+$total_gst_amount?></td>
 					</tr>
@@ -298,16 +301,17 @@ echo form_hidden("checkout_date",$checkout_date);
 						<td><?=$total_paid_amount?></td>
 					</tr>
 					<tr>
-						<td style="text-align:right">Due amount</td>
+						<td style="text-align:right">Due amount
+						</td>
 						<td id="due_amount_td"><?=(($total_amount+$total_gst_amount)-$total_paid_amount)?></td>
-						<input type="hidden" name="due_amount" id="due_amount" value="<?=(($total_amount+$total_gst_amount)-$total_paid_amount)?>">
+						<input type="hidden" name="due_amount" id="due_amount" value="<?=(($total_amount+$total_gst_amount)-($total_paid_amount))?>">
 					</tr>
 					<tr>
 						<td style="text-align:right">Payment mode</td>
 						<td>
 							<select name="payment_mode" id="payment_mode" class="form-control">
 								<option value="">Select Payment Mode</option>
-								<option value="cash">Cash</option>
+								<option value="cash" selected>Cash</option>
 							</select>
 						</td>
 					</tr>
@@ -331,7 +335,7 @@ echo form_hidden("checkout_date",$checkout_date);
 </style>
 <script>
 $(document).ready(function(){
-	$("#pay_amount").attr('readonly',true);
+	// $("#pay_amount").attr('readonly',true);
 	$(document).on('change',"#payment_mode",function(){
 		if($(this).val()!=''){
 			$("#pay_amount").attr('readonly',false);

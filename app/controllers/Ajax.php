@@ -1042,6 +1042,17 @@ public function fb_login(){
         echo $this->datatables->generate();
     }
 //  End User Query  //
+    public function get_date_time_compare(){
+        $hotel_check_in = $this->input->post('hotel_check_in');
+        $check_in_time = $this->input->post('check_in_time');
+        $check_out_time = $this->input->post('check_out_time');
+        if($hotel_check_in>=$check_in_time && $hotel_check_in<=$check_out_time){
+            echo '1';
+        }else{
+            echo '0';
+        }
+
+    }
     
 }
 ?>

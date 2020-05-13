@@ -1,5 +1,5 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
-	$total_amount=0;
+	$total_amount=$booking->additional_tax-$booking->discount_amount;;
 	$total_gst_amount =0;
 ?>
 <div class="box">
@@ -22,8 +22,8 @@
                             <?=$hotel->cityName . ", " .  $hotel->stateName . ", Pin - " . $hotel->pin_code?><br>
                             <abbr title="Phone">P:</abbr> <?=$hotel->contact?>
                         </address>
-                        CheckIn Date = <?=$room_detail[0]->checkin_time?><br>
-                        CheckOut Date = <?=$room_detail[0]->checkout_time?>
+                        CheckIn Date = <?=date("D, d M Y, h:i A",strtotime($room_detail[0]->checkin_time))?><br>
+                        CheckOut Date = <?=date("D, d M Y, h:i A",strtotime($room_detail[0]->checkout_time))?>
                     </div>
                 </div>
             </div>

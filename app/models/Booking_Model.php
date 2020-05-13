@@ -646,8 +646,8 @@ class Booking_Model extends CI_Model
         // ->where('booking_room.booking_id',$id)
         // ->where('hotel_category.cat_id','room_type');
         // $query = $this->db->get();
-        $query = $this->db->query('SELECT *,SUM(adult_capacity) AS adult,SUM(child_capacity) AS child,(SUM(adult_capacity) + SUM(child_capacity)) AS total_person,(select sum(amount) from mcs_booking_payment where booking_id='.$id.') as total_pay_amount FROM `mcs_booking_room` LEFT JOIN mcs_booking ON mcs_booking.id = mcs_booking_room.booking_id LEFT JOIN mcs_hotel_category ON mcs_hotel_category.hotel_id = mcs_booking_room.hotel_id LEFT JOIN `mcs_hotel_master` ON `mcs_booking_room`.`hotel_id` = `mcs_hotel_master`.`id` LEFT JOIN `mcs_city` ON `mcs_hotel_master`.`city` = `mcs_city`.`DistCode` LEFT JOIN `mcs_state` ON `mcs_hotel_master`.`state` = `mcs_state`.`StCode` LEFT JOIN `mcs_users` ON `mcs_booking`.`user_id` = `mcs_users`.`id` WHERE booking_id = '.$id.' AND mcs_booking_room.room_type = mcs_hotel_category.cat_id')->row();
-        $query->image = $this->db->get_where('hotel_image',array('hotel_id'=>$query->id))->row_array();
+        $query = $this->db->query('SELECT *,mcs_booking_room.hotel_id as hotel_id,SUM(adult_capacity) AS adult,SUM(child_capacity) AS child,(SUM(adult_capacity) + SUM(child_capacity)) AS total_person,(select sum(amount) from mcs_booking_payment where booking_id='.$id.') as total_pay_amount FROM `mcs_booking_room` LEFT JOIN mcs_booking ON mcs_booking.id = mcs_booking_room.booking_id LEFT JOIN mcs_hotel_category ON mcs_hotel_category.hotel_id = mcs_booking_room.hotel_id LEFT JOIN `mcs_hotel_master` ON `mcs_booking_room`.`hotel_id` = `mcs_hotel_master`.`id` LEFT JOIN `mcs_city` ON `mcs_hotel_master`.`city` = `mcs_city`.`DistCode` LEFT JOIN `mcs_state` ON `mcs_hotel_master`.`state` = `mcs_state`.`StCode` LEFT JOIN `mcs_users` ON `mcs_booking`.`user_id` = `mcs_users`.`id` WHERE booking_id = '.$id.' AND mcs_booking_room.room_type = mcs_hotel_category.cat_id')->row();
+        $query->image = $this->db->get_where('hotel_image',array('hotel_id'=>$query->hotel_id))->row_array();
         return $query;
     }
     public function insert_checkin_details($checkin_date,$booking_id,$data){
@@ -663,7 +663,7 @@ class Booking_Model extends CI_Model
         return $query;
     }
     public function select_extra_exp_detail_by_id($id){
-        $this->db->select('booking_extra_expances.id as id,booking_id,room_id,description,price,booking_extra_expances.create_by as create_by,booking_extra_expances.create_date as create_date,booking_extra_expances.client_id as client_id,rate,gst,quantity,order_date,booking_extra_expances.update_by as update_by,booking_extra_expances.update_date as update_date,room_no')
+        $this->db->select('booking_extra_expances.id as id,booking_id,room_id,description,total_amount,booking_extra_expances.create_by as create_by,booking_extra_expances.create_date as create_date,booking_extra_expances.client_id as client_id,rate,gst,quantity,order_date,booking_extra_expances.update_by as update_by,booking_extra_expances.update_date as update_date,room_no')
         ->from('booking_extra_expances')
         ->join('room','booking_extra_expances.room_id=room.id')
         ->where('booking_id',$id);

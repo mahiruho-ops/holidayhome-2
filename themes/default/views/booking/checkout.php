@@ -231,7 +231,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                         <tr>
                             <td colspan="3" style="text-align: right !important;">Payment Mode &nbsp;&nbsp; :</td>
                             <td>
-                                <select name="payment_mode" id="payment_mode" class="form-control">
+                                <select name="payment_mode" id="payment_mode" class="form-control" required>
                                     <option value="">Select Payment Mode</option>
                                     <option value="cash">Cash</option>
                                     <option value="razorpay">RazorPay</option>
