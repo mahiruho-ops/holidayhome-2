@@ -174,7 +174,7 @@
 								$total_gst_amount +=$ext_exp_gst_val;
 					?>
 							<tr>
-								<td><?=$sel_extea_exp_value->order_date?></td>
+								<td><?=date("D, d M Y, h:i A",strtotime($sel_extea_exp_value->order_date))?></td>
 								<td><?=$sel_extea_exp_value->room_no?></td>
 								<td><?=$sel_extea_exp_value->description?></td>
 								<td><?=$sel_extea_exp_value->rate?></td>
@@ -224,7 +224,7 @@
 					?>
 							<tr>
 								<td>
-									<?=$success_payment_detail_value->create_date?>
+									<?=date("D, d M Y, h:i A",strtotime($success_payment_detail_value->create_date))?>
 								</td>
 								<td><?=$success_payment_detail_value->payment_mode?></td>
 								<td><?=$success_payment_detail_value->amount?></td>

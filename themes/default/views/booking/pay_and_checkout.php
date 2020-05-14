@@ -334,6 +334,7 @@ echo form_hidden("checkout_date",$checkout_date);
 }
 </style>
 <script>
+
 $(document).ready(function(){
 	// $("#pay_amount").attr('readonly',true);
 	$(document).on('change',"#payment_mode",function(){
@@ -363,5 +364,6 @@ $(document).ready(function(){
 			$("#due_amount_td").html(due_amount);
 		}
 	});
+	
 });
 </script>

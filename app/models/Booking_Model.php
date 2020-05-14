@@ -708,4 +708,12 @@ class Booking_Model extends CI_Model
         $this->db->insert('booking_payment',$payment);
         return true;
     }
+    public function select_extra_expenses_by_id($id,$booking_id){
+        $query = $this->db->get_where('booking_extra_expances',array('id'=>$id,'booking_id'=>$booking_id))->row();
+        return $query;
+    }
+    public function update_extra_expances($data,$id,$booking_id){
+        $this->db->update('booking_extra_expances',$data,array('id'=>$id,'booking_id'=>$booking_id));
+        return true;
+    }
 }

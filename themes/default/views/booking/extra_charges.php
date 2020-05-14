@@ -1,7 +1,7 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 ?>
 <?php
-echo form_open('', 'id="action-form"');
+echo form_open(AUTHOR_URL.'booking/extraCharge?id='.urlencode($id), 'id="action-form"');
 echo form_hidden('id',$id);
 ?>
     <div class="box">
@@ -128,13 +128,16 @@ $(document).on('keyup',".serach_expe",function(){
         source: "ajax/searcExtraExpenses",
         select: function (event, ui) {            
             var form = $(this).closest('form');
-            form.find('input[name=description]').val(ui.item.detail.description);
+            form.find('input[name=description]').val(ui.item.detail);
         },
         change: function( event, ui ) {
             var form = $(this).closest('form');
             if(ui.item !=null)
             {
-                form.find('input[name=description]').val(ui.item.detail.description);
+                // console.log(ui.item.detail.description);
+                
+                // alert(ui.item.detail.description);
+                form.find('input[name=description]').val(ui.item.detail);
             }
             else{
                 form.find('input[name=description]').val("");

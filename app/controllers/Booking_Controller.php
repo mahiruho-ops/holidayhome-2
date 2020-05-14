@@ -197,7 +197,10 @@ class Booking_Controller extends MY_Controller
 	}
 	public function booking_extra_feature($booking_id){
 		$booking_id = $this->input->get_post('id');
-		if($this->input->post('submit')){
+		$this->form_validation->set_rules('room_no',"Room Number",'required');
+		$this->form_validation->set_rules('order_date',"Order Date",'required');
+		if($this->form_validation->run()===true)
+		{
 			foreach ($this->input->post('description') as $key => $value) {
 				$data[$key]=array(
 					'booking_id'=> $this->helper->decrypt_sha1($booking_id),
@@ -214,18 +217,18 @@ class Booking_Controller extends MY_Controller
 				);
 			}
 		}
-		if($this->input->post('submit') && $this->Booking_Model->insert_extra_expances($data)){
+		if($this->form_validation->run()===true && $this->Booking_Model->insert_extra_expances($data)){
 			$this->session->set_flashdata('message','data Inserted Successfully !');
-			redirect(AUTHOR_URL."booking/view?id=".urlencode($booking_id));
-		}
-		else{
-		$this->data['id'] = $booking_id;
-		$this->data['sel_room'] = $this->Booking_Model->select_room_by_booking_id($this->helper->decrypt_sha1($booking_id));
-		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-        $bc = array(array('link' => base_url(), 'page' => lang('home')),array('link' => site_url('admin/booking/list'), 'page' => lang('Booking')),array('link' => site_url('admin/booking/view?id='.urlencode($booking_id)), 'page' => lang('Booking Id')), array('link' =>"#", 'page' => lang('Add expenses')));
-		$meta = array('page_title' => 'Add expenses', 'bc' => $bc);
-		
-		$this->page_construct('booking/extra_charges', $meta, $this->data);
+			redirect(AUTHOR_URL."booking/view?id=".urlencode($booking_id));;
+			
+		}else{
+			$this->data['id'] = $booking_id;
+			$this->data['sel_room'] = $this->Booking_Model->select_room_by_booking_id($this->helper->decrypt_sha1($booking_id));
+			$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+			$bc = array(array('link' => base_url(), 'page' => lang('home')),array('link' => site_url('admin/booking/list'), 'page' => lang('Booking')),array('link' => site_url('admin/booking/view?id='.urlencode($booking_id)), 'page' => lang('Booking Id')), array('link' =>"#", 'page' => lang('Add expenses')));
+			$meta = array('page_title' => 'Add expenses', 'bc' => $bc);
+			
+			$this->page_construct('booking/extra_charges', $meta, $this->data);
 		}
 	}
 
@@ -456,19 +459,41 @@ class Booking_Controller extends MY_Controller
         $meta = array('page_title' => 'Hotel Booking', 'bc' => $bc);
         $this->page_construct('booking/invoice', $meta, $this->data);
 	}
-	public function update_booking_extra_feature($id){
+	public function update_booking_extra_feature(){
 		$id = $this->input->get_post('id');
-		// print_r($this->helper->decrypt_sha1($id));
-		// die();
-		// $id = $this->input->get_post('id');
-		// $gross_amount = $this->input->get_post('gross_amount');
-		// $paid_amount = $this->input->get_post('paid_amount');
-		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-        $this->data['id'] = $id;
-        // $this->data['gross_amount'] = $this->helper->decrypt_sha1($gross_amount);
-        // $this->data['paid_amount'] = $this->helper->decrypt_sha1($paid_amount);
-        $this->data['message'] = $this->session->flashdata('message');
-        $this->data['modal_js'] = $this->site->modal_js();
-        $this->load->view($this->theme . 'booking/update_extra_charge', $this->data);
+		$booking_id = $this->input->get_post('booking_id');
+
+		$this->form_validation->set_rules('room_no',"Room Number",'required');
+		$this->form_validation->set_rules('order_date',"Order Date",'required');
+		$this->form_validation->set_rules('description',"Description",'required');
+		if($this->form_validation->run()===true)
+		{
+			$data=array(
+				'booking_id'=> $this->helper->decrypt_sha1($booking_id),
+				'room_id'=>$this->input->post('room_no'),
+				'order_date'=>$this->sma->cidf($this->input->post('order_date')),
+				'description'=> $this->input->post('description'),
+				'rate'=> $this->input->post('rate'),
+				'quantity'=> $this->input->post('quantity'),
+				'gst'=>$this->input->post('gst'),
+				'total_amount'=>$this->input->post('amount'),
+				'update_by'=> $this->session->userdata('user_id') ,
+				'update_date'=> date('Y-m-d H:i:s'),
+			);
+		}
+		if($this->form_validation->run()===true && $this->Booking_Model->update_extra_expances($data,$this->helper->decrypt_sha1($id),$this->helper->decrypt_sha1($booking_id))){
+			$this->session->set_flashdata('message','data updated Successfully !');
+			redirect(AUTHOR_URL.'booking/view?id='.$booking_id);
+			
+		}else{
+			$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+			$this->data['id'] = $id;
+			$this->data['booking_id'] = $booking_id;
+			$this->data['sel_room'] = $this->Booking_Model->select_room_by_booking_id($this->helper->decrypt_sha1($booking_id));
+			$this->data['sel_exp'] = $this->Booking_Model->select_extra_expenses_by_id($this->helper->decrypt_sha1($id),$this->helper->decrypt_sha1($booking_id));
+			$bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/list'), 'page' => lang('Booking')), array('link' => site_url('admin/booking/view?id='.$booking_id), 'page' => lang('Booking Id')), array('link' => "#", 'page' => lang('Edit Extra Expenses')));
+			$meta = array('page_title' => 'Hotel Booking', 'bc' => $bc);
+			$this->page_construct('booking/update_extra_charge', $meta, $this->data);
+		}
 	}
 }

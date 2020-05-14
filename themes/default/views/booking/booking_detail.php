@@ -202,7 +202,7 @@
 						<th>GST</th>
 						<th>Order date</th>
 						<th>Total amount</th>
-						<th>Action</th>
+						<?=$booking->status=="CheckOut"?'':'<th>Action</th>'?>
 					</tr>
 				</thead>
 				<tbody>
@@ -218,9 +218,15 @@
 								<td><?=$sel_extea_exp_value->gst." %"?></td>
 								<td><?=date("D, d M Y, h:i A",strtotime($sel_extea_exp_value->order_date))?></td>
 								<td><?=$sel_extea_exp_value->total_amount?></td>
-								<td>
-									<a href="<?=AUTHOR_URL."booking/update_extraCharge?id=".$this->helper->encrypt_sha1($sel_extea_exp_value->id)?>" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Edit</a>
-								</td>
+								<?php
+									if($booking->status!="CheckOut"){
+								?>
+									<td>
+										<a href="<?=AUTHOR_URL."booking/update_extraCharge?id=".$this->helper->encrypt_sha1($sel_extea_exp_value->id,true).'&booking_id='.$id?>" class="btn btn-primary">Edit</a>
+									</td>
+								<?php
+									}
+								?>
 							</tr>
 					<?php
 							}

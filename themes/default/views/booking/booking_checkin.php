@@ -109,7 +109,6 @@ $(document).ready(function(){
             success : function(result) {
                 if(result.trim()=='0'){
                     $("#checkin_date").val("");
-                    // $("#checkin_date").closest('.col-sm-4').find('small').attr('data-bv-result',"INVALID");
                     toastr.error("You can't enter Check_In Date before Booking DateTime and after Booking DateTime !");
                 }
             }
