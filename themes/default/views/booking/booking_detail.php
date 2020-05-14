@@ -96,7 +96,7 @@
 				</tbody>
 			</table>
 		</div>
-		<div><h1>Payment List</h1></div>
+		<div><h3>Payment List</h3></div>
 		<div class="table-responsive">
 			<table class="table table-bordered">
 				<thead>
@@ -151,7 +151,7 @@
 				</tbody>
 			</table>
 		</div>
-		<div><h1>CheckIn List</h1></div>
+		<div><h3>CheckIn List</h3></div>
 		<div class="table-responsive">
 			<table class="table table-bordered">
 				<thead>
@@ -190,17 +190,17 @@
 				</tbody>
 			</table>
 		</div>
-		<div><h1>Extra Expenses List</h1></div>
+		<div><h3>Extra Expenses List</h3></div>
 		<div class="table-responsive">
 			<table class="table table-bordered">
 				<thead>
 					<tr>
+						<th>Order date</th>
 						<th>Room No</th>
 						<th>Item name</th>
 						<th>Rate</th>
 						<th>Quantity</th>
 						<th>GST</th>
-						<th>Order date</th>
 						<th>Total amount</th>
 						<?=$booking->status=="CheckOut"?'':'<th>Action</th>'?>
 					</tr>
@@ -211,18 +211,18 @@
 							foreach ($sel_extea_exp as $sel_extea_exp_key => $sel_extea_exp_value) {
 					?>
 							<tr>
+								<td><?=date("D, d M Y, h:i A",strtotime($sel_extea_exp_value->order_date))?></td>
 								<td><?=$sel_extea_exp_value->room_no?></td>
 								<td><?=$sel_extea_exp_value->description?></td>
 								<td><?=$sel_extea_exp_value->rate?></td>
 								<td><?=$sel_extea_exp_value->quantity?></td>
 								<td><?=$sel_extea_exp_value->gst." %"?></td>
-								<td><?=date("D, d M Y, h:i A",strtotime($sel_extea_exp_value->order_date))?></td>
 								<td><?=$sel_extea_exp_value->total_amount?></td>
 								<?php
 									if($booking->status!="CheckOut"){
 								?>
 									<td>
-										<a href="<?=AUTHOR_URL."booking/update_extraCharge?id=".$this->helper->encrypt_sha1($sel_extea_exp_value->id,true).'&booking_id='.$id?>" class="btn btn-primary">Edit</a>
+										<a href="<?=AUTHOR_URL."booking/update_extraCharge?id=".$this->helper->encrypt_sha1($sel_extea_exp_value->id,true).'&booking_id='.$id.'&order_id='.$booking->order_id?>" class="btn btn-primary">Edit</a>
 									</td>
 								<?php
 									}
@@ -255,7 +255,7 @@
 		<?php
 					}else{
 		?>
-						<a href="<?=AUTHOR_URL."booking/extraCharge?id=".$id?>" class="btn btn-primary">Extra Exp</a>
+						<a href="<?=AUTHOR_URL."booking/extraCharge?id=".$id."&order_id=".$booking->order_id?>" class="btn btn-primary">Extra Exp</a>
 						<a href="<?=AUTHOR_URL."booking/checkout?id=".$id.'&checkout_date='.strtotime(date("Y-m-d H:i:s"))?>" class="btn btn-primary">CheckOut</a>
 		<?php
 					}
