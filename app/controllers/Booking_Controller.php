@@ -466,7 +466,7 @@ class Booking_Controller extends MY_Controller
 		$this->data['sel_extea_exp'] = $this->Booking_Model->select_extra_exp_detail_by_id($this->helper->decrypt_sha1($id));
 		$this->data['id'] = $id;
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-		$bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/list'), 'page' => lang('Booking')), array('link' => site_url('admin/booking/view?id='.urlencode($id)), 'page' => lang('Booking Id')), array('link' => "#", 'page' => lang('Invoice')));
+		$bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/list'), 'page' => lang('Booking')), array('link' => site_url('admin/booking/view?id='.urlencode($id)), 'page' => $booking_detail->order_id), array('link' => "#", 'page' => lang('Invoice')));
         $meta = array('page_title' => 'Hotel Booking', 'bc' => $bc);
         $this->page_construct('booking/invoice', $meta, $this->data);
 	}
