@@ -8,8 +8,8 @@
         </div>
         <?php
             $attrib = array('data-toggle' => 'validator', 'role' => 'form');
-            echo form_open(AUTHOR_URL."booking/get-paid/"); 
-            echo form_hidden('id',$id);
+            echo form_open(AUTHOR_URL."booking/get-paid/?id=".urlencode($id)); 
+            echo form_hidden('id',urlencode($id));
         ?>
         <div class="modal-body">
             <div class="row">
@@ -17,20 +17,20 @@
                     <table class="table table-responsive">
                         <tr>
                             <td>Gross Amount</td>
-                            <td><?=$gross_amount?></td>
+                            <td><?=number_format($gross_amount,2)?></td>
                         </tr>
                         <tr>
                             <td>Paid Amount</td>
-                            <td><?=$paid_amount?></td>
+                            <td><?=number_format($paid_amount,2)?></td>
                         </tr>
                         <tr>
                             <td>Due Amount</td>
-                            <td><input type="text" name="pay_amount" class="form-control" value="<?=$gross_amount - $paid_amount?>"></td>
+                            <td><input type="text" name="pay_amount" class="form-control" value="<?=number_format(($gross_amount - $paid_amount),2)?>" required></td>
                         </tr>
                         <tr>
                             <td>Payment Mode</td>
                             <td>
-                                <select name="payment_mode" id="payment_mode" class="form-control">
+                                <select name="payment_mode" id="payment_mode" class="form-control" required>
                                     <option value="">Select Payment Mode</option>
                                     <option value="cash">Cash</option>
                                     <option value="razorpay">RazorPay</option>

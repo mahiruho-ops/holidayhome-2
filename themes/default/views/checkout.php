@@ -42,18 +42,19 @@ $(document).on('change',".checkout_dates",function(){
     var check_in_time_date = exp_check_in_time[0];
     var check_in_time_time = exp_check_in_time[1];
     if(hotel_check_out_date>=check_in_time_date){
-        if(hotel_check_out_time>=check_in_time_time){
-            $("#submit_button").attr('disabled',false);
-        }else{
-            $(".checkout_dates").val("");
-            $("#submit_button").attr('disabled',true);
-            toastr.error("You can't enter Check_Out Date before Booking DateTime !");
+        if(hotel_check_out_date==check_in_time_date){
+            if(hotel_check_out_time>=check_in_time_time){
+                $("#submit_button").attr('disabled',false);
+            }else{
+                $(".checkout_dates").val("");
+                $("#submit_button").attr('disabled',true);
+                toastr.error("You can't enter Check_Out Date before Booking DateTime !");
+            }           
         }
     }else{
         $(".checkout_dates").val("");
         $("#submit_button").attr('disabled',true);
         toastr.error("You can't enter Check_Out Date before Booking DateTime !");
     }
-    
 });
 </script>

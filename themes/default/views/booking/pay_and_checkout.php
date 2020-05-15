@@ -20,8 +20,6 @@ echo form_hidden("checkout_date",$checkout_date);
 	echo form_open(AUTHOR_URL."booking/checkout", 'id="action-form" data-toggle = "validator"');
     echo form_hidden('id',$id);
 	echo form_hidden("checkout_date",$checkout_date);
-	$total_amount=$booking->additional_tax-$booking->discount_amount;
-	$total_gst_amount =0;
 ?>
 <div class="box">
 	<div class="box-header">
@@ -61,67 +59,59 @@ echo form_hidden("checkout_date",$checkout_date);
 			<table class="table table-bordered">
 				<thead>
 					<tr>
-						<th>Room Description</th>
-						<th>No Of Rooms</th>
-						<th>For Day(s)</th>
-						<th>Extra Day(s)</th>
-						<th>Room Number</th>
+						<th>Date</th>
+						<th>Description</th>
+						<th>Room No</th>
+						<th>Quantity</th>
 						<th>Rate</th>
-						<th>GST</th>
-						<th>GST Amount</th>
 						<th>Amount</th>
+						<th>Gst</th>
+						<th>Total</th>
 					</tr>
 				</thead>
 				<tbody>
 					<?php
-						if(count($room_detail) > 0)
-						{
-							$total_room_gst_amount=0;
-							$total_room_amount=0;
-							foreach($room_detail as $room_detail_key=>$room_detail_value)
-							{
-								//  Checkin Time calculation  //
-								if($room_detail_value->hotel_checkin_time > date("H:i:s",strtotime($room_detail_value->checkin_time))){
-									$ext_in_t = 1;
-								}else{
-									$ext_in_t = 0;
-								}
-								//  Checkin Time calculation  //
-								
-								//  Compare date between Booking From Date to booking to Date //
-								$date1 = date_create(date("Y-m-d", strtotime($room_detail_value->from_date)));
-								$date2 = date_create(date("Y-m-d", strtotime($room_detail_value->to_date)));
-								$diff = date_diff($date1,$date2);
-								$day= $diff->days==0?1:$diff->days;
-								//  Compare date between Booking From Date to booking to Date //
+						$total_room_gst=0;
+						$total_room_amount=0;
+						$total_amount =0;
+						if(count($room_detail) > 0){
+							foreach($room_detail as $room_detail_key=>$room_detail_value){
 
-								//  Compare Checkout Date  //
-								$timestamp1 = date_create(date("Y-m-d", strtotime($checkout_date)));
-								$timestamp2 = date_create(date("Y-m-d", strtotime($room_detail_value->to_date)));
-								if($timestamp1 > $timestamp2){
-									$checkout_time = date("H:i:s",strtotime($checkout_date));
-									$ext_day_diff = date_diff($date2,$timestamp1);
-									$ext_d= $ext_day_diff->days==0?1:$ext_day_diff->days;
-									$hotel_checkout_time = $room_detail_value->hotel_checkout_time;
-									if($checkout_time>$hotel_checkout_time){
-										$ext_t=1;
-									}else{
-										$ext_t=0;
-									}
-									$ext_day = $ext_d+$ext_t+$ext_in_t;
-								}else{
-									if($date1==$date2){
-										$checkout_time = date("H:i:s",strtotime($checkout_date));
-										$hotel_checkout_time = $room_detail_value->hotel_checkout_time;
-										if($checkout_time>$hotel_checkout_time){
-											$ext_t=1;
+								$booking_from =  $room_detail_value->from_date;
+								$exp_booking_from = explode(" ",$booking_from);
+								$exp_booking_from_date = $exp_booking_from[0];
+								$exp_booking_from_time = $exp_booking_from[1];
+								$final_exp_booking_from_time = explode(":",$exp_booking_from_time);
+
+								$booking_to =  $room_detail_value->to_date;
+								$exp_booking_to = explode(" ",$booking_to);
+								$exp_booking_to_date = $exp_booking_to[0];
+								$exp_booking_to_time = $exp_booking_to[1];
+								$final_exp_booking_to_time = explode(":",$exp_booking_to_time);
+
+								$checkout = date("Y-m-d H:i:s", strtotime($checkout_date));
+								$exp_checkout = explode(" ",$checkout);
+								$exp_checkout_date = $exp_checkout[0];
+								$exp_checkout_time = $exp_checkout[1];
+								$final_exp_checkout_time = explode(":",$exp_checkout_time);
+
+								if($exp_checkout_date>=$exp_booking_to_date){
+									$diff = strtotime($exp_booking_from_date) - strtotime($exp_checkout_date); 
+									$diff_day = abs(round($diff / 86400));
+									if($final_exp_checkout_time[0]<=24 && $final_exp_checkout_time[0]>=$final_exp_booking_to_time[0]){
+										if($final_exp_checkout_time[1]>'00'){
+											$day = $diff_day+1;
 										}else{
-											$ext_t=0;
+											$day = $diff_day;
 										}
-										$ext_day = $ext_d+$ext_t+$ext_in_t;
+									}else{
+										$day = $diff_day;
 									}
+								}else{
+									$diff = strtotime($exp_booking_from_date) - strtotime($exp_booking_to_date); 
+									$diff_day = abs(round($diff / 86400));
+									$day = $diff_day;
 								}
-								//  Compare Checkout Date  //
 
 								//  Calculate Gst  //
 								if($room_detail_value->rate>0 && $room_detail_value->rate<=1000){
@@ -132,84 +122,117 @@ echo form_hidden("checkout_date",$checkout_date);
                                     $gst=18;
 								}
 								//  Calculate Gst  //
-								$gst_amount = (($day+$ext_day)*($room_detail_value->rate))*($gst/100);
-								$room_amount = (($day+$ext_day)*($room_detail_value->rate));
-								$total_room_gst_amount +=$gst_amount;
+								$room_amount = $room_detail_value->rate *($day) * 1;
+								$room_gst =$room_amount * ($gst/100);
+								$total = $room_amount+$room_gst;
+								$total_room_gst += $room_gst;
 								$total_room_amount +=$room_amount;
-								$total_amount +=$room_amount;
-								$total_gst_amount +=$gst_amount;
+								$total_amount +=$total;
+								$total_saving = $booking->coupon_discount+$booking->discount_amount;
 					?>
-						<tr>
-							<td><?=$room_detail_value->room_type?></td>
-							<td>1</td>
-							<td><?=$day?></td>
-							<td><?=$ext_day?></td>
-							<td><?=$room_detail_value->room_no?></td>
-							<td><?=$room_detail_value->rate?></td>
-							<td><?=$gst." %"?></td>
-							<td><?=$gst_amount?></td>
-							<td><?=$room_amount?></td>
-						</tr>
+								<tr>
+									<td><?=date('D, d M Y',strtotime($room_detail_value->from_date))?></td>
+									<td><?=$room_detail_value->room_type?></td>
+									<td><?=$room_detail_value->room_no?></td>
+									<td>1 Room(s) X <?=$day?> day(s)</td>
+									<td align='right'><?=number_format($room_detail_value->rate,2)?></td>
+									<td align='right'><?=number_format($room_amount,2)?></td>
+									<td align='right'><?=number_format($room_gst,2).'('.$gst.'%)'?></td>
+									<td align='right'><?=number_format($total,2)?></td>
+								</tr>
+					<?php
+							}
+							if($booking->additional_tax>0){
+								$total_amount +=$booking->additional_tax;
+					?>
+								<tr>
+									<td colspan="5" align='right'>Other Charges</td>
+									<td></td>
+									<td></td>
+									<td align='right'><?=$booking->additional_tax?></td>
+								</tr>
 					<?php
 							}
 					?>
-						<tr>
-							<td colspan="7" style="text-align:right;">Total</td>
-							<td><?=$total_room_gst_amount?></td>
-							<td><?=$total_room_amount?></td>
-						</tr>
+								<tr>
+									<td colspan="5" align='right'>Room Cost = A</td>
+									<td align='right'><?=number_format($total_room_amount,2)?></td>
+									<td align='right'><?=number_format($total_room_gst,2)?></td>
+									<td align='right'><?=number_format($total_amount,2)?></td>
+								</tr>
+								<tr>
+									<td colspan="5" align='right'>Coupon Discount</td>
+									<td></td>
+									<td></td>
+									<td align='right'><?=$booking->coupon_discount?></td>
+								</tr>
+								<tr>
+									<td colspan="5" align='right'>Other Discount/Round Off</td>
+									<td></td>
+									<td></td>
+									<td align='right'><?=$booking->discount_amount?></td>
+								</tr>
+								<tr>
+									<td colspan="5" align='right'>Total Saving = B</td>
+									<td></td>
+									<td></td>
+									<td align='right'><?=number_format($total_saving,2)?></td>
+								</tr>
+								<tr>
+									<td colspan="5" align='right'>Total Room Cost(A - B) = C</td>
+									<td></td>
+									<td></td>
+									<td align='right'><?=number_format(($total_amount-$total_saving),2)?></td>
+								</tr>
 					<?php
 						}
 					?>
-				</tbody>
-			</table>
-		</div>
-		<div><h1>Extra Expenses List</h1></div>
-		<div class="table-responsive">
-			<table class="table table-bordered">
-				<thead>
 					<tr>
-						<th>Order date</th>
-						<th>Room No</th>
-						<th>Item name</th>
-						<th>Rate</th>
-						<th>Quantity</th>
-						<th>GST</th>
-						<th>GST Amount</th>
-						<th>Total amount</th>
+						<th colspan="8" class='text-center'>Expanses</th>
 					</tr>
-				</thead>
-				<tbody>
+					<tr>
+						<th>Date</th>
+						<th>Description</th>
+						<th>Room No</th>
+						<th>Quantity</th>
+						<th>Rate</th>
+						<th>Amount</th>
+						<th>Gst</th>
+						<th>Total</th>
+					</tr>
 					<?php
+						$total_exp_amount=0;
+						$total_exp_gst = 0;
+						$total_exp_total = 0;
 						if(count($sel_extea_exp)>0){
-							$total_ext_exp_gst_amount=0;
-							$total_ext_exp_amount=0;
 							foreach ($sel_extea_exp as $sel_extea_exp_key => $sel_extea_exp_value) {
-								$ext_exp_gst_val = number_format((($sel_extea_exp_value->rate * $sel_extea_exp_value->quantity)*$sel_extea_exp_value->gst/100),2);
-								$ext_exp_amount = $sel_extea_exp_value->rate * $sel_extea_exp_value->quantity;
-								$total_ext_exp_gst_amount +=$ext_exp_gst_val; 
-								$total_ext_exp_amount += $ext_exp_amount;
-								$total_amount +=$ext_exp_amount;
-								$total_gst_amount +=$ext_exp_gst_val;
+								$amount = $sel_extea_exp_value->quantity*$sel_extea_exp_value->rate;
+								$gst_amount = $amount *($sel_extea_exp_value->gst/100);
+								$total = $amount + $gst_amount;
+								$total_exp_amount +=$amount; 
+								$total_exp_gst +=$gst_amount;
+								$total_exp_total +=$total;
 					?>
-							<tr>
-								<td><?=date("D, d M Y, h:i A",strtotime($sel_extea_exp_value->order_date))?></td>
-								<td><?=$sel_extea_exp_value->room_no?></td>
-								<td><?=$sel_extea_exp_value->description?></td>
-								<td><?=$sel_extea_exp_value->rate?></td>
-								<td><?=$sel_extea_exp_value->quantity?></td>
-								<td><?=$sel_extea_exp_value->gst." %"?></td>
-								<td><?=$ext_exp_gst_val?></td>
-								<td><?=$ext_exp_amount?></td>
-							</tr>
+								<tr>
+									<td><?=date('D, d M Y',strtotime($sel_extea_exp_value->order_date))?></td>
+									<td><?=$sel_extea_exp_value->description?></td>
+									<td class='text-right'><?=$sel_extea_exp_value->room_no?></td>
+									<td class='text-right'><?=number_format($sel_extea_exp_value->quantity,2)?></td>
+									<td class='text-right'><?=number_format($sel_extea_exp_value->rate,2)?></td>
+									<td class='text-right'><?=number_format($amount,2)?></td>
+									<td class='text-right'><?=number_format($gst_amount,2).'('.$sel_extea_exp_value->gst.'%)'?></td>
+									<td class='text-right'><?=number_format($total,2)?></td>
+								</tr>
 					<?php
 							}
 					?>
-						<tr>
-							<td colspan="6" style="text-align:right;">Total</td>
-							<td><?=$total_ext_exp_gst_amount?></td>
-							<td><?=$total_ext_exp_amount?></td>
-						</tr>
+								<tr>
+									<td colspan="5" align='right'>Total Expanses</td>
+									<td class='text-right'><?=number_format($total_exp_amount,2)?></td>
+									<td class='text-right'><?=number_format($total_exp_gst,2)?></td>
+									<td class='text-right'><?=number_format($total_exp_total,2)?></td>
+								</tr>
+
 					<?php
 						}else{
 					?>
@@ -218,113 +241,73 @@ echo form_hidden("checkout_date",$checkout_date);
 						</tr>
 					<?php
 						}
+						$grand_amount = $total_room_amount+$total_exp_amount ;
+						$grand_gst = $total_room_gst+$total_exp_gst ;
+						$grand_total_amount = ($total_amount-$total_saving)+$total_exp_total ;
 					?>
-				</tbody>
-			</table>
-		</div>
-		<div><h1>Payment List</h1></div>
-		<div class="table-responsive">
-			<table class="table table-bordered">
-				<thead>
 					<tr>
-						<th>Payment Date</th>
-						<th>Payment Mode</th>
-						<th>Amount</th>
+						<td colspan="5" align='right'>Grand Total(C + D) = E</td>
+						<td class='text-right'><?=number_format($grand_amount,2)?></td>
+						<td class='text-right'><?=number_format($grand_gst,2)?></td>
+						<td class='text-right'><?=number_format($grand_total_amount,2)?></td>
 					</tr>
-				</thead>
-				<tbody>
+					<tr>
+						<th class='text-center' colspan='8'>Payments</th>
+					</tr>
+					<tr>
+						<th>Date</th>
+						<th class="text-center" colspan='7'>Mode</th>
+					</tr>
 					<?php
-						if(count($success_payment_detail) > 0)
-						{
-							$total_paid_amount=0;
-							foreach($success_payment_detail as $success_payment_detail_key=>$success_payment_detail_value)
-							{
+						$total_paid_amount=0;
+						if(count($success_payment_detail) > 0){
+							foreach($success_payment_detail as $success_payment_detail_key=>$success_payment_detail_value){
 								$total_paid_amount +=$success_payment_detail_value->amount;
 					?>
-							<tr>
-								<td>
-									<?=date("D, d M Y, h:i A",strtotime($success_payment_detail_value->create_date))?>
-								</td>
-								<td><?=$success_payment_detail_value->payment_mode?></td>
-								<td><?=$success_payment_detail_value->amount?></td>
-							</tr>
+								<tr>
+									<td><?=date('D, d M Y',strtotime($success_payment_detail_value->create_date))?></td>
+									<td class="text-center" colspan='6'><?=$success_payment_detail_value->payment_mode?></td>
+									<td class="text-right"><?=number_format($success_payment_detail_value->amount,2)?></td>
+								</tr>
 					<?php
 							}
-					?>
-						<tr>
-							<td colspan="2" style="text-align: right !important;">Total Paid Amount</td>
-							<td><?=$total_paid_amount?></td>
-						</tr>
-					<?php
 						}else{
 					?>
 						<tr>
-							<td colspan="3">No Data Found</td>
+							<td colspan="8">No Data Found</td>
 						</tr>
 					<?php
 						}
 					?>
-				</tbody>
-			</table>
-		</div>
-		<div class="table-responsive">
-			<table class="table table-bordered">
-				<thead>
 					<tr>
-						<th class="col-sm-10">Expenses</th>
-						<th class="col-sm-2">Amount</th>
-					</tr>
-				</thead>
-				<tbody>
-					<tr>
-						<td style="text-align:right;">Room and Other Charge</td>
-						<td><?=$total_amount?></td>
+						<td colspan="5" class="text-right">Total Paid = F</td>
+						<td></td>
+						<td></td>
+						<td class="text-right"><?=number_format($total_paid_amount,2)?></td>
 					</tr>
 					<tr>
-						<td style="text-align:right;">Total CGST</td>
-						<td><?=$total_gst_amount/2?></td>
-					</tr>
-					<tr>
-						<td style="text-align:right;">Total SGST</td>
-						<td><?=$total_gst_amount/2?></td>
-					</tr>
-					<tr>
-						<td style="text-align:right;">Additional Charge</td>
-						<td><?=$booking->additional_tax-$booking->discount_amount?></td>
-					</tr>
-					<tr>
-						<td style="text-align:right">Total Expenses</td>
-						<td><?=$total_amount+$total_gst_amount?></td>
-					</tr>
-					<tr>
-						<td style="text-align:right">Total Paid amount</td>
-						<td><?=$total_paid_amount?></td>
-					</tr>
-					<tr>
-						<td style="text-align:right">Due amount
+						<td class="text-right" colspan=5>Due(E - F)</td>
+						<td></td>
+						<td></td>
+						<td class="text-right">
+							<?=number_format(($grand_total_amount-$total_paid_amount),2)?>
+							<input type="hidden" name="due_amount" id="due_amount" value="<?=number_format(($grand_total_amount-$total_paid_amount),2)?>">
 						</td>
-						<td id="due_amount_td"><?=(($total_amount+$total_gst_amount)-$total_paid_amount)?></td>
-						<input type="hidden" name="due_amount" id="due_amount" value="<?=(($total_amount+$total_gst_amount)-($total_paid_amount))?>">
 					</tr>
 					<tr>
-						<td style="text-align:right">Payment mode</td>
+						<td class="text-right" colspan='5'>Paying Now</td>
+						<td></td>
+						<td></td>
 						<td>
-							<select name="payment_mode" id="payment_mode" class="form-control">
-								<option value="">Select Payment Mode</option>
-								<option value="cash" selected>Cash</option>
-							</select>
+							<input type="text" name="pay_amount" id="pay_amount" class="form-control" autocomplete="off" placeholder="Enter Pay Amount" value="<?=number_format(($grand_total_amount-$total_paid_amount),2)?>">
+							<input type="hidden" name="payment_mode" value="cash">
 						</td>
 					</tr>
-					<tr>
-						<td style="text-align:right">Total pay amount</td>
-						<td>
-							<input type="text" name="pay_amount" id="pay_amount" class="form-control" autocomplete="off" placeholder="Enter Pay Amount">
-						</td>
-					</tr>	
 				</tbody>
 			</table>
 		</div>
 			<button type="submit" name="pay" value="submit" class="btn btn-primary">Pay & CheckOut</button>
+			<a href="<?=AUTHOR_URL."booking/pay?id=".urlencode($id).'&gross_amount='.$this->helper->encrypt_sha1($grand_total_amount,true).'&paid_amount='.$this->helper->encrypt_sha1($total_paid_amount,true)?>" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Pay Only</a>
 	</div>
 </div>
 <?= form_close() ?>
@@ -335,35 +318,35 @@ echo form_hidden("checkout_date",$checkout_date);
 </style>
 <script>
 
-$(document).ready(function(){
-	// $("#pay_amount").attr('readonly',true);
-	$(document).on('change',"#payment_mode",function(){
-		if($(this).val()!=''){
-			$("#pay_amount").attr('readonly',false);
-		}else{
-			$("#pay_amount").val('');
-			$("#pay_amount").attr('readonly',true);
-		}
-	});
-	$(document).on('keyup',"#pay_amount",function(){
-		var due_amount = parseFloat($("#due_amount").val());
-		if($(this).val()!=''){
-			if($.isNumeric($(this).val())){
-				if(parseFloat(due_amount)>=parseFloat($(this).val())){
-					$("#due_amount_td").html((parseFloat(due_amount)-parseFloat($(this).val())).toFixed(2));
-				}else{
-					$(this).val("");
-					$("#due_amount_td").html(due_amount);
-					toastr.error("You can't pay more than due amount !");
-				}
-			}else{
-				toastr.error('Please Enter only Numeric value !');
-				$(this).val('');
-			}
-		}else{
-			$("#due_amount_td").html(due_amount);
-		}
-	});
+// $(document).ready(function(){
+// 	// $("#pay_amount").attr('readonly',true);
+// 	$(document).on('change',"#payment_mode",function(){
+// 		if($(this).val()!=''){
+// 			$("#pay_amount").attr('readonly',false);
+// 		}else{
+// 			$("#pay_amount").val('');
+// 			$("#pay_amount").attr('readonly',true);
+// 		}
+// 	});
+// 	$(document).on('keyup',"#pay_amount",function(){
+// 		var due_amount = parseFloat($("#due_amount").val());
+// 		if($(this).val()!=''){
+// 			if($.isNumeric($(this).val())){
+// 				if(parseFloat(due_amount)>=parseFloat($(this).val())){
+// 					$("#due_amount_td").html((parseFloat(due_amount)-parseFloat($(this).val())).toFixed(2));
+// 				}else{
+// 					$(this).val("");
+// 					$("#due_amount_td").html(due_amount);
+// 					toastr.error("You can't pay more than due amount !");
+// 				}
+// 			}else{
+// 				toastr.error('Please Enter only Numeric value !');
+// 				$(this).val('');
+// 			}
+// 		}else{
+// 			$("#due_amount_td").html(due_amount);
+// 		}
+// 	});
 	
-});
+// });
 </script>

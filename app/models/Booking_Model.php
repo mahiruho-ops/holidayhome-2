@@ -693,7 +693,10 @@ class Booking_Model extends CI_Model
         if($this->db->affected_rows()>0){
             $update_room = $this->update_room_checkout($booking_id,$booking_room);
             if($update_room>0){
-                $this->insert_payment($payment);
+                if($payment['amount']>0){
+                    $this->insert_payment($payment);
+                    return true;
+                }
                 return true;
             }
         }else{
