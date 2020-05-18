@@ -18,10 +18,7 @@
             },
             "aoColumns": [null,null,null,null,null,null,null,{"bSortable":false}],
             'fnRowCallback': function (nRow, aData, iDisplayIndex) {
-                // if(aData[5] == 'Deactive')
-                // {
-                //     $(nRow).find('li.hotel_room').remove();
-                // }        
+                $(nRow).find('td:eq(4),td:eq(5),td:eq(6)').addClass('text-right');
             },
         }).fnSetFilteringDelay().dtFilter([
             {column_number: 0, filter_default_label: "[Coupon Code]", filter_type: "text", data: []},

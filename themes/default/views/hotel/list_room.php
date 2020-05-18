@@ -25,6 +25,7 @@
             },
             "aoColumns": [null, null,{"bSearchable":false},null,{"bSortable":false}],
             'fnRowCallback': function (nRow, aData, iDisplayIndex) {
+                $(nRow).find('td:eq(0),td:eq(1)').addClass('text-right');
                 if(aData[5] == 'Deactive')
                 {
                     $(nRow).find('li.hotel_room').remove();

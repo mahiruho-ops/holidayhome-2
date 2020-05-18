@@ -19,7 +19,7 @@ class Facility_Controller extends MY_Controller
             redirect('login');
         }
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('facility'), 'page' => lang('Facility')), array('link' => '#', 'page' => 'List'));
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' =>'#', 'page' => lang('Facilities')));
         $meta = array('page_title' => 'Facility List', 'bc' => $bc);
         $this->page_construct('facility/list_facility', $meta, $this->data);
     }
@@ -49,7 +49,7 @@ class Facility_Controller extends MY_Controller
         else
         {
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => lang('Facility')));
+            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => AUTHOR_URL.'facility', 'page' => lang('Facilities')), array('link'=>'#','page'=>'Add Facility'));
             $meta = array('page_title' => lang('Add Facility'), 'bc' => $bc);
             $this->page_construct('facility/create_facility', $meta, $this->data);
         }
@@ -75,10 +75,10 @@ class Facility_Controller extends MY_Controller
         else
         {
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => lang('Facility')));
-            $meta = array('page_title' => lang('Add Facility'), 'bc' => $bc);
             $this->data['id'] = $id;
             $this->data['sel_facility'] = $this->Facility_Model->select_facility_by_id($id);
+            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => AUTHOR_URL.'facility', 'page' => lang('Facilities')),array('link'=>'#','page'=>$this->data['sel_facility']->name));
+            $meta = array('page_title' => lang('Add Facility'), 'bc' => $bc);
             $this->page_construct('facility/update_facility', $meta, $this->data);
         }
     }

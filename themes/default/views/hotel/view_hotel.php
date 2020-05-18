@@ -238,12 +238,12 @@
                         ?>
                             <tr>
                                 <td><?=$sel_booking_value->user_name?></td>
-                                <td><?=$sel_booking_value->create_date?></td>
-                                <td><?=$sel_booking_value->from_date?></td>
-                                <td><?=$sel_booking_value->to_date?></td>
+                                <td><?=date('d-m-Y h:i A',strtotime($sel_booking_value->create_date))?></td>
+                                <td><?=date('d-m-Y h:i A',strtotime($sel_booking_value->from_date))?></td>
+                                <td><?=date('d-m-Y h:i A',strtotime($sel_booking_value->to_date))?></td>
                                 <td><?=$sel_booking_value->category_name?></td>
-                                <td><?=$sel_booking_value->room_no?></td>
-                                <td><?=$sel_booking_value->rate?></td>
+                                <td class="text-right"><?=$sel_booking_value->room_no?></td>
+                                <td class="text-right"><?=$sel_booking_value->rate?></td>
                             </tr>
                         <?php
                             }

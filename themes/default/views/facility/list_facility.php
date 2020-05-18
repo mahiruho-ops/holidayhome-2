@@ -16,7 +16,10 @@
                 });
                 $.ajax({'dataType': 'json', 'type': 'POST', 'url': sSource, 'data': aoData, 'success': fnCallback});
             },
-            "aoColumns": [null, null,{"bSortable":false}]
+            "aoColumns": [null, null,{"bSortable":false}],
+            'fnRowCallback': function (nRow, aData, iDisplayIndex) {
+                $(nRow).find('td:eq(1)').addClass('text-right');                
+            },
         }).fnSetFilteringDelay().dtFilter([
             {column_number: 0, filter_default_label: "[Facility Name]", filter_type: "text", data: []},
             {column_number: 1, filter_default_label: "[Price]", filter_type: "text", data: []},
@@ -87,7 +90,8 @@
     </div>
     <?= form_close() ?>
 <script type="text/javascript">
-$(document).ready(function () {
+$(document).ready(function () { 
+    // $(".facility").find('td:eq(1)').addClass('text-right');   
     $('#pdf').click(function (event) {
         event.preventDefault();
         window.location.href = "<?=site_url('Ajax/get_facility/pdf/?v=1')?>";

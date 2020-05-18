@@ -94,7 +94,6 @@ class Ajax extends CI_Controller
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
             $edit_link = anchor(AUTHOR_URL.'facility/update-facility?id=$1','<i class="fa fa-edit"></i> Edit Facility');
-            // $delete_link = anchor(AUTHOR_URL.'facility/delete-facility/$1', '<i class="fa fa-file-text-o"></i> Delete Facility');
             $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>Are you Sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'facility/delete-facility?id=$1' . "'>Yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-trash\"></i>Delete Facility</a>";
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action<span class="caret"></span></button>
@@ -407,7 +406,7 @@ class Ajax extends CI_Controller
             $view_link = anchor(AUTHOR_URL.'booking/view?id=$1','<i class="fa fa-file-text-o"></i> View');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
-            . lang('actions') . ' <span class="caret"></span></button>
+            . lang('Action') . ' <span class="caret"></span></button>
             <ul class="dropdown-menu pull-right" role="menu">
                 <li>' . $view_link . '</li>
             </ul>
@@ -420,7 +419,7 @@ class Ajax extends CI_Controller
                 $hotel_id=$q->row()->hotel_id;
             }
             $this->datatables
-            ->select('booking.id,DATE_FORMAT(mcs_booking.create_date,"%d-%m-%Y %H:%i:%s") as create_date,DATE_FORMAT(mcs_booking.from_date,"%d-%m-%Y %H:%i:%s") as from_date,DATE_FORMAT(mcs_booking.to_date,"%d-%m-%Y %H:%i:%s") as to_date, concat(hotel_name ,"," ,StateName, "," ,DistrictName) as address,concat(first_name," ",last_name,", ",phone ) as user_dtl, booking.status ')
+            ->select('booking.id,DATE_FORMAT(mcs_booking.create_date,"%d-%m-%Y %h:%i %p") as create_date,DATE_FORMAT(mcs_booking.from_date,"%d-%m-%Y %h:%i %p") as from_date,DATE_FORMAT(mcs_booking.to_date,"%d-%m-%Y %h:%i %p") as to_date, concat(hotel_name ,"," ,StateName, "," ,DistrictName) as address,concat(first_name," ",last_name,", ",phone ) as user_dtl, booking.status ')
             ->from("booking")
             ->join('hotel_master','booking.hotel_id=hotel_master.id','left')
             ->join('state','hotel_master.state=state.StCode','left')
@@ -613,7 +612,7 @@ class Ajax extends CI_Controller
         if($pdf || $xls)
         {
             $this->db
-            ->select('client_offer_condition.id as id,client_offer_condition.name as offer_name,discount_from,discount_to,rate_in_amount,rate_in_percentage,GROUP_CONCAT(mcs_category.name SEPARATOR " | ") as room_type')
+            ->select('client_offer_condition.id as id,client_offer_condition.name as offer_name,DATE_FORMAT(discount_from,"%d-%m-%Y %h:%i %p") as discount_from,DATE_FORMAT(discount_to,"%d-%m-%Y %h:%i %p") as discount_to,rate_in_amount,rate_in_percentage,GROUP_CONCAT(mcs_category.name SEPARATOR " | ") as room_type')
             ->from("client_offer_condition")
             ->join('client_offer_condition_room_type','client_offer_condition.id=client_offer_condition_room_type.offer_id','left')
             ->join('category','client_offer_condition_room_type.room_type=category.id','left')
@@ -698,13 +697,13 @@ class Ajax extends CI_Controller
             
             $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>Are you sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'offer-condition/delete-condition?id=$1' . "'>Yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-arrow-circle-o-down\"></i>Delete</a>";
             $action = '<div class="text-center"><div class="btn-group text-left">'
-            . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Actions <span class="caret"></span></button>
+            . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action <span class="caret"></span></button>
             <ul class="dropdown-menu pull-right" role="menu">
                 <li>' . $edit_link . '</li>
                 <li>' . $delete_link . '</li>
             </ul>
             </div></div>';
-            $this->datatables->select('client_offer_condition.id as id,client_offer_condition.name as offer_name,discount_from,discount_to,rate_in_amount,concat(rate_in_percentage," %") as rate_in_percentage,GROUP_CONCAT(mcs_category.name SEPARATOR " | ") as room_type,add_discount,status')
+            $this->datatables->select('client_offer_condition.id as id,client_offer_condition.name as offer_name,DATE_FORMAT(discount_from,"%d-%m-%Y %h:%i %p") as discount_from,DATE_FORMAT(discount_to,"%d-%m-%Y %h:%i %p") as discount_to,rate_in_amount,concat(rate_in_percentage," %") as rate_in_percentage,GROUP_CONCAT(mcs_category.name SEPARATOR " | ") as room_type,add_discount,status')
             ->from("client_offer_condition")
             ->join('client_offer_condition_room_type','client_offer_condition.id=client_offer_condition_room_type.offer_id','left')
             ->join('category','client_offer_condition_room_type.room_type=category.id','left')
@@ -770,7 +769,7 @@ class Ajax extends CI_Controller
         if($pdf || $xls)
         {
             $this->db
-            ->select('couponId,couponCode,DATE_FORMAT(effectiveDate,"%d-%m-%Y %H:%i:%s") as effectiveDate,DATE_FORMAT(expiryDate,"%d-%m-%Y %H:%i:%s") as expiryDate,if(discountType="percentage","Percentage","Flat Amount") as discountType,discountValue,minimumBillingAmount,allowedPerUser')
+            ->select('couponId,couponCode,DATE_FORMAT(effectiveDate,"%d-%m-%Y %h:%i %p") as effectiveDate,DATE_FORMAT(expiryDate,"%d-%m-%Y %h:%i %p") as expiryDate,if(discountType="percentage","Percentage","Flat Amount") as discountType,discountValue,minimumBillingAmount,allowedPerUser')
             ->from("coupon")
             ->where('client_id',$this->Client_id);
             $data = $this->db->get()->result();
@@ -855,7 +854,7 @@ class Ajax extends CI_Controller
             $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>Are you sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'coupon/delete?id=$1' . "'>Yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-trash\"></i>Delete</a>";
             $view_link = anchor(AUTHOR_URL.'coupon/view?id=$1','<i class="fa fa-list"></i> View');
             $action = '<div class="text-center"><div class="btn-group text-left">'
-            . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Actions <span class="caret"></span></button>
+            . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action <span class="caret"></span></button>
             <ul class="dropdown-menu pull-right" role="menu">
                 <li>' . $edit_link . '</li>
                 <li>' . $delete_link . '</li>
@@ -863,7 +862,7 @@ class Ajax extends CI_Controller
             </ul>
             </div></div>';
             $this->datatables
-            ->select('couponId,couponCode,DATE_FORMAT(effectiveDate,"%d-%m-%Y %H:%i:%s") as effectiveDate,DATE_FORMAT(expiryDate,"%d-%m-%Y %H:%i:%s") as expiryDate,if(discountType="percentage","Percentage","Flat Amount"),discountValue,minimumBillingAmount,allowedPerUser')
+            ->select('couponId,couponCode,DATE_FORMAT(effectiveDate,"%d-%m-%Y %h:%i %p") as effectiveDate,DATE_FORMAT(expiryDate,"%d-%m-%Y %h:%i %p") as expiryDate,if(discountType="percentage","Percentage","Flat Amount"),discountValue,minimumBillingAmount,allowedPerUser')
             ->from("coupon")
             ->where('client_id',$this->Client_id);
             $this->datatables->add_column("Actions", $action, "encrypt_sha1(couponId)")->unset_column('couponId');
@@ -1028,7 +1027,7 @@ public function fb_login(){
         $view_link = anchor(AUTHOR_URL.'query/view?id=$1&token_id=$2','<i class="fa fa-eye"></i> View');
         $close_link = "<a href='#' class='po' title='<b>Close</b>' data-content=\"<p>Are you sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'query/close?id=$1&token_id=$2' . "'>Yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-window-close\"></i>Close</a>";
         $action = '<div class="text-center"><div class="btn-group text-left">'
-        . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Actions <span class="caret"></span></button>
+        . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action <span class="caret"></span></button>
         <ul class="dropdown-menu pull-right" role="menu">
             <li class="reply">' . $reply_link . '</li>
             <li>' . $view_link . '</li>
@@ -1036,7 +1035,7 @@ public function fb_login(){
         </ul>
         </div></div>';
         $this->datatables
-        ->select('id,token_id,first_name,last_name,contact,create_date,update_date,status')
+        ->select('id,token_id,first_name,last_name,contact,DATE_FORMAT(create_date,"%d-%m-%Y %h:%i %p") as create_date,DATE_FORMAT(update_date,"%d-%m-%Y %h:%i %p") as update_date,status')
         ->from("users_query");
         $this->datatables->add_column("Actions", $action, "id,token_id")->unset_column('id');
         echo $this->datatables->generate();

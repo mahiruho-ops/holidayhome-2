@@ -99,7 +99,7 @@ echo form_hidden("checkout_date",$checkout_date);
 									$diff = strtotime($exp_booking_from_date) - strtotime($exp_checkout_date); 
 									$diff_day = abs(round($diff / 86400));
 									if($final_exp_checkout_time[0]<=24 && $final_exp_checkout_time[0]>=$final_exp_booking_to_time[0]){
-										if($final_exp_checkout_time[1]>'00'){
+										if($final_exp_checkout_time[1]>$final_exp_booking_to_time[1]){
 											$day = $diff_day+1;
 										}else{
 											$day = $diff_day;
@@ -299,7 +299,7 @@ echo form_hidden("checkout_date",$checkout_date);
 						<td></td>
 						<td></td>
 						<td>
-							<input type="text" name="pay_amount" id="pay_amount" class="form-control" autocomplete="off" placeholder="Enter Pay Amount" value="<?=number_format(($grand_total_amount-$total_paid_amount),2)?>">
+							<input type="text" name="pay_amount" id="pay_amount" class="form-control text-right" autocomplete="off" placeholder="Enter Pay Amount" value="<?=number_format(($grand_total_amount-$total_paid_amount),2)?>">
 							<input type="hidden" name="payment_mode" value="cash">
 						</td>
 					</tr>

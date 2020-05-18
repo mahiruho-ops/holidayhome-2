@@ -34,7 +34,7 @@
 								?>
 										<tr>
 											<td><?=$facility_value->name?></td>
-											<td><?=$facility_value->price?></td>
+											<td class="text-right"><?=$facility_value->price?></td>
 										</tr>
 								<?php
 									}

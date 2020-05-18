@@ -16,7 +16,10 @@
                 });
                 $.ajax({'dataType': 'json', 'type': 'POST', 'url': sSource, 'data': aoData, 'success': fnCallback});
             },
-            "aoColumns": [null, null, null, null, null,null,null,null,{"bSortable":false}]
+            "aoColumns": [null, null, null, null, null,null,null,null,{"bSortable":false}],
+            'fnRowCallback': function (nRow, aData, iDisplayIndex) {
+                $(nRow).find('td:eq(3),td:eq(4)').addClass('text-right');     
+            },
         }).fnSetFilteringDelay().dtFilter([
             {column_number: 0, filter_default_label: "[Offer Name]", filter_type: "text", data: []},
             {column_number: 1, filter_default_label: "[From]", filter_type: "text", data: []},

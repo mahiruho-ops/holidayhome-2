@@ -56,7 +56,7 @@
                                             <div class="form-group">
                                                 <?php echo lang('phone', 'phone'); ?>
                                                 <div class="controls">
-                                                    <input type="tel" name="phone" class="form-control" id="phone" value="<?= $user->phone ?>"/>
+                                                    <input type="tel" name="phone" class="form-control text-right" id="phone" value="<?= $user->phone ?>"/>
                                                 </div>
                                             </div>
                                             <div class="form-group">
@@ -97,7 +97,7 @@
                                             <div class="form-group">
                                                 <label for="pinCode">Pin Code</label>
                                                 <div class="controls">
-                                                    <input type="text" class="form-control" id="pinCode" name="pincode" pattern="[0-9]{6}|[0-9]{3}\s[0-9]{3}" value="<?=(isset($_POST['pincode'])?$_POST['pincode']:$user->pincode)?>" data-bv-regexp-message="Please enter a valid pin code"/>
+                                                    <input type="text" class="form-control text-right" id="pinCode" name="pincode" pattern="[0-9]{6}|[0-9]{3}\s[0-9]{3}" value="<?=(isset($_POST['pincode'])?$_POST['pincode']:$user->pincode)?>" data-bv-regexp-message="Please enter a valid pin code"/>
                                                     
                                                 </div>
                                             </div>

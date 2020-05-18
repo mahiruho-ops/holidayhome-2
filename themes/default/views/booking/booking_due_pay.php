@@ -17,15 +17,15 @@
                     <table class="table table-responsive">
                         <tr>
                             <td>Gross Amount</td>
-                            <td><?=number_format($gross_amount,2)?></td>
+                            <td class="text-right"><?=number_format($gross_amount,2)?></td>
                         </tr>
                         <tr>
                             <td>Paid Amount</td>
-                            <td><?=number_format($paid_amount,2)?></td>
+                            <td class="text-right"><?=number_format($paid_amount,2)?></td>
                         </tr>
                         <tr>
                             <td>Due Amount</td>
-                            <td><input type="text" name="pay_amount" class="form-control" value="<?=number_format(($gross_amount - $paid_amount),2)?>" required></td>
+                            <td><input type="text" name="pay_amount" class="form-control text-right" value="<?=number_format(($gross_amount - $paid_amount),2)?>" required></td>
                         </tr>
                         <tr>
                             <td>Payment Mode</td>

@@ -19,7 +19,7 @@ class Category_Controller extends MY_Controller
             redirect('admin/login');
         }
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-        $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/category'), 'page' => lang('Room Types')), array('link' => '#', 'page' => 'List'));
+        $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => '#', 'page' => lang('Room Types')));
         $meta = array('page_title' => 'Room Type List', 'bc' => $bc);
         $this->page_construct('category/list_category', $meta, $this->data);
     }
@@ -48,7 +48,7 @@ class Category_Controller extends MY_Controller
         else
         {
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-            $bc = array(array('link' => base_url('admin'), 'page' => lang('home')),array('link'=>base_url('admin/category'),'page'=>"Room Types"), array('link' => '#', 'page' => lang('New Room Type')));
+            $bc = array(array('link' => base_url('admin'), 'page' => lang('home')),array('link'=>AUTHOR_URL.'category','page'=>"Room Types"), array('link' => '#', 'page' => lang('Add Room Type')));
             $meta = array('page_title' => lang('New Room Type'), 'bc' => $bc);
             $this->data['sel_facility'] = $this->Facility_Model->select_facility();
             $this->page_construct('category/create_category', $meta, $this->data);
@@ -76,7 +76,7 @@ class Category_Controller extends MY_Controller
             $sel_cat = $this->Category_Model->select_category_by_id($id);
             $this->data['sel_category'] = $sel_cat;
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-            $bc = array(array('link' => base_url('admin'), 'page' => lang('home')),array('link'=>base_url('admin/category'),'page'=>'Room Types'), array('link' => '#', 'page' => $sel_cat->name));
+            $bc = array(array('link' => base_url('admin'), 'page' => lang('home')),array('link'=>AUTHOR_URL.'category','page'=>'Room Types'), array('link' => '#', 'page' => $sel_cat->name));
             $meta = array('page_title' => lang('Update Room Type'), 'bc' => $bc);
             $this->data['sel_facility'] = $this->Facility_Model->select_facility();
             $this->page_construct('category/update_category', $meta, $this->data);

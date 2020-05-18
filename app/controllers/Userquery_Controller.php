@@ -71,7 +71,7 @@ class Userquery_Controller extends MY_Controller
         $this->data['token_id'] = $token_id;
         $this->data['sel_msgs'] = $this->Userquery_Model->sel_querys($id,$token_id);
 		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-        $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/query'), 'page' => 'Queries'), array('link' => '#', 'page' => 'Reply'));
+        $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/query'), 'page' => 'Queries'), array('link' => site_url('admin/query/view?id='.$id.'&token_id='.$token_id), 'page' => $token_id), array('link' => '#', 'page' => 'Reply'));
         $meta = array('page_title' => 'User Query List', 'bc' => $bc);
 		$this->page_construct('contact/reply', $meta, $this->data);
 		}
@@ -109,7 +109,7 @@ class Userquery_Controller extends MY_Controller
         $token_id = $this->input->get_post('token_id');
         $this->data['sel_msgs'] = $this->Userquery_Model->sel_querys($this->helper->decrypt_sha1($id),$this->helper->decrypt_sha1($token_id));
 		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-        $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/query'), 'page' => lang('User Query')), array('link' => '#', 'page' => 'View'));
+        $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/query'), 'page' => lang('Queries')), array('link' => '#', 'page' => $token_id));
         $meta = array('page_title' => 'User Query View', 'bc' => $bc);
 		$this->page_construct('contact/view', $meta, $this->data);
     }

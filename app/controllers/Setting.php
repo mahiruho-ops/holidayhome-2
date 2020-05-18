@@ -33,7 +33,7 @@ class Setting extends MY_Controller
         else
         {
           $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-          $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('setting/user-permission'), 'page' => lang('User Permission')));
+          $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => base_url('admin/users'), 'page' => lang('Users')), array('link' => '#', 'page' => lang('User Permission')));
           $meta = array('page_title' => 'User Permission', 'bc' => $bc);
           $this->load->model('Settings_model');
           $this->data['menu'] = $this->Settings_model->menu_tree();

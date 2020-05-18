@@ -19,14 +19,12 @@
         }
         public function index(){
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-            $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/coupon/list'), 'page' => lang('Coupons')), array('link' => '#', 'page' => 'List'));
+            $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' =>'#', 'page' => lang('Coupons')));
             $meta = array('page_title' => 'Coupon List', 'bc' => $bc);
             $this->page_construct('coupon/list', $meta, $this->data);
         }
         public function create()
         {
-            // var_dump($this->input->post());
-            // die();
             $this->form_validation->set_rules('coupon_id', 'Coupon Code', 'required|max_length[10]|is_unique[coupon.couponCode]');
             $this->form_validation->set_rules('effectiveDate', 'Effective Date', 'required');
             $this->form_validation->set_rules('expiryDate', 'Expiry Date', 'required');
@@ -95,7 +93,7 @@
                     $user_array[$user_value->user_id] = $user_value->first_name." ".$user_value->last_name." ( ".$user_value->group_name." )";
                 }
                 $this->data['users'] = $user_array;
-                $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/coupon/list'), 'page' => lang('Coupons')), array('link' => '#', 'page' => lang('Create_Coupon')));
+                $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => AUTHOR_URL.'coupon/list', 'page' => lang('Coupons')), array('link' => '#', 'page' => lang('Create_Coupon')));
                 $meta = array('page_title' => lang('Coupons'), 'bc' => $bc);
                 $this->page_construct('coupon/create', $meta, $this->data);
             }
@@ -180,18 +178,13 @@
                 $this->data['coupon_group'] = $this->Coupon_model->get_coupon_group($id);
                 $this->data['coupon_group_dept'] = $this->Coupon_model->get_coupon_group_dept($id);
                 $this->data['coupon_user'] = $this->Coupon_model->get_coupon_user($id);
-                // print_r("<pre>");
-                // print_r($this->data['coupon_dtl']);
-                // die();
-                $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => base_url('admin/coupon/list'), 'page' => 'Coupons'),array('link'=>'#','page'=>$this->data['coupon_dtl']->couponCode));
+                $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => AUTHOR_URL.'coupon/list', 'page' => 'Coupons'),array('link'=>'#','page'=>$this->data['coupon_dtl']->couponCode));
                 $meta = array('page_title' => lang('Coupons'), 'bc' => $bc);
                 $this->page_construct('coupon/edit', $meta, $this->data);
             }
         }
         public function check_coupon_for_user(){
             $details=array('user_id'=>39,'hotel_id'=>39,'amount'=>1400);
-            //var_dump($details);die();
-
             $user_id=$details['user_id'];
             $hotel_id=$details['hotel_id'];
             $amount=$details['amount'];
@@ -243,7 +236,7 @@
             }
             $this->data['departments'] = $department_array;
             $this->data['sel_coupon'] = $this->Coupon_model->select_coupon_by_id($this->helper->decrypt_sha1($id));
-            $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/coupons'), 'page' => lang('Coupons')), array('link' => '#', 'page' => lang('View_Coupon')));
+            $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => AUTHOR_URL.'coupon/list', 'page' => lang('Coupons')), array('link' => '#', 'page' => lang('View_Coupon')));
             $meta = array('page_title' => lang('Coupons'), 'bc' => $bc);
             $this->page_construct('coupon/view', $meta, $this->data);
         }

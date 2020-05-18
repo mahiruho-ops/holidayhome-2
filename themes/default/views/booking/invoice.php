@@ -79,7 +79,7 @@
 									$diff = strtotime($exp_booking_from_date) - strtotime($exp_checkout_date); 
 									$diff_day = abs(round($diff / 86400));
 									if($final_exp_checkout_time[0]<=24 && $final_exp_checkout_time[0]>=$final_exp_booking_to_time[0]){
-										if($final_exp_checkout_time[1]>'00'){
+										if($final_exp_checkout_time[1]>$final_exp_booking_to_time[1]){
 											$day = $diff_day+1;
 										}else{
 											$day = $diff_day;

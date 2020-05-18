@@ -59,36 +59,36 @@
 							?>
 							<tr>
 								<td><?=$room->name?> x <?=$room->n_o_r?> <b>Room(s)</b> <b>For <?=$day?> Night(s)</b></td>
-								<td><?=$room->room_nos?></td>
-								<td><?=$room->rate?></td>
-								<td><?=$room->rate * $day * $room->n_o_r?></td>
+								<td class="text-right"><?=$room->room_nos?></td>
+								<td class="text-right"><?=$room->rate?></td>
+								<td class="text-right"><?=$room->rate * $day * $room->n_o_r?></td>
 							</tr>
 							<?php
 							}
 					?>
 						<tr>
 							<td colspan="3" style="text-align: right !important;">Total Room Price</td>
-							<td><?=$total_room_price?></td>
+							<td class="text-right"><?=$total_room_price?></td>
 						</tr>
 						<tr>
 							<td colspan="3" style="text-align: right !important;">GST Amount</td>
-							<td><?=$booking->tax_amount?></td>
+							<td class="text-right"><?=$booking->tax_amount?></td>
 						</tr>
 						<tr>
 							<td colspan="3" style="text-align: right !important;">Additional Tax</td>
-							<td><?=$booking->additional_tax?></td>
+							<td class="text-right"><?=$booking->additional_tax?></td>
 						</tr>
 						<tr>
 							<td colspan="3" style="text-align: right !important;">Coupon Discount</td>
-							<td><?=$booking->coupon_discount?></td>
+							<td class="text-right"><?=$booking->coupon_discount?></td>
 						</tr>
 						<tr>
 							<td colspan="3" style="text-align: right !important;">Additional Discount</td>
-							<td><?=$booking->discount_amount?></td>
+							<td class="text-right"><?=$booking->discount_amount?></td>
 						</tr>
 						<tr>
 							<td colspan="3" style="text-align: right !important;">Gross Amount</td>
-							<td><?=$booking->gross_amount?></td>
+							<td class="text-right"><?=$booking->gross_amount?></td>
 						</tr>
 					<?php
 						}
@@ -120,21 +120,21 @@
 									<?=date("D, d M Y, h:i A",strtotime($success_payment_detail_value->create_date))?>
 								</td>
 								<td><?=$success_payment_detail_value->payment_mode?></td>
-								<td><?=$success_payment_detail_value->amount?></td>
+								<td class="text-right"><?=$success_payment_detail_value->amount?></td>
 							</tr>
 					<?php
 							}
 					?>
 						<tr>
 							<td colspan="2" style="text-align: right !important;">Total Paid Amount</td>
-							<td><?=$total_paid_amount?></td>
+							<td class="text-right"><?=$total_paid_amount?></td>
 						</tr>
 						<?php
 							if($booking->checkout_status=="No"){
 						?>
 							<tr>
 								<td colspan="2" style="text-align: right !important;">Due Amount</td>
-								<td><?=$booking->gross_amount-$total_paid_amount?></td>
+								<td class="text-right"><?=$booking->gross_amount-$total_paid_amount?></td>
 							</tr>
 						<?php
 							}
@@ -171,8 +171,8 @@
 					?>
 							<tr>
 								<td><?=$sel_checkin_details_value->name?></td>
-								<td><?=$sel_checkin_details_value->age?></td>
-								<td><?=$sel_checkin_details_value->contact?></td>
+								<td class="text-right"><?=$sel_checkin_details_value->age?></td>
+								<td class="text-right"><?=$sel_checkin_details_value->contact?></td>
 								<td><?=$sel_checkin_details_value->id_type?></td>
 								<td><?=$sel_checkin_details_value->id_no?></td>
 								<td><?=date("D, d M Y, h:i A",strtotime($sel_checkin_details_value->checkin_date))?></td>
@@ -212,12 +212,12 @@
 					?>
 							<tr>
 								<td><?=date("D, d M Y, h:i A",strtotime($sel_extea_exp_value->order_date))?></td>
-								<td><?=$sel_extea_exp_value->room_no?></td>
+								<td class="text-right"><?=$sel_extea_exp_value->room_no?></td>
 								<td><?=$sel_extea_exp_value->description?></td>
-								<td><?=$sel_extea_exp_value->rate?></td>
-								<td><?=$sel_extea_exp_value->quantity?></td>
-								<td><?=$sel_extea_exp_value->gst." %"?></td>
-								<td><?=$sel_extea_exp_value->total_amount?></td>
+								<td class="text-right"><?=$sel_extea_exp_value->rate?></td>
+								<td class="text-right"><?=$sel_extea_exp_value->quantity?></td>
+								<td class="text-right"><?=$sel_extea_exp_value->gst." %"?></td>
+								<td class="text-right"><?=$sel_extea_exp_value->total_amount?></td>
 								<?php
 									if($booking->status!="CheckOut"){
 								?>

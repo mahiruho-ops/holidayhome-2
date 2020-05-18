@@ -48,7 +48,7 @@ class Booking_Controller extends MY_Controller
 
 		}
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/search'), 'page' => lang('Hotel Booking')));
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link'=>AUTHOR_URL.'booking/list','page'=>'Bookings'), array('link' => site_url('admin/booking/search'), 'page' => lang('Hotel Booking')));
         $meta = array('page_title' => 'Hotel Booking', 'bc' => $bc);
         $this->data['state']=$this->Hotel_Model->getStatedata();
         $this->page_construct('booking/booking', $meta, $this->data);
@@ -227,7 +227,7 @@ class Booking_Controller extends MY_Controller
 			$this->data['id'] = $booking_id;
 			$this->data['sel_room'] = $this->Booking_Model->select_room_by_booking_id($this->helper->decrypt_sha1($booking_id));
 			$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-			$bc = array(array('link' => base_url(), 'page' => lang('home')),array('link' => site_url('admin/booking/list'), 'page' => lang('Booking')),array('link' => site_url('admin/booking/view?id='.urlencode($booking_id)), 'page' => $order_id), array('link' =>"#", 'page' => lang('Add expenses')));
+			$bc = array(array('link' => base_url(), 'page' => lang('home')),array('link' => site_url('admin/booking/list'), 'page' => lang('Bookings')),array('link' => site_url('admin/booking/view?id='.urlencode($booking_id)), 'page' => $order_id), array('link' =>"#", 'page' => lang('Add expenses')));
 			$meta = array('page_title' => 'Add expenses', 'bc' => $bc);
 			
 			$this->page_construct('booking/extra_charges', $meta, $this->data);
@@ -494,7 +494,7 @@ class Booking_Controller extends MY_Controller
 		}
 		if($this->form_validation->run()===true && $this->Booking_Model->update_extra_expances($data,$this->helper->decrypt_sha1($id),$this->helper->decrypt_sha1($booking_id))){
 			$this->session->set_flashdata('message','data updated Successfully !');
-			redirect(AUTHOR_URL.'booking/view?id='.$booking_id);
+			redirect(AUTHOR_URL.'booking/view?id='.urlencode($booking_id));
 			
 		}else{
 			$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');

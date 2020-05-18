@@ -15,13 +15,13 @@
                 <div class="col-sm-4">
                     <div class="form-group">
                         <label for="room_no">Room No</label>
-                        <input type="text" name="room_no" id="room_no" class="form-control" placeholder="Enter Room No" value="<?=$get_room->room_no?>">
+                        <input type="text" name="room_no" id="room_no" class="form-control text-right" placeholder="Enter Room No" value="<?=$get_room->room_no?>">
                     </div>
                 </div>
                 <div class="col-sm-4">
                     <div class="form-group">
                         <label for="floor_no">Floor No</label>
-                        <input type="text" name="floor_no" id="floor_no" class="form-control" placeholder="Enter Floor No" value="<?=$get_room->floor_no?>">
+                        <input type="text" name="floor_no" id="floor_no" class="form-control text-right" placeholder="Enter Floor No" value="<?=$get_room->floor_no?>">
                     </div>
                 </div>
                 <div class="col-sm-4">
@@ -62,17 +62,17 @@
                                     <th>
                                         <?=$value->name?>
                                     </th>
-                                    <td>
+                                    <td class="text-right">
                                         <?=$value->price?>
                                     </td>
-                                    <td>
+                                    <td class="text-right">
                                         <?=$value->adult_capacity?>
                                     </td>
-                                    <td>
+                                    <td class="text-right">
                                         <?=$value->child_capacity?>
                                     </td>
                                     <td>
-                                        <input type="text" name='parity[]' class="form-control" value="<?php foreach ($room_cat as $k => $val) { echo $value->cat_id==$val->room_type?$val->parity:''; }?>">
+                                        <input type="text" name='parity[]' class="form-control text-right" value="<?php foreach ($room_cat as $k => $val) { echo $value->cat_id==$val->room_type?$val->parity:''; }?>">
                                     </td>
                                 </tr>
                                 <?php

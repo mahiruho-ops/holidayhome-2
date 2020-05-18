@@ -64,13 +64,13 @@ echo form_hidden('id',$id);
                                             <input type="text" name="description[]" class="form-control serach_expe" id="serach_expe_0" autocomplete="off">
                                         </td>
                                         <td>
-                                            <input type="text" name="rate[]" id="rate_0"  class="form-control rate">
+                                            <input type="text" name="rate[]" id="rate_0"  class="form-control rate text-right">
                                         </td>
                                         <td>
-                                            <input type="text" name="quantity[]" id="quantity_0"  class="form-control quantity">
+                                            <input type="text" name="quantity[]" id="quantity_0"  class="form-control quantity text-right">
                                         </td>
                                         <td>
-                                            <select name="gst[]" id="gst_0" class="form-control gst">
+                                            <select name="gst[]" id="gst_0" class="form-control gst text-right">
                                                 <option value="">Select GST</option>
                                                 <option value="0">0%</option>
                                                 <option value="5">5%</option>
@@ -81,7 +81,7 @@ echo form_hidden('id',$id);
                                             <input type="hidden" name="gst_amount[]" id="gst_amount_0" value=''>
                                         </td>
                                         <td>
-                                            <input type="text" name="amount[]" id="amount_0"  class="form-control" readonly>
+                                            <input type="text" name="amount[]" id="amount_0"  class="form-control text-right" readonly>
                                         </td>
                                         <td>
                                             <button type="button" id="addrow"  class="btn btn-default btn-add">+</button>
@@ -112,7 +112,7 @@ echo form_hidden('id',$id);
 $(document).ready(function(){
     var counter = 1;
     $("#addrow").click(function(){
-        $("#myTable").append('<tr id="row_'+counter+'"><td class="col-sm-3"><input type="text" name="description[]"  class="form-control serach_expe" id="serach_expe_'+counter+'" autocomplete="off"></td><td class="col-sm-2"><input type="text" name="rate[]" id="rate_'+counter+'" class="form-control rate"></td><td class="col-sm-2"><input type="text" name="quantity[]" id="quantity_'+counter+'" class="form-control quantity"></td><td class="col-sm-2"><select name="gst[]" id="gst_'+counter+'" class="form-control gst"><option value="">Select GST</option><option value="0">0%</option><option value="5">5%</option><option value="12">12%</option><option value="18">18%</option><option value="28">28%</option></select><input type="hidden" name="gst_amount[]" id="gst_amount_'+counter+'"></td><td class="col-sm-3"><input type="text" name="amount[]" id="amount_'+counter+'"  class="form-control" readonly></td><td><button type="button" class="ibtnDel btn btn-md btn-danger" id="'+counter+'" onclick="remove_row(this.id)">-</button></td></tr>');
+        $("#myTable").append('<tr id="row_'+counter+'"><td class="col-sm-3"><input type="text" name="description[]"  class="form-control serach_expe" id="serach_expe_'+counter+'" autocomplete="off"></td><td class="col-sm-2"><input type="text" name="rate[]" id="rate_'+counter+'" class="form-control rate text-right"></td><td class="col-sm-2"><input type="text" name="quantity[]" id="quantity_'+counter+'" class="form-control quantity text-right"></td><td class="col-sm-2"><select name="gst[]" id="gst_'+counter+'" class="form-control gst text-right"><option value="">Select GST</option><option value="0">0%</option><option value="5">5%</option><option value="12">12%</option><option value="18">18%</option><option value="28">28%</option></select><input type="hidden" name="gst_amount[]" id="gst_amount_'+counter+'"></td><td class="col-sm-3"><input type="text" name="amount[]" id="amount_'+counter+'"  class="form-control text-right" readonly></td><td><button type="button" class="ibtnDel btn btn-md btn-danger" id="'+counter+'" onclick="remove_row(this.id)">-</button></td></tr>');
         $("#facility_name_"+counter).select2();
         $("#gst_"+counter).select2();
         counter++;

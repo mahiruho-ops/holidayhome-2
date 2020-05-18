@@ -16,13 +16,13 @@
                 <div class="col-sm-4">
                     <div class="form-group">
                         <label for="room_no">Room No</label>
-                        <input type="text" name="room_no" id="room_no" class="form-control" placeholder="Enter Room No">
+                        <input type="text" name="room_no" id="room_no" class="form-control text-right" placeholder="Enter Room No">
                     </div>
                 </div>
                 <div class="col-sm-4">
                     <div class="form-group">
                         <label for="floor_no">Floor No</label>
-                        <input type="text" name="floor_no" id="floor_no" class="form-control" placeholder="Enter Floor No">
+                        <input type="text" name="floor_no" id="floor_no" class="form-control text-right" placeholder="Enter Floor No">
                     </div>
                 </div>
                 <div class="col-sm-4">
@@ -62,17 +62,17 @@
                                     <th>
                                         <?=$value->name?>
                                     </th>
-                                    <td>
+                                    <td class="text-right">
                                         <?=$value->price?>
                                     </td>
-                                    <td>
+                                    <td class="text-right">
                                         <?=$value->adult_capacity?>
                                     </td>
-                                    <td>
+                                    <td class="text-right">
                                         <?=$value->child_capacity?>
                                     </td>
                                     <td>
-                                        <input type="text" name='parity[]' class="form-control">
+                                        <input type="text" name='parity[]' class="form-control text-right">
                                     </td>
                                 </tr>
                                 <?php

@@ -145,14 +145,14 @@
             <div class="col-sm-4">
                 <div class="form-group">
                     <label for="pin_code">Pin Code</label>
-                    <input type="text" name="pin_code" id="pin_code" class="form-control"
+                    <input type="text" name="pin_code" id="pin_code" class="form-control text-right"
                         value="<?=set_value('pin_code')?>" placeholder="Pin Code" required>
                 </div>
             </div>
             <div class="col-sm-4">
                 <div class="form-group">
                     <label for="contact">Contact</label>
-                    <input type="text" name="contact" id="contact" class="form-control"
+                    <input type="text" name="contact" id="contact" class="form-control text-right"
                         value="<?=set_value('contact')?>" placeholder="Contact">
                 </div>
             </div>
@@ -171,7 +171,7 @@
             <div class="col-sm-4">
                 <div class="form-group">
                     <label for="booking_before_day">Booking Before Day</label>
-                    <input type="text" name="booking_before_day" id="booking_before_day" class="form-control" placeholder="Please Enter Booking Before Day" value="<?=set_value('booking_before_day')?>">
+                    <input type="text" name="booking_before_day" id="booking_before_day" class="form-control text-right" placeholder="Please Enter Booking Before Day" value="<?=set_value('booking_before_day')?>">
                 </div>
             </div>
             <div class="col-sm-12">
@@ -235,23 +235,32 @@
                         ?>
                   
                         <tr>
-                            <td><label><input type="checkbox" data-gcheck="#category_adult<?=$category->id?>,#category_price<?=$category->id?>,#category_child<?=$category->id?>"  <?=$checked?>/>
-                                    <?=$category->name?></label></td>
-                            <td><input type="text" id="category_adult<?=$category->id?>"
+                            <td>
+                                <label>
+                                    <input type="checkbox" data-gcheck="#category_adult<?=$category->id?>,#category_price<?=$category->id?>,#category_child<?=$category->id?>"  <?=$checked?>/><?=$category->name?>
+                                </label>
+                            </td>
+                            <td>
+                                <input type="text" id="category_adult<?=$category->id?>"
                                     name="hotel_category[<?=$category->id?>][adult_capacity]"
                                     value="<?=set_value('hotel_category[' . $category->id . ']')?>"
-                                    class="form-control roomType" required <?=$disabled?>></td>
-                            <td><input type="text" id="category_child<?=$category->id?>"
+                                    class="form-control roomType text-right" required <?=$disabled?>>
+                            </td>
+                            <td>
+                                <input type="text" id="category_child<?=$category->id?>"
                                     name="hotel_category[<?=$category->id?>][child_capacity]"
                                     value="<?=set_value('hotel_category[' . $category->id . ']')?>"
-                                    class="form-control roomType" required <?=$disabled?>></td>
-                            <td><input type="text" id="category_price<?=$category->id?>"
+                                    class="form-control roomType text-right" required <?=$disabled?>>
+                            </td>
+                            <td>
+                                <input type="text" id="category_price<?=$category->id?>"
                                     name="hotel_category[<?=$category->id?>][price]"
                                     value="<?=set_value('hotel_category[' . $category->id . ']')?>"
-                                    class="form-control roomType" required <?=$disabled?>></td>
+                                    class="form-control roomType text-right" required <?=$disabled?>>
+                            </td>
                         </tr>
                         <?php
-                  }
+                    }
                 }
                 else{
                   ?>

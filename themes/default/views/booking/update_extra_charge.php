@@ -62,13 +62,13 @@ echo form_hidden('booking_id',$booking_id);
                                             <input type="text" name="description" class="form-control serach_expe" id="serach_expe_0" autocomplete="off" value="<?=$sel_exp->description?>">
                                         </td>
                                         <td>
-                                            <input type="text" name="rate" id="rate_0"  class="form-control rate" value="<?=$sel_exp->rate?>">
+                                            <input type="text" name="rate" id="rate_0"  class="form-control rate text-right" value="<?=$sel_exp->rate?>">
                                         </td>
                                         <td>
-                                            <input type="text" name="quantity" id="quantity_0"  class="form-control quantity" value="<?=$sel_exp->quantity?>">
+                                            <input type="text" name="quantity" id="quantity_0"  class="form-control quantity text-right" value="<?=$sel_exp->quantity?>">
                                         </td>
                                         <td>
-                                            <select name="gst" id="gst_0" class="form-control gst">
+                                            <select name="gst" id="gst_0" class="form-control gst text-right">
                                                 <option value="">Select GST</option>
                                                 <option value="0" <?=$sel_exp->gst=='0'?"selected":""?>>0%</option>
                                                 <option value="5" <?=$sel_exp->gst=='5'?"selected":""?>>5%</option>
@@ -79,7 +79,7 @@ echo form_hidden('booking_id',$booking_id);
                                             <input type="hidden" name="gst_amount" id="gst_amount_0" value=''>
                                         </td>
                                         <td>
-                                            <input type="text" name="amount" id="amount_0"  class="form-control" value="<?=$sel_exp->total_amount?>" readonly>
+                                            <input type="text" name="amount" id="amount_0"  class="form-control text-right" value="<?=$sel_exp->total_amount?>" readonly>
                                         </td>
                                     </tr>
                                 </tbody>

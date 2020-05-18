@@ -68,13 +68,13 @@
             <div class="col-sm-4">
                 <div class="form-group">
                     <label for="offer_rate_amount">Amount</label>
-                    <input type="text" name="offer_rate_amount" id="offer_rate_amount" class="form-control" value="<?=set_value('offer_rate_amount')?>" autocomplete="off" placeholder="Value as Amount" onkeyup="chek_number(this.id)";>
+                    <input type="text" name="offer_rate_amount" id="offer_rate_amount" class="form-control text-right" value="<?=set_value('offer_rate_amount')?>" autocomplete="off" placeholder="Value as Amount" onkeyup="chek_number(this.id)";>
                 </div>
             </div>
             <div class="col-sm-4">
                 <div class="form-group">
                     <label for="offer_rate_percentage">Percentage</label>
-                    <input type="text" name="offer_rate_percentage" id="offer_rate_percentage" class="form-control" value="<?=set_value('offer_rate_percentage')?>" autocomplete="off" placeholder="Value as Percentage" onkeyup="chek_number(this.id)";>
+                    <input type="text" name="offer_rate_percentage" id="offer_rate_percentage" class="form-control text-right" value="<?=set_value('offer_rate_percentage')?>" autocomplete="off" placeholder="Value as Percentage" onkeyup="chek_number(this.id)";>
                 </div>
             </div>
             

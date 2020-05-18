@@ -14,7 +14,7 @@
         ?>
         <div class="col-sm-12">
             <div class="panel panel-default">
-              <div class="panel-heading mainbg"><?=$sel_msgs_value->first_name.' '.$sel_msgs_value->last_name.', '.$sel_msgs_value->create_date?></div>
+              <div class="panel-heading mainbg"><?=$sel_msgs_value->first_name.' '.$sel_msgs_value->last_name.', '.date('D, d M, Y h:i A',strtotime($sel_msgs_value->create_date))?></div>
               <div class="panel-body">
                 <?=$sel_msgs_value->query?><br>
                 <?php

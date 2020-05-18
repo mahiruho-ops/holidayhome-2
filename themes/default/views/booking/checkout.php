@@ -127,17 +127,22 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                         ?>
                                     </select>
                                 </td>
-                                <td>
-                                <input type="hidden" name="room[<?=$room_dtl_key?>][not_select_room]" value="<?=implode($not_select_room,',')?>">
-                                <input type="hidden" name="room[<?=$room_dtl_key?>][rate]" value="<?=$room_dtl_value->price?>"><?=$room_dtl_value->price?></td>
-                                <td><input type="hidden" name="room[<?=$room_dtl_key?>][cost]" value="<?=$room_dtl_value->total_room_price?>"><?=$room_dtl_value->total_room_price* ($diff->days==0?1:$diff->days)?></td>
+                                <td class="text-right">
+                                    <input type="hidden" name="room[<?=$room_dtl_key?>][not_select_room]" value="<?=implode($not_select_room,',')?>">
+                                    <input type="hidden" name="room[<?=$room_dtl_key?>][rate]" value="<?=$room_dtl_value->price?>"><?=$room_dtl_value->price?>
+                                </td>
+                                <td class="text-right">
+                                    <input type="hidden" name="room[<?=$room_dtl_key?>][cost]" value="<?=$room_dtl_value->total_room_price?>"><?=$room_dtl_value->total_room_price* ($diff->days==0?1:$diff->days)?>
+                                </td>
                             </tr>
                         <?php
                             }
                         ?>
                         <tr>
                             <td colspan="3" style="text-align: right !important;">Room Amount&nbsp;&nbsp;:</td>
-                            <td id="total_room_price"><input type="hidden" name="all_room_price" id="all_room_price" value="<?=$total_room_price?>"><?=$total_room_price?></td>
+                            <td id="total_room_price" class="text-right">
+                                <input type="hidden" name="all_room_price" id="all_room_price" value="<?=$total_room_price?>"><?=$total_room_price?>
+                            </td>
                         </tr>
                         <tr>
                             <td colspan="2" style="text-align: right !important;">
@@ -151,21 +156,21 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                 </div>
                                  &nbsp;&nbsp; :
                             </td>
-                            <td id="coupon_discount_amount_td">0.00</td>
+                            <td id="coupon_discount_amount_td" class="text-right">0.00</td>
                             <input type="hidden" name="coupon_discount_amount" id="coupon_discount_amount" value="0.00">
                         </tr>
                         <tr>
                             <td colspan="3" style="text-align: right !important;">
                                 Total Amount &nbsp;&nbsp; :
                             </td>
-                            <td id="total_amount_td">0.00</td>
+                            <td id="total_amount_td" class="text-right">0.00</td>
                             <input type="hidden" name="total_amount" id="total_amount" value="0.00">
                         </tr>
                         <tr>
                             <td colspan="3" style="text-align: right !important;">
                                 GST &nbsp;&nbsp;:
                             </td>
-                            <td id="gst_charge"><?=$total_gst_price?></td>
+                            <td id="gst_charge" class="text-right"><?=$total_gst_price?></td>
                             <input type="hidden" name="gst_price" value="<?=$total_gst_price?>" id="gst_price">
                         </tr>
                         <?php
@@ -185,11 +190,11 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                 <td style="text-align: right !important;">
                                     <div class="col-sm-11">
                                         <input type="hidden" name="tax_charge_id[]" value="<?=$tax_value->id?>">
-                                        <input type="text" id="tax_charge_<?=$tax_key?>" name="tax_charge[]" class="form-control tax_charge" value="<?=$tax_value->value.($tax_value->type=="percent"?"%":"")?>">
+                                        <input type="text" id="tax_charge_<?=$tax_key?>" name="tax_charge[]" class="form-control tax_charge text-right" value="<?=$tax_value->value.($tax_value->type=="percent"?"%":"")?>">
                                     </div>&nbsp;&nbsp;:
                                 </td>
                                 <td>
-                                    <input type="text" name="tax_charge_amount[]" id="tax_charge_amount_<?=$tax_key?>" value="<?=$tax_charge?>" class="form-control" readonly>
+                                    <input type="text" name="tax_charge_amount[]" id="tax_charge_amount_<?=$tax_key?>" value="<?=$tax_charge?>" class="form-control text-right" readonly>
                                 </td>
                             </tr>
                         <?php
@@ -201,7 +206,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                             <td colspan="3" style="text-align: right !important;">
                                 Gross Amount &nbsp;&nbsp;:
                             </td>
-                            <td id="gross_amount_td"></td>
+                            <td id="gross_amount_td" class="text-right"></td>
                             <input type="hidden" name="gross_amount" id="gross_amount" value="0.00">
                         </tr>
                         <tr>
@@ -209,7 +214,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                 Additional Discount
                             </td>
                             <td>
-                                <input type="text" name="additional_discount"  id="additional_discount" class="form-control" value="0.00">
+                                <input type="text" name="additional_discount"  id="additional_discount" class="form-control text-right" value="0.00">
                             </td>
                         </tr>
                         <tr>
@@ -217,7 +222,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                 Pay Amount &nbsp;&nbsp; :
                             </td>
                             <td>
-                                <input type="text" name="pay_amount" id="pay_amount" class="form-control" value="0.00" autocomplete="off">
+                                <input type="text" name="pay_amount" id="pay_amount" class="form-control text-right" value="0.00" autocomplete="off">
                             </td>
                         </tr>
                         <tr>
@@ -225,7 +230,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                 Due Amount &nbsp;&nbsp; :
                             </td>
                             <td>
-                                <input type="text" name="due_amount" id="due_amount" value="0.00" class="form-control" readonly>
+                                <input type="text" name="due_amount" id="due_amount" value="0.00" class="form-control text-right" readonly>
                             </td>
                         </tr>
                         <tr>

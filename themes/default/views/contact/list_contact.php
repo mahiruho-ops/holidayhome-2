@@ -17,6 +17,7 @@
             },
             "aoColumns": [null, null, null, null, null,null,null,{"bSortable":false}],
             'fnRowCallback': function (nRow, aData, iDisplayIndex) {
+                $(nRow).find('td:eq(3)').addClass('text-right');
                 if(aData[6] == 'Close')
                 {
                     $(nRow).find('li.reply').remove();

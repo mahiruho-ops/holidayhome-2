@@ -49,7 +49,7 @@
                         </select>
                       </td>
                       <td>
-                        <input type="text" name="facility_price[]" id="facility_price_0" class="form-control" readonly="readonly">
+                        <input type="text" name="facility_price[]" id="facility_price_0" class="form-control text-right" readonly="readonly">
                       </td>
                       <td>
                         <button type="button" id="addrow" class="btn btn-default btn-add">+</button>
@@ -74,7 +74,7 @@
   $(document).ready(function(){
     var counter = 1;
     $("#addrow").click(function(){
-      $("#myTable").append('<tr id="row_'+counter+'"><td class="col-sm-6"><select class="form-control check_facility_price" id="facility_name_'+counter+'" name="facility_name[]"><option value="0">Select Facility name</option><?php foreach ($sel_facility as $facility_key => $facility_value) { echo '<option value="'.$facility_value->id.'">'.$facility_value->name.'</option>'; } ?></select></td><td class="col-sm-6"><input type="text" name="facility_price[]" id="facility_price_'+counter+'" class="form-control" readonly="readonly"></td><td><button type="button" class="ibtnDel btn btn-md btn-danger" id="'+counter+'" onclick="remove_row(this.id)">-</button></td></tr>');
+      $("#myTable").append('<tr id="row_'+counter+'"><td class="col-sm-6"><select class="form-control check_facility_price" id="facility_name_'+counter+'" name="facility_name[]"><option value="0">Select Facility name</option><?php foreach ($sel_facility as $facility_key => $facility_value) { echo '<option value="'.$facility_value->id.'">'.$facility_value->name.'</option>'; } ?></select></td><td class="col-sm-6"><input type="text" name="facility_price[]" id="facility_price_'+counter+'" class="form-control text-right" readonly="readonly"></td><td><button type="button" class="ibtnDel btn btn-md btn-danger" id="'+counter+'" onclick="remove_row(this.id)">-</button></td></tr>');
       $("#facility_name_"+counter).select2();
       counter++;
     });

@@ -61,8 +61,8 @@
                             ?>
                                 <tr>
                                     <td><input type="text" name="name[]" id="" class="form-control" placeholder="Enter Person Name" autocomplete="off"></td>
-                                    <td><input type="text" name="age[]" id="" class="form-control" placeholder="Enter Person Age" autocomplete="off"></td>
-                                    <td><input type="text" name="contact[]" id="" class="form-control" placeholder="Enter Person Contact" autocomplete="off"></td>
+                                    <td><input type="text" name="age[]" id="" class="form-control text-right" placeholder="Enter Person Age" autocomplete="off"></td>
+                                    <td><input type="text" name="contact[]" id="" class="form-control text-right" placeholder="Enter Person Contact" autocomplete="off"></td>
                                     <td><input type="text" name="id_type[]" id="" class="form-control" placeholder="Enter Person ID Type" autocomplete="off"></td>
                                     <td><input type="text" name="id_no[]" id="" class="form-control" placeholder="Enter Person ID Number" autocomplete="off"></td>
                                 </tr>

@@ -66,7 +66,7 @@ class Auth extends MY_Controller
         $permission_link = anchor('admin/user-permission/$1', '<i class="fa fa-file-text-o"></i> user Permission');
         $action = '<div class="text-center"><div class="btn-group text-left">'
         . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
-        . lang('actions') . ' <span class="caret"></span></button>
+        . lang('Action') . ' <span class="caret"></span></button>
         <ul class="dropdown-menu pull-right" role="menu">
             <li>' . $edit_link . '</li>
             <li>' . $permission_link . '</li>
