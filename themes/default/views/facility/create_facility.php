@@ -23,7 +23,7 @@
                 <div class="col-sm-4">
                   <div class="form-group">
                     <label for="facility_price">Price</label>
-                    <input type="text" name="facility_price" id="facility_price" class="form-control text-right" value="<?=set_value('facility_price',"0.00")?>" required>
+                    <input type="text" name="facility_price" id="facility_price" class="form-control text-right" value="<?=set_value('facility_price',"00.00")?>" required>
                   </div>
                 </div> 
                 <div class="col-lg-12">

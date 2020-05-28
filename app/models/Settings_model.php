@@ -945,5 +945,8 @@ class Settings_model extends CI_Model
         }
         return $permission_menu;
     }
+    public function select_user_by_id($id){
+        return $this->db->get_where('users',array('id'=>$id))->row();
+    }
 
 }

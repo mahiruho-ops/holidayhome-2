@@ -180,7 +180,7 @@ $(document).ready(function(){
 });
     $(function(){
         $("#group").change(function(){
-            $("#department_id").prop("disabled",$(this).val()!=3)
+            // $("#department_id").prop("disabled",$(this).val()!=3)
             if($('#group').val()==6){
                 $("#hotel_id").prop('disabled',false);
             }else{

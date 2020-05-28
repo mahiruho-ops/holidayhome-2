@@ -27,7 +27,22 @@
 
 <div class="box">
     <div class="box-header">
-        <h2 class="blue"><i class="fa fa-universal-access"></i>Amenities</h2>
+        <h2 class="blue"><i class="fa fa-universal-access"></i>Amenity List</h2>
+        <div class="box-icon">
+            <ul class="btn-tasks">
+                <li class="dropdown">
+                    <a data-toggle="dropdown" class="dropdown-toggle" href="#"><i class="icon fa fa-tasks tip" data-placement="left" title="<?= lang("actions") ?>"></i></a>
+                    <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+                        <li>
+                            <a href="#" id="xls" data-action="export_excel"><i class="fa fa-file-excel-o"></i> <?= lang('export_to_excel') ?></a>
+                        </li>
+                        <li>
+                            <a href="#" id="pdf" data-action="export_pdf"><i class="fa fa-file-pdf-o"></i> <?= lang('export_to_pdf') ?></a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
     </div>
     <div class="box-content">
         <div class="row">
@@ -64,3 +79,17 @@
         </div>
     </div>
 </div>
+<script type="text/javascript">
+$(document).ready(function () {
+    $('#pdf').click(function (event) {
+        event.preventDefault();
+        window.location.href = "<?=site_url('Ajax/get_amenities/pdf/?v=1')?>";
+        return false;
+    });
+    $('#xls').click(function (event) {
+        event.preventDefault();
+        window.location.href = "<?=site_url('Ajax/get_amenities/0/xls/?v=1')?>";
+        return false;
+    });
+});
+</script>

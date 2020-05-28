@@ -123,6 +123,18 @@ class Offer_Condition_Controller extends MY_Controller
             redirect(site_url("admin/offer-condition"));
         }
     }
+    public function view_condition(){
+        $id = $this->input->get_post('id');
+        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        $this->data['get_offer_condition'] = $this->Offer_Condition_Model->select_condition_by_id($id);
+        $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => base_url('admin/offer-condition'), 'page' => lang('Price Rules')),array('link'=>'#','page'=>$this->data['get_offer_condition']->name));
+        $meta = array('page_title' => 'Price Rules', 'bc' => $bc);
+        $this->data['sel_room_type'] = $this->Category_Model->select_category();
+        $this->data['get_offer_room_type'] = $this->Offer_Condition_Model->selecet_condtion_room_type_by_id($id);
+        $this->data['get_hotel'] = $this->Hotel_Model->select_hotel();
+        $this->data['hotels'] = $this->Hotel_Model->hotelsLocationWise();
+        $this->page_construct('offer_condition/view_condition', $meta, $this->data);
+    }
 
     public function getRoomsPriceWithOffer($hotelId=39,$categoryId=20)
     {

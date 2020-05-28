@@ -325,12 +325,38 @@ class Ajax extends CI_Controller
     public function get_booking_details($pdf=null,$xls=null){
         if($pdf || $xls)
         {
-            $this->db->select('id,hotel_name, concat(addrs ,"," ,street, "," ,StateName) as address, contact, DistrictName as city,replace(status,"_"," ") as status')
-            ->from("hotel_master")
+            // $this->db->select('id,hotel_name, concat(addrs ,"," ,street, "," ,StateName) as address, contact, DistrictName as city,replace(status,"_"," ") as status')
+            // ->from("hotel_master")
+            // ->join('state','hotel_master.state=state.StCode','left')
+            // ->join('city','city.DistCode=hotel_master.city','left')
+            // ->where('client_id',$this->Client_id)
+            // ->order_by('id');
+
+            if($this->session->userdata('group_id')=='6'){
+                $this->db->select('*')
+                ->from('users')
+                ->where('id',$this->session->userdata('user_id'));
+                $q=$this->db->get();
+                $hotel_id=$q->row()->hotel_id;
+            }
+            $this->db->select('booking.id,DATE_FORMAT(mcs_booking.create_date,"%d-%m-%Y %h:%i %p") as create_date,DATE_FORMAT(mcs_booking.from_date,"%d-%m-%Y %h:%i %p") as from_date,DATE_FORMAT(mcs_booking.to_date,"%d-%m-%Y %h:%i %p") as to_date, concat(hotel_name ,"," ,StateName, "," ,DistrictName) as address,concat(first_name," ",last_name,", ",phone ) as user_dtl, booking.status ')
+            ->from("booking")
+            ->join('hotel_master','booking.hotel_id=hotel_master.id','left')
             ->join('state','hotel_master.state=state.StCode','left')
             ->join('city','city.DistCode=hotel_master.city','left')
-            ->where('client_id',$this->Client_id)
-            ->order_by('id');
+            ->join('users','users.id=booking.user_id','left')
+            ->where('booking.client_id',$this->Client_id)
+            ->where('booking.from_date between "'.$this->input->get('first_date').'" and "'.$this->input->get('last_date').'"');
+            if($this->input->get('hotel_id')){
+                if($this->input->get('hotel_id')!=0 || $this->input->get('hotel_id')!='0'){
+                    $this->db->where('booking.hotel_id',$this->input->get('hotel_id'));
+                }
+                else{
+                    if($this->session->userdata('group_id')=='6'){
+                        $this->db->where('booking.hotel_id',$hotel_id);
+                    }
+                }
+            }
             $data = $this->db->get()->result();
             if(!empty($data)){
                 $this->excel->setActiveSheetIndex(0);
@@ -345,28 +371,33 @@ class Ajax extends CI_Controller
                     );
                     $this->excel->getDefaultStyle()->applyFromArray($styleArray);
                 }
-                $this->excel->getActiveSheet()->getStyle("A1:E1")->getFont()->setBold( true );
+                $this->excel->getActiveSheet()->getStyle("A1:F1")->getFont()->setBold( true );
                 $this->excel->getActiveSheet()->SetCellValue('A1', lang('Hotel Name'));
-                $this->excel->getActiveSheet()->SetCellValue('B1', lang('Address'));
-                $this->excel->getActiveSheet()->SetCellValue('C1', lang('Contact'));
-                $this->excel->getActiveSheet()->SetCellValue('D1', lang('City'));
-                $this->excel->getActiveSheet()->SetCellValue('E1', lang('Status'));
+                $this->excel->getActiveSheet()->SetCellValue('B1', lang('Checkin Date'));
+                $this->excel->getActiveSheet()->SetCellValue('C1', lang('Checkout Date'));
+                $this->excel->getActiveSheet()->SetCellValue('D1', lang('User Name'));
+                $this->excel->getActiveSheet()->SetCellValue('E1', lang('Contact'));
+                $this->excel->getActiveSheet()->SetCellValue('F1', lang('Booking Status'));
                 $row = 2;
                 foreach ($data as $data_row) {
-                    $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->hotel_name);
-                    $this->excel->getActiveSheet()->SetCellValue('B' . $row, $data_row->address);
-                    $this->excel->getActiveSheet()->SetCellValue('C' . $row, $data_row->contact);
-                    $this->excel->getActiveSheet()->SetCellValue('D' . $row, $data_row->city);
-                    $this->excel->getActiveSheet()->SetCellValue('E' . $row, $data_row->status);
+                    $address=explode(',',$data_row->address);
+                    $user_dtl = explode(',',$data_row->user_dtl);
+                    $this->excel->getActiveSheet()->SetCellValue('A' . $row, $address[0]);
+                    $this->excel->getActiveSheet()->SetCellValue('B' . $row, date('D, d M, Y, h:i A',strtotime($data_row->from_date)));
+                    $this->excel->getActiveSheet()->SetCellValue('C' . $row, date('D, d M, Y, h:i A',strtotime($data_row->to_date)));
+                    $this->excel->getActiveSheet()->SetCellValue('D' . $row, $user_dtl[0]);
+                    $this->excel->getActiveSheet()->SetCellValue('E' . $row, $user_dtl[1]);
+                    $this->excel->getActiveSheet()->SetCellValue('F' . $row, $data_row->status);
                     $row++;
                 }
-                $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(40);
-                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(40);
-                $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(15);
-                $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(40);
+                $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(30);
+                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(35);
+                $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(35);
+                $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(30);
                 $this->excel->getActiveSheet()->getColumnDimension('E')->setWidth(20);
+                $this->excel->getActiveSheet()->getColumnDimension('F')->setWidth(20);
                 $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
-                $filename = 'Hotel_Master_Details_' . date('Y_m_d_H_i_s');
+                $filename = 'Hotel_Booking_Details_' . date('Y_m_d_H_i_s');
                 if ($pdf) {
                     error_reporting(E_STRICT);
                     $this->excel->getDefaultStyle()->applyFromArray($styleArray);
@@ -469,18 +500,85 @@ class Ajax extends CI_Controller
         echo $this->datatables->generate();
     }
 
-    public function get_amenities(){
-        $edit_link = anchor(AUTHOR_URL.'amenities/edit?id=$1', '<i class="fa fa-edit"></i>', 'data-toggle="modal" data-target="#myModal"');
-        
-        
-        $this->datatables
-        ->select('amenity_name,description,id')
-        ->from("amenities")
-        ->where('client_id',$this->Client_id)
-        ->order_by('id');
-        $this->datatables->add_column("Actions", $edit_link, "encrypt_sha1(id)")
-        ->unset_column('id');
-        echo $this->datatables->generate();
+    public function get_amenities($pdf=null,$xls=null){
+        if($pdf || $xls)
+        {
+            $this->db->select('amenity_name,description,id')
+                ->from("amenities")
+                ->where('client_id',$this->Client_id)
+                ->order_by('id');
+            $data = $this->db->get()->result();
+            if(!empty($data)){
+                $this->excel->setActiveSheetIndex(0);
+                $this->excel->getActiveSheet()->setTitle(lang('Hotel List'));
+                if ($pdf) {
+                    $styleArray = array(
+                        'borders' => array(
+                            'allborders' => array(
+                                'style' => PHPExcel_Style_Border::BORDER_THIN
+                            )
+                        )
+                    );
+                    $this->excel->getDefaultStyle()->applyFromArray($styleArray);
+                }
+                $this->excel->getActiveSheet()->getStyle("A1:B1")->getFont()->setBold( true );
+                $this->excel->getActiveSheet()->SetCellValue('A1', lang('Amenity Name'));
+                $this->excel->getActiveSheet()->SetCellValue('B1', lang('Description'));
+                $row = 2;
+                foreach ($data as $data_row) {
+                    $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->amenity_name);
+                    $this->excel->getActiveSheet()->SetCellValue('B' . $row, strip_tags($data_row->description));
+                    $row++;
+                }
+                $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(100);
+                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(100);
+                $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
+                $filename = 'Amenities_Details_' . date('Y_m_d_H_i_s');
+                if ($pdf) {
+                    error_reporting(E_STRICT);
+                    $this->excel->getDefaultStyle()->applyFromArray($styleArray);
+                    $this->excel->getActiveSheet()->getPageSetup()->setOrientation(PHPExcel_Worksheet_PageSetup::ORIENTATION_LANDSCAPE);
+                    require_once(APPPATH . "third_party" . DIRECTORY_SEPARATOR . "MPDF" . DIRECTORY_SEPARATOR . "mpdf.php");
+                    $rendererName = PHPExcel_Settings::PDF_RENDERER_MPDF;
+                    $rendererLibrary = 'MPDF';
+                    $rendererLibraryPath = APPPATH . 'third_party' . DIRECTORY_SEPARATOR . $rendererLibrary;
+                    if (!PHPExcel_Settings::setPdfRenderer($rendererName, $rendererLibraryPath)) {
+                        die('Please set the $rendererName: ' . $rendererName . ' and $rendererLibraryPath: ' . $rendererLibraryPath . ' values' .
+                            PHP_EOL . ' as appropriate for your directory structure');
+                    }
+                    header('Content-Type: application/pdf');
+                    header('Content-Disposition: attachment;filename="' . $filename . '.pdf"');
+                    header('Cache-Control: max-age=0');
+
+                    $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'PDF');
+                    $objWriter->save('php://output');
+                    exit();
+                }
+                if ($xls) {
+                    $this->excel->getActiveSheet()->getStyle('F2:F' . $row)->getAlignment()->setWrapText(true);
+                    ob_clean();
+                    header('Content-Type: application/vnd.ms-excel');
+                    header('Content-Disposition: attachment;filename="' . $filename . '.xls"');
+                    header('Cache-Control: max-age=0');
+                    ob_clean();
+                    $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'Excel5');
+                    $objWriter->save('php://output');
+                    exit();
+                }
+            }
+            $this->session->set_flashdata('error', lang('nothing_found'));
+            redirect($_SERVER["HTTP_REFERER"]);
+        }else{
+            $edit_link = anchor(AUTHOR_URL.'amenities/edit?id=$1', '<i class="fa fa-edit"></i>', 'data-toggle="modal" data-target="#myModal"');        
+            $this->datatables
+            ->select('amenity_name,description,id')
+            ->from("amenities")
+            ->where('client_id',$this->Client_id)
+            ->order_by('id');
+            $this->datatables->add_column("Actions", $edit_link, "encrypt_sha1(id)")
+            ->unset_column('id');
+            echo $this->datatables->generate();
+        }
     }
     public function get_price_by_room_type(){
         $room_type = $this->input->post('val');
@@ -694,6 +792,7 @@ class Ajax extends CI_Controller
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
             $edit_link = anchor(AUTHOR_URL.'offer-condition/update-condition?id=$1','<i class="fa fa-edit"></i> Edit Rule');
+            $view_link = anchor(AUTHOR_URL.'offer-condition/view-condition?id=$1','<i class="fa fa-eye"></i>View Rule');
             
             $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>Are you sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'offer-condition/delete-condition?id=$1' . "'>Yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-arrow-circle-o-down\"></i>Delete</a>";
             $action = '<div class="text-center"><div class="btn-group text-left">'
@@ -701,6 +800,7 @@ class Ajax extends CI_Controller
             <ul class="dropdown-menu pull-right" role="menu">
                 <li>' . $edit_link . '</li>
                 <li>' . $delete_link . '</li>
+                <li>' . $view_link . '</li>
             </ul>
             </div></div>';
             $this->datatables->select('client_offer_condition.id as id,client_offer_condition.name as offer_name,DATE_FORMAT(discount_from,"%d-%m-%Y %h:%i %p") as discount_from,DATE_FORMAT(discount_to,"%d-%m-%Y %h:%i %p") as discount_to,rate_in_amount,concat(rate_in_percentage," %") as rate_in_percentage,GROUP_CONCAT(mcs_category.name SEPARATOR " | ") as room_type,add_discount,status')

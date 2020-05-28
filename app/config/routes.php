@@ -144,6 +144,7 @@ $route['admin/offer-condition/add'] = "Offer_Condition_Controller/create_conditi
 $route['admin/offer-condition'] = "Offer_Condition_Controller";
 $route['admin/offer-condition/update-condition'] = "Offer_Condition_Controller/modify_condition";
 $route['admin/offer-condition/delete-condition'] = "Offer_Condition_Controller/remove_condition";
+$route['admin/offer-condition/view-condition'] = "Offer_Condition_Controller/view_condition";
 //  End Offer Condition  //
 
 // Start Hotel Booking //

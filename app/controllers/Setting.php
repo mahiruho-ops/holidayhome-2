@@ -39,6 +39,7 @@ class Setting extends MY_Controller
           $this->data['menu'] = $this->Settings_model->menu_tree();
           $this->data['id'] = $id;
           $this->data['sel_permission'] = $this->Settings_model->select_permission_menu($id);
+          $this->data['sel_user'] = $this->Settings_model->select_user_by_id($id);
           $this->page_construct('setting/create_user_permission', $meta, $this->data);
         }
     }    

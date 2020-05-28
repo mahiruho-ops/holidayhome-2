@@ -27,6 +27,12 @@
             <p class="introtext">
                <?= lang('list_results'); ?>
             </p>
+            <div class="col-sm-12">
+               <div class="form-group">
+                  <label for="">Name</label>
+                  <input type="text" class="form-control" value="<?=$sel_user->first_name.' '.$sel_user->last_name?>" readonly>
+               </div>
+            </div>
             <div class="col-md-12 trer">
                <ul class="nav nav-list-main main_border ">
                <?php
@@ -64,10 +70,10 @@
                                  <strong class="checking"><?=$submenu_value->submenu_name?></strong>
                               </div>
                               <div class="col-sm-2">
-                                 <label><input type="radio" name="menu_<?=$menu_value->id?>_submenu_<?=$submenu_value->submenu_id?>" value="active" <?=(in_array($submenu_value->submenu_id, $child_menu)?"checked":"")?> class="sub_menu" >Active</label>
+                                 <label><input type="radio" name="menu_<?=$menu_value->id?>_submenu_<?=$submenu_value->submenu_id?>" value="active" <?=(in_array($submenu_value->submenu_id, $child_menu)?"checked":"")?> class="sub_menu active" >Active</label>
                               </div>
                               <div class="col-sm-2">
-                                 <label><input type="radio" name="menu_<?=$menu_value->id?>_submenu_<?=$submenu_value->submenu_id?>" value="deactive" <?=(!in_array($submenu_value->submenu_id, $child_menu)?"checked":"")?> class="sub_menu" >Deactive</label>
+                                 <label><input type="radio" name="menu_<?=$menu_value->id?>_submenu_<?=$submenu_value->submenu_id?>" value="deactive" <?=(!in_array($submenu_value->submenu_id, $child_menu)?"checked":"")?> class="sub_menu deactive" >Deactive</label>
                               </div>
                            </div>
                         </li>
@@ -108,13 +114,14 @@ $( "li .deactive_check" ).each(function( index ) {
 $('.active_check').on('ifChecked',function(event){
    $(this).closest('li').find('.sub_menu').attr('disabled',false);
    $(this).closest('li').find('.sub_menu').parent('.iradio_square-blue').removeClass('disabled');
+   $(this).closest('li').find('.active').iCheck('check');
 });
 $('.deactive_check').on('ifChecked',function(event){
    $(this).closest('li').find('.sub_menu').attr('disabled',true);
    $(this).closest('li').find('.sub_menu').parent('.iradio_square-blue').addClass('disabled');
    if ($(this).val()=="deactive") 
    {
-      $(this).closest('li').find('.sub_menu').iCheck('check');
+      $(this).closest('li').find('.deactive').iCheck('check');
    }
 });
 </script>

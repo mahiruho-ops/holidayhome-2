@@ -60,7 +60,7 @@
     </div>
 </div>
 <script>
-    $(document).ready(function(){
+$(document).ready(function(){
         var startDate = $(".daterange-startdate");
     var endDate = $(".daterange-enddate");
     if(startDate && startDate.length !=0)
@@ -86,6 +86,6 @@
             endDate.val(end.format('YYYY-MM-DD'));
         }
     });
-    });
+});
     
 </script>

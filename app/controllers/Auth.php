@@ -1038,9 +1038,10 @@ class Auth extends MY_Controller
                     $this->excel->getActiveSheet()->SetCellValue('A1', lang('first_name'));
                     $this->excel->getActiveSheet()->SetCellValue('B1', lang('last_name'));
                     $this->excel->getActiveSheet()->SetCellValue('C1', lang('email'));
-                    $this->excel->getActiveSheet()->SetCellValue('D1', lang('company'));
-                    $this->excel->getActiveSheet()->SetCellValue('E1', lang('group'));
-                    $this->excel->getActiveSheet()->SetCellValue('F1', lang('status'));
+                    $this->excel->getActiveSheet()->SetCellValue('D1', lang('contact'));
+                    $this->excel->getActiveSheet()->SetCellValue('E1', lang('Department'));
+                    $this->excel->getActiveSheet()->SetCellValue('F1', lang('group'));
+                    $this->excel->getActiveSheet()->SetCellValue('G1', lang('status'));
 
                     $row = 2;
                     $users = $this->site->getUserall();
@@ -1048,9 +1049,10 @@ class Auth extends MY_Controller
                         $this->excel->getActiveSheet()->SetCellValue('A' . $row, $user->first_name);
                         $this->excel->getActiveSheet()->SetCellValue('B' . $row, $user->last_name);
                         $this->excel->getActiveSheet()->SetCellValue('C' . $row, $user->email);
-                        $this->excel->getActiveSheet()->SetCellValue('D' . $row, $user->company);
-                        $this->excel->getActiveSheet()->SetCellValue('E' . $row, $user->name);
-                        $this->excel->getActiveSheet()->SetCellValue('F' . $row, ($user->active==1?"Active":"Deactive"));
+                        $this->excel->getActiveSheet()->SetCellValue('D' . $row, $user->phone);
+                        $this->excel->getActiveSheet()->SetCellValue('E' . $row, $user->department_name);
+                        $this->excel->getActiveSheet()->SetCellValue('F' . $row, $user->name);
+                        $this->excel->getActiveSheet()->SetCellValue('G' . $row, ($user->active==1?"Active":"Deactive"));
                         $row++;
                     }
 
@@ -1060,6 +1062,7 @@ class Auth extends MY_Controller
                     $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(20);
                     $this->excel->getActiveSheet()->getColumnDimension('E')->setWidth(20);
                     $this->excel->getActiveSheet()->getColumnDimension('F')->setWidth(20);
+                    $this->excel->getActiveSheet()->getColumnDimension('G')->setWidth(20);
                     $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
                     $filename = 'users_' . date('Y_m_d_H_i_s');
                     if ($this->input->post('form_action') == 'export_pdf') {
