@@ -9,8 +9,6 @@ class Home extends MY_Controller
         // load the model
 		$this->load->model('user/Home_Model');
 		$this->load->library('form_validation');
-		// print_r($_SESSION);
-		// die();
     }
 	public function index(){
 		$data['header'] = "headerHome";
@@ -64,13 +62,14 @@ class Home extends MY_Controller
         {
 			$result = $this->send_mail_query($data);
 			if($result=='1'){
-				$this->session->set_flashdata("message","Create Contact Successfully ");
+				$this->session->set_flashdata("message","Create Query Successfully ");
 				redirect(base_url('contact'));
 			}
         }
         else
         {
 			$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+			$this->data['sel_user'] = $this->Home_Model->select_user_by_id($this->session->userdata('user_id'));
             $this->page_userconstruct('contact',$this->data);
         }
 		
@@ -143,78 +142,13 @@ class Home extends MY_Controller
 		$this->data['get_users']=$this->Booking_Model->get_user();
 
 		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-        // $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/details'), 'page' => lang('Hotel Details')));
-		// $meta = array('page_title' => 'Hotel Details', 'bc' => $bc);
-		
-        // $this->page_userconstruct('hotel', $meta, $this->data);
         $this->page_userconstruct('hotel_detail', $this->data);
-		// print_r($_GET);
-		// print_r("<br>");
-		// print_r("<pre>");
-		// print_r($this->data);
-		// die();
 	}
-	// public function hotels_list(){
-	// 	// echo "<pre>";
-	// 	// print_r($_POST);
-	// 	// die();
-	// 	// if ($this->input->post('submit')!='') {
-	// 		// die("HI");
-	// 		// $date=explode('-',$this->input->post('daterange'));
-	// 		// $data = array(
-	// 		// 	'location' => $this->input->post('location'),
-	// 		// 	'startdate' => $date[0],
-	// 		// 	'enddate' => $date[1],
-	// 		// 	'person' => $this->input->post('person'),
-	// 		// 	'child' => $this->input->post('child'),
- //   //          );
-	// 	// echo "<pre>";
-	// 	// print_r($data);
-	// 	// die();
-	// 	// } 
-	// 	// if(!empty($this->input->post('submit')) && $this->Home_Model->search_hotels($data)){
-	// 		// echo "dgzdsgvz";
-	// 		// die();
-	// 		// redirect('hotels_list');
-	// 	// }else {
-	// 		// echo "pages";
-	// 		// die();
-	// 		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-	// 		$this->data['get_hotel'] = $this->Home_Model->get_hotels();
-	// 		$this->data['get_facilities'] = $this->Home_Model->get_room_facility();
-	// 		$this->data['get_room'] = $this->Home_Model->get_room();
-	// 		$this->data['get_category'] = $this->Home_Model->get_category();
-	// 		// echo "<pre>";
-	// 		// print_r($this->data['get_hotel']);
-	// 		// die();
-	// 		$this->page_userconstruct('hotels_list' , $this->data);
-	// 	// }
-		
-		
-	// }
-	// public function tour_details($id){
-	// 	// $id = $id;
-	// 	$this->data['get_hotel_by_id'] = $this->Home_Model->get_hotel_by_id($id);
-	// 	$this->data['get_facilities'] = $this->Home_Model->get_room_facility();
-	// 	$this->data['get_room'] = $this->Home_Model->get_room();
-	// 	$this->data['get_category'] = $this->Home_Model->get_category();
-	// 	$this->page_userconstruct('tour_details', $this->data);
-	// }
 	public function user_login(){
-		// $data['footer']='false';
-		// print_r($_SERVER['HTTP_REFERER']);
-		// die();
         if ($_SERVER['HTTP_REFERER']!=base_url('login/')) {
-			// echo "fff";
-			// print_r(base_url('login/'));
-			// echo "<br>";
-			// print_r($_SERVER['HTTP_REFERER']);
-			// die();
             $this->session->set_userdata('requested_front_page', $_SERVER['HTTP_REFERER']);
 		}
 		else{
-			// echo "ddaad";
-			// die();
 			$this->session->set_userdata('requested_front_page','');
 		}
 		$this->data['error'] = validation_errors()?validation_errors():$this->session->flashdata('error');
@@ -223,20 +157,15 @@ class Home extends MY_Controller
 		$this->page_userconstruct('login',$this->data);
 	}
 	public function user_signup(){
-		// $data['header']=true;
-		// $data['footer']='false';
 		$this->data['header'] = 'headerHome';
 		$this->page_userconstruct('signup');
 	}
 	public function get_autocomplete(){
 		if (isset($_GET['term'])) {
 			
-			  $result = $this->site->search_location($_GET['term']);
-			  $res = $this->Home_Model->search_state_city($_GET['term']);
-			  $final_res=array_merge($result,$res);
-			  // echo "<pre>";
-			  // print_r($res);
-			  // die();
+			$result = $this->site->search_location($_GET['term']);
+			$res = $this->Home_Model->search_state_city($_GET['term']);
+			$final_res=array_merge($result,$res);
 		   	if (count($final_res) > 0) {
 		    foreach ($final_res as $row)
 		     	$arr_result[] = array(
@@ -245,15 +174,6 @@ class Home extends MY_Controller
 				);
 		     	echo json_encode($arr_result);
 		   	}
-		  //  	foreach ($res as $row)
-		  //    	$arr_res[] = array(
-				// 	'label'			=> $row->address,
-				// 	'id'			=> array('hotel_id'=>'','state_id'=>$row->stateID,'city_id'=>$row->cityID),
-				// );
-		  //    	echo json_encode($arr_res);
-		  //  	}
-		  //  	$final_res=array_merge($arr_result,$arr_res);
-		  //  	echo json_encode($final_res);
 		}
 	}
 

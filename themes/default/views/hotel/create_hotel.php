@@ -101,7 +101,7 @@
                 <div class="form-group">
                     <label for="hotel_name">Name</label>
                     <input type="text" name="hotel_name" id="hotel_name" class="form-control"
-                        value="<?=set_value('hotel_name')?>" placeholder="Hotel Name">
+                        value="<?=set_value('hotel_name')?>" placeholder="Hotel Name" required>
                 </div>
             </div>
             <div class="col-sm-12">
@@ -124,9 +124,9 @@
             </div>
             <div class="col-sm-12">
                 <div class="form-group">
-                    <label for="addrs	">Address</label>
+                    <label for="addrs">Address</label>
                     <input type="text" name="addrs" id="addrs" class="form-control" value="<?=set_value('addrs')?>"
-                        placeholder="Address" required>
+                        placeholder="Address" required />
                 </div>
             </div>
             <div class="col-sm-4">

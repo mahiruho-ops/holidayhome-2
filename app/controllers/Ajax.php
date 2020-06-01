@@ -1137,7 +1137,7 @@ public function fb_login(){
         $this->datatables
         ->select('id,token_id,first_name,last_name,contact,DATE_FORMAT(create_date,"%d-%m-%Y %h:%i %p") as create_date,DATE_FORMAT(update_date,"%d-%m-%Y %h:%i %p") as update_date,status')
         ->from("users_query");
-        $this->datatables->add_column("Actions", $action, "id,token_id")->unset_column('id');
+        $this->datatables->add_column("Actions", $action, "encrypt_sha1(id),encrypt_sha1(token_id)")->unset_column('id');
         echo $this->datatables->generate();
     }
 //  End User Query  //

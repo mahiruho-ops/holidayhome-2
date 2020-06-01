@@ -77,25 +77,25 @@
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label>First Name</label>
-                                                <input type="text" class="form-control" id="f_name" name="f_name" placeholder="Enter your First Name" value="<?=set_value('f_name')?>">
+                                                <input type="text" class="form-control" id="f_name" name="f_name" placeholder="Enter your First Name" value="<?=$sel_user->first_name?$sel_user->first_name:set_value('f_name')?>">
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label>Last Name</label>
-                                                <input type="text" class="form-control" id="l_name" name="l_name" placeholder="Enter Your Last Name" value="<?=set_value('l_name')?>">
+                                                <input type="text" class="form-control" id="l_name" name="l_name" placeholder="Enter Your Last Name" value="<?=$sel_user->last_name?$sel_user->last_name:set_value('l_name')?>">
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label>Email</label>
-                                                <input type="text" class="form-control" id="email" name="email" placeholder="Enter Your Email" value="<?=set_value('email')?>">
+                                                <input type="text" class="form-control" id="email" name="email" placeholder="Enter Your Email" value="<?=$sel_user->email?$sel_user->email:set_value('email')?>">
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label>Phone</label>
-                                                <input type="text" class="form-control" id="phone" name="phone" placeholder="Phone Number" value="<?=set_value('phone')?>">
+                                                <input type="text" class="form-control" id="phone" name="phone" placeholder="Phone Number" value="<?=$sel_user->phone?$sel_user->phone:set_value('phone')?>">
                                             </div>
                                         </div>
                                     </div>
@@ -106,9 +106,7 @@
                                     <div class="form-group">
                                         <input type ="file" name="userfile" />
                                     </div>
-                                    <!-- <button type="submit" class="thm-btn">Submit</button> -->
                                     <button type="submit" class="thm-btn">Submit</button>
-                                    <!-- <a href="#" class="thm-btn">Submit</a> -->
                                 </form>
                             </div>
                         </div>

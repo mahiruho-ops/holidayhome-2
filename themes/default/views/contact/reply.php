@@ -31,7 +31,7 @@
             }
         ?>
         <?php
-            echo form_open_multipart(AUTHOR_URL.'query/reply/'.$id.'/'.$token_id, 'id="action-form" data-toggle = "validator"');
+            echo form_open_multipart(AUTHOR_URL.'query/reply/?id='.urlencode($id).'&token_id='.urlencode($token_id), 'id="action-form" data-toggle = "validator"');
             echo form_hidden('id',$id);
             echo form_hidden('token_id',$token_id);
         ?>

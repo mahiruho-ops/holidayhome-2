@@ -353,7 +353,7 @@ class Hotel_Controller extends MY_Controller
         if($this->form_validation->run() === true && $this->Hotel_Model->insert_room($data,$id))
         {
             $this->session->set_flashdata("message","Room Inserted Successfully ");
-            redirect(AUTHOR_URL."hotel/list-room/".$id);
+            redirect(AUTHOR_URL."hotel/list-room/?id=".urlencode($id));
         }
         else
         {
@@ -411,11 +411,10 @@ class Hotel_Controller extends MY_Controller
             $bc = array(array('link' => base_url('admin'), 'page' => lang('home')),array('link'=>base_url('admin/hotel'),'page'=>'Hotels'),array('link'=>base_url('admin/hotel/view-hotel?id='.$hotel_id),'page'=>$hotel->hotel_name), array('link' => base_url('admin/hotel/list-room?id=' . $hotel_id), 'page' => 'Rooms'),array('link'=>'#','page'=>$this->data['get_room']->room_no));
             $meta = array('page_title' => 'Room #' . $this->data['get_room']->room_no . ' of ' . $hotel->hotel_name,'bc'=>$bc);
             $this->data['id'] = $id;
-           // $this->data['get_hotel'] = $this->Hotel_Model->select_hotel();
+            $this->data['hotel_id']=$hotel_id;
             $this->data['hotel_name'] = $hotel->hotel_name;
             $this->data['get_category'] = $this->Category_Model->select_category();
             $this->data['get_hotelcategory'] = $this->Category_Model->select_hotel_category($hotel_id);
-            //$this->data['get_bed'] = $this->Hotel_Model->selecty_bed();
             $this->data['room_cat'] = $this->Hotel_Model->get_room_cat($id);
             $this->page_construct('hotel/update_room', $meta, $this->data);
         }
@@ -431,10 +430,10 @@ class Hotel_Controller extends MY_Controller
         $result = $this->Hotel_Model->delete_room($this->helper->decrypt_sha1($id),$this->helper->decrypt_sha1($hotel_id));
         if($result==true){
             $this->session->set_flashdata("message","Room Deleted Successfully ");
-            redirect(AUTHOR_URL."hotel/list-room/".$hotel_id);
+            redirect(AUTHOR_URL."hotel/list-room/?id=".urlencode($hotel_id));
         }else{
             $this->session->set_flashdata("error","This room has some booking, can not be deleted.");
-            redirect(AUTHOR_URL."hotel/list-room/".$hotel_id);
+            redirect(AUTHOR_URL."hotel/list-room/?id=".urlencode($hotel_id));
         }
     }
     public function view_hotel(){

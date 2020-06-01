@@ -16,7 +16,7 @@
           <div class="col-sm-12">
             <div class="form-group">
               <label for="category_name">Name</label>
-              <input type="text" name="category_name" placeholder="E.g - Non Ac Deluxe Room" id="category_name" class="form-control" value="<?=set_value('category_name')?>" autocomplete="off">
+              <input type="text" name="category_name" placeholder="E.g - Non Ac Deluxe Room" id="category_name" class="form-control" value="<?=set_value('category_name')?>" autocomplete="off" required>
             </div>
           </div>
           

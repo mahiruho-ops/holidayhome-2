@@ -5,9 +5,6 @@
 		<h2 class="blue"><i class="fa-fw fa fa-plus"></i>View Room Type</h2>
 	</div>
 	<div class="box-content">
-		<p class="introtext">
-			<?= lang('enter_info'); ?>
-		</p>
 		<div class="row">
 			<div class="col-sm-12">
 				<div class="form-group">

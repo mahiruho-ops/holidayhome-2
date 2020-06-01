@@ -36,7 +36,7 @@
                                         
                                         <li><a href="#">About us</a></li>
                                         <li><a href="#">Online Enquiry</a></li>
-                                        <li><a href="#">Contact us</a></li>
+                                        <li><a href="<?=base_url('contact')?>">Contact us</a></li>
                                         <li><a href="#">Terms and Conditions</a></li>
                                         <li><a href="#">Privacy &amp; Cookies Policy</a></li>
                                         
@@ -88,7 +88,7 @@
                                 <ul>
                                     <li><a href="#">Home</a></li>
                                     <li><a href="#">About</a></li>
-                                    <li><a href="#">Contact</a></li>
+                                    <li><a href="<?=base_url('contact')?>">Contact</a></li>
                                    <!--  <li><a href="#">Blog</a></li> -->
                                     
                                 </ul>

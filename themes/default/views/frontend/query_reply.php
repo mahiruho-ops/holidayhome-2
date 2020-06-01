@@ -24,7 +24,7 @@
             </div>
             <div>
                 <?php 
-                    echo form_open_multipart('query/reply/'.$id.'/'.$token_id, 'class="login" data-toggle="validator"');
+                    echo form_open_multipart('query/reply/?id='.urlencode($id).'&token_id='.urlencode($token_id), 'class="login" data-toggle="validator"');
                     echo form_hidden('id',$id);
                     echo form_hidden('token_id',$token_id); 
                 

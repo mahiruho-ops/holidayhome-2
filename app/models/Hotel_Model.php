@@ -262,10 +262,6 @@ class Hotel_Model extends CI_Model
     public function insert_room($data,$id){
         $this->db->insert("room",$data);
         $room_id = $this->db->insert_id();
-        // if(isset($room_id)){
-        //     $this->insert_room_type($this->helper->decrypt_sha1($id),$room_id);
-        //     return true;
-        // }
         if($room_id && !empty($this->input->post('category'))){
             foreach ($this->input->post('category') as $key => $value) {
                 $data_value[$key]=array(
@@ -281,6 +277,7 @@ class Hotel_Model extends CI_Model
             $this->db->insert_batch("room_type",$data_value);
             return true;
         }
+        return true;
     }
     public function update_room($data,$id){
         $this->db->update('room',$data,array("id"=>$this->helper->decrypt_sha1($id)));
@@ -344,20 +341,23 @@ class Hotel_Model extends CI_Model
     }
     public function edit_room($data,$id,$hotel_id){
         if($this->db->update('room',$data,array('id'=> $this->helper->decrypt_sha1($id),'hotel_id'=>$this->helper->decrypt_sha1($hotel_id)))){
-            $this->db->delete('room_type',array('room_id'=> $this->helper->decrypt_sha1($id),'hotel_id'=>$this->helper->decrypt_sha1($hotel_id)));
-            foreach ($this->input->post('category') as $key => $value) {
-                $data_value[$key]=array(
-                    'hotel_id'      => $this->helper->decrypt_sha1($hotel_id) ,
-                    'room_id'       => $this->helper->decrypt_sha1($id) ,
-                    'room_type'     => $value ,
-                    'parity'        => $this->input->post('parity')[$key],
-                    // 'price'         => $this->input->post('room_price')[$key] ,
-                    'create_by'     => $this->session->userdata('user_id') ,
-                    'create_date'   => date('Y-m-d H:i:s') ,
-                    'client_id'     => $this->Client_id ,
-                );
+            if($this->input->post('category')){
+                $this->db->delete('room_type',array('room_id'=> $this->helper->decrypt_sha1($id),'hotel_id'=>$this->helper->decrypt_sha1($hotel_id)));
+                foreach ($this->input->post('category') as $key => $value) {
+                    $data_value[$key]=array(
+                        'hotel_id'      => $this->helper->decrypt_sha1($hotel_id) ,
+                        'room_id'       => $this->helper->decrypt_sha1($id) ,
+                        'room_type'     => $value ,
+                        'parity'        => $this->input->post('parity')[$key],
+                        // 'price'         => $this->input->post('room_price')[$key] ,
+                        'create_by'     => $this->session->userdata('user_id') ,
+                        'create_date'   => date('Y-m-d H:i:s') ,
+                        'client_id'     => $this->Client_id ,
+                    );
+                }
+                $this->db->insert_batch("room_type",$data_value);
+                return true;
             }
-            $this->db->insert_batch("room_type",$data_value);
             return true;
         }
     }
@@ -370,12 +370,11 @@ class Hotel_Model extends CI_Model
     }
     public function delete_room($id,$hotel_id){
         $row = $this->check_room_booking($id,$hotel_id);
-        if($row){
+        if($row>0){
             return false;
         }else{
             $this->db->delete('room',array('hotel_id'=>$hotel_id,"id"=>$id));
             return true;
-            print_r("else");
         }
     }
     public function check_room_booking($id,$hotel_id){

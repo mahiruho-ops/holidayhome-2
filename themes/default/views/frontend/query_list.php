@@ -49,13 +49,13 @@
                                         if($list_query_value->status=="Open"){
                                     ?>
                                         <li class="dropdown-item" style="padding:5px;">
-                                            <a href=<?=base_url('query/reply/'.$this->helper->encrypt_sha1($list_query_value->id).'/'.$this->helper->encrypt_sha1($list_query_value->token_id))?>>Reply</a>
+                                            <a href=<?=base_url('query/reply/?id='.$this->helper->encrypt_sha1($list_query_value->id,true).'&token_id='.$this->helper->encrypt_sha1($list_query_value->token_id,true))?>>Reply</a>
                                         </li>
                                     <?php
                                         }
                                     ?>
                                     <li class="dropdown-item" style="padding:5px;">
-                                        <a href=<?=base_url('query/view/'.$this->helper->encrypt_sha1($list_query_value->id).'/'.$this->helper->encrypt_sha1($list_query_value->token_id))?>>View</a>
+                                        <a href=<?=base_url('query/view/?id='.$this->helper->encrypt_sha1($list_query_value->id,true).'&token_id='.$this->helper->encrypt_sha1($list_query_value->token_id,true))?>>View</a>
                                     </li>
                                 </ul>
                             </div>

@@ -148,6 +148,9 @@ class Home_Model extends CI_Model
 		return $user;
 	}
 	// End Contact //
+	public function select_user_by_id($id){
+		return $this->db->get_where('users',array('id'=>$id))->row();
+	}
 }
 
 ?>

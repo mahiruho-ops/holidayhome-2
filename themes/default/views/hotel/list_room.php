@@ -115,7 +115,7 @@ $(document).ready(function () {
     });
     $('#xls').click(function (event) {
         event.preventDefault();
-        window.location.href = "<?=site_url('Ajax/get_hotel_room/0/xls/?v=<?=$hotel_id?>')?>";
+        window.location.href = "<?=site_url('Ajax/get_hotel_room/0/xls/?v='.$hotel_id)?>";
         return false;
     });
 });

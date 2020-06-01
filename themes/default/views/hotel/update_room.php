@@ -3,6 +3,7 @@
     <?php
     echo form_open_multipart('', 'id="action-form" data-toggle = "validator"');
     echo form_hidden('id',$id);
+    echo form_hidden('hotel_id',$hotel_id);
 ?>
 <div class="box">
     <div class="box-header">
