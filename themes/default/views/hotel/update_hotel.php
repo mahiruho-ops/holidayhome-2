@@ -419,5 +419,29 @@ $(document).ready(function(){
             }
         }
     });
+    $(document).on('keyup','#contact',function(){
+        if($(this).val()!=''){
+            if(!$.isNumeric($(this).val())){
+                $(this).val('');
+                toastr.error('Please Enter only Numeric value !');
+            }
+        }
+    });
+    $(document).on('keyup','#pin_code',function(){
+        if($(this).val()!=''){
+            if(!$.isNumeric($(this).val())){
+                $(this).val('');
+                toastr.error('Please Enter only Numeric value !');
+            }
+        }
+    });
+});
+$('#contact').blur(function(){
+    if($(this).val()!=''){
+        if($(this).val().length<10){
+            $(this).val('');
+            toastr.error('Please Enter minimum 10 digit Numeric value !');
+        }
+    }
 });
 </script>

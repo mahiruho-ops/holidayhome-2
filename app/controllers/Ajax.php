@@ -589,12 +589,13 @@ class Ajax extends CI_Controller
         if($pdf || $xls)
         {
             $id = $this->helper->decrypt_sha1($this->input->get('v'));
-            $this->db->select('room.id as id,hotel_name,room_no,floor_no,bed_capacity,bed_name,GROUP_CONCAT(name," = ",mcs_room_type.price SEPARATOR " | ") as room_price,room.status as status ')
+            $this->db->select('room.id as id,hotel_name,room_no,floor_no,bed_capacity,bed_name,GROUP_CONCAT(mcs_category.name," (Rs- ",mcs_hotel_category.price ,", ",mcs_hotel_category.child_capacity, ",", mcs_hotel_category.adult_capacity, ")" SEPARATOR " || ") as room_price,room.status as status ')
             ->from('room')
             ->join('hotel_master','room.hotel_id=hotel_master.id','left')
             ->join('bed','room.bed_type=bed.id','left')
             ->join('room_type','room.hotel_id=room_type.hotel_id AND room.id=room_type.room_id','left')
             ->join('category','room_type.room_type=category.id','left')
+            ->join('hotel_category','hotel_category.hotel_id=room_type.hotel_id AND hotel_category.cat_id=room_type.room_type','left')
             ->where('room.hotel_id',$id)
             ->where('room.client_id',$this->Client_id)
             ->group_by('room.id','asc');
@@ -616,28 +617,22 @@ class Ajax extends CI_Controller
                 $this->excel->getActiveSheet()->SetCellValue('A1', lang('Hotel Name'));
                 $this->excel->getActiveSheet()->SetCellValue('B1', lang('Room No'));
                 $this->excel->getActiveSheet()->SetCellValue('C1', lang('Floor No'));
-                $this->excel->getActiveSheet()->SetCellValue('D1', lang('Bed Capacity'));
-                $this->excel->getActiveSheet()->SetCellValue('E1', lang('Bed Type'));
-                $this->excel->getActiveSheet()->SetCellValue('F1', lang('Room Type & Price'));
-                $this->excel->getActiveSheet()->SetCellValue('G1', lang('status'));
+                $this->excel->getActiveSheet()->SetCellValue('D1', lang('Room Type & Price'));
+                $this->excel->getActiveSheet()->SetCellValue('E1', lang('status'));
                 $row = 2;
                 foreach ($data as $data_row) {
                     $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->hotel_name);
                     $this->excel->getActiveSheet()->SetCellValue('B' . $row, $data_row->room_no);
                     $this->excel->getActiveSheet()->SetCellValue('C' . $row, $data_row->floor_no);
-                    $this->excel->getActiveSheet()->SetCellValue('D' . $row, $data_row->bed_capacity);
-                    $this->excel->getActiveSheet()->SetCellValue('E' . $row, $data_row->bed_name);
-                    $this->excel->getActiveSheet()->SetCellValue('F' . $row, $data_row->room_price);
-                    $this->excel->getActiveSheet()->SetCellValue('G' . $row, $data_row->status);
+                    $this->excel->getActiveSheet()->SetCellValue('D' . $row, $data_row->room_price);
+                    $this->excel->getActiveSheet()->SetCellValue('E' . $row, $data_row->status);
                     $row++;
                 }
                 $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(35);
                 $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(15);
                 $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(15);
-                $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(20);
+                $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(65);
                 $this->excel->getActiveSheet()->getColumnDimension('E')->setWidth(20);
-                $this->excel->getActiveSheet()->getColumnDimension('F')->setWidth(35);
-                $this->excel->getActiveSheet()->getColumnDimension('G')->setWidth(20);
                 $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
                 $filename = 'Room_Details_' . date('Y_m_d_H_i_s');
                 if ($pdf) {
@@ -1122,23 +1117,107 @@ public function fb_login(){
         echo $this->load->view($this->theme.'frontend/search_hotel_view',$this->data);
     }
 //  Start User Query  //
-    public function get_user_query(){
-        $reply_link = anchor(AUTHOR_URL.'query/reply?id=$1&token_id=$2','<i class="fa fa-edit"></i> Reply');
-        $view_link = anchor(AUTHOR_URL.'query/view?id=$1&token_id=$2','<i class="fa fa-eye"></i> View');
-        $close_link = "<a href='#' class='po' title='<b>Close</b>' data-content=\"<p>Are you sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'query/close?id=$1&token_id=$2' . "'>Yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-window-close\"></i>Close</a>";
-        $action = '<div class="text-center"><div class="btn-group text-left">'
-        . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action <span class="caret"></span></button>
-        <ul class="dropdown-menu pull-right" role="menu">
-            <li class="reply">' . $reply_link . '</li>
-            <li>' . $view_link . '</li>
-            <li class="closed">' . $close_link . '</li>
-        </ul>
-        </div></div>';
-        $this->datatables
-        ->select('id,token_id,first_name,last_name,contact,DATE_FORMAT(create_date,"%d-%m-%Y %h:%i %p") as create_date,DATE_FORMAT(update_date,"%d-%m-%Y %h:%i %p") as update_date,status')
-        ->from("users_query");
-        $this->datatables->add_column("Actions", $action, "encrypt_sha1(id),encrypt_sha1(token_id)")->unset_column('id');
-        echo $this->datatables->generate();
+    public function get_user_query($pdf=null,$xls=null){
+        if($pdf || $xls)
+        {
+            $this->db
+            ->select('id,token_id,first_name,last_name,contact,DATE_FORMAT(create_date,"%d-%m-%Y %h:%i %p") as create_date,DATE_FORMAT(update_date,"%d-%m-%Y %h:%i %p") as update_date,status')
+            ->from("users_query");
+            $data = $this->db->get()->result();
+            if(!empty($data)){
+                $this->excel->setActiveSheetIndex(0);
+                $this->excel->getActiveSheet()->setTitle(lang('coupon'));
+                if ($pdf) {
+                    $styleArray = array(
+                        'borders' => array(
+                            'allborders' => array(
+                                'style' => PHPExcel_Style_Border::BORDER_THIN
+                            )
+                        )
+                    );
+                    $this->excel->getDefaultStyle()->applyFromArray($styleArray);
+                }
+                $this->excel->getActiveSheet()->getStyle("A1:G1")->getFont()->setBold( true );
+                $this->excel->getActiveSheet()->SetCellValue('A1', lang('Token Id'));
+                $this->excel->getActiveSheet()->SetCellValue('B1', lang('First Name'));
+                $this->excel->getActiveSheet()->SetCellValue('C1', lang('Last Name'));
+                $this->excel->getActiveSheet()->SetCellValue('D1', lang('Contact Number'));
+                $this->excel->getActiveSheet()->SetCellValue('E1', lang('Create Date'));
+                $this->excel->getActiveSheet()->SetCellValue('F1', lang('Update Date'));
+                $this->excel->getActiveSheet()->SetCellValue('G1', lang('Statys'));
+                $row = 2;
+                foreach ($data as $data_row) {
+                    $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->token_id);
+                    $this->excel->getActiveSheet()->SetCellValue('B' . $row, $data_row->first_name);
+                    $this->excel->getActiveSheet()->SetCellValue('C' . $row, $data_row->last_name);
+                    $this->excel->getActiveSheet()->SetCellValue('D' . $row, $data_row->contact);
+                    $this->excel->getActiveSheet()->SetCellValue('E' . $row, $data_row->create_date);
+                    $this->excel->getActiveSheet()->SetCellValue('F' . $row, $data_row->update_date);
+                    $this->excel->getActiveSheet()->SetCellValue('G' . $row, $data_row->status);
+                    $row++;
+                }
+                $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(18);
+                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(25);
+                $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(25);
+                $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(20);
+                $this->excel->getActiveSheet()->getColumnDimension('E')->setWidth(25);
+                $this->excel->getActiveSheet()->getColumnDimension('F')->setWidth(25);
+                $this->excel->getActiveSheet()->getColumnDimension('G')->setWidth(10);
+                $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
+                $filename = 'Query_' . date('Y_m_d_H_i_s');
+                if ($pdf) {
+                    error_reporting(E_STRICT);
+                    $this->excel->getDefaultStyle()->applyFromArray($styleArray);
+                    $this->excel->getActiveSheet()->getPageSetup()->setOrientation(PHPExcel_Worksheet_PageSetup::ORIENTATION_LANDSCAPE);
+                    require_once(APPPATH . "third_party" . DIRECTORY_SEPARATOR . "MPDF" . DIRECTORY_SEPARATOR . "mpdf.php");
+                    $rendererName = PHPExcel_Settings::PDF_RENDERER_MPDF;
+                    $rendererLibrary = 'MPDF';
+                    $rendererLibraryPath = APPPATH . 'third_party' . DIRECTORY_SEPARATOR . $rendererLibrary;
+                    if (!PHPExcel_Settings::setPdfRenderer($rendererName, $rendererLibraryPath)) {
+                        die('Please set the $rendererName: ' . $rendererName . ' and $rendererLibraryPath: ' . $rendererLibraryPath . ' values' .
+                            PHP_EOL . ' as appropriate for your directory structure');
+                    }
+
+                    header('Content-Type: application/pdf');
+                    header('Content-Disposition: attachment;filename="' . $filename . '.pdf"');
+                    header('Cache-Control: max-age=0');
+
+                    $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'PDF');
+                    $objWriter->save('php://output');
+                    exit();
+                }
+                if ($xls) {
+                    $this->excel->getActiveSheet()->getStyle('F2:F' . $row)->getAlignment()->setWrapText(true);
+                    ob_clean();
+                    header('Content-Type: application/vnd.ms-excel');
+                    header('Content-Disposition: attachment;filename="' . $filename . '.xls"');
+                    header('Cache-Control: max-age=0');
+                    ob_clean();
+                    $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'Excel5');
+                    $objWriter->save('php://output');
+                    exit();
+                }
+            }
+            $this->session->set_flashdata('error', lang('nothing_found'));
+            redirect($_SERVER["HTTP_REFERER"]);
+        }else{
+            $reply_link = anchor(AUTHOR_URL.'query/reply?id=$1&token_id=$2','<i class="fa fa-edit"></i> Reply');
+            $view_link = anchor(AUTHOR_URL.'query/view?id=$1&token_id=$2','<i class="fa fa-eye"></i> View');
+            $close_link = "<a href='#' class='po' title='<b>Close</b>' data-content=\"<p>Are you sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'query/close?id=$1&token_id=$2' . "'>Yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-window-close\"></i>Close</a>";
+            $action = '<div class="text-center"><div class="btn-group text-left">'
+            . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action <span class="caret"></span></button>
+            <ul class="dropdown-menu pull-right" role="menu">
+                <li class="reply">' . $reply_link . '</li>
+                <li>' . $view_link . '</li>
+                <li class="closed">' . $close_link . '</li>
+            </ul>
+            </div></div>';
+            $this->datatables
+            ->select('id,token_id,first_name,last_name,contact,DATE_FORMAT(create_date,"%d-%m-%Y %h:%i %p") as create_date,DATE_FORMAT(update_date,"%d-%m-%Y %h:%i %p") as update_date,status')
+            ->from("users_query");
+            $this->datatables->add_column("Actions", $action, "encrypt_sha1(id),encrypt_sha1(token_id)")->unset_column('id');
+            echo $this->datatables->generate();
+        }
     }
 //  End User Query  //
     public function get_date_time_compare(){

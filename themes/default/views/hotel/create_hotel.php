@@ -153,7 +153,7 @@
                 <div class="form-group">
                     <label for="contact">Contact</label>
                     <input type="text" name="contact" id="contact" class="form-control text-right"
-                        value="<?=set_value('contact')?>" placeholder="Contact">
+                        value="<?=set_value('contact')?>" placeholder="Contact" minlength="10" maxlength="10">
                 </div>
             </div>
             <div class="col-sm-4">
@@ -389,5 +389,29 @@ $(document).ready(function() {
             }
         }
     });
+    $(document).on('keyup','#contact',function(){
+        if($(this).val()!=''){
+            if(!$.isNumeric($(this).val())){
+                $(this).val('');
+                toastr.error('Please Enter only Numeric value !');
+            }
+        }
+    });
+    $(document).on('keyup','#pin_code',function(){
+        if($(this).val()!=''){
+            if(!$.isNumeric($(this).val())){
+                $(this).val('');
+                toastr.error('Please Enter only Numeric value !');
+            }
+        }
+    });
+});
+$('#contact').blur(function(){
+    if($(this).val()!=''){
+        if($(this).val().length<10){
+            $(this).val('');
+            toastr.error('Please Enter minimum 10 digit Numeric value !');
+        }
+    }
 });
 </script>

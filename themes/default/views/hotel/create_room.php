@@ -15,7 +15,7 @@
                 <div class="col-sm-4">
                     <div class="form-group">
                         <label for="room_no">Room No</label>
-                        <input type="text" name="room_no" id="room_no" class="form-control text-right" placeholder="Enter Room No">
+                        <input type="text" name="room_no" id="room_no" class="form-control text-right" placeholder="Enter Room No" required>
                     </div>
                 </div>
                 <div class="col-sm-4">

@@ -43,12 +43,22 @@
   }
 </style> 
 <script type="text/javascript">
-$(document).on('keyup','#facility_price',function(){
-  if($(this).val()!=''){
-    if(!$.isNumeric($(this).val())){
-      toastr.error("Please Enter only numeric value");
-      $(this).val('');
-    }
-  }
+$(document).ready(function(){
+    $(document).on('keyup','#facility_price',function(){
+        if($(this).val()!=''){
+            if(!$.isNumeric($(this).val())){
+                toastr.error("Please Enter only numeric value");
+                $(this).val('');
+            }
+        }
+    });
+    $(document).on('keyup','#facility_name',function(){
+        if($(this).val()!=''){
+            if($.isNumeric($(this).val())){
+                toastr.error("Please Enter only Character value");
+                $(this).val('');
+            }
+        }
+    });
 });
 </script>

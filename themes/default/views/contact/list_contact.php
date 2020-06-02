@@ -41,7 +41,7 @@
 <div class="box">
     <div class="box-header">
         <h2 class="blue"><i class="fa-fw fa fa-info-circle"></i>Query List</h2>
-        <!-- <div class="box-icon">
+        <div class="box-icon">
             <ul class="btn-tasks">
                 <li class="dropdown">
                     <a data-toggle="dropdown" class="dropdown-toggle" href="#"><i class="icon fa fa-tasks tip" data-placement="left" title="<?= lang("actions") ?>"></i></a>
@@ -55,12 +55,12 @@
                     </ul>
                 </li>
             </ul>
-        </div> -->
+        </div>
     </div>
     <div class="box-content">
         <div class="row">
             <div class="col-lg-12">
-                <!-- <p class="introtext"><?= lang('list_results'); ?></p> -->
+                <p class="introtext"><?= lang('list_results'); ?></p>
                 <div class="table-responsive">
                     <table id="rcvTable" cellpadding="0" cellspacing="0" border="0"
                            class="table table-bordered table-hover table-striped">
@@ -109,16 +109,16 @@
     </div>
     <?= form_close() ?>
 <script type="text/javascript">
-// $(document).ready(function () {
-//     $('#pdf').click(function (event) {
-//         event.preventDefault();
-//         window.location.href = "<?=site_url('Ajax/get_offer_condition/pdf/?v=1')?>";
-//         return false;
-//     });
-//     $('#xls').click(function (event) {
-//         event.preventDefault();
-//         window.location.href = "<?=site_url('Ajax/get_offer_condition/0/xls/?v=1')?>";
-//         return false;
-//     });
-// });
+$(document).ready(function () {
+    $('#pdf').click(function (event) {
+        event.preventDefault();
+        window.location.href = "<?=site_url('Ajax/get_user_query/pdf/?v=1')?>";
+        return false;
+    });
+    $('#xls').click(function (event) {
+        event.preventDefault();
+        window.location.href = "<?=site_url('Ajax/get_user_query/0/xls/?v=1')?>";
+        return false;
+    });
+});
 </script>

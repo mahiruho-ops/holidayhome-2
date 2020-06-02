@@ -5,9 +5,6 @@
         <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Query List And Reply </h2>
     </div>
     <div class="box-content">
-        <p class="introtext">
-            <?= lang('enter_info'); ?>
-        </p>
         <div class="row">
         <?php
             foreach ($sel_msgs as $sel_msgs_key => $sel_msgs_value) {
