@@ -22,13 +22,13 @@
                 <div class="col-sm-4">
                     <div class="form-group">
                         <label for="floor_no">Floor No</label>
-                        <input type="text" name="floor_no" id="floor_no" class="form-control text-right" placeholder="Enter Floor No" value="<?=$get_room->floor_no?>">
+                        <input type="text" name="floor_no" id="floor_no" class="form-control text-right" placeholder="Enter Floor No" value="<?=$get_room->floor_no?>" required>
                     </div>
                 </div>
                 <div class="col-sm-4">
                     <div class="form-group">
                         <label for="status">Status</label>
-                        <select name="status" id="status" class="form-control">
+                        <select name="status" id="status" class="form-control" required>
                             <option value="0">Select Status</option>
                             <option value="Available" <?=$get_room->status=="Available"?"selected":""?>>Available</option>
                             <!-- <option value="Booking" <?=$get_room->status=="Booking"?"selected":""?>>Booking</option> -->

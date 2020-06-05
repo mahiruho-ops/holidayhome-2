@@ -26,7 +26,7 @@
             {column_number: 2, filter_default_label: "[To]", filter_type: "text", data: []},
             {column_number: 3, filter_default_label: "[Amount]", filter_type: "text", data: []},
             {column_number: 4, filter_default_label: "[Percantage]", filter_type: "text", data: []},
-            {column_number: 5, filter_default_label: "[Room Type]", filter_type: "text", data: []},
+            // {column_number: 5, filter_default_label: "[Room Type]", filter_type: "text", data: []},
             {column_number: 6, filter_default_label: "[Type]", filter_type: "text", data: []},
             {column_number: 7, filter_default_label: "[Status]", filter_type: "text", data: []},
         ], "footer");

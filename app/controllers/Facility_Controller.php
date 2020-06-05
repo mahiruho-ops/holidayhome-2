@@ -27,7 +27,7 @@ class Facility_Controller extends MY_Controller
         if ( ! $this->loggedIn) {
             redirect('login');
         }
-        $this->form_validation->set_rules('facility_name', lang("Facility Name"), 'required');
+        $this->form_validation->set_rules('facility_name', lang("Facility Name"), 'required|is_unique[mcs_facility.name]');
         $this->form_validation->set_rules('facility_price', lang("Facility Price"), 'required');
         if($this->form_validation->run() === true)
         { 
@@ -56,7 +56,7 @@ class Facility_Controller extends MY_Controller
     }
     public function modify_facility(){
         $id = $this->input->get_post('id');
-        $this->form_validation->set_rules('facility_name', lang("Facility Name"), 'required');
+        $this->form_validation->set_rules('facility_name', lang("Facility Name"), 'required|is_unique[mcs_facility.name]');
         $this->form_validation->set_rules('facility_price', lang("Facility Price"), 'required');
         if($this->form_validation->run() === true)
         { 

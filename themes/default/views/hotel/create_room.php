@@ -15,23 +15,23 @@
                 <div class="col-sm-4">
                     <div class="form-group">
                         <label for="room_no">Room No</label>
-                        <input type="text" name="room_no" id="room_no" class="form-control text-right" placeholder="Enter Room No" required>
+                        <input type="text" name="room_no" id="room_no" class="form-control text-right" placeholder="Enter Room No" value="<?=set_value("room_no")?>" required>
                     </div>
                 </div>
                 <div class="col-sm-4">
                     <div class="form-group">
                         <label for="floor_no">Floor No</label>
-                        <input type="text" name="floor_no" id="floor_no" class="form-control text-right" placeholder="Enter Floor No">
+                        <input type="text" name="floor_no" id="floor_no" class="form-control text-right" placeholder="Enter Floor No" value="<?=set_value("floor_no")?>" required>
                     </div>
                 </div>
                 <div class="col-sm-4">
                     <div class="form-group">
                         <label for="status">Status</label>
-                        <select name="status" id="status" class="form-control">
+                        <select name="status" id="status" class="form-control" required>
                             <option value="0">Select Status</option>
-                            <option value="Available">Available</option>
-                            <option value="Hold">Hold</option>
-                            <option value="Blocked">Blocked</option>
+                            <option value="Available" <?=set_value("status")=="Available"?"selected":""?>>Available</option>
+                            <option value="Hold" <?=set_value("status")=="Hold"?"selected":""?>>Hold</option>
+                            <option value="Blocked" <?=set_value("status")=="Blocked"?"selected":""?>>Blocked</option>
                         </select>
                     </div>
                 </div>

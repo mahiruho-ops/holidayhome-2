@@ -336,6 +336,10 @@ class Hotel_Controller extends MY_Controller
     public function create_room(){
         $id = $this->input->get_post('id');
         $this->form_validation->set_rules('room_no', lang("Room No"), 'required');
+        $this->form_validation->set_rules('floor_no', lang("Floor No"), 'required');
+        $this->form_validation->set_rules('status', lang("Status"), 'required');
+        $this->form_validation->set_rules('parity[]', lang("Priority"), 'required');
+        $this->form_validation->set_rules('category[]', lang('Category Name'), 'required');
         if($this->form_validation->run() === true)
         { 
             $data = array(
@@ -383,6 +387,10 @@ class Hotel_Controller extends MY_Controller
         $id = $this->input->get_post('id');
         $hotel_id = $this->input->get_post('hotel_id');
         $this->form_validation->set_rules('room_no', lang("Room No"), 'required');
+        $this->form_validation->set_rules('floor_no', lang("Floor No"), 'required');
+        $this->form_validation->set_rules('status', lang("Status"), 'required');
+        $this->form_validation->set_rules('parity[]', lang("Priority"), 'required');
+        $this->form_validation->set_rules('category[]', lang('Category Name'), 'required');
         if($this->form_validation->run() === true)
         { 
             $data = array(
