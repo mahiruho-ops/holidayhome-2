@@ -103,6 +103,7 @@
 
 <script type="text/javascript">
 $(document).ready(function () {
+    $(".dataTables_filter").remove();
     $('#pdf').click(function (event) {
         event.preventDefault();
         window.location.href = "<?=site_url('Ajax/get_offer_condition/pdf/?v=1')?>";
