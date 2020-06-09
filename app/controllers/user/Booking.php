@@ -5,7 +5,7 @@ class Booking extends MY_Controller
     {
         // Initialization of class
         parent::__construct();
-		//  this is work
+
         // load the model
 		$this->load->model('user/Home_Model');
 		$this->load->model('user/Hotel');
