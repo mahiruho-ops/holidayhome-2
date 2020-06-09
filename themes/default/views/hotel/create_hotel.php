@@ -174,6 +174,19 @@
                     <input type="text" name="booking_before_day" id="booking_before_day" class="form-control text-right" placeholder="Please Enter Booking Before Day" value="<?=set_value('booking_before_day')?>">
                 </div>
             </div>
+            <div class="clearfix"></div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="checkin_time">CheckIn Time</label>
+                    <input type="text" name="checkin_time" id="checkin_time" class="form-control text-right time" placeholder="Please Enter CheckIn Time" value="<?=set_value('checkin_time')?>">
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="checkout_time">CheckOut Time</label>
+                    <input type="text" name="checkout_time" id="checkout_time" class="form-control text-right time" placeholder="Please Enter CheckOut Time" value="<?=set_value('checkout_time')?>">
+                </div>
+            </div>
             <div class="col-sm-12">
                 <h4>Position on Google Map</h4>
                 <hr class="seperator">
@@ -331,6 +344,17 @@
 <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script> -->
 <script>
 $(document).ready(function() {
+    $('.time').datetimepicker({
+        format: 'hh:ii' ,
+        fontAwesome: true, 
+        language: 'sma', 
+        weekStart: 1, 
+        todayBtn: 1, 
+        autoclose: 1, 
+        todayHighlight: 1, 
+        startView: 1, 
+        forceParse: 0
+    });
     document.getElementById('pro-image').addEventListener('change', readImage, false);
     $(".preview-images-zone").sortable();
 
@@ -338,12 +362,7 @@ $(document).ready(function() {
         let no = $(this).data('no');
         $(".preview-image.preview-show-" + no).remove();
     });
-    // $(".enableRoomType").change(function(){
-    //   var ele = $(this);
-    //   ele.closest('tr').find('.roomType').prop('disabled',ele.is(':checked'));
-    // });
     $(".enableRoomType").on("ifToggled", function() {
-        // alert();
         var ele = $(this);
         ele.closest('tr').find('.roomType').prop('disabled', !ele.is(':checked')).focus();
     });
@@ -365,6 +384,7 @@ $(document).ready(function() {
                 picReader.addEventListener('load', function(event) {
                     var picFile = event.target;
                     var html = '<div class="preview-image preview-show-' + num + '">' +
+                        '<div><input type="checkbox" name="show_img[]" id="show-image" value="'+i+'"></div>'+
                         '<div class="image-cancel" data-no="' + num + '">x</div>' +
                         '<div class="image-zone"><img id="pro-img-' + num + '" src="' + picFile.result +
                         '"></div>';

@@ -300,8 +300,8 @@ class Booking_Controller extends MY_Controller
         	$booking_id = $this->helper->decrypt_sha1($this->input->post('id'));
         	$status = "Canceled";
         	$this->Booking_Model->updateBookingStatus($booking_id,$status);
-        	$this->session->set_flashdata('message','Booking Canceled Successfully, Id is'.$id.' !');
-        	redirect(AUTHOR_URL.'booking/view/'.$id);
+        	$this->session->set_flashdata('message','Booking Canceled Successfully !');
+        	redirect(AUTHOR_URL.'booking/view/?id='.urlencode($id));
         }else{
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
             $this->data['id'] = $id;

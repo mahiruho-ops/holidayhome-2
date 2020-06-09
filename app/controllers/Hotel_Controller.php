@@ -99,7 +99,7 @@ class Hotel_Controller extends MY_Controller
         $this->page_construct('hotel/list_hotel', $meta, $this->data);
     }
     public function create_hotel(){
-        
+
         $categories = $this->input->post('hotel_category');
         $this->form_validation->set_rules('hotel_name', lang("Hotel Name"), 'required');
         $this->form_validation->set_rules('description', "Short description", 'required|max_length[400]');
@@ -127,6 +127,8 @@ class Hotel_Controller extends MY_Controller
                 'client_id'         => $this->Client_id,
                 'status'            => $this->input->post('status') ,
                 'booking_before_day'=> $this->input->post('booking_before_day') ,
+                'checkin_time'      => $this->input->post('checkin_time') ,
+                'checkout_time'     => $this->input->post('checkout_time'),
             );
             $data_image = array();
             $i=0;
@@ -184,6 +186,7 @@ class Hotel_Controller extends MY_Controller
                         }
                         //  End Upload Multiple Thumb Image  //
                         $data_image[$i]['image'] = $image_name;
+                        $data_image[$i]['show_img'] = (in_array($i,$this->input->post('show_img'))?"Yes":"No");
                         $data_image[$i]['create_date'] = date("Y-m-d H:i:s");
                         $i++;
                     }
@@ -209,7 +212,6 @@ class Hotel_Controller extends MY_Controller
     }
     public function modify_hotel(){
         $id = $this->input->get_post('id');
-        //var_dump($id);die();
         $this->form_validation->set_rules('hotel_name', lang("Hotel Name"), 'required');
         $this->form_validation->set_rules('description', "Short description", 'required|max_length[400]');
         $this->form_validation->set_rules('addrs', lang("Address"), 'required');
@@ -232,6 +234,8 @@ class Hotel_Controller extends MY_Controller
                 'update_by'         => $this->session->userdata('user_id') ,
                 'status'            => $this->input->post('status') ,
                 'booking_before_day'=> $this->input->post('booking_before_day') ,
+                'checkin_time'      => $this->input->post('checkin_time') ,
+                'checkout_time'     => $this->input->post('checkout_time'),
             );
             $data_image = array();
             $i=0;
@@ -289,6 +293,7 @@ class Hotel_Controller extends MY_Controller
                         }
                         //  End Upload Multiple Thumb Image  //
                         $data_image[$i]['image'] = $image_name;
+                        $data_image[$i]['show_img'] = (in_array($i,$this->input->post('show_img'))?"Yes":"No");
                         $data_image[$i]['create_date'] = date("Y-m-d H:i:s");
                         $i++;
                     }

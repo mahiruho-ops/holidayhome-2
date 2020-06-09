@@ -86,6 +86,16 @@
                         if(count($hotel['room_types'])>0){
                         	$i=0;
                         	foreach ($hotel['room_types'] as $room_types_key => $room_types_value) {
+                                
+                                foreach ($hotel['hotel_images'] as $key => $value) {
+                                    if($value['show_img']=="Yes"){
+                                        $image = $value['image'];
+                                        break;
+                                    }else{
+                                        $image=$hotel['hotel_images'][0]['image'];
+                                    }
+                                }
+                                
                                 $not_select_room = array();
                                 foreach ($room_types_value['available_rooms'] as $available_rooms_key => $available_rooms_value) {
                                     $not_select_room[$available_rooms_value['id']]=$available_rooms_value['id'];
@@ -109,7 +119,7 @@
 	                        	<div class="hotel-item">
 	                        		<div class="room-image">
                                         <div class="img">
-                                            <img class="img-thumbnail" src="<?=base_url('assets/uploads/hotel_image/'.$hotel['hotel_images'][0]['image'])?>">
+                                            <img class="img-thumbnail" src="<?=base_url('assets/uploads/hotel_image/'.$image)?>">
                                         </div>
                                     </div>
 	                        		<div class="room-body">

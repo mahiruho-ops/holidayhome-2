@@ -93,6 +93,7 @@ class Hotel_Model extends CI_Model
         foreach ($data_image as $key => $value) {
             $data[$key]['hotel_id'] = $id;
             $data[$key]['image'] = $value['image'];
+            $data[$key]['show_img'] = $value['show_img'];
             $data[$key]['create_date'] = $value['create_date'];
         }
         $this->db->insert_batch('hotel_image', $data);

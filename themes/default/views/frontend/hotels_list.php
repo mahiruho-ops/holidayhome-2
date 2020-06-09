@@ -84,15 +84,24 @@
                         <div class="col-sm-8 col-md-9">
                             <div class="hotel-list-content" id="hotel_list">
                                     <?php
+                                        $image='';
                                         if(count($hotels)>0){
                                             foreach ($hotels as $hotels_key => $hotels_value) {
+                                                foreach ($hotels_value['hotel_images'] as $key => $value) {
+                                                    if($value['show_img']=="Yes"){
+                                                        $image = $value['image'];
+                                                        break;
+                                                    }else{
+                                                        $image=$hotels_value['hotel_images'][0]['image'];
+                                                    }
+                                                }
                                     ?>
                                             <a target="_blank" href="<?=$hotels_value['public_url']?>">
                                                 <div class="hotel-item">
                                                     <!-- Hotel Image -->
                                                     <div class="hotel-image">
                                                         <div class="img">
-                                                            <img src="<?=base_url('assets/uploads/hotel_image/'.$hotels_value['hotel_images'][0]['image'])?>">
+                                                            <img src="<?=base_url('assets/uploads/hotel_image/'.$image)?>">
                                                         </div>
                                                     </div>
                                                     <!-- hotel Body -->
