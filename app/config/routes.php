@@ -164,6 +164,7 @@ $route['admin/booking/checkout'] = "Booking_Controller/booking_checkout";
 $route['admin/booking/checkout_date'] = "Booking_Controller/checkout_date";
 $route['admin/booking/invoice'] = "Booking_Controller/invoice";
 $route['admin/booking/update_extraCharge'] = "Booking_Controller/update_booking_extra_feature";
+$route['admin/booking/incomplete'] = "Booking_Controller/incomplete_booking";
 // End Hotel Booking //
 
 // Start Coupon //

@@ -80,8 +80,10 @@ class Booking_Controller extends MY_Controller
             redirect('admin/login');
 		}
 		if($this->session->userdata('failed_booking')){
+			$booking_id = $this->session->userdata('failed_booking');
 			$this->session->unset_userdata(array('failed_booking'));
-			redirect("Booking_Controller/booking_details/");
+			$this->session->set_flashdata('error','Hotel Booking Incompleted, Id is'.$booking_id.' !');
+			redirect(AUTHOR_URL.'booking/view?id='.$this->helper->encrypt_sha1($booking_id,true));
 		}
 		$_POST['daterange'] = $_GET['daterange'];
 		$_POST['searchString'] = $_GET['searchString'];
@@ -120,7 +122,6 @@ class Booking_Controller extends MY_Controller
 					'from_date' 			=> $this->input->post("checkin_date") ,
 					'to_date' 				=> $this->input->post("checkout_date") ,
 					'total_room_amount' 	=> $this->input->post('all_room_price'),
-					// 'tax_percentage'		=> $this->input->post('gst'),
 					'tax_amount' 			=> $this->input->post('gst_price'),
 					'additional_tax' 		=> $this->input->post('total_tax_charge'),
 					'total_amount' 			=> $this->input->post('total_amount'),
@@ -221,7 +222,7 @@ class Booking_Controller extends MY_Controller
 		}
 		if($this->form_validation->run()===true && $this->Booking_Model->insert_extra_expances($data)){
 			$this->session->set_flashdata('message','Expanse added successfully.');
-			redirect(AUTHOR_URL."booking/view?id=".urlencode($booking_id));;
+			redirect(AUTHOR_URL."booking/view?id=".urlencode($booking_id));
 			
 		}else{
 			$this->data['id'] = $booking_id;
@@ -506,5 +507,58 @@ class Booking_Controller extends MY_Controller
 			$meta = array('page_title' => 'Hotel Booking', 'bc' => $bc);
 			$this->page_construct('booking/update_extra_charge', $meta, $this->data);
 		}
+	}
+	public function incomplete_booking(){
+		$id = $this->input->get_post('id');
+		$order_id = $this->input->get_post('order_id');
+		$this->form_validation->set_rules('payment_mode',"Payment Mode",'required');
+		if($this->form_validation->run()===true)
+		{
+			$user_data = $this->input->post('user_id');
+			$payment = array(
+				'booking_id' => $this->helper->decrypt_sha1($this->input->post('booking_id')) , 
+				'amount' => $this->input->post('pay_amount'),
+				'payment_mode' => $this->input->post('payment_mode'),
+				'create_by' => $this->session->userdata("user_id"),
+				'create_date' => date('Y-m-d H:i:s'),
+				'update_by' => $this->session->userdata('user_id'),
+			);
+			$gross_amount = $this->input->post('gross_amount');
+		}
+		if ($this->form_validation->run()===true) {
+			if($this->input->post('payment_mode')=='cash'){
+				$result = $this->Booking_Model->incomplete_payment($user_data,$payment,$gross_amount,$this->helper->decrypt_sha1($this->input->post('booking_id')));
+				if($result['error']==0 && $result['booking_id']!='' && $result['booking_id'] >0){
+					$this->session->set_flashdata('message','Hotel Booked Successfully, Id is'.$result['booking_id'].' !');
+					redirect(AUTHOR_URL.'booking/view?id='.$this->helper->encrypt_sha1($result['booking_id'],true));
+				}
+			}else{
+				$result = array(
+					'user_id' => $user_data,
+					'amount' => $this->input->post('pay_amount') ,
+					'order_id' => $this->helper->decrypt_sha1($this->input->post('order_id')),
+					'payment_method' => $this->input->post('payment_mode'), 
+					'booking_id' => $this->helper->decrypt_sha1($this->input->post('booking_id')) ,
+					'client_id' => $this->input->post('client_id')
+				);
+				$data_result = $this->helper->buildGetQuery($result);
+				$this->session->set_userdata(array('failed_booking'=>$result['booking_id']));
+				redirect("Payment_Controller/make_payment/?".$data_result);
+			}
+		} else {
+			$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+			$this->data['booking_id'] = $id;
+			$this->data['order_id'] = $order_id;
+			$this->data['booking']=$this->Booking_Model->get_booking_detail($this->helper->decrypt_sha1($id));
+			$booking_detail = $this->data['booking'];
+			$this->data['success_room_detail']=$this->Booking_Model->getBookedRoomByBookingId($this->helper->decrypt_sha1($id));
+			$this->data['booked_for']=$this->site->getUser($booking_detail->user_id);
+			$this->data['hotel']=$this->Booking_Model->get_hotel_details($booking_detail->hotel_id,1);
+			$this->data['hotel_images']=$this->Booking_Model->hotel_images($booking_detail->hotel_id);
+			$bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/list'), 'page' => lang('Bookings')), array('link' => site_url('admin/booking/view?id='.urlencode($id)), 'page' => $order_id), array('link' => "#", 'page' => lang('Incomplete Booking')));
+			$meta = array('page_title' => 'Hotel Booking', 'bc' => $bc);
+			$this->page_construct('booking/incomplete_booking', $meta, $this->data);
+		}
+		
 	}
 }

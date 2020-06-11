@@ -242,6 +242,7 @@
 			</table>
 		</div>
 		<?php
+		if($booking->status!="Incomplete"){
 			if($booking->status=="CheckOut"){
 		?>
 			<a href="<?=AUTHOR_URL."booking/invoice?id=".$id?>" class="btn btn-primary">View Invoice</a>
@@ -266,6 +267,11 @@
 					}
 				}
 			}
+		}else{
+		?>
+			<a href="<?=AUTHOR_URL."booking/incomplete?id=".$id."&order_id=".$booking->order_id?>" class="btn btn-primary">Try Again</a>
+		<?php
+		}
 		?>
 	</div>
 </div>

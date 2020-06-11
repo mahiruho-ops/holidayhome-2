@@ -31,7 +31,6 @@ class Booking_Model extends CI_Model
     }
 
     public function search_hotel($state, $city, $CheckIn, $CheckOut,$client_id=0,$filter=null){
-        //var_dump($state, $city, $CheckIn, $CheckOut,$client_id=0,$room_category);die();
         $date1 = date_create(date("Y-m-d", strtotime($CheckIn)));
         $date2 = date_create(date("Y-m-d"));
         $diff = date_diff($date1,$date2);
@@ -97,7 +96,6 @@ class Booking_Model extends CI_Model
         $query = $this->db->get()->row();
         if(count($query)<=0){
             $query = $this->db->get_where('hotel_master',array('id'=>$hotel_id))->row();
-            // $hotel = "0";
             $hotel = array(
                 'error' => 0, 
                 'data'=>$query
@@ -217,8 +215,6 @@ class Booking_Model extends CI_Model
         $username = strtolower($additional_data['first_name']) . rand(1000, 9999);
         $email = $additional_data['email'];
         $password = $this->random_strings(8);
-        // $this->load->helper('cookie');
-        // set_cookie('pass',$password,'3600');
         $notify = FALSE;
         $additional_data['group_id'] = 5;
         $additional_data['department_id']=0;
@@ -262,7 +258,6 @@ class Booking_Model extends CI_Model
     public function get_user(){
         $this->db->select('*')
         ->from('users');
-        // ->where_in('group_id',array('3','5'));
         $q=$this->db->get();
         return $q->result();
     }
@@ -270,39 +265,6 @@ class Booking_Model extends CI_Model
         $this->db->insert_batch('booking_extra_expances',$data);
         return true;
     }
-    // public function insert_extra_expances($booking_id){
-    //     foreach ($this->input->post('description') as $key => $value) {
-    //         if($this->input->post('expances_id')[$key]=='0'){
-    //             $data=array(
-    //                 'booking_id'=> $booking_id,
-    //                 'description'=> $value,
-    //                 'price'=> $this->input->post('price')[$key],
-    //                 'rate'=> $this->input->post('rate')[$key],
-    //                 'quantity'=> $this->input->post('quantity')[$key],
-    //                 'create_by'=> $this->session->userdata('user_id') ,
-    //                 'update_by'=> $this->session->userdata('user_id') ,
-    //                 'create_date'=> date('Y-m-d H:i:s'),
-    //                 'update_date'=> date('Y-m-d H:i:s'),
-    //                 'client_id'=> $this->Client_id,
-    //             );
-    //             $this->db->insert('booking_extra_expances',$data);
-    //         }
-    //         else{
-    //             $data=array(
-    //                 'description'=> $value ,
-    //                 'price'=> $this->input->post('price')[$key] ,
-    //                 'rate'=> $this->input->post('rate')[$key] ,
-    //                 'quantity'=> $this->input->post('quantity')[$key] ,
-    //                 'update_by'=> $this->session->userdata('user_id') ,
-    //                 'update_date'=> date('Y-m-d H:i:s') ,
-    //                 'client_id'=> $this->Client_id ,
-    //             );
-    //             $this->db->update('booking_extra_expances',$data,array('booking_id'=> $booking_id,'id' => $this->input->post('expances_id')[$key]));
-    //         }
-            
-    //     }
-    //     return true;
-    // }
     public function get_expances($booking_id){
         $this->db->select('*')
         ->from('booking_extra_expances')
@@ -345,6 +307,23 @@ class Booking_Model extends CI_Model
         ->like('description',$like,'after');
         $q=$this->db->get();
         return $q->result();
+    }
+    public function incomplete_payment($user_data,$payment,$gross_amount,$booking_id){
+        if($user_data!=''){
+            if($this->db->insert('booking_payment',$payment)){
+                if($payment['pay_amount']!=$gross_amount){
+                    $bookingdata['status'] ="Hold";
+                }else{
+                    $bookingdata['status'] ="Booked";
+                }
+                $this->db->update('booking',$bookingdata,array('id'=>$booking_id));
+                $return_data = array(
+                    'error' => 0,
+                    'booking_id' => $booking_id , 
+                );
+                return $return_data;
+            }
+        }
     }
     public function booking($userdata,$booking,$booking_room_data){
         if($userdata['user_id']!=0){
@@ -409,7 +388,7 @@ class Booking_Model extends CI_Model
                 $bookingdata['status'] ="Booked";
             }
         }else{
-            $bookingdata['status'] = "Canceled";
+            $bookingdata['status'] = "Incomplete";
         }
         unset($bookingdata['payment_mode']);
         unset($bookingdata['pay_amount']);
@@ -445,7 +424,6 @@ class Booking_Model extends CI_Model
         return true;
     }
     public function get_client_detail($id){
-        // echo $id;
         $this->db->select('*')
         ->from('client')
         ->where('id',$id);
@@ -627,25 +605,11 @@ class Booking_Model extends CI_Model
         ->join('hotel_master','hotel_master.id=booking.hotel_id','left')
         ->join('state','state.StCode=hotel_master.state','left')
         ->join('city','city.DistCode=hotel_master.city','left')
-        //->join('hotel_image','hotel_image.hotel_id=hotel_master.id','left')
         ->where('user_id',$user_id);
         $q=$this->db->get();
-        //var_dump($q->result(),$this->db->last_query());die();
         return $q->result();
     }
     public function get_total_person_of_booking_rooms($id){
-        // $this->db->select('*,sum(adult_capacity) as adult,sum(child_capacity) as child,(sum(adult_capacity) + sum(child_capacity)) as total_person,(select sum(amount) from mcs_booking_payment where booking_id='.$id.') as total_pay_amount')
-        // ->from('booking_room')
-        // ->join('booking','booking_room.booking_id=booking.id','left')
-        // ->join('hotel_category','booking_room.hotel_id=hotel_category.hotel_id','left')
-        // ->join('hotel_master','booking_room.hotel_id=hotel_master.id','left')
-        // ->join('city','hotel_master.city=city.DistCode','left')
-        // ->join('state','hotel_master.state=state.StCode','left')
-        // // ->join('hotel_image','hotel_master.id=hotel_image.hotel_id','left')
-        // ->join('users','booking.user_id=users.id','left')
-        // ->where('booking_room.booking_id',$id)
-        // ->where('hotel_category.cat_id','room_type');
-        // $query = $this->db->get();
         $query = $this->db->query('SELECT *,mcs_booking_room.hotel_id as hotel_id,SUM(adult_capacity) AS adult,SUM(child_capacity) AS child,(SUM(adult_capacity) + SUM(child_capacity)) AS total_person,(select sum(amount) from mcs_booking_payment where booking_id='.$id.') as total_pay_amount FROM `mcs_booking_room` LEFT JOIN mcs_booking ON mcs_booking.id = mcs_booking_room.booking_id LEFT JOIN mcs_hotel_category ON mcs_hotel_category.hotel_id = mcs_booking_room.hotel_id LEFT JOIN `mcs_hotel_master` ON `mcs_booking_room`.`hotel_id` = `mcs_hotel_master`.`id` LEFT JOIN `mcs_city` ON `mcs_hotel_master`.`city` = `mcs_city`.`DistCode` LEFT JOIN `mcs_state` ON `mcs_hotel_master`.`state` = `mcs_state`.`StCode` LEFT JOIN `mcs_users` ON `mcs_booking`.`user_id` = `mcs_users`.`id` WHERE booking_id = '.$id.' AND mcs_booking_room.room_type = mcs_hotel_category.cat_id')->row();
         $query->image = $this->db->get_where('hotel_image',array('hotel_id'=>$query->hotel_id))->row_array();
         return $query;
