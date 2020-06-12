@@ -39,7 +39,8 @@ if ($hotel_id) {
                 });
                 $.ajax({'dataType': 'json', 'type': 'POST', 'url': sSource, 'data': aoData, 'success': fnCallback});
             },
-            "aoColumns": [{"bVisible":false}, null, null,null,null,null,null,{"bSortable":false}],
+            "aoColumns": [{"bSortable": false,
+                "mRender": checkbox}, null, null,null,null,null,null,{"bSortable":false}],
             'fnRowCallback': function (nRow, aData, iDisplayIndex) {
                 nRow.className = 'booking-dtl';
                 $(nRow).attr('data-booking_id',aData[7]);
@@ -61,7 +62,9 @@ if ($hotel_id) {
                 class="table table-bordered table-hover table-striped">
             <thead>
             <tr>
-                <th></th>
+                <th style="min-width:30px; width: 30px; text-align: center;">
+                    <input class="checkbox checkth" type="checkbox" name="check"/>
+                </th>
                 <th class="col-xs-2">Booking Date</th>
                 <th class="col-xs-2">Check-In Date</th>
                 <th class="col-xs-2">Check-Out Date</th>
@@ -93,14 +96,38 @@ if ($hotel_id) {
 <script>
 $(document).ready(function(){
     $('#pdf').click(function (event) {
+        var value=$('#sel_val').val();
         event.preventDefault();
-        window.location.href = "<?=site_url('Ajax/get_booking_details/pdf/?v=1'.$v)?>";
+        window.location.href = "<?=site_url('Ajax/get_booking_details/pdf/?v=1'.$v)?>"+"&sel_val="+value;
         return false;
     });
     $('#xls').click(function (event) {
+        var value=$('#sel_val').val();
         event.preventDefault();
-        window.location.href = "<?=site_url('Ajax/get_booking_details/0/xls/?v=1'.$v)?>";
+        window.location.href = "<?=site_url('Ajax/get_booking_details/0/xls/?v=1'.$v)?>"+"&sel_val="+value;
         return false;
     });
 })
+var val = [];
+var i=0;
+$(document).on('ifChecked','.checkbox',function(){
+    $(this).iCheck('check');
+    if($(this).val()!='on')
+    {
+        val[i++] = $(this).val();
+    }
+    $('#sel_val').val(val);
+});
+
+$(document).on('ifUnchecked','.checkbox',function(){
+    $(this).iCheck('uncheck');
+    var del_val=$(this).val();
+    var index = val.indexOf(del_val);
+    if (index > -1) {
+       val.splice(index, 1);
+       i--;
+    }
+    // console.log(val);
+    $('#sel_val').val(val);
+});
 </script>

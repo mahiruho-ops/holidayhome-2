@@ -24,6 +24,11 @@ class Ajax extends CI_Controller
             $this->db->select('id,name,price')
             ->from('facility')
             ->where('client_id',$this->Client_id);
+            if($this->input->get('sel_val')!='')
+            {
+                $arr=explode(',',$this->input->get('sel_val'));
+                $this->db->where_in('id',$arr);
+            }
             $data = $this->db->get()->result();
             if(!empty($data)){
                 $this->excel->setActiveSheetIndex(0);
@@ -105,7 +110,8 @@ class Ajax extends CI_Controller
            $this->datatables->select('id,name,price')
             ->from('facility')
             ->where('client_id',$this->Client_id);
-            $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)")->unset_column('id');
+            $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)");
+            // $this->datatables->add_column("Actions", $action, "encrypt_sha1(booking.id)");
             echo $this->datatables->generate();
         }
     }
@@ -122,6 +128,11 @@ class Ajax extends CI_Controller
             $this->db->select('id,name')
             ->from('category')
             ->where('client_id',$this->Client_id);
+            if($this->input->get('sel_val')!='')
+            {
+                $arr=explode(',',$this->input->get('sel_val'));
+                $this->db->where_in('id',$arr);
+            }
             $data = $this->db->get()->result();
             if(!empty($data)){
                 $this->excel->setActiveSheetIndex(0);
@@ -136,7 +147,7 @@ class Ajax extends CI_Controller
                     );
                     $this->excel->getDefaultStyle()->applyFromArray($styleArray);
                 }
-                $this->excel->getActiveSheet()->getStyle("A1:B1")->getFont()->setBold( true );
+                $this->excel->getActiveSheet()->getStyle("A1:A1")->getFont()->setBold( true );
                 $this->excel->getActiveSheet()->SetCellValue('A1', lang('Room Type'));
                 // $this->excel->getActiveSheet()->SetCellValue('B1', lang('Price'));
                 $row = 2;
@@ -146,7 +157,7 @@ class Ajax extends CI_Controller
                         $row++;
                     }
                 if ($pdf) {
-                    $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(70);
+                    $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(150);
                     // $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(70);
                 }else{
                     $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(20);
@@ -206,7 +217,7 @@ class Ajax extends CI_Controller
            $this->datatables->select('id,name')
             ->from('category')
             ->where('client_id',$this->Client_id);
-            $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)")->unset_column('id');
+            $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)");
             echo $this->datatables->generate();
         }
     }
@@ -223,6 +234,11 @@ class Ajax extends CI_Controller
             ->join('city','city.DistCode=hotel_master.city','left')
             ->where('client_id',$this->Client_id)
             ->order_by('id');
+            if($this->input->get('sel_val')!='')
+            {
+                $arr=explode(',',$this->input->get('sel_val'));
+                $this->db->where_in('id',$arr);
+            }
             $data = $this->db->get()->result();
             if(!empty($data)){
                 $this->excel->setActiveSheetIndex(0);
@@ -356,6 +372,11 @@ class Ajax extends CI_Controller
                         $this->db->where('booking.hotel_id',$hotel_id);
                     }
                 }
+            }
+            if($this->input->get('sel_val')!='')
+            {
+                $arr=explode(',',$this->input->get('sel_val'));
+                $this->db->where_in('booking.id',$arr);
             }
             $data = $this->db->get()->result();
             if(!empty($data)){
@@ -505,8 +526,13 @@ class Ajax extends CI_Controller
         {
             $this->db->select('amenity_name,description,id')
                 ->from("amenities")
-                ->where('client_id',$this->Client_id)
-                ->order_by('id');
+                ->where('client_id',$this->Client_id);
+            if($this->input->get('sel_val')!='')
+            {
+                $arr=explode(',',$this->input->get('sel_val'));
+                $this->db->where_in('id',$arr);
+            }
+            $this->db->order_by('id');
             $data = $this->db->get()->result();
             if(!empty($data)){
                 $this->excel->setActiveSheetIndex(0);
@@ -571,12 +597,11 @@ class Ajax extends CI_Controller
         }else{
             $edit_link = anchor(AUTHOR_URL.'amenities/edit?id=$1', '<i class="fa fa-edit"></i>', 'data-toggle="modal" data-target="#myModal"');        
             $this->datatables
-            ->select('amenity_name,description,id')
+            ->select('id,amenity_name,description')
             ->from("amenities")
             ->where('client_id',$this->Client_id)
             ->order_by('id');
-            $this->datatables->add_column("Actions", $edit_link, "encrypt_sha1(id)")
-            ->unset_column('id');
+            $this->datatables->add_column("Actions", $edit_link, "encrypt_sha1(id)");
             echo $this->datatables->generate();
         }
     }
@@ -599,6 +624,11 @@ class Ajax extends CI_Controller
             ->where('room.hotel_id',$id)
             ->where('room.client_id',$this->Client_id)
             ->group_by('room.id','asc');
+            if($this->input->get('sel_val')!='')
+            {
+                $arr=explode(',',$this->input->get('sel_val'));
+                $this->db->where_in('room.id',$arr);
+            }
             $data = $this->db->get()->result();
             if(!empty($data)){
                 $this->excel->setActiveSheetIndex(0);
@@ -694,7 +724,7 @@ class Ajax extends CI_Controller
             ->where('room.client_id',$this->Client_id)
             ->where('room.hotel_id',$this->helper->decrypt_sha1($this->input->post('hotel_id')))
             ->group_by('room.id','asc');
-            $this->datatables->add_column("Actions",$action,'encrypt_sha1(id),encrypt_sha1(h_id)')->unset_column('id')->unset_column('h_id');
+            $this->datatables->add_column("Actions",$action,'encrypt_sha1(id),encrypt_sha1(h_id)')->unset_column('h_id');
             echo $this->datatables->generate();
         }
     }
@@ -711,6 +741,11 @@ class Ajax extends CI_Controller
             ->join('category','client_offer_condition_room_type.room_type=category.id','left')
             ->where('client_offer_condition.client_id',$this->Client_id)
             ->group_by('client_offer_condition.id','asc');
+            if($this->input->get('sel_val')!='')
+            {
+                $arr=explode(',',$this->input->get('sel_val'));
+                $this->db->where_in('client_offer_condition.id',$arr);
+            }
             $data = $this->db->get()->result();
             if(!empty($data)){
                 $this->excel->setActiveSheetIndex(0);
@@ -804,7 +839,7 @@ class Ajax extends CI_Controller
             ->join('category','client_offer_condition_room_type.room_type=category.id','left')
             ->where('client_offer_condition.client_id',$this->Client_id)
             ->group_by('client_offer_condition.id','asc');
-            $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)")->unset_column('id');
+            $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)");
             echo $this->datatables->generate();
         }
     }
@@ -867,6 +902,11 @@ class Ajax extends CI_Controller
             ->select('couponId,couponCode,DATE_FORMAT(effectiveDate,"%d-%m-%Y %h:%i %p") as effectiveDate,DATE_FORMAT(expiryDate,"%d-%m-%Y %h:%i %p") as expiryDate,if(discountType="percentage","Percentage","Flat Amount") as discountType,discountValue,minimumBillingAmount,allowedPerUser')
             ->from("coupon")
             ->where('client_id',$this->Client_id);
+            if($this->input->get('sel_val')!='')
+            {
+                $arr=explode(',',$this->input->get('sel_val'));
+                $this->db->where_in('couponId',$arr);
+            }
             $data = $this->db->get()->result();
             if(!empty($data)){
                 $this->excel->setActiveSheetIndex(0);
@@ -960,7 +1000,7 @@ class Ajax extends CI_Controller
             ->select('couponId,couponCode,DATE_FORMAT(effectiveDate,"%d-%m-%Y %h:%i %p") as effectiveDate,DATE_FORMAT(expiryDate,"%d-%m-%Y %h:%i %p") as expiryDate,if(discountType="percentage","Percentage","Flat Amount"),discountValue,minimumBillingAmount,allowedPerUser')
             ->from("coupon")
             ->where('client_id',$this->Client_id);
-            $this->datatables->add_column("Actions", $action, "encrypt_sha1(couponId)")->unset_column('couponId');
+            $this->datatables->add_column("Actions", $action, "encrypt_sha1(couponId)");
             echo $this->datatables->generate();
         }
     }
@@ -1123,6 +1163,11 @@ public function fb_login(){
             $this->db
             ->select('id,token_id,first_name,last_name,contact,DATE_FORMAT(create_date,"%d-%m-%Y %h:%i %p") as create_date,DATE_FORMAT(update_date,"%d-%m-%Y %h:%i %p") as update_date,status')
             ->from("users_query");
+            if($this->input->get('sel_val')!='')
+            {
+                $arr=explode(',',$this->input->get('sel_val'));
+                $this->db->where_in('id',$arr);
+            }
             $data = $this->db->get()->result();
             if(!empty($data)){
                 $this->excel->setActiveSheetIndex(0);
@@ -1215,7 +1260,7 @@ public function fb_login(){
             $this->datatables
             ->select('id,token_id,first_name,last_name,contact,DATE_FORMAT(create_date,"%d-%m-%Y %h:%i %p") as create_date,DATE_FORMAT(update_date,"%d-%m-%Y %h:%i %p") as update_date,status')
             ->from("users_query");
-            $this->datatables->add_column("Actions", $action, "encrypt_sha1(id),encrypt_sha1(token_id)")->unset_column('id');
+            $this->datatables->add_column("Actions", $action, "encrypt_sha1(id),encrypt_sha1(token_id)");
             echo $this->datatables->generate();
         }
     }

@@ -16,9 +16,12 @@
                 });
                 $.ajax({'dataType': 'json', 'type': 'POST', 'url': sSource, 'data': aoData, 'success': fnCallback});
             },
-            "aoColumns": [null,{"bSortable":false}]
+            "aoColumns": [{
+                "bSortable": false,
+                "mRender": checkbox
+            },null,{"bSortable":false}]
         }).fnSetFilteringDelay().dtFilter([
-            {column_number: 0, filter_default_label: "[Category Name]", filter_type: "text", data: []},
+            {column_number: 1, filter_default_label: "[Category Name]", filter_type: "text", data: []},
             
         ], "footer");
     });
@@ -52,9 +55,10 @@
                            class="table table-bordered table-hover table-striped">
                         <thead>
                         <tr>
-                            
+                            <th style="min-width:30px; width: 30px; text-align: center;">
+                                <input class="checkbox checkth" type="checkbox" name="check"/>
+                            </th>
                             <th class="col-xs-10">Category Name</th>
-                            
                             <th style="width:80px;">Action</th>
                         </tr>
                         </thead>
@@ -66,9 +70,8 @@
                         </tbody>
                         <tfoot class="dtFilter">
                         <tr class="active">
-                            
                             <th></th>
-                            
+                            <th></th>
                             <th style="width:85px;"><?= lang("actions"); ?></th>
                         </tr>
                         </tfoot>
@@ -79,18 +82,44 @@
         </div>
     </div>
 </div>
+<input type="hidden" name="sel_val" id="sel_val" value="">
 
 <script type="text/javascript">
 $(document).ready(function () {
     $('#pdf').click(function (event) {
+        var value=$('#sel_val').val();
         event.preventDefault();
-        window.location.href = "<?=site_url('Ajax/get_category/pdf/?v=1')?>";
+        window.location.href = "<?=site_url('Ajax/get_category/pdf/?v=1')?>"+"&sel_val="+value;
         return false;
     });
     $('#xls').click(function (event) {
+        var value=$('#sel_val').val();
         event.preventDefault();
-        window.location.href = "<?=site_url('Ajax/get_category/0/xls/?v=1')?>";
+        window.location.href = "<?=site_url('Ajax/get_category/0/xls/?v=1')?>"+"&sel_val="+value;
         return false;
     });
+});
+var val = [];
+var i=0;
+$(document).on('ifChecked','.checkbox',function(){
+    $(this).iCheck('check');
+    if($(this).val()!='on')
+    {
+        val[i++] = $(this).val();
+    }
+    // console.log(val);
+    $('#sel_val').val(val);
+});
+
+$(document).on('ifUnchecked','.checkbox',function(){
+    $(this).iCheck('uncheck');
+    var del_val=$(this).val();
+    var index = val.indexOf(del_val);
+    if (index > -1) {
+       val.splice(index, 1);
+       i--;
+    }
+    // console.log(val);
+    $('#sel_val').val(val);
 });
 </script>

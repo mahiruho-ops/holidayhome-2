@@ -18,7 +18,7 @@
             },
             "aoColumns": [{
                 "bSortable": false,
-                "bVisible":false,
+                "mRender": checkbox
             }, null, null,null,null,null,{"bSortable":false}],
             'fnRowCallback': function (nRow, aData, iDisplayIndex) {
                 $(nRow).find('td:eq(2)').addClass('text-right');
@@ -105,6 +105,7 @@
     </div>
 </div>
 <div style="display: none;">
+        <input type="hidden" name="sel_val" id="sel_val" value="">
         <input type="hidden" name="form_action" value="" id="form_action"/>
         <?= form_submit('performAction', 'performAction', 'id="action-form-submit"') ?>
     </div>
@@ -112,14 +113,39 @@
 <script type="text/javascript">
 $(document).ready(function () {
     $('#pdf').click(function (event) {
+        var value=$('#sel_val').val();
         event.preventDefault();
-        window.location.href = "<?=site_url('Ajax/get_hotel/pdf/?v=1')?>";
+        window.location.href = "<?=site_url('Ajax/get_hotel/pdf/?v=1')?>"+"&sel_val="+value;
         return false;
     });
     $('#xls').click(function (event) {
+        var value=$('#sel_val').val();
         event.preventDefault();
-        window.location.href = "<?=site_url('Ajax/get_hotel/0/xls/?v=1')?>";
+        window.location.href = "<?=site_url('Ajax/get_hotel/0/xls/?v=1')?>"+"&sel_val="+value;
         return false;
     });
+});
+var val = [];
+var i=0;
+$(document).on('ifChecked','.checkbox',function(){
+    $(this).iCheck('check');
+    if($(this).val()!='on')
+    {
+        val[i++] = $(this).val();
+    }
+    // console.log(val);
+    $('#sel_val').val(val);
+});
+
+$(document).on('ifUnchecked','.checkbox',function(){
+    $(this).iCheck('uncheck');
+    var del_val=$(this).val();
+    var index = val.indexOf(del_val);
+    if (index > -1) {
+       val.splice(index, 1);
+       i--;
+    }
+    // console.log(val);
+    $('#sel_val').val(val);
 });
 </script>

@@ -16,18 +16,21 @@
                 });
                 $.ajax({'dataType': 'json', 'type': 'POST', 'url': sSource, 'data': aoData, 'success': fnCallback});
             },
-            "aoColumns": [null,null,null,null,null,null,null,{"bSortable":false}],
+            "aoColumns": [{
+                "bSortable": false,
+                "mRender": checkbox
+            }, null,null,null,null,null,null,null,{"bSortable":false}],
             'fnRowCallback': function (nRow, aData, iDisplayIndex) {
                 $(nRow).find('td:eq(4),td:eq(5),td:eq(6)').addClass('text-right');
             },
         }).fnSetFilteringDelay().dtFilter([
-            {column_number: 0, filter_default_label: "[Coupon Code]", filter_type: "text", data: []},
+            {column_number: 1, filter_default_label: "[Coupon Code]", filter_type: "text", data: []},
+            {column_number: 3, filter_default_label: "[DD-MM-YYYY]", filter_type: "text", data: []},
             {column_number: 2, filter_default_label: "[DD-MM-YYYY]", filter_type: "text", data: []},
-            {column_number: 1, filter_default_label: "[DD-MM-YYYY]", filter_type: "text", data: []},
-            {column_number: 3, filter_default_label: "[Discount Type]", filter_type: "text", data: []},
-            {column_number: 4, filter_default_label: "[Discount Value]", filter_type: "text", data: []},
-            {column_number: 5, filter_default_label: "[Amount]", filter_type: "text", data: []},
-            {column_number: 6, filter_default_label: "[Allowed Per User]", filter_type: "text", data: []},
+            {column_number: 4, filter_default_label: "[Discount Type]", filter_type: "text", data: []},
+            {column_number: 5, filter_default_label: "[Discount Value]", filter_type: "text", data: []},
+            {column_number: 6, filter_default_label: "[Amount]", filter_type: "text", data: []},
+            {column_number: 7, filter_default_label: "[Allowed Per User]", filter_type: "text", data: []},
             // {column_number: 8, filter_default_label: "[Description]", filter_type: "text", data: []},
         ], "footer");
     });
@@ -63,7 +66,9 @@
                            class="table table-bordered table-hover table-striped">
                         <thead>
                         <tr>
-                            
+                            <th style="min-width:30px; width: 30px; text-align: center;">
+                                <input class="checkbox checkth" type="checkbox" name="check"/>
+                            </th>
                             <th class="col-xs-2">Coupon Code</th>
                             <th class="col-xs-2">Effective Date</th>
                             <th class="col-xs-2">Expiry Date</th>
@@ -83,7 +88,7 @@
                         </tbody>
                         <tfoot class="dtFilter">
                         <tr class="active">
-                            
+                            <th></th>
                             <th></th>
                             <th></th>
                             <th></th>
@@ -103,6 +108,7 @@
     </div>
 </div>
 <div style="display: none;">
+        <input type="hidden" name="sel_val" id="sel_val" value="">
         <input type="hidden" name="form_action" value="" id="form_action"/>
         <?= form_submit('performAction', 'performAction', 'id="action-form-submit"') ?>
     </div>
@@ -110,14 +116,39 @@
 <script type="text/javascript">
 $(document).ready(function () {
     $('#pdf').click(function (event) {
+        var value=$('#sel_val').val();
         event.preventDefault();
-        window.location.href = "<?=site_url('Ajax/get_coupon/pdf/?v=1')?>";
+        window.location.href = "<?=site_url('Ajax/get_coupon/pdf/?v=1')?>"+"&sel_val="+value;
         return false;
     });
     $('#xls').click(function (event) {
+        var value=$('#sel_val').val();
         event.preventDefault();
-        window.location.href = "<?=site_url('Ajax/get_coupon/0/xls/?v=1')?>";
+        window.location.href = "<?=site_url('Ajax/get_coupon/0/xls/?v=1')?>"+"&sel_val="+value;
         return false;
     });
+});
+var val = [];
+var i=0;
+$(document).on('ifChecked','.checkbox',function(){
+    $(this).iCheck('check');
+    if($(this).val()!='on')
+    {
+        val[i++] = $(this).val();
+    }
+    // console.log(val);
+    $('#sel_val').val(val);
+});
+
+$(document).on('ifUnchecked','.checkbox',function(){
+    $(this).iCheck('uncheck');
+    var del_val=$(this).val();
+    var index = val.indexOf(del_val);
+    if (index > -1) {
+       val.splice(index, 1);
+       i--;
+    }
+    // console.log(val);
+    $('#sel_val').val(val);
 });
 </script>
