@@ -200,7 +200,8 @@ echo form_hidden('id', $id);
             <div class="col-sm-12">
                 <div class="form-group">
                     <label for="description">Description</label>
-                    <textarea name="description" id="description" ><?=set_value('description')?set_value('description'):$coupon_dtl->description?></textarea>
+                    <!-- <textarea name="description" id="description" ><?//=set_value('description')?set_value('description'):$coupon_dtl->description?></textarea> -->
+                    <input type="text" name="description" id="description" value="<?=set_value('description')?set_value('description'):$coupon_dtl->description?>" >
                 </div>
             </div>
             <div class="col-lg-12">

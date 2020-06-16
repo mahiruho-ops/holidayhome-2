@@ -232,6 +232,7 @@
                             <th>Room Type</th>
                             <th>Room No</th>
                             <th>Rate</th>
+                            <th>Status</th>
                         </tr>
                         <?php
                             foreach ($sel_booking as $sel_booking_key => $sel_booking_value) {
@@ -244,6 +245,7 @@
                                 <td><?=$sel_booking_value->category_name?></td>
                                 <td class="text-right"><?=$sel_booking_value->room_no?></td>
                                 <td class="text-right"><?=$sel_booking_value->rate?></td>
+                                <td><?=$sel_booking_value->booking_status?></td>
                             </tr>
                         <?php
                             }

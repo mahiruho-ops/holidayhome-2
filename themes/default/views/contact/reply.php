@@ -33,7 +33,8 @@
             echo form_hidden('token_id',$token_id);
         ?>
             <div class="col-sm-12">
-                <textarea name="query" id="query" cols="30" rows="10" placeholder="Write Text"></textarea>
+                <!-- <textarea name="query" id="query" cols="30" rows="10" placeholder="Write Text"></textarea> -->
+                <input type="text" name="query" id="query" class="form-control" placeholder="Write Text">
                 <br>
                     <input type ="file" name="userfile" />
                 <br>

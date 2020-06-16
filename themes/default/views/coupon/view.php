@@ -111,7 +111,8 @@
                     <div class="col-sm-12">
                         <div class="form-group">
                             <label for="description">Description</label>
-                            <textarea name="description" id="description" disabled><?=$sel_coupon->description?></textarea>
+                            <!-- <textarea name="description" id="description" disabled><?//=$sel_coupon->description?></textarea> -->
+                            <input type="text" class="form-control" name="description" id="description" disabled value="<?=$sel_coupon->description?>">
                         </div>
                     </div>
                 </div>

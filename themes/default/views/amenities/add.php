@@ -23,7 +23,7 @@
                     </div>
                     <div class="form-group">
                         <label for="description">Description</label>
-                        <?=form_textarea('description',"","class='form-control' id='description'")?>
+                        <input type="text" name="description" id="description" class="form-control">
                     </div>
                 </div>
             </div>

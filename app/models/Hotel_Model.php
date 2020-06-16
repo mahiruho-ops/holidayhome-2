@@ -414,7 +414,7 @@ class Hotel_Model extends CI_Model
         return $query;
     }
     public function select_hotel_booking_by_id($id){
-        $this->db->select('booking_room.id as id,booking_room.create_date,booking_room.from_date,booking_room.to_date,booking_room.rate,`room_no`,name as category_name,CONCAT(first_name," ",last_name) as user_name')
+        $this->db->select('booking_room.id as id,booking_room.create_date,booking_room.from_date,booking_room.to_date,booking_room.rate,`room_no`,name as category_name,CONCAT(first_name," ",last_name) as user_name,booking.status as booking_status')
         ->from('booking_room')
         ->join('room','room.id=booking_room.room_id','left')
         ->join('category','booking_room.room_type=category.id','left')

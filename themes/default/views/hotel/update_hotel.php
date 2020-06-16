@@ -97,16 +97,20 @@
             <div class="col-sm-12">
                 <div class="form-group">
                     <label for="hotel_desc">Short Description</label>
-                    <textarea name="description" id="hotel_desc" class="form-control"
-                        placeholder="Short Description" maxlength="400" required><?=set_value('description',$get_hotel->description)?></textarea>
+                    <!-- <textarea name="description" id="hotel_desc" class="form-control"
+                        placeholder="Short Description" maxlength="400" required><?=set_value('description',$get_hotel->description)?></textarea> -->
+                    <input type="text" name="description" id="hotel_desc" class="form-control"
+                        placeholder="Short Description" maxlength="400" required value="<?=set_value('description',$get_hotel->description)?>" >
                 </div>
             </div>
 
             <div class="col-sm-12">
                 <div class="form-group">
                     <label for="long_desc">Description</label>
-                    <textarea name="long_description" id="long_desc" class="form-control"
-                        placeholder="Description"><?=set_value('long_description',$get_hotel->long_description)?></textarea>
+                    <!-- <textarea name="long_description" id="long_desc" class="form-control"
+                        placeholder="Description"><?=set_value('long_description',$get_hotel->long_description)?></textarea> -->
+                    <input type="text" name="long_description" id="long_desc" class="form-control"
+                        placeholder="Description" value="<?=set_value('long_description',$get_hotel->long_description)?>">
                 </div>
             </div>
             <div class="col-sm-12">

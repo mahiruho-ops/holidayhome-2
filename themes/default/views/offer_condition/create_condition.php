@@ -21,7 +21,8 @@
             <div class="col-sm-12">
                 <div class="form-group">
                     <label for="offer_condition">Description</label>
-                    <textarea maxlength="100" class="form-control" id="offer_condition" name="offer_condition" value="<?=set_value('offer_condition')?>" placeholder="Short Description"></textarea>
+                    <!-- <textarea maxlength="100" class="form-control" id="offer_condition" name="offer_condition" value="<?=set_value('offer_condition')?>" placeholder="Short Description"></textarea> -->
+                    <input type="text"  maxlength="100" class="form-control" id="offer_condition" name="offer_condition" value="<?=set_value('offer_condition')?>" placeholder="Short Description">
                     <!-- // <input type="text" name="offer_condition" id="offer_condition" class="form-control" value="<?=set_value('offer_condition')?>" autocomplete="off" placeholder="Enter Offer Condition"> -->
                 </div>
             </div>

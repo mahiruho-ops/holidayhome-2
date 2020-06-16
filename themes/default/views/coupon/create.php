@@ -200,7 +200,8 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
             <div class="col-sm-12">
                 <div class="form-group">
                     <label for="description">Description</label>
-                    <textarea name="description" id="description" ><?=set_value('description')?></textarea>
+                    <!-- <textarea name="description" id="description" ><?=set_value('description')?></textarea> -->
+                    <input type="text" name="description" id="description" value="<?=set_value('description')?>" >
                 </div>
             </div>
             
