@@ -157,7 +157,7 @@
                 <div class="form-group">
                     <label for="pin_code">Pin Code</label>
                     <input type="text" name="pin_code" id="pin_code" class="form-control text-right"
-                        value="<?=set_value('pin_code')?set_value('pin_code'):$get_hotel->pin_code?>" placeholder="Pin Code" required>
+                        value="<?=set_value('pin_code')?set_value('pin_code'):$get_hotel->pin_code?>" placeholder="Pin Code"  pattern="^[0-9]{6}$" data-bv-regexp-message="Please enter a valid pin code" required>
                 </div>
             </div>
             <div class="col-sm-4">
@@ -278,13 +278,19 @@
                                 </label>
                             </td>
                             <td>
-                                <input type="text" id="category_adult<?=$category->id?>"name="hotel_category[<?=$category->id?>][adult_capacity]" value="<?=set_value('hotel_category[' . $category->id . ']')?set_value('hotel_category[' . $category->id . ']'):$category->adult_capacity?>" class="form-control roomType text-right" required <?=$disabled?>>
+                                <div class="form-group">
+                                    <input type="text" id="category_adult<?=$category->id?>"name="hotel_category[<?=$category->id?>][adult_capacity]" value="<?=set_value('hotel_category[' . $category->id . ']')?set_value('hotel_category[' . $category->id . ']'):$category->adult_capacity?>" class="form-control roomType text-right" required <?=$disabled?>>
+                                </div>
                             </td>
                             <td>
-                                <input type="text" id="category_child<?=$category->id?>" name="hotel_category[<?=$category->id?>][child_capacity]" value="<?=set_value('hotel_category[' . $category->id . ']')?set_value('hotel_category[' . $category->id . ']'):$category->child_capacity?>" class="form-control roomType text-right" required <?=$disabled?>>
+                                <div class="form-group">
+                                    <input type="text" id="category_child<?=$category->id?>" name="hotel_category[<?=$category->id?>][child_capacity]" value="<?=set_value('hotel_category[' . $category->id . ']')?set_value('hotel_category[' . $category->id . ']'):$category->child_capacity?>" class="form-control roomType text-right" required <?=$disabled?>>
+                                </div>
                             </td>
                             <td>
-                                <input type="text" id="category_price<?=$category->id?>"name="hotel_category[<?=$category->id?>][price]" value="<?=set_value('hotel_category[' . $category->id . ']')?set_value('hotel_category[' . $category->id . ']'):$category->categoryPrice?>" class="form-control roomType text-right" required <?=$disabled?>>
+                                <div class="form-group">
+                                    <input type="text" id="category_price<?=$category->id?>"name="hotel_category[<?=$category->id?>][price]" value="<?=set_value('hotel_category[' . $category->id . ']')?set_value('hotel_category[' . $category->id . ']'):$category->categoryPrice?>" class="form-control roomType text-right" required <?=$disabled?>>
+                                </div>
                             </td>
                         </tr>
                         <?php

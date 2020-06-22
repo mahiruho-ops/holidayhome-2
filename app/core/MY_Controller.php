@@ -207,4 +207,26 @@ class MY_Controller extends CI_Controller
             }
         }
     }
+
+    public function dob_check($dob)
+    {
+        if(!empty($dob))
+        {
+            $timeInput = strtotime($dob);
+
+            //$dob_date = getdate($timeInput);
+            $years = round((time()-$timeInput)/(3600*24*365.25));
+            if($years >= 18)
+            {
+                return date('Y-m-d',$timeInput);
+            }
+            else
+            {
+                $this->form_validation->set_message('dob_check', 'User must be atleast 18 year old.');
+                return false;
+
+            }
+        }
+        return true;
+    }
 }

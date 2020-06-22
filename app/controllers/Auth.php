@@ -568,7 +568,8 @@ class Auth extends MY_Controller
         $this->form_validation->set_rules('email', lang("email"), 'trim|is_unique[users.email]');
         $this->form_validation->set_rules('status', lang("status"), 'trim|required');
         $this->form_validation->set_rules('group', lang("group"), 'trim|required');
-
+        $this->form_validation->set_rules('pincode', 'pincode', 'numeric|exact_length[6]');
+        $this->form_validation->set_rules('d_o_b', 'Date of Birth', 'callback_dob_check');
         if ($this->form_validation->run() == true) {
 
             $username = strtolower($this->input->post('username'));
@@ -588,7 +589,7 @@ class Auth extends MY_Controller
                 'state'=> $this->input->post('state'),
                 'city'=>$this->input->post('city'),
                 'pincode'=>$this->input->post('pincode'),
-                'd_o_b'=>($this->input->post('d_o_b') ? $this->sma->fsd($this->input->post('d_o_b')):''),
+                'd_o_b'=>$this->input->post('d_o_b'),
                 'hotel_id' => ($this->input->post('hotel_id')?$this->input->post('hotel_id'):0)
             );
             $active = $this->input->post('status');
@@ -631,7 +632,8 @@ class Auth extends MY_Controller
         if ($user->email != $this->input->post('email')) {
             $this->form_validation->set_rules('email', lang("email"), 'trim|is_unique[users.email]');
         }
-        
+        $this->form_validation->set_rules('pincode', 'pincode', 'numeric|exact_length[6]');
+        $this->form_validation->set_rules('d_o_b', 'Date of Birth', 'callback_dob_check');
         
         if ($this->form_validation->run() === TRUE) {
            
@@ -648,7 +650,8 @@ class Auth extends MY_Controller
                     'city'=>$this->input->post('city'),
                     'state'=>$this->input->post('state'),
                     'pincode'=>$this->input->post('pincode'),
-                    'd_o_b'=>($this->input->post('d_o_b') ? $this->sma->fsd($this->input->post('d_o_b')):''),
+                    //'d_o_b'=>($this->input->post('d_o_b') ? $this->sma->cidf($this->input->post('d_o_b')):''),
+                    'd_o_b'=>$this->input->post('d_o_b'),
                     'hotel_id' => ($this->input->post('hotel_id')?$this->input->post('hotel_id'):0)
                 );
                
@@ -663,7 +666,7 @@ class Auth extends MY_Controller
                     'city'=>$this->input->post('city'),
                     'state'=>$this->input->post('state'),
                     'pincode'=>$this->input->post('pincode'),
-                    'd_o_b'=>($this->input->post('d_o_b') ? $this->sma->fsd($this->input->post('d_o_b')):'')
+                    'd_o_b'=>$this->input->post('d_o_b'),
                 );
             }
             if ($this->Admin) {
@@ -675,6 +678,7 @@ class Auth extends MY_Controller
             }
 
         }
+
         if ($this->form_validation->run() === TRUE && $this->ion_auth->update($user->id, $data)) {
             $this->session->set_flashdata('message', lang('user_updated'));
             // redirect("auth/profile/" . $id);

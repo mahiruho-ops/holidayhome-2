@@ -90,3 +90,32 @@
         </div>
     </div>
 </div>
+
+<script>
+    var groups = <?=json_encode($groups)?>;
+
+    $(function(){
+        $("#group").change(function(){
+            // $("#department_id").prop("disabled",$(this).val()!=3)
+            var group = $(this).val();
+            if(group==6){
+                $("#hotel_id").prop('disabled',false);
+            }else{
+                $("#hotel_id").select2('val','');
+                $("#hotel_id").prop('disabled',true);
+            }
+            if(groups.find(x=>x.id==group).department == 1)
+            {
+                $("#department_id").prop("disabled",false);
+            }
+            else
+            {
+                $("#department_id").select2('val','');
+                
+                $("#department_id").prop("disabled",true);   
+            }
+        }).change();
+
+    });
+
+</script>

@@ -56,7 +56,7 @@
                                             <div class="form-group">
                                                 <?php echo lang('phone', 'phone'); ?>
                                                 <div class="controls">
-                                                    <input type="tel" name="phone" class="form-control text-right" id="phone" value="<?= $user->phone ?>"/>
+                                                    <input type="tel" name="phone" pattern="^[0]{0,1}[0-9]{10}$" class="form-control text-right" id="phone" value="<?= $user->phone ?>" data-bv-regexp-message="Please enter a valid mobile number"/>
                                                 </div>
                                             </div>
                                             <div class="form-group">
@@ -274,30 +274,32 @@
     <!-- col-sm-10 -->
 </div>
 <script>
-$(document).ready(function(){
-    if($('#group').val()==6){
-        $("#hotel_id").prop('disabled',false);
-    }else{
-        $("#hotel_id").select2('val','');
-        $("#hotel_id").prop('disabled',true);
-    }
-});
+    var groups = <?=json_encode($groups)?>;
     $(function(){
         $('#change-password-form').bootstrapValidator({
                 message: 'Please enter/select a value',
                 submitButtons: 'input[type="submit"]'
         });
         $("#group").change(function(){
-            console.log($(this).val());
-            $("#department_id").prop("disabled",$(this).val()!=3);
-            if($('#group').val()==6){
-                
+            // $("#department_id").prop("disabled",$(this).val()!=3)
+            var group = $(this).val();
+            if(group==6){
                 $("#hotel_id").prop('disabled',false);
             }else{
                 $("#hotel_id").select2('val','');
                 $("#hotel_id").prop('disabled',true);
             }
-        });
+            if(groups.find(x=>x.id==group).department == 1)
+            {
+                $("#department_id").prop("disabled",false);
+            }
+            else
+            {
+                $("#department_id").select2('val','');
+                $("#department_id").prop("disabled",true);   
+            }
+        }).change();
+
     });
 
 </script>

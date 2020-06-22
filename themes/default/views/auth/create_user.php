@@ -15,35 +15,35 @@
                         <div class="form-group">
                             <?php echo lang('first_name', 'first_name'); ?>
                             <div class="controls">
-                                <?php echo form_input('first_name', '', 'class="form-control" id="first_name" required="required" pattern=".{3,10}"'); ?>
+                                <?php echo form_input('first_name', set_value('first_name'), 'class="form-control" id="first_name" required="required" pattern=".{3,10}"'); ?>
                             </div>
                         </div>
 
                         <div class="form-group">
                             <?php echo lang('last_name', 'last_name'); ?>
                             <div class="controls">
-                                <?php echo form_input('last_name', '', 'class="form-control" id="last_name" required="required"'); ?>
+                                <?php echo form_input('last_name', set_value('last_name'), 'class="form-control" id="last_name" required="required"'); ?>
                             </div>
                         </div>
                         <div class="form-group">
                             <?php echo lang('phone', 'phone'); ?>
                             <div class="controls">
-                                <?php echo form_input('phone', '', 'class="form-control text-right" id="phone"'); ?>
+                                <?php echo form_input('phone', set_value('phone'), 'class="form-control text-right" id="phone" pattern="^[0]{0,1}[0-9]{10}$" data-bv-regexp-message="Please enter a valid mobile number"'); ?>
                             </div>
                         </div>
 
                         <div class="form-group">
                             <?php echo lang('email', 'email'); ?>
                             <div class="controls">
-                                <input type="email" id="email" name="email" class="form-control"/>
-                                <?php /* echo form_input('email', '', 'class="form-control" id="email"'); */ ?>
+                                <input type="email" value="<?=set_value('email')?>" id="email" name="email" class="form-control"/>
+                                <?php  //echo form_input('email', set_value('email'), 'class="form-control" id="email"');  ?>
                             </div>
                         </div>
                         <div class="form-group">
                             <?= lang('gender', 'gender'); ?>
                             <?php
                             $ge[''] = array('male' => lang('male'), 'female' => lang('female'));
-                            echo form_dropdown('gender', $ge, (isset($_POST['gender']) ? $_POST['gender'] : ''), 'class="tip form-control" id="gender" data-placeholder="' . lang("select") . ' ' . lang("gender") . '"');
+                            echo form_dropdown('gender', $ge, set_value('gender',''), 'class="tip form-control" id="gender" data-placeholder="' . lang("select") . ' ' . lang("gender") . '"');
                             ?>
                         </div>
 
@@ -51,20 +51,20 @@
                             
                             <label for="address">Address</label>
                             <div class="controls">
-                                <?php echo form_input('address', '', 'class="form-control" id="address"'); ?>
+                                <?php echo form_input('address', set_value('address'), 'class="form-control" id="address"'); ?>
                             </div>
                         </div>
                         <div class="form-group">
                             <label for="select2State">State</label>
                             <div class="controls">
-                                <input type="text" class="form-control select2State" data-value="text" id="select2State" name="state" value="<?=(isset($_POST['state'])?$_POST['state']:"")?>"/>
+                                <input type="text" class="form-control select2State" data-value="text" id="select2State" name="state" value="<?=set_value('state','')?>"/>
                                 
                             </div>
                         </div>
                         <div class="form-group">
                             <label for="select2City">City</label>
                             <div class="controls">
-                                <input type="text" class="form-control select2City" data-value="text" name="city" id="select2City" value="<?=(isset($_POST['city'])?$_POST['city']:"")?>"/>
+                                <input type="text" class="form-control select2City" data-value="text" name="city" id="select2City" value="<?=set_value('city')?>"/>
                                 
                             </div>
                         </div>
@@ -72,7 +72,7 @@
                         <div class="form-group">
                             <label for="pinCode">Pin Code</label>
                             <div class="controls">
-                                <input type="text" class="form-control text-right" id="pinCode" name="pincode" pattern="[0-9]{6}|[0-9]{3}\s[0-9]{3}" value="<?=(isset($_POST['pincode'])?$_POST['pincode']:"")?>" data-bv-regexp-message="Please enter a valid pin code"/>
+                                <input type="text" class="form-control text-right" id="pinCode" name="pincode" pattern="^[0-9]{6}$" value="<?=set_value('pincode')?>" data-bv-regexp-message="Please enter a valid pin code"/>
                                 
                             </div>
                         </div>
@@ -82,7 +82,7 @@
                         <div class="form-group">
                             <label for="dob">Date of Birth</label>
                             <div class="controls">
-                                <input type="text" class="form-control date" id="dob" name="d_o_b" value="<?=(isset($_POST['d_o_b'])?$_POST['d_o_b']:"")?>" />
+                                <input type="text" class="form-control date" id="dob" name="d_o_b" value="<?=set_value('d_o_b')?>" />
                                 
                             </div>
                         </div>
@@ -90,7 +90,7 @@
                             <?= lang('status', 'status'); ?>
                             <?php
                             $opt = array(1 => lang('active'), 0 => lang('inactive'));
-                            echo form_dropdown('status', $opt, (isset($_POST['status']) ? $_POST['status'] : ''), 'id="status" class="form-control select" style="width:100%;"');
+                            echo form_dropdown('status', $opt, set_value('status'), 'id="status" class="form-control select" style="width:100%;"');
                             ?>
                         </div>
                         <div class="form-group">
@@ -100,7 +100,7 @@
                                     $gp[$group['id']] = $group['description'];
                             }
                             $group_id = (isset($_POST['group']) ? $_POST['group'] : '3');
-                            echo form_dropdown('group', $gp, (isset($_POST['group']) ? $_POST['group'] : '3'), 'id="group" required="required" class="form-control select" style="width:100%;"');
+                            echo form_dropdown('group', $gp, set_value('group',3), 'id="group" required="required" class="form-control select" style="width:100%;"');
                             ?>
                         </div>
                         <div class="form-group">
@@ -111,7 +111,7 @@
                                     $dp[$department->id] = $department->name;
                             }
 
-                            echo form_dropdown('department_id', $dp, (isset($_POST['department_id']) ? $_POST['department_id'] : ''), 'id="department_id" required="required" class="form-control select" style="width:100%;" ' . ($group_id==3?"":"disabled"));
+                            echo form_dropdown('department_id', $dp,set_value('department_id'), 'id="department_id" required="required" class="form-control select" style="width:100%;" ' . ($group_id==3?"":"disabled"));
                             ?>
                         </div>
                         <div class="form-group">
@@ -121,7 +121,7 @@
                             foreach ($sel_hotel as $hotel) {
                                     $hm[$hotel->id] = $hotel->hotel_name;
                             }
-                            echo form_dropdown('hotel_id', $hm, (isset($_POST['hotel_id']) ? $_POST['hotel_id'] : ''), 'id="hotel_id" required="required" class="form-control select" style="width:100%;" ');
+                            echo form_dropdown('hotel_id', $hm, set_value('hotel_id'), 'id="hotel_id" required="required" class="form-control select" style="width:100%;" ');
                             ?>
                         </div>
 
@@ -131,7 +131,7 @@
                             <div class="form-group">
                             <?php echo lang('username', 'username'); ?>
                             <div class="controls">
-                                <input type="text" autocomplete="username" id="username" name="username" class="form-control"
+                                <input type="text" value="<?=set_value('username')?>" autocomplete="username" id="username" name="username" class="form-control"
                                         required="required" pattern=".{4,20}"/>
                             </div>
                         </div>
@@ -175,18 +175,30 @@
 </div>
 
 <script>
-$(document).ready(function(){
-    $("#hotel_id").prop('disabled',true);
-});
+    var groups = <?=json_encode($groups)?>;
     $(function(){
         $("#group").change(function(){
-            // $("#department_id").prop("disabled",$(this).val()!=3)
-            if($('#group').val()==6){
+            
+            var group = $(this).val();
+            if(group==6){
                 $("#hotel_id").prop('disabled',false);
             }else{
+                $("#hotel_id").select2('val','');
                 $("#hotel_id").prop('disabled',true);
             }
-        });
+            if(groups.find(x=>x.id==group).department == 1)
+            {
+                $("#department_id").prop("disabled",false);
+            }
+            else
+            {
+                $("#department_id").select2('val','');
+
+                $("#department_id").prop("disabled",true);   
+            }
+        }).change();
+
     });
+
 </script>
 
