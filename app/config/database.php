@@ -63,10 +63,10 @@ $query_builder = TRUE;
 
 $db['default'] = array(
 	'dsn'	=> '',
-	'hostname' => '3.7.23.248',
-	'username' => 'remote',
-	'password' => '3IXOT5r745AsQvv1',
-	'database' => 'holidayhome',
+	'hostname' => 'localhost',
+	'username' => 'root',
+	'password' => '',
+	'database' => 'holidayhome2',
 	'dbdriver' => 'mysqli',
 	'dbprefix' => 'mcs_',
 	'pconnect' => FALSE,

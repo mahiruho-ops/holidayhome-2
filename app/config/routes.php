@@ -190,3 +190,8 @@ $route['admin/query/reply'] = "Userquery_Controller/query_reply";
 $route['admin/query/view'] = "Userquery_Controller/query_view";
 $route['admin/query/close'] = "Userquery_Controller/query_close";
 //  End Contactt  //
+
+
+// start expenses //
+$route['admin/expenses'] = "Expenses";
+$route['admin/expenses/add_expense'] = "Expenses/add_expense";

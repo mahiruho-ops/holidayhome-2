@@ -192,18 +192,22 @@ class Sma
     public function fld($ldate)
     {
         if ($ldate) {
-            $date = explode(' ', $ldate);
-            $jsd = $this->dateFormats['js_sdate'];
-            $inv_date = $date[0];
-            $time = $date[1];
-            if ($jsd == 'dd-mm-yyyy' || $jsd == 'dd/mm/yyyy' || $jsd == 'dd.mm.yyyy') {
-                $date = substr($inv_date, -4) . "-" . substr($inv_date, 3, 2) . "-" . substr($inv_date, 0, 2) . " " . $time;
-            } elseif ($jsd == 'mm-dd-yyyy' || $jsd == 'mm/dd/yyyy' || $jsd == 'mm.dd.yyyy') {
-                $date = substr($inv_date, -4) . "-" . substr($inv_date, 0, 2) . "-" . substr($inv_date, 3, 2) . " " . $time;
-            } else {
-                $date = $inv_date;
-            }
-            return $date;
+            //var_dump(date_create_from_format($this->dateFormats['php_ldate'],$ldate));
+            return date_format(date_create_from_format($this->dateFormats['php_ldate'],$ldate),'Y-m-d H:i:s'); 
+            // $date = explode(' ', $ldate);
+            // $jsd = $this->dateFormats['js_sdate'];
+            // $psd = $this->dateFormats['php_ldate'];
+            // echo $psd; die();
+            // $inv_date = $date[0];
+            // $time = $date[1];
+            // if ($jsd == 'dd-mm-yyyy' || $jsd == 'dd/mm/yyyy' || $jsd == 'dd.mm.yyyy') {
+            //     $date = substr($inv_date, -4) . "-" . substr($inv_date, 3, 2) . "-" . substr($inv_date, 0, 2) . " " . $time;
+            // } elseif ($jsd == 'mm-dd-yyyy' || $jsd == 'mm/dd/yyyy' || $jsd == 'mm.dd.yyyy') {
+            //     $date = substr($inv_date, -4) . "-" . substr($inv_date, 0, 2) . "-" . substr($inv_date, 3, 2) . " " . $time;
+            // } else {
+            //     $date = $inv_date;
+            // }
+            // return $date;
         } else {
             return '0000-00-00 00:00:00';
         }
