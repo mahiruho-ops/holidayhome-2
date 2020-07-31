@@ -10,11 +10,23 @@ class Expense_model extends CI_Model
 
     public function getExpenseByID($id)
     {
-        $q = $this->db->get_where('expenses', array('id' => $id), 1);
+    	$this->db->join('expense_categories','expense_categories.id=expenses.category_id')
+    	->select('expenses.*,expense_categories.name');
+        $q = $this->db->get_where('expenses', array('expenses.id' => $id), 1);
         if ($q->num_rows() > 0) {
             return $q->row();
         }
         return FALSE;
+    }
+    public function getExpenses($client_id=1)
+    {
+    	$this->db->join('expense_categories','expense_categories.id=expenses.category_id');
+    	
+    	$this->db->join('users','users.id=expenses.created_by')
+    	->select('expenses.*,users.first_name,users.last_name,expense_categories.name');
+    	$q = $this->db->get_where('expenses',array('expenses.client_id'=>$client_id));
+    	//echo $this->db->last_query();die();
+    	return $q->result();
     }
 
     public function addExpense($data = array())

@@ -24,14 +24,30 @@
                 </div>
             </div>
             <div class="col-md-6">
-                <h3 class="header">
-                    Booking For : <?="$booked_for->first_name $booked_for->last_name"?>
-                </h3>
-                <address>
-                    <?=$booked_for->address?><br>
-                    <?=$booked_for->cityName . ", " .  $booked_for->stateName . ", Pin - " . $booked_for->pincode?><br>
-                    <abbr title="Phone">P:</abbr> <?=$booked_for->phone?>
-                </address>
+            	<div class="row">
+            		<div class="col-sm-6">
+            			<h3 class="header">
+		                    Booking For : <?="$booked_for->first_name $booked_for->last_name"?>
+		                </h3>
+		                <address>
+		                    <?=$booked_for->address?><br>
+		                    <?=$booked_for->cityName . ", " .  $booked_for->stateName . ", Pin - " . $booked_for->pincode?><br>
+		                    <abbr title="Phone">P:</abbr> <?=$booked_for->phone?>
+		                </address>
+            		</div>
+            		<div class="col-sm-6">
+            			<?php
+            				if($booking->status=='Booked' || $booking->status=="Hold"){
+            					//echo urlencode(site_url(AUTHOR_URL."booking/checkin?id=".$id));
+						?>
+						
+            			<?= $this->sma->qrcode('link', urlencode(site_url(AUTHOR_URL."booking/checkin?id=".$id)), 2); ?>
+						<?php
+							}
+						?>
+            		</div>
+            	</div>
+                
             </div>
 		</div>
 		<div class="table-responsive">

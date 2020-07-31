@@ -7,7 +7,7 @@
             <h4 class="modal-title" id="myModalLabel"><?php echo lang('edit_expense'); ?></h4>
         </div>
         <?php $attrib = array('data-toggle' => 'validator', 'role' => 'form');
-        echo form_open_multipart("purchases/edit_expense/" . $expense->id, $attrib); ?>
+        echo form_open_multipart("admin/expenses/edit_expense/" . $expense->id, $attrib); ?>
         <div class="modal-body">
             <p><?= lang('enter_info'); ?></p>
 
@@ -35,16 +35,7 @@
                 <?= form_dropdown('category', $ct, set_value('category', $expense->category_id), 'class="form-control tip" id="category"'); ?>
             </div>
 
-            <div class="form-group" style="display:none">
-                <?= lang("warehouse", "warehouse"); ?>
-                <?php
-                $wh[''] = lang("select") . ' ' . lang("warehouse");
-                foreach ($warehouses as $warehouse) {
-                    $wh[$warehouse->id] = $warehouse->name;
-                }
-                echo form_dropdown('warehouse', $wh, set_value('warehouse', $expense->warehouse_id), 'id="warehouse" class="form-control input-tip select" style="width:100%;" ');
-                ?>
-            </div>
+            
 
             <div class="form-group">
                 <?= lang("amount", "amount"); ?>
@@ -88,7 +79,7 @@
 
         </div>
         <div class="modal-footer">
-            <?php echo form_submit('edit_expense', lang('edit_expense'), 'class="btn btn-primary"'); ?>
+            <?php echo form_submit('edit_expense', lang('Edit_expense'), 'class="btn btn-primary"'); ?>
         </div>
     </div>
     <?php echo form_close(); ?>

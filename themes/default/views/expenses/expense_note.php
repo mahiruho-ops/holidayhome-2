@@ -47,12 +47,7 @@
                         <td><strong class="text-right"><?php echo $category->name; ?></strong></td>
                     </tr>
                     <?php } ?>
-                    <?php if ($warehouse) { ?>
-                    <tr style="display:none">
-                        <td><strong><?= lang("warehouse"); ?></strong></td>
-                        <td><strong class="text-right"><?php echo $warehouse->name; ?></strong></td>
-                    </tr>
-                    <?php } ?>
+                    
                     <tr>
                         <td><strong>Expense Cost</strong></td>
                         <td><strong class="text-right"><?php echo $this->sma->formatMoney($expense->expense_cost); ?></strong>

@@ -13,15 +13,9 @@
             "aLengthMenu": [[10, 25, 50, 100, -1], [10, 25, 50, 100, "<?= lang('all') ?>"]],
             "iDisplayLength": <?= $Settings->rows_per_page ?>,
             'bProcessing': true, 'bServerSide': true,
-            <?php
-            if($user_permission_id->user_access == 'admin' || $user_permission_id->user_access == 'user'){
-            ?>
-            'sAjaxSource': '<?= site_url('purchases/getExpenses_foradmin'); ?>',
-            <?php  
-            }else{
-            ?>
-            'sAjaxSource': '<?= site_url('purchases/getExpenses'); ?>',
-            <?php }?>
+            
+            'sAjaxSource': '<?= site_url('expenses/getExpenses'); ?>',
+            
             'fnServerData': function (sSource, aoData, fnCallback) {
                 aoData.push({
                     "name": "<?= $this->security->get_csrf_token_name() ?>",
@@ -67,9 +61,9 @@
 
 </script>
 
-<?php if ($Owner) {
-    echo form_open('purchases/expense_actions', 'id="action-form"');
-} ?>
+<?php 
+    echo form_open('admin/expenses/expense_actions', 'id="action-form"');
+ ?>
 <div class="box">
     <div class="box-header">
         <h2 class="blue"><i class="fa-fw fa fa-rupee"></i><?= lang('expenses'); ?></h2>
@@ -82,7 +76,7 @@
                     </a>
                     <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                         <li>
-                            <a href="<?= site_url('purchases/add_expense') ?>" data-toggle="modal" data-target="#myModal">
+                            <a href="<?= site_url('admin/expenses/add_expense') ?>" data-toggle="modal" data-target="#myModal">
                                 <i class="fa fa-plus-circle"></i> <?= lang('add_expense') ?>
                             </a>
                         </li>
@@ -167,9 +161,9 @@
     </div>
 </div>
 <?php if ($Owner) { ?>
+<?php } ?>
     <div style="display: none;">
         <input type="hidden" name="form_action" value="" id="form_action"/>
         <?= form_submit('performAction', 'performAction', 'id="action-form-submit"') ?>
     </div>
     <?= form_close() ?>
-<?php } ?>

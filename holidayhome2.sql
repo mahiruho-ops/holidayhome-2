@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 4.8.3
+-- version 4.8.5
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Apr 13, 2020 at 02:46 PM
--- Server version: 10.1.36-MariaDB
--- PHP Version: 5.6.38
+-- Generation Time: Jul 31, 2020 at 03:42 PM
+-- Server version: 10.1.38-MariaDB
+-- PHP Version: 5.6.40
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 SET AUTOCOMMIT = 0;
@@ -19,16 +19,15 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `holidayhome`
+-- Database: `holidayhome2`
 --
-CREATE DATABASE IF NOT EXISTS `holidayhome` DEFAULT CHARACTER SET latin1 COLLATE latin1_swedish_ci;
-USE `holidayhome`;
+CREATE DATABASE IF NOT EXISTS `holidayhome2` DEFAULT CHARACTER SET latin1 COLLATE latin1_swedish_ci;
+USE `holidayhome2`;
 
 DELIMITER $$
 --
 -- Procedures
 --
-DROP PROCEDURE IF EXISTS `forwarded_task`$$
 CREATE DEFINER=`mahiruho`@`localhost` PROCEDURE `forwarded_task` (IN `usr` INT(11))  NO SQL
 BEGIN
     DECLARE v_finished INTEGER DEFAULT 0 ; DECLARE v_email VARCHAR(100) DEFAULT "" ;
@@ -119,7 +118,6 @@ END$$
 --
 -- Functions
 --
-DROP FUNCTION IF EXISTS `DELETE_DOUBLE_SPACES`$$
 CREATE DEFINER=`mahiruho`@`localhost` FUNCTION `DELETE_DOUBLE_SPACES` (`str` VARCHAR(255)) RETURNS VARCHAR(255) CHARSET latin1 BEGIN
  while instr(str, '  ') > 0 do
  set str = replace(str, '  ', ' ');
@@ -127,7 +125,6 @@ CREATE DEFINER=`mahiruho`@`localhost` FUNCTION `DELETE_DOUBLE_SPACES` (`str` VAR
  return trim(str);
 END$$
 
-DROP FUNCTION IF EXISTS `ExtractNumber`$$
 CREATE DEFINER=`mahiruho`@`localhost` FUNCTION `ExtractNumber` (`in_string` VARCHAR(50)) RETURNS INT(11) NO SQL
 BEGIN
     DECLARE ctrNumber varchar(50);
@@ -154,7 +151,6 @@ BEGIN
 
 END$$
 
-DROP FUNCTION IF EXISTS `regex_replace`$$
 CREATE DEFINER=`mahiruho`@`localhost` FUNCTION `regex_replace` (`pattern` VARCHAR(1000), `replacement` VARCHAR(1000), `original` VARCHAR(1000)) RETURNS VARCHAR(1000) CHARSET latin1 BEGIN 
  DECLARE temp VARCHAR(1000); 
  DECLARE ch VARCHAR(1); 
@@ -188,30 +184,30 @@ DELIMITER ;
 -- Table structure for table `mcs_amenities`
 --
 
-DROP TABLE IF EXISTS `mcs_amenities`;
-CREATE TABLE IF NOT EXISTS `mcs_amenities` (
-  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_amenities` (
+  `id` bigint(20) UNSIGNED NOT NULL,
   `amenity_name` varchar(20) NOT NULL,
   `description` text NOT NULL,
   `create_date` datetime NOT NULL,
   `created_by` int(11) NOT NULL,
   `update_date` datetime NOT NULL,
   `updated_by` int(11) NOT NULL,
-  `client_id` int(11) NOT NULL,
-  UNIQUE KEY `id` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=latin1;
+  `client_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `mcs_amenities`
 --
 
 INSERT INTO `mcs_amenities` (`id`, `amenity_name`, `description`, `create_date`, `created_by`, `update_date`, `updated_by`, `client_id`) VALUES
-(1, 'Swimming Pool', '', '2020-02-12 00:00:00', 1, '2020-02-12 00:00:00', 1, 1),
+(1, 'Swimming Pool', '5pm to 7 pm', '2020-02-12 00:00:00', 1, '2020-06-16 21:41:41', 1, 1),
 (2, 'Gym', '', '2020-02-12 00:00:00', 1, '2020-02-12 00:00:00', 1, 1),
 (3, 'Car Parking', '', '2020-02-12 00:00:00', 1, '2020-02-12 00:00:00', 1, 1),
 (4, 'Pick Up & Drop', '', '2020-02-12 00:00:00', 1, '2020-02-12 00:00:00', 1, 1),
 (5, 'Doctor On Call', '', '2020-02-12 00:00:00', 1, '2020-02-12 00:00:00', 1, 1),
-(6, 'Bar', '', '2020-02-13 00:00:00', 1, '2020-02-13 00:00:00', 1, 1);
+(6, 'Bar', '<p>Beer only</p>', '2020-02-13 00:00:00', 1, '2020-04-15 19:45:42', 1, 1),
+(7, 'Lawn', '<p>A beautiful lawn with an area of 1000 sq ft.</p>', '2020-04-15 18:45:18', 1, '2020-04-15 19:45:15', 1, 1),
+(8, 'ROOM CLEANING', '<p xss=removed>ROOM CLEANING</p>', '2020-05-26 02:23:16', 1, '2020-05-26 02:23:16', 1, 1);
 
 -- --------------------------------------------------------
 
@@ -219,17 +215,15 @@ INSERT INTO `mcs_amenities` (`id`, `amenity_name`, `description`, `create_date`,
 -- Table structure for table `mcs_bed`
 --
 
-DROP TABLE IF EXISTS `mcs_bed`;
-CREATE TABLE IF NOT EXISTS `mcs_bed` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_bed` (
+  `id` int(11) NOT NULL,
   `bed_name` varchar(50) NOT NULL,
   `create_date` datetime NOT NULL,
   `create_by` int(11) NOT NULL,
   `client_id` int(11) NOT NULL,
   `update_by` int(11) NOT NULL,
-  `update_date` datetime NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=latin1;
+  `update_date` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `mcs_bed`
@@ -247,13 +241,12 @@ INSERT INTO `mcs_bed` (`id`, `bed_name`, `create_date`, `create_by`, `client_id`
 -- Table structure for table `mcs_booking`
 --
 
-DROP TABLE IF EXISTS `mcs_booking`;
-CREATE TABLE IF NOT EXISTS `mcs_booking` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_booking` (
+  `id` int(11) NOT NULL,
   `order_id` varchar(20) NOT NULL,
   `user_id` int(11) NOT NULL,
   `hotel_id` int(11) NOT NULL,
-  `status` enum('Booked','Hold','Canceled') NOT NULL,
+  `status` enum('Booked','Hold','Canceled','CheckIn','CheckOut','Incomplete') NOT NULL,
   `from_date` datetime NOT NULL,
   `to_date` datetime NOT NULL,
   `tax_percentage` int(11) NOT NULL,
@@ -269,21 +262,23 @@ CREATE TABLE IF NOT EXISTS `mcs_booking` (
   `create_date` datetime NOT NULL,
   `create_by` int(11) NOT NULL,
   `update_date` datetime NOT NULL,
-  `update_by` int(11) NOT NULL,
-  `checkout_status` enum('No','Yes','','') NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=latin1;
+  `update_by` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `mcs_booking`
 --
 
-INSERT INTO `mcs_booking` (`id`, `order_id`, `user_id`, `hotel_id`, `status`, `from_date`, `to_date`, `tax_percentage`, `total_room_amount`, `tax_amount`, `additional_tax`, `total_amount`, `coupon_discount`, `discount_amount`, `gross_amount`, `coupon_id`, `client_id`, `create_date`, `create_by`, `update_date`, `update_by`, `checkout_status`) VALUES
-(16, 'IUeLm1585734612', 45, 39, 'Booked', '2020-05-24 10:00:00', '2020-05-30 09:00:00', 0, 50400.00, 6048.00, 1033.50, 50200.00, 200.00, 0.50, 57281.00, 5, 1, '2020-04-01 15:20:12', 45, '2020-04-01 15:20:12', 45, 'No'),
-(17, '8CFB41585734889', 45, 39, 'Booked', '2020-05-24 10:00:00', '2020-05-30 09:00:00', 0, 21600.00, 2592.00, 457.50, 21400.00, 200.00, 0.50, 24449.00, 5, 1, '2020-04-01 15:24:49', 45, '2020-04-01 15:24:49', 45, 'No'),
-(18, '8bPsl1585745634', 39, 39, 'Booked', '2020-04-01 10:00:00', '2020-04-02 09:00:00', 0, 12000.00, 1440.00, 265.50, 11800.00, 200.00, 0.50, 13505.00, 5, 1, '2020-04-01 18:23:54', 1, '2020-04-01 18:23:54', 1, 'No'),
-(19, '6mbuX1585746272', 39, 39, 'Hold', '2020-04-12 10:00:00', '2020-04-18 09:00:00', 0, 72000.00, 8640.00, 1465.50, 71800.00, 200.00, 0.50, 81905.00, 5, 1, '2020-04-01 18:34:32', 1, '2020-04-01 18:34:32', 1, 'No'),
-(20, 'EhSOj1585818153', 39, 39, 'Booked', '2020-04-05 10:00:00', '2020-04-07 09:00:00', 0, 4800.00, 576.00, 121.50, 4600.00, 200.00, 0.50, 5297.00, 5, 1, '2020-04-02 14:32:33', 1, '2020-04-02 14:32:33', 1, 'Yes');
+INSERT INTO `mcs_booking` (`id`, `order_id`, `user_id`, `hotel_id`, `status`, `from_date`, `to_date`, `tax_percentage`, `total_room_amount`, `tax_amount`, `additional_tax`, `total_amount`, `coupon_discount`, `discount_amount`, `gross_amount`, `coupon_id`, `client_id`, `create_date`, `create_by`, `update_date`, `update_by`) VALUES
+(58, 'iBfAP1591394799', 1, 58, 'Canceled', '2020-06-10 00:00:00', '2020-06-15 00:00:00', 0, 5000.00, 0.00, 125.50, 5000.00, 0.00, 0.50, 5125.00, 0, 1, '2020-06-06 03:36:39', 1, '2020-06-06 03:36:39', 1),
+(59, 'nUX4N1591545745', 1, 58, 'Canceled', '2020-06-10 00:00:00', '2020-06-15 00:00:00', 0, 4500.00, 0.00, 115.50, 4500.00, 0.00, 0.50, 4615.00, 0, 1, '2020-06-07 21:32:25', 1, '2020-06-07 21:32:25', 1),
+(60, '5vDXR1591562792', 1, 58, 'Canceled', '2020-06-10 00:00:00', '2020-06-15 00:00:00', 0, 4500.00, 0.00, 115.50, 4500.00, 0.00, 0.50, 4615.00, 0, 1, '2020-06-08 02:16:32', 1, '2020-06-08 02:16:32', 1),
+(61, 'A3wHr1591599482', 23, 39, 'Canceled', '2020-06-08 10:00:00', '2020-06-09 09:00:00', 0, 1200.00, 144.00, 49.50, 1200.00, 0.00, 0.50, 1393.00, 0, 1, '2020-06-08 12:28:02', 1, '2020-06-08 12:28:02', 1),
+(67, '0hIeC1591777524', 39, 39, 'Booked', '2020-06-10 10:00:00', '2020-06-13 09:00:00', 0, 21600.00, 2592.00, 457.50, 21600.00, 0.00, 0.50, 24649.00, 0, 1, '2020-06-10 13:55:23', 1, '2020-06-10 13:55:23', 1),
+(68, 'O48yR1591777694', 39, 39, 'Booked', '2020-06-10 10:00:00', '2020-06-13 09:00:00', 0, 3600.00, 432.00, 97.50, 3600.00, 0.00, 0.50, 4129.00, 0, 1, '2020-06-10 13:58:11', 1, '2020-06-10 13:58:11', 1),
+(69, 'gFOeE1592414908', 1, 58, 'Incomplete', '2020-07-10 00:00:00', '2020-07-15 00:00:00', 0, 5000.00, 0.00, 125.50, 5000.00, 0.00, 0.50, 5125.00, 0, 1, '2020-06-17 22:58:28', 1, '2020-06-17 22:58:28', 1),
+(70, 'KiFzd1592415090', 48, 58, 'Booked', '2020-06-17 00:00:00', '2020-06-18 00:00:00', 0, 0.00, 0.00, 25.50, 0.00, 0.00, 0.50, 25.00, 0, 1, '2020-06-17 23:01:30', 1, '2020-06-17 23:01:30', 1),
+(71, 'PTRGU1592417947', 1, 58, 'Booked', '2020-07-10 00:00:00', '2020-07-15 00:00:00', 0, 5000.00, 0.00, 125.50, 5000.00, 0.00, 0.50, 5125.00, 0, 1, '2020-06-17 23:49:07', 1, '2020-06-17 23:49:07', 1);
 
 -- --------------------------------------------------------
 
@@ -291,32 +286,23 @@ INSERT INTO `mcs_booking` (`id`, `order_id`, `user_id`, `hotel_id`, `status`, `f
 -- Table structure for table `mcs_booking_extra_expances`
 --
 
-DROP TABLE IF EXISTS `mcs_booking_extra_expances`;
-CREATE TABLE IF NOT EXISTS `mcs_booking_extra_expances` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_booking_extra_expances` (
+  `id` int(11) NOT NULL,
   `booking_id` int(11) NOT NULL,
   `room_id` int(11) NOT NULL,
+  `rate` float(20,2) NOT NULL,
+  `quantity` int(11) NOT NULL,
+  `gst` int(11) NOT NULL,
+  `gst_amount` float(20,2) NOT NULL,
+  `total_amount` float(20,2) NOT NULL,
   `description` varchar(255) NOT NULL,
-  `price` float(20,2) NOT NULL,
   `create_by` int(11) NOT NULL,
   `create_date` datetime NOT NULL,
   `client_id` int(11) NOT NULL,
-  `rate` float(20,2) NOT NULL,
-  `gst` int(11) NOT NULL,
-  `quantity` int(11) NOT NULL,
   `order_date` datetime NOT NULL,
   `update_by` int(11) NOT NULL,
-  `update_date` datetime NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=latin1;
-
---
--- Dumping data for table `mcs_booking_extra_expances`
---
-
-INSERT INTO `mcs_booking_extra_expances` (`id`, `booking_id`, `room_id`, `description`, `price`, `create_by`, `create_date`, `client_id`, `rate`, `gst`, `quantity`, `order_date`, `update_by`, `update_date`) VALUES
-(7, 20, 41, 'Rice', 0.00, 1, '2020-04-07 17:43:41', 1, 200.00, 5, 1, '2020-04-07 17:32:00', 0, '0000-00-00 00:00:00'),
-(8, 20, 41, 'Bread', 0.00, 1, '2020-04-07 17:43:41', 1, 123.50, 12, 2, '2020-04-07 17:32:00', 0, '0000-00-00 00:00:00');
+  `update_date` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 -- --------------------------------------------------------
 
@@ -324,9 +310,8 @@ INSERT INTO `mcs_booking_extra_expances` (`id`, `booking_id`, `room_id`, `descri
 -- Table structure for table `mcs_booking_payment`
 --
 
-DROP TABLE IF EXISTS `mcs_booking_payment`;
-CREATE TABLE IF NOT EXISTS `mcs_booking_payment` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_booking_payment` (
+  `id` int(11) NOT NULL,
   `booking_id` int(11) NOT NULL,
   `amount` float(20,2) NOT NULL,
   `payment_mode` enum('cash','razorpay','paytm') NOT NULL,
@@ -337,36 +322,18 @@ CREATE TABLE IF NOT EXISTS `mcs_booking_payment` (
   `create_by` int(11) NOT NULL,
   `create_date` datetime NOT NULL,
   `update_by` int(11) NOT NULL,
-  `update_date` datetime NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=23 DEFAULT CHARSET=latin1;
+  `update_date` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `mcs_booking_payment`
 --
 
 INSERT INTO `mcs_booking_payment` (`id`, `booking_id`, `amount`, `payment_mode`, `payment_order_id`, `transaction_id`, `failed`, `response`, `create_by`, `create_date`, `update_by`, `update_date`) VALUES
-(1, 1, 2561.00, 'razorpay', 'order_EWr8mvB1dkQTAt', 'pay_EWr8xmQQBFfgOz', 0, 'a:5:{s:8:\"order_id\";s:15:\"7guMk1585227638\";s:6:\"amount\";s:4:\"2561\";s:19:\"razorpay_payment_id\";s:18:\"pay_EWr8xmQQBFfgOz\";s:17:\"razorpay_order_id\";s:20:\"order_EWr8mvB1dkQTAt\";s:18:\"razorpay_signature\";s:64:\"7d1282f038239b8f1e7359bd3f40634e3fde63baa0bde8cb56ba2e9bfa4a122a\";}', 1, '2020-03-26 18:30:52', 1, '2020-03-26 18:30:52'),
-(2, 2, 254273.00, 'razorpay', 'order_EYRimEjqFHMJ7i', 'pay_EYRj65zhApAR7F', 0, 'a:5:{s:8:\"order_id\";s:15:\"UY6Xj1585574801\";s:6:\"amount\";s:6:\"254273\";s:19:\"razorpay_payment_id\";s:18:\"pay_EYRj65zhApAR7F\";s:17:\"razorpay_order_id\";s:20:\"order_EYRimEjqFHMJ7i\";s:18:\"razorpay_signature\";s:64:\"dce9d136455f1603e0036bb485374ae431c475f05c62fa291466f114b277da6d\";}', 45, '2020-03-30 18:57:03', 45, '2020-03-30 18:57:03'),
-(3, 3, 1273.00, 'razorpay', 'order_EYRlnNhC0K959H', 'pay_EYRlz7JzgY7xp5', 0, 'a:5:{s:8:\"order_id\";s:15:\"0AxZO1585574972\";s:6:\"amount\";s:4:\"1273\";s:19:\"razorpay_payment_id\";s:18:\"pay_EYRlz7JzgY7xp5\";s:17:\"razorpay_order_id\";s:20:\"order_EYRlnNhC0K959H\";s:18:\"razorpay_signature\";s:64:\"b20907dc79532514ee95f72437369ef54c90b40f7e090ed98202e00a4c7507b9\";}', 45, '2020-03-30 18:59:47', 45, '2020-03-30 18:59:47'),
-(4, 4, 12137.00, 'razorpay', 'order_EYRpiFFw9wvsvB', 'pay_EYRpyUB3nboTKl', 0, 'a:5:{s:8:\"order_id\";s:15:\"j3Jw71585575195\";s:6:\"amount\";s:5:\"12137\";s:19:\"razorpay_payment_id\";s:18:\"pay_EYRpyUB3nboTKl\";s:17:\"razorpay_order_id\";s:20:\"order_EYRpiFFw9wvsvB\";s:18:\"razorpay_signature\";s:64:\"c04e82b26216a006d8fad29c890d2af0dd0894608861a881f8f8ecfe68f166e0\";}', 1, '2020-03-30 19:03:35', 1, '2020-03-30 19:03:35'),
-(5, 5, 49073.00, 'cash', '', '', 0, '', 1, '2020-03-31 16:31:48', 1, '0000-00-00 00:00:00'),
-(6, 6, 5297.00, 'cash', '', '', 0, '', 1, '2020-03-31 16:32:55', 1, '0000-00-00 00:00:00'),
-(7, 7, 8033.00, 'razorpay', 'order_EYoCwaVXDk7nXc', 'pay_EYoD9NVSBLWtHO', 0, 'a:5:{s:8:\"order_id\";s:15:\"vOwrk1585653990\";s:6:\"amount\";s:4:\"8033\";s:19:\"razorpay_payment_id\";s:18:\"pay_EYoD9NVSBLWtHO\";s:17:\"razorpay_order_id\";s:20:\"order_EYoCwaVXDk7nXc\";s:18:\"razorpay_signature\";s:64:\"b5b4c49f8656ac501274ad087a3194cc59862eb27c34278bf83ecabf7117c7c6\";}', 45, '2020-03-31 16:56:47', 45, '2020-03-31 16:56:47'),
-(8, 8, 57281.00, 'razorpay', 'order_EYoDsXNxFGfDGE', 'pay_EYoDzB5kscMzTR', 0, 'a:5:{s:8:\"order_id\";s:15:\"VhEgv1585654043\";s:6:\"amount\";s:5:\"57281\";s:19:\"razorpay_payment_id\";s:18:\"pay_EYoDzB5kscMzTR\";s:17:\"razorpay_order_id\";s:20:\"order_EYoDsXNxFGfDGE\";s:18:\"razorpay_signature\";s:64:\"8b9a12b791fddf605beb000a0e19c4a5b29a11598368f08d1f69fa2c8ab37db9\";}', 45, '2020-03-31 16:57:34', 45, '2020-03-31 16:57:34'),
-(9, 9, 16241.00, 'paytm', 'VkMvz1585654106_1585654107', '202003311112128001101688818014', 0, 'a:14:{s:7:\"ORDERID\";s:26:\"VkMvz1585654106_1585654107\";s:3:\"MID\";s:20:\"VSefvd83514581465226\";s:5:\"TXNID\";s:35:\"20200331111212800110168881801412813\";s:9:\"TXNAMOUNT\";s:8:\"16241.00\";s:11:\"PAYMENTMODE\";s:2:\"NB\";s:8:\"CURRENCY\";s:3:\"INR\";s:7:\"TXNDATE\";s:21:\"2020-03-31 16:58:28.0\";s:6:\"STATUS\";s:11:\"TXN_SUCCESS\";s:8:\"RESPCODE\";s:2:\"01\";s:7:\"RESPMSG\";s:11:\"Txn Success\";s:11:\"GATEWAYNAME\";s:3:\"SBI\";s:9:\"BANKTXNID\";s:11:\"17848639857\";s:8:\"BANKNAME\";s:3:\"SBI\";s:12:\"CHECKSUMHASH\";s:108:\"+U2kFBmgtS5SkZTj6kHskFNyC6QSgcePNS0gmSr30AVMM7N2rUIJukJocyZLJG2mm1edKrBaQrt1aOfj80PYtOZhGCc0sr75Hz284JsYFW8=\";}', 45, '2020-03-31 16:58:41', 45, '2020-03-31 16:58:41'),
-(10, 10, 43601.00, 'razorpay', 'order_EYpGr0yeUUv3nM', 'pay_EYpGxpcNQIfTte', 0, 'a:5:{s:8:\"order_id\";s:15:\"YxQ5Z1585657734\";s:6:\"amount\";s:5:\"43601\";s:19:\"razorpay_payment_id\";s:18:\"pay_EYpGxpcNQIfTte\";s:17:\"razorpay_order_id\";s:20:\"order_EYpGr0yeUUv3nM\";s:18:\"razorpay_signature\";s:64:\"545818a2fdb5998409c8d6202ebc05507e398109a8ab27a3558f720c32d40caa\";}', 45, '2020-03-31 17:59:05', 45, '2020-03-31 17:59:05'),
-(11, 11, 10769.00, 'paytm', 'vcP3o1585657780_1585657780', '202003311112128001101680428015', 0, 'a:14:{s:7:\"ORDERID\";s:26:\"vcP3o1585657780_1585657780\";s:3:\"MID\";s:20:\"VSefvd83514581465226\";s:5:\"TXNID\";s:35:\"20200331111212800110168042801559737\";s:9:\"TXNAMOUNT\";s:8:\"10769.00\";s:11:\"PAYMENTMODE\";s:2:\"NB\";s:8:\"CURRENCY\";s:3:\"INR\";s:7:\"TXNDATE\";s:21:\"2020-03-31 17:59:45.0\";s:6:\"STATUS\";s:11:\"TXN_SUCCESS\";s:8:\"RESPCODE\";s:2:\"01\";s:7:\"RESPMSG\";s:11:\"Txn Success\";s:11:\"GATEWAYNAME\";s:3:\"SBI\";s:9:\"BANKTXNID\";s:11:\"16311889285\";s:8:\"BANKNAME\";s:3:\"SBI\";s:12:\"CHECKSUMHASH\";s:108:\"gWw2lC1NeyHNNZCk7+mfKGuleVZ5vWGKjfbERy9RbsLIDdPhS6zdYgEp+l4mRFoNQY3UxHNoFjzBn050r1f1CtwpeJo7Q/+PUXcNzGwizWI=\";}', 45, '2020-03-31 17:59:57', 45, '2020-03-31 17:59:57'),
-(12, 13, 32657.00, 'cash', '', '', 0, '', 1, '2020-04-01 11:42:43', 1, '0000-00-00 00:00:00'),
-(13, 14, 49073.00, 'razorpay', 'order_EZAtZUXydew2Ry', 'pay_EZAtj7wYdH1E3E', 0, 'a:5:{s:8:\"order_id\";s:15:\"lvy871585733886\";s:6:\"amount\";s:5:\"49073\";s:19:\"razorpay_payment_id\";s:18:\"pay_EZAtj7wYdH1E3E\";s:17:\"razorpay_order_id\";s:20:\"order_EZAtZUXydew2Ry\";s:18:\"razorpay_signature\";s:64:\"a0cb35344ce945021a6a266d9f8c62c37c4fef542620225bde291a3ab057525b\";}', 45, '2020-04-01 15:08:20', 45, '2020-04-01 15:08:20'),
-(14, 15, 8033.00, 'razorpay', 'order_EZAw7oajwKQGvQ', 'pay_EZAwG2QaDn4Qlj', 0, 'a:5:{s:8:\"order_id\";s:15:\"QzvLn1585734031\";s:6:\"amount\";s:4:\"8033\";s:19:\"razorpay_payment_id\";s:18:\"pay_EZAwG2QaDn4Qlj\";s:17:\"razorpay_order_id\";s:20:\"order_EZAw7oajwKQGvQ\";s:18:\"razorpay_signature\";s:64:\"96c197fa11ffaeda4f04058b39e2eda7c09b9910cfe71cd37093e6f90062fc0e\";}', 45, '2020-04-01 15:10:44', 45, '2020-04-01 15:10:44'),
-(15, 16, 57281.00, 'razorpay', 'order_EZB6LuVgIiiy8j', 'pay_EZB6SPwOZMMeWk', 0, 'a:5:{s:8:\"order_id\";s:15:\"IUeLm1585734612\";s:6:\"amount\";s:5:\"57281\";s:19:\"razorpay_payment_id\";s:18:\"pay_EZB6SPwOZMMeWk\";s:17:\"razorpay_order_id\";s:20:\"order_EZB6LuVgIiiy8j\";s:18:\"razorpay_signature\";s:64:\"e5535e1fb39e03fb05bf3e6342c437f2ffce6157369f764f6010340b2c440fb3\";}', 45, '2020-04-01 15:20:23', 45, '2020-04-01 15:20:23'),
-(16, 17, 24449.00, 'razorpay', 'order_EZBBDsrY4rTfRf', 'pay_EZBBKerpFpsLgM', 0, 'a:5:{s:8:\"order_id\";s:15:\"8CFB41585734889\";s:6:\"amount\";s:5:\"24449\";s:19:\"razorpay_payment_id\";s:18:\"pay_EZBBKerpFpsLgM\";s:17:\"razorpay_order_id\";s:20:\"order_EZBBDsrY4rTfRf\";s:18:\"razorpay_signature\";s:64:\"e19b6ea1b19a5908ab4a188e8b8bf858a3bf18f256a36ebe2d04d06ac79d415f\";}', 45, '2020-04-01 15:25:00', 45, '2020-04-01 15:25:00'),
-(17, 18, 13505.00, 'cash', '', '', 0, '', 1, '2020-04-01 18:23:54', 1, '0000-00-00 00:00:00'),
-(18, 19, 4000.00, 'cash', '', '', 0, '', 1, '2020-04-01 18:34:32', 1, '0000-00-00 00:00:00'),
-(19, 20, 5297.00, 'cash', '', '', 0, '', 1, '2020-04-02 14:32:33', 1, '0000-00-00 00:00:00'),
-(20, 19, 2000.00, 'cash', '', '', 0, '', 1, '2020-04-02 16:09:47', 1, '0000-00-00 00:00:00'),
-(22, 20, 22069.64, 'cash', '', '', 0, '', 1, '2020-04-13 15:54:54', 1, '2020-04-13 15:54:54');
+(88, 61, 1000.00, 'paytm', 'A3wHr1591599482_1591599482', '202006081112128001101687649016', 0, 'a:14:{s:7:\"ORDERID\";s:26:\"A3wHr1591599482_1591599482\";s:3:\"MID\";s:20:\"VSefvd83514581465226\";s:5:\"TXNID\";s:35:\"20200608111212800110168764901609707\";s:9:\"TXNAMOUNT\";s:7:\"1000.00\";s:11:\"PAYMENTMODE\";s:2:\"NB\";s:8:\"CURRENCY\";s:3:\"INR\";s:7:\"TXNDATE\";s:21:\"2020-06-08 12:28:04.0\";s:6:\"STATUS\";s:11:\"TXN_SUCCESS\";s:8:\"RESPCODE\";s:2:\"01\";s:7:\"RESPMSG\";s:11:\"Txn Success\";s:11:\"GATEWAYNAME\";s:3:\"SBI\";s:9:\"BANKTXNID\";s:11:\"11671814530\";s:8:\"BANKNAME\";s:3:\"SBI\";s:12:\"CHECKSUMHASH\";s:108:\"6QWQI+jr3rhooxLMGsaJm5eFh8WF4KdpdwPobgsbF791RasDLrrufm48No979Na8hUNOHioTjjGvOUfGY4PVM770gEK3i8o/P0aN8INaJgE=\";}', 1, '2020-06-08 12:28:14', 1, '2020-06-08 12:28:14'),
+(89, 67, 24649.00, 'razorpay', 'order_F0r3HDKkGP2BPc', 'pay_F0r3WH8OY1LAqQ', 0, 'a:5:{s:8:\"order_id\";s:15:\"0hIeC1591777524\";s:6:\"amount\";s:5:\"24649\";s:19:\"razorpay_payment_id\";s:18:\"pay_F0r3WH8OY1LAqQ\";s:17:\"razorpay_order_id\";s:20:\"order_F0r3HDKkGP2BPc\";s:18:\"razorpay_signature\";s:64:\"d28b19c95c89a5aebc06d66626113eaac16b38006f7148994657bc79bbea4fba\";}', 1, '2020-06-10 13:55:50', 1, '2020-06-10 13:55:50'),
+(94, 68, 4129.00, 'razorpay', 'order_F1HiUv7SNSCSY0', 'pay_F1Hid60E5Xwo7x', 0, 'a:5:{s:8:\"order_id\";s:15:\"O48yR1591777694\";s:6:\"amount\";s:4:\"4129\";s:19:\"razorpay_payment_id\";s:18:\"pay_F1Hid60E5Xwo7x\";s:17:\"razorpay_order_id\";s:20:\"order_F1HiUv7SNSCSY0\";s:18:\"razorpay_signature\";s:64:\"d931860e26c61b3b44666de76cf50ac026a4758e0587f716c6bb4f273825a8a9\";}', 1, '2020-06-11 16:00:43', 1, '2020-06-11 16:00:43'),
+(95, 71, 5125.00, 'paytm', 'PTRGU1592417947_1592417948', '202006171112128001101682847016', 0, 'a:14:{s:7:\"ORDERID\";s:26:\"PTRGU1592417947_1592417948\";s:3:\"MID\";s:20:\"VSefvd83514581465226\";s:5:\"TXNID\";s:35:\"20200617111212800110168284701638398\";s:9:\"TXNAMOUNT\";s:7:\"5125.00\";s:11:\"PAYMENTMODE\";s:2:\"DC\";s:8:\"CURRENCY\";s:3:\"INR\";s:7:\"TXNDATE\";s:21:\"2020-06-17 23:49:08.0\";s:6:\"STATUS\";s:11:\"TXN_SUCCESS\";s:8:\"RESPCODE\";s:2:\"01\";s:7:\"RESPMSG\";s:11:\"Txn Success\";s:11:\"GATEWAYNAME\";s:4:\"HDFC\";s:9:\"BANKTXNID\";s:15:\"777001083550579\";s:8:\"BANKNAME\";s:26:\"Bank of Bahrain and Kuwait\";s:12:\"CHECKSUMHASH\";s:108:\"ZcEQlK5iGr931fHLELaqA9i5mGONRHPdeW/XELRpjaQLqBPsQC1tlYEMXsyy+1bFV4ZocYZTizIDd9ZGwJN6DNFuSggn4lydLLCA4st9Mfo=\";}', 1, '2020-06-17 23:53:45', 1, '2020-06-17 23:53:45');
 
 -- --------------------------------------------------------
 
@@ -374,9 +341,8 @@ INSERT INTO `mcs_booking_payment` (`id`, `booking_id`, `amount`, `payment_mode`,
 -- Table structure for table `mcs_booking_room`
 --
 
-DROP TABLE IF EXISTS `mcs_booking_room`;
-CREATE TABLE IF NOT EXISTS `mcs_booking_room` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_booking_room` (
+  `id` int(11) NOT NULL,
   `booking_id` int(11) NOT NULL,
   `from_date` datetime NOT NULL,
   `to_date` datetime NOT NULL,
@@ -391,32 +357,22 @@ CREATE TABLE IF NOT EXISTS `mcs_booking_room` (
   `create_date` datetime NOT NULL,
   `create_by` int(11) NOT NULL,
   `update_date` datetime NOT NULL,
-  `update_by` int(11) NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=44 DEFAULT CHARSET=latin1;
+  `update_by` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `mcs_booking_room`
 --
 
 INSERT INTO `mcs_booking_room` (`id`, `booking_id`, `from_date`, `to_date`, `hotel_id`, `room_id`, `room_type`, `rate`, `checkin_time`, `checkout_time`, `canceled`, `client_id`, `create_date`, `create_by`, `update_date`, `update_by`) VALUES
-(27, 16, '2020-05-24 10:00:00', '2020-05-30 09:00:00', 39, 41, 24, 1200.00, '0000-00-00 00:00:00', '0000-00-00 00:00:00', 0, 1, '2020-04-01 15:20:12', 45, '2020-04-01 15:20:12', 45),
-(28, 16, '2020-05-24 10:00:00', '2020-05-30 09:00:00', 39, 42, 19, 7200.00, '0000-00-00 00:00:00', '0000-00-00 00:00:00', 0, 1, '2020-04-01 15:20:12', 45, '2020-04-01 15:20:12', 45),
-(29, 17, '2020-05-24 10:00:00', '2020-05-30 09:00:00', 39, 43, 24, 1200.00, '0000-00-00 00:00:00', '0000-00-00 00:00:00', 0, 1, '2020-04-01 15:24:49', 45, '2020-04-01 15:24:49', 45),
-(30, 17, '2020-05-24 10:00:00', '2020-05-30 09:00:00', 39, 44, 24, 1200.00, '0000-00-00 00:00:00', '0000-00-00 00:00:00', 0, 1, '2020-04-01 15:24:49', 45, '2020-04-01 15:24:49', 45),
-(31, 17, '2020-05-24 10:00:00', '2020-05-30 09:00:00', 39, 45, 24, 1200.00, '0000-00-00 00:00:00', '0000-00-00 00:00:00', 0, 1, '2020-04-01 15:24:49', 45, '2020-04-01 15:24:49', 45),
-(32, 18, '2020-04-01 10:00:00', '2020-04-02 09:00:00', 39, 42, 19, 7200.00, '0000-00-00 00:00:00', '0000-00-00 00:00:00', 0, 1, '2020-04-01 18:23:54', 1, '2020-04-01 18:23:54', 1),
-(33, 18, '2020-04-01 10:00:00', '2020-04-02 09:00:00', 39, 41, 24, 1200.00, '0000-00-00 00:00:00', '0000-00-00 00:00:00', 0, 1, '2020-04-01 18:23:54', 1, '2020-04-01 18:23:54', 1),
-(34, 18, '2020-04-01 10:00:00', '2020-04-02 09:00:00', 39, 43, 24, 1200.00, '0000-00-00 00:00:00', '0000-00-00 00:00:00', 0, 1, '2020-04-01 18:23:54', 1, '2020-04-01 18:23:54', 1),
-(35, 18, '2020-04-01 10:00:00', '2020-04-02 09:00:00', 39, 44, 24, 1200.00, '0000-00-00 00:00:00', '0000-00-00 00:00:00', 0, 1, '2020-04-01 18:23:54', 1, '2020-04-01 18:23:54', 1),
-(36, 18, '2020-04-01 10:00:00', '2020-04-02 09:00:00', 39, 45, 24, 1200.00, '0000-00-00 00:00:00', '0000-00-00 00:00:00', 0, 1, '2020-04-01 18:23:54', 1, '2020-04-01 18:23:54', 1),
-(37, 19, '2020-04-12 10:00:00', '2020-04-18 09:00:00', 39, 42, 19, 7200.00, '0000-00-00 00:00:00', '0000-00-00 00:00:00', 0, 1, '2020-04-01 18:34:32', 1, '2020-04-01 18:34:32', 1),
-(38, 19, '2020-04-12 10:00:00', '2020-04-18 09:00:00', 39, 41, 24, 1200.00, '0000-00-00 00:00:00', '0000-00-00 00:00:00', 0, 1, '2020-04-01 18:34:32', 1, '2020-04-01 18:34:32', 1),
-(39, 19, '2020-04-12 10:00:00', '2020-04-18 09:00:00', 39, 43, 24, 1200.00, '0000-00-00 00:00:00', '0000-00-00 00:00:00', 0, 1, '2020-04-01 18:34:32', 1, '2020-04-01 18:34:32', 1),
-(40, 19, '2020-04-12 10:00:00', '2020-04-18 09:00:00', 39, 44, 24, 1200.00, '0000-00-00 00:00:00', '0000-00-00 00:00:00', 0, 1, '2020-04-01 18:34:32', 1, '2020-04-01 18:34:32', 1),
-(41, 19, '2020-04-12 10:00:00', '2020-04-18 09:00:00', 39, 45, 24, 1200.00, '0000-00-00 00:00:00', '0000-00-00 00:00:00', 0, 1, '2020-04-01 18:34:32', 1, '2020-04-01 18:34:32', 1),
-(42, 20, '2020-04-05 10:00:00', '2020-04-07 00:00:00', 39, 41, 24, 1200.00, '2020-04-05 09:48:00', '2020-04-13 15:33:23', 0, 1, '2020-04-02 14:32:33', 1, '2020-04-13 15:54:54', 1),
-(43, 20, '2020-04-05 10:00:00', '2020-04-07 00:00:00', 39, 43, 24, 1200.00, '2020-04-05 09:48:00', '2020-04-13 15:33:23', 0, 1, '2020-04-02 14:32:33', 1, '2020-04-13 15:54:54', 1);
+(114, 58, '2020-06-10 00:00:00', '2020-06-15 00:00:00', 58, 49, 19, 1000.00, '0000-00-00 00:00:00', '0000-00-00 00:00:00', 0, 1, '2020-06-06 03:36:39', 1, '2020-06-06 03:36:39', 1),
+(115, 59, '2020-06-10 00:00:00', '2020-06-15 00:00:00', 58, 50, 19, 1000.00, '0000-00-00 00:00:00', '0000-00-00 00:00:00', 0, 1, '2020-06-07 21:32:25', 1, '2020-06-07 21:32:25', 1),
+(116, 60, '2020-06-10 00:00:00', '2020-06-15 00:00:00', 58, 51, 19, 1000.00, '0000-00-00 00:00:00', '0000-00-00 00:00:00', 0, 1, '2020-06-08 02:16:32', 1, '2020-06-08 02:16:32', 1),
+(117, 61, '2020-06-08 10:00:00', '2020-06-09 09:00:00', 39, 41, 24, 1200.00, '0000-00-00 00:00:00', '0000-00-00 00:00:00', 1, 1, '2020-06-08 12:28:02', 1, '2020-06-08 12:28:02', 1),
+(124, 67, '2020-06-10 10:00:00', '2020-06-13 09:00:00', 39, 48, 19, 7200.00, '0000-00-00 00:00:00', '0000-00-00 00:00:00', 0, 1, '2020-06-10 13:55:23', 1, '2020-06-10 13:55:23', 1),
+(125, 68, '2020-06-10 10:00:00', '2020-06-13 09:00:00', 39, 41, 24, 1200.00, '0000-00-00 00:00:00', '0000-00-00 00:00:00', 0, 1, '2020-06-10 13:58:11', 1, '2020-06-10 13:58:11', 1),
+(126, 69, '2020-07-10 00:00:00', '2020-07-15 00:00:00', 58, 49, 19, 1000.00, '0000-00-00 00:00:00', '0000-00-00 00:00:00', 0, 1, '2020-06-17 22:58:28', 1, '2020-06-17 22:58:28', 1),
+(127, 71, '2020-07-10 00:00:00', '2020-07-15 00:00:00', 58, 50, 19, 1000.00, '0000-00-00 00:00:00', '0000-00-00 00:00:00', 0, 1, '2020-06-17 23:49:07', 1, '2020-06-17 23:49:07', 1);
 
 -- --------------------------------------------------------
 
@@ -424,14 +380,12 @@ INSERT INTO `mcs_booking_room` (`id`, `booking_id`, `from_date`, `to_date`, `hot
 -- Table structure for table `mcs_booking_room_facility`
 --
 
-DROP TABLE IF EXISTS `mcs_booking_room_facility`;
-CREATE TABLE IF NOT EXISTS `mcs_booking_room_facility` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_booking_room_facility` (
+  `id` int(11) NOT NULL,
   `booking_id` int(11) NOT NULL,
   `facility_id` int(11) NOT NULL,
   `rate` float(20,2) NOT NULL,
-  `create_date` datetime NOT NULL,
-  PRIMARY KEY (`id`)
+  `create_date` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 -- --------------------------------------------------------
@@ -440,8 +394,7 @@ CREATE TABLE IF NOT EXISTS `mcs_booking_room_facility` (
 -- Table structure for table `mcs_calendar`
 --
 
-DROP TABLE IF EXISTS `mcs_calendar`;
-CREATE TABLE IF NOT EXISTS `mcs_calendar` (
+CREATE TABLE `mcs_calendar` (
   `id` int(11) NOT NULL,
   `title` varchar(55) NOT NULL,
   `description` varchar(255) DEFAULT NULL,
@@ -457,8 +410,7 @@ CREATE TABLE IF NOT EXISTS `mcs_calendar` (
 -- Table structure for table `mcs_captcha`
 --
 
-DROP TABLE IF EXISTS `mcs_captcha`;
-CREATE TABLE IF NOT EXISTS `mcs_captcha` (
+CREATE TABLE `mcs_captcha` (
   `captcha_id` bigint(13) UNSIGNED NOT NULL,
   `captcha_time` int(10) UNSIGNED NOT NULL,
   `ip_address` varchar(16) CHARACTER SET latin1 NOT NULL DEFAULT '0',
@@ -478,27 +430,27 @@ INSERT INTO `mcs_captcha` (`captcha_id`, `captcha_time`, `ip_address`, `word`) V
 -- Table structure for table `mcs_category`
 --
 
-DROP TABLE IF EXISTS `mcs_category`;
-CREATE TABLE IF NOT EXISTS `mcs_category` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_category` (
+  `id` int(11) NOT NULL,
   `name` varchar(50) NOT NULL,
   `client_id` bigint(20) NOT NULL,
   `create_date` datetime NOT NULL,
   `create_by` int(11) NOT NULL,
   `update_date` datetime NOT NULL,
-  `update_by` int(11) NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=25 DEFAULT CHARSET=latin1;
+  `update_by` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `mcs_category`
 --
 
 INSERT INTO `mcs_category` (`id`, `name`, `client_id`, `create_date`, `create_by`, `update_date`, `update_by`) VALUES
-(19, 'Non Ac Room With Breakfast', 1, '2020-01-27 16:27:45', 1, '2020-02-13 18:18:06', 1),
-(20, 'Royal Room', 1, '2020-01-27 18:41:36', 1, '2020-02-13 18:18:26', 1),
+(19, 'Non AC Room With Breakfast', 1, '2020-01-27 16:27:45', 1, '2020-06-07 21:30:24', 1),
+(20, 'Royal Room', 1, '2020-01-27 18:41:36', 1, '2020-05-17 02:06:31', 1),
 (23, 'Admin Category 1', 2, '2020-01-30 18:13:28', 23, '2020-01-30 18:13:28', 23),
-(24, 'HONEYMOON COTTAGE', 1, '2020-03-13 13:03:59', 1, '2020-03-13 13:07:57', 1);
+(24, 'HONEYMOON COTTAGE', 1, '2020-03-13 13:03:59', 1, '2020-03-13 13:07:57', 1),
+(25, 'DORMITORY ', 1, '2020-05-10 03:46:30', 1, '2020-05-17 02:09:29', 1),
+(26, 'COTTAGE', 1, '2020-05-17 22:35:56', 1, '2020-05-17 22:35:56', 1);
 
 -- --------------------------------------------------------
 
@@ -506,16 +458,14 @@ INSERT INTO `mcs_category` (`id`, `name`, `client_id`, `create_date`, `create_by
 -- Table structure for table `mcs_category_facility`
 --
 
-DROP TABLE IF EXISTS `mcs_category_facility`;
-CREATE TABLE IF NOT EXISTS `mcs_category_facility` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_category_facility` (
+  `id` int(11) NOT NULL,
   `cat_id` int(11) NOT NULL,
   `facility_id` int(11) NOT NULL,
   `client_id` int(11) NOT NULL,
   `create_date` datetime NOT NULL,
-  `create_by` int(11) NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=57 DEFAULT CHARSET=latin1;
+  `create_by` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `mcs_category_facility`
@@ -524,17 +474,20 @@ CREATE TABLE IF NOT EXISTS `mcs_category_facility` (
 INSERT INTO `mcs_category_facility` (`id`, `cat_id`, `facility_id`, `client_id`, `create_date`, `create_by`) VALUES
 (36, 23, 13, 2, '2020-01-30 18:13:28', 23),
 (37, 23, 14, 2, '2020-01-30 18:13:28', 23),
-(41, 19, 5, 1, '2020-02-13 18:18:06', 1),
-(42, 19, 6, 1, '2020-02-13 18:18:06', 1),
-(43, 19, 7, 1, '2020-02-13 18:18:06', 1),
-(44, 20, 5, 1, '2020-02-13 18:18:26', 1),
-(45, 20, 6, 1, '2020-02-13 18:18:26', 1),
-(46, 20, 7, 1, '2020-02-13 18:18:26', 1),
 (52, 24, 5, 1, '2020-03-13 13:07:57', 1),
 (53, 24, 6, 1, '2020-03-13 13:07:57', 1),
 (54, 24, 7, 1, '2020-03-13 13:07:57', 1),
 (55, 24, 15, 1, '2020-03-13 13:07:57', 1),
-(56, 24, 16, 1, '2020-03-13 13:07:57', 1);
+(56, 24, 16, 1, '2020-03-13 13:07:57', 1),
+(64, 20, 5, 1, '2020-05-17 02:06:31', 1),
+(65, 20, 6, 1, '2020-05-17 02:06:31', 1),
+(66, 20, 7, 1, '2020-05-17 02:06:31', 1),
+(67, 25, 16, 1, '2020-05-17 02:09:29', 1),
+(68, 25, 6, 1, '2020-05-17 02:09:29', 1),
+(69, 26, 22, 1, '2020-05-17 22:35:56', 1),
+(70, 19, 5, 1, '2020-06-07 21:30:24', 1),
+(71, 19, 6, 1, '2020-06-07 21:30:24', 1),
+(72, 19, 7, 1, '2020-06-07 21:30:24', 1);
 
 -- --------------------------------------------------------
 
@@ -542,15 +495,13 @@ INSERT INTO `mcs_category_facility` (`id`, `cat_id`, `facility_id`, `client_id`,
 -- Table structure for table `mcs_chat`
 --
 
-DROP TABLE IF EXISTS `mcs_chat`;
-CREATE TABLE IF NOT EXISTS `mcs_chat` (
-  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_chat` (
+  `id` bigint(20) UNSIGNED NOT NULL,
   `forward_id` bigint(11) NOT NULL COMMENT 'task_movement_id',
   `sender` bigint(11) NOT NULL COMMENT 'user_id',
   `message` text NOT NULL,
-  `date_time` datetime NOT NULL,
-  UNIQUE KEY `id` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=72 DEFAULT CHARSET=latin1;
+  `date_time` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `mcs_chat`
@@ -635,9 +586,8 @@ INSERT INTO `mcs_chat` (`id`, `forward_id`, `sender`, `message`, `date_time`) VA
 -- Table structure for table `mcs_checkin_details`
 --
 
-DROP TABLE IF EXISTS `mcs_checkin_details`;
-CREATE TABLE IF NOT EXISTS `mcs_checkin_details` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_checkin_details` (
+  `id` int(11) NOT NULL,
   `htoel_id` int(11) NOT NULL,
   `booking_id` int(11) NOT NULL,
   `checkin_date` datetime NOT NULL,
@@ -647,23 +597,67 @@ CREATE TABLE IF NOT EXISTS `mcs_checkin_details` (
   `id_type` varchar(50) NOT NULL,
   `id_no` varchar(50) NOT NULL,
   `create_date` datetime NOT NULL,
-  `create_by` int(11) NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=latin1;
+  `create_by` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `mcs_checkin_details`
 --
 
 INSERT INTO `mcs_checkin_details` (`id`, `htoel_id`, `booking_id`, `checkin_date`, `name`, `age`, `contact`, `id_type`, `id_no`, `create_date`, `create_by`) VALUES
-(1, 39, 20, '2020-04-02 14:48:00', 'a', 15, 1234567890, 'Voter ID', 'df4dr534', '2020-04-02 00:00:00', 1),
-(2, 39, 20, '2020-04-02 14:48:00', 'b', 16, 1234567891, 'Aadhar Card', '45235263456', '2020-04-02 00:00:00', 1),
-(3, 39, 20, '2020-04-02 14:48:00', 'c', 17, 1234567892, 'Voter ID', 'fgh546346', '2020-04-02 00:00:00', 1),
-(4, 39, 20, '2020-04-02 14:48:00', 'd', 18, 1234567893, 'Aadhar Card', '34456345634', '2020-04-02 00:00:00', 1),
-(5, 39, 20, '2020-04-02 14:48:00', 'e', 19, 1234567894, 'Voter ID', 'dfgh4563456', '2020-04-02 00:00:00', 1),
-(6, 39, 20, '2020-04-02 14:48:00', 'f', 20, 1234567895, 'Aadhar Card', '34546354634', '2020-04-02 00:00:00', 1),
-(7, 39, 20, '2020-04-02 14:48:00', 'g', 21, 1234567896, 'Voter ID', 'fgh54634', '2020-04-02 00:00:00', 1),
-(8, 39, 20, '2020-04-02 14:48:00', 'h', 22, 1234567897, 'Aadhar Card', '34563456346', '2020-04-02 00:00:00', 1);
+(25, 0, 20, '2020-04-05 13:43:00', 'a', 15, 1234567890, 'Aadhar Card', '123456789012', '2020-04-16 00:00:00', 1),
+(26, 0, 20, '2020-04-05 13:43:00', 'b', 16, 1234567891, 'Voter ID', 'df234', '2020-04-16 00:00:00', 1),
+(27, 0, 20, '2020-04-05 13:43:00', 'c', 17, 1234567892, 'Aadhar Card', '123456789013', '2020-04-16 00:00:00', 1),
+(28, 0, 20, '2020-04-05 13:43:00', 'd', 18, 1234567893, 'Voter ID', 'fh546', '2020-04-16 00:00:00', 1),
+(29, 0, 20, '2020-04-05 13:43:00', 'e', 19, 1234567894, 'Aadhar Card', '123456789014', '2020-04-16 00:00:00', 1),
+(30, 0, 20, '2020-04-05 13:43:00', 'f', 20, 1234567895, 'Voter ID', 'hjk67', '2020-04-16 00:00:00', 1),
+(31, 0, 20, '2020-04-05 13:43:00', 'g', 21, 1234567896, 'Aadhar Card', '123456789015', '2020-04-16 00:00:00', 1),
+(32, 0, 20, '2020-04-05 13:43:00', 'h', 22, 1234567897, 'Voter ID', 'cv345', '2020-04-16 00:00:00', 1),
+(33, 0, 16, '2020-05-11 14:25:00', 'Gaurav', 29, 9038647079, 'Aadhar', '926185041234', '2020-05-11 00:00:00', 1),
+(34, 0, 16, '2020-05-11 14:25:00', '', 0, 0, '', '', '2020-05-11 00:00:00', 1),
+(35, 0, 16, '2020-05-11 14:25:00', '', 0, 0, '', '', '2020-05-11 00:00:00', 1),
+(36, 0, 16, '2020-05-11 14:25:00', '', 0, 0, '', '', '2020-05-11 00:00:00', 1),
+(37, 0, 16, '2020-05-11 14:25:00', '', 0, 0, '', '', '2020-05-11 00:00:00', 1),
+(38, 0, 16, '2020-05-11 14:25:00', '', 0, 0, '', '', '2020-05-11 00:00:00', 1),
+(39, 0, 16, '2020-05-11 14:25:00', '', 0, 0, '', '', '2020-05-11 00:00:00', 1),
+(40, 0, 16, '2020-05-11 14:25:00', '', 0, 0, '', '', '2020-05-11 00:00:00', 1),
+(41, 0, 26, '2020-05-18 14:40:00', 'Gaurav', 29, 9038647079, 'Aadhar', '902645878954', '2020-05-11 00:00:00', 1),
+(42, 0, 26, '2020-05-18 14:40:00', '', 0, 0, '', '', '2020-05-11 00:00:00', 1),
+(43, 0, 26, '2020-05-18 14:40:00', '', 0, 0, '', '', '2020-05-11 00:00:00', 1),
+(44, 0, 26, '2020-05-18 14:40:00', '', 0, 0, '', '', '2020-05-11 00:00:00', 1),
+(45, 0, 26, '2020-05-18 14:40:00', '', 0, 0, '', '', '2020-05-11 00:00:00', 1),
+(46, 0, 26, '2020-05-18 14:40:00', '', 0, 0, '', '', '2020-05-11 00:00:00', 1),
+(47, 0, 26, '2020-05-18 14:40:00', '', 0, 0, '', '', '2020-05-11 00:00:00', 1),
+(48, 0, 26, '2020-05-18 14:40:00', '', 0, 0, '', '', '2020-05-11 00:00:00', 1),
+(49, 0, 27, '2020-05-27 18:00:00', 'Gaurav', 27, 9804646593, 'Aadhar', '214578987845', '2020-05-11 00:00:00', 1),
+(50, 0, 27, '2020-05-27 18:00:00', '', 0, 0, '', '', '2020-05-11 00:00:00', 1),
+(51, 0, 27, '2020-05-27 18:00:00', '', 0, 0, '', '', '2020-05-11 00:00:00', 1),
+(52, 0, 27, '2020-05-27 18:00:00', '', 0, 0, '', '', '2020-05-11 00:00:00', 1),
+(53, 0, 27, '2020-05-27 18:00:00', '', 0, 0, '', '', '2020-05-11 00:00:00', 1),
+(54, 0, 27, '2020-05-27 18:00:00', '', 0, 0, '', '', '2020-05-11 00:00:00', 1),
+(55, 0, 27, '2020-05-27 18:00:00', '', 0, 0, '', '', '2020-05-11 00:00:00', 1),
+(56, 0, 27, '2020-05-27 18:00:00', '', 0, 0, '', '', '2020-05-11 00:00:00', 1),
+(57, 0, 29, '2020-05-11 18:40:00', 'Gaurav', 25, 9804646593, 'aadhar', '1234567897845', '2020-05-11 00:00:00', 1),
+(58, 0, 29, '2020-05-11 18:40:00', '', 0, 0, '', '', '2020-05-11 00:00:00', 1),
+(59, 0, 29, '2020-05-11 18:40:00', '', 0, 0, '', '', '2020-05-11 00:00:00', 1),
+(60, 0, 29, '2020-05-11 18:40:00', '', 0, 0, '', '', '2020-05-11 00:00:00', 1),
+(61, 0, 29, '2020-05-11 18:40:00', '', 0, 0, '', '', '2020-05-11 00:00:00', 1),
+(62, 0, 29, '2020-05-11 18:40:00', '', 0, 0, '', '', '2020-05-11 00:00:00', 1),
+(63, 0, 29, '2020-05-11 18:40:00', '', 0, 0, '', '', '2020-05-11 00:00:00', 1),
+(64, 0, 29, '2020-05-11 18:40:00', '', 0, 0, '', '', '2020-05-11 00:00:00', 1),
+(65, 39, 30, '2020-05-11 10:00:00', 'fgsgdf', 23, 12323423534, 'dfgdfgds', 'dfgdsgfdg', '2020-05-12 00:00:00', 1),
+(66, 39, 31, '2020-05-17 10:40:00', 'gfhdfhdf', 45, 546363453456, 'ghffhdf', 'hdfghdfhdfgh', '2020-05-12 00:00:00', 1),
+(67, 39, 32, '2020-05-12 10:00:00', 'dfhdfghdfg', 23, 3453523452, 'fgdsgfsdgfds', 'sdgfsdgfsdgf', '2020-05-12 00:00:00', 1),
+(68, 39, 33, '2020-05-12 10:00:00', 'dfgdsg', 23, 35345345, 'gdgfd', 'gfdsfgdsgfs', '2020-05-12 00:00:00', 1),
+(69, 39, 33, '2020-05-12 10:00:00', 'sdfgsdfgsd', 34, 435354345, 'dgfdsgfsdgf', 'dfgdsgdsgf', '2020-05-12 00:00:00', 1),
+(70, 39, 46, '2020-05-19 10:00:00', 'cgffghdfg', 34, 3454456, 'dgfdfhfgh', 'dfghdfhdfhg', '2020-05-12 00:00:00', 1),
+(71, 39, 45, '2020-05-12 10:00:00', 'dfgdgdsf', 23, 34534534535, 'fdgdgf', 'gdfsgdsgdsgf', '2020-05-12 00:00:00', 1),
+(72, 39, 46, '2020-05-19 10:15:00', 'fgdsgdsfgs', 22, 46536456, 'dfghdfh', 'dfghdfhdfgh', '2020-05-12 00:00:00', 1),
+(73, 39, 50, '2020-05-13 18:47:00', 'test', 20, 1234567890, 'Voter Card', 'dfgsg5435', '2020-05-13 00:00:00', 1),
+(74, 39, 51, '2020-06-09 11:15:00', 'Gaurav', 27, 9038647079, 'Aadhar', '123456789123', '2020-05-14 00:00:00', 1),
+(75, 39, 48, '2020-05-17 11:40:00', 'fhfghfdgh', 45, 1234567890, 'dfhdgfdfsgdsfg', 'dsfgdsfgdsfgsdfg', '2020-05-18 00:00:00', 1),
+(76, 39, 52, '2020-05-18 17:38:00', 'dfgdfgdfs', 34, 346456456, 'dgfhfghdf', 'hfdghdfhdfh', '2020-05-18 00:00:00', 1),
+(77, 39, 53, '2020-05-18 18:33:00', 'dfgsdgfsdfg', 34, 4534534534, 'dfgdgfdsgf', 'sdfgdsfgdsf', '2020-05-18 00:00:00', 1);
 
 -- --------------------------------------------------------
 
@@ -671,22 +665,19 @@ INSERT INTO `mcs_checkin_details` (`id`, `htoel_id`, `booking_id`, `checkin_date
 -- Table structure for table `mcs_city`
 --
 
-DROP TABLE IF EXISTS `mcs_city`;
-CREATE TABLE IF NOT EXISTS `mcs_city` (
-  `DistCode` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_city` (
+  `DistCode` int(11) NOT NULL,
   `StCode` int(11) DEFAULT NULL,
-  `DistrictName` varchar(200) DEFAULT NULL,
-  PRIMARY KEY (`DistCode`),
-  KEY `StCode` (`StCode`)
-) ENGINE=MyISAM AUTO_INCREMENT=651 DEFAULT CHARSET=latin1 ROW_FORMAT=DYNAMIC;
+  `DistrictName` varchar(200) DEFAULT NULL
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 ROW_FORMAT=DYNAMIC;
 
 --
 -- Dumping data for table `mcs_city`
 --
 
 INSERT INTO `mcs_city` (`DistCode`, `StCode`, `DistrictName`) VALUES
-(1, 1, 'North and Middle Andama'),
-(2, 1, 'South Andama'),
+(1, 1, 'North and Middle Andaman'),
+(2, 1, 'South Andaman'),
 (3, 1, 'Nicobar'),
 (4, 2, 'Anantapur'),
 (5, 2, 'Chittoor'),
@@ -1333,7 +1324,15 @@ INSERT INTO `mcs_city` (`DistCode`, `StCode`, `DistrictName`) VALUES
 (647, 36, 'Purba Medinipur'),
 (648, 36, 'Purulia'),
 (649, 36, 'South 24 Parganas'),
-(650, 36, 'Uttar Dinajpur');
+(650, 36, 'Uttar Dinajpur'),
+(651, 36, 'Jaldapara'),
+(652, 36, 'Dooars'),
+(653, 36, 'Siliguri'),
+(654, 36, 'Digha'),
+(655, 36, 'Sundarbans'),
+(656, 36, 'Raichak'),
+(657, 36, 'Kurseong'),
+(658, 36, 'Durgapur');
 
 -- --------------------------------------------------------
 
@@ -1341,9 +1340,8 @@ INSERT INTO `mcs_city` (`DistCode`, `StCode`, `DistrictName`) VALUES
 -- Table structure for table `mcs_client`
 --
 
-DROP TABLE IF EXISTS `mcs_client`;
-CREATE TABLE IF NOT EXISTS `mcs_client` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_client` (
+  `id` int(11) NOT NULL,
   `client_name` varchar(50) NOT NULL,
   `gender` enum('Male','Female') NOT NULL,
   `email` varchar(50) NOT NULL,
@@ -1356,9 +1354,8 @@ CREATE TABLE IF NOT EXISTS `mcs_client` (
   `paytm_Mkey` varchar(200) NOT NULL,
   `paytm_MID` varchar(200) NOT NULL,
   `paytm_Website` varchar(200) NOT NULL,
-  `razorpay_secret_key` varchar(200) NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=latin1;
+  `razorpay_secret_key` varchar(200) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `mcs_client`
@@ -1373,9 +1370,8 @@ INSERT INTO `mcs_client` (`id`, `client_name`, `gender`, `email`, `contact`, `ad
 -- Table structure for table `mcs_client_offer_condition`
 --
 
-DROP TABLE IF EXISTS `mcs_client_offer_condition`;
-CREATE TABLE IF NOT EXISTS `mcs_client_offer_condition` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_client_offer_condition` (
+  `id` int(11) NOT NULL,
   `name` varchar(100) NOT NULL,
   `discount_from` datetime NOT NULL,
   `discount_to` datetime NOT NULL,
@@ -1388,9 +1384,8 @@ CREATE TABLE IF NOT EXISTS `mcs_client_offer_condition` (
   `create_date` datetime NOT NULL,
   `create_by` int(11) NOT NULL,
   `update_date` datetime NOT NULL,
-  `update_by` int(11) NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=53 DEFAULT CHARSET=latin1 ROW_FORMAT=COMPACT;
+  `update_by` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 ROW_FORMAT=COMPACT;
 
 --
 -- Dumping data for table `mcs_client_offer_condition`
@@ -1398,8 +1393,8 @@ CREATE TABLE IF NOT EXISTS `mcs_client_offer_condition` (
 
 INSERT INTO `mcs_client_offer_condition` (`id`, `name`, `discount_from`, `discount_to`, `description`, `add_discount`, `rate_in_amount`, `rate_in_percentage`, `client_id`, `status`, `create_date`, `create_by`, `update_date`, `update_by`) VALUES
 (50, 'Basant Utsav Offer', '2020-02-01 00:00:00', '2020-03-31 23:55:00', 'hjfjgjh', 'discount', 0.00, 7.00, 1, 'Active', '2020-02-11 17:22:38', 1, '2020-02-11 17:22:38', 1),
-(51, 'MONSOON MAGIC', '2020-03-24 12:45:00', '2020-04-05 23:55:00', '<p>Test</p>', 'discount', 0.00, 10.00, 1, 'Active', '2020-03-24 12:45:24', 1, '2020-03-24 12:45:24', 1),
-(52, 'cvbcvfgfdh', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '<p>fghdfghdfghdf</p>', 'discount', 0.00, 0.00, 1, 'Active', '2020-03-18 17:36:23', 1, '2020-03-18 17:36:23', 1);
+(51, 'MONSOON MAGIC', '2020-03-24 12:45:00', '2020-04-05 23:55:00', 'Test', 'discount', 0.00, 10.00, 1, 'Active', '2020-03-24 12:45:24', 1, '2020-03-24 12:45:24', 1),
+(53, 'FESTIVE SEASON', '2020-06-05 22:00:00', '2020-06-10 22:00:00', 'PUJO OFFER', 'discount', 0.00, 10.00, 1, 'Active', '2020-06-01 22:19:58', 1, '2020-06-01 22:19:58', 1);
 
 -- --------------------------------------------------------
 
@@ -1407,16 +1402,14 @@ INSERT INTO `mcs_client_offer_condition` (`id`, `name`, `discount_from`, `discou
 -- Table structure for table `mcs_client_offer_condition_room_type`
 --
 
-DROP TABLE IF EXISTS `mcs_client_offer_condition_room_type`;
-CREATE TABLE IF NOT EXISTS `mcs_client_offer_condition_room_type` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_client_offer_condition_room_type` (
+  `id` int(11) NOT NULL,
   `offer_id` int(11) NOT NULL,
   `hotel_id` int(11) NOT NULL,
   `room_type` int(11) NOT NULL,
   `client_id` int(11) NOT NULL,
-  `create_date` datetime NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=71 DEFAULT CHARSET=latin1 ROW_FORMAT=COMPACT;
+  `create_date` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 ROW_FORMAT=COMPACT;
 
 --
 -- Dumping data for table `mcs_client_offer_condition_room_type`
@@ -1428,7 +1421,14 @@ INSERT INTO `mcs_client_offer_condition_room_type` (`id`, `offer_id`, `hotel_id`
 (55, 50, 41, 20, 1, '2020-02-11 17:22:48'),
 (56, 50, 39, 20, 1, '2020-02-11 17:22:48'),
 (69, 51, 51, 20, 1, '2020-03-24 12:45:24'),
-(70, 51, 51, 24, 1, '2020-03-24 12:45:24');
+(70, 51, 51, 24, 1, '2020-03-24 12:45:24'),
+(71, 53, 58, 19, 1, '2020-06-01 22:19:58'),
+(72, 53, 58, 20, 1, '2020-06-01 22:19:58'),
+(73, 53, 58, 24, 1, '2020-06-01 22:19:58'),
+(74, 53, 58, 25, 1, '2020-06-01 22:19:58'),
+(75, 53, 58, 26, 1, '2020-06-01 22:19:58'),
+(80, 0, 51, 20, 1, '2020-06-16 20:58:48'),
+(81, 0, 51, 24, 1, '2020-06-16 20:58:48');
 
 -- --------------------------------------------------------
 
@@ -1436,16 +1436,15 @@ INSERT INTO `mcs_client_offer_condition_room_type` (`id`, `offer_id`, `hotel_id`
 -- Table structure for table `mcs_coupon`
 --
 
-DROP TABLE IF EXISTS `mcs_coupon`;
-CREATE TABLE IF NOT EXISTS `mcs_coupon` (
-  `couponId` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_coupon` (
+  `couponId` bigint(20) UNSIGNED NOT NULL,
   `couponCode` varchar(15) NOT NULL,
   `effectiveDate` datetime NOT NULL,
   `expiryDate` datetime NOT NULL,
   `discountType` enum('percentage','flat') NOT NULL,
-  `discountValue` decimal(10,0) NOT NULL,
-  `maximumDiscount` decimal(10,0) NOT NULL,
-  `minimumBillingAmount` decimal(10,0) NOT NULL,
+  `discountValue` float(20,2) NOT NULL,
+  `maximumDiscount` float(20,2) NOT NULL,
+  `minimumBillingAmount` float(20,2) NOT NULL,
   `visibleToUser` int(1) NOT NULL,
   `allowedPerUser` int(11) NOT NULL,
   `forNewUser` int(1) NOT NULL,
@@ -1455,28 +1454,29 @@ CREATE TABLE IF NOT EXISTS `mcs_coupon` (
   `updatedBy` int(11) NOT NULL,
   `updatedOn` datetime NOT NULL,
   `description` text NOT NULL,
-  `client_id` int(11) NOT NULL,
-  UNIQUE KEY `couponId` (`couponId`)
-) ENGINE=InnoDB AUTO_INCREMENT=24 DEFAULT CHARSET=latin1;
+  `client_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `mcs_coupon`
 --
 
 INSERT INTO `mcs_coupon` (`couponId`, `couponCode`, `effectiveDate`, `expiryDate`, `discountType`, `discountValue`, `maximumDiscount`, `minimumBillingAmount`, `visibleToUser`, `allowedPerUser`, `forNewUser`, `repetition_day`, `createdBy`, `createdOn`, `updatedBy`, `updatedOn`, `description`, `client_id`) VALUES
-(1, 'J8YPSP3X6E', '2020-02-05 19:25:00', '2021-04-30 19:55:00', 'flat', '50', '0', '500', 1, 1, 1, 0, 1, '2020-02-05 19:28:46', 1, '2020-02-07 13:53:25', '<p>terms and condition</p>', 1),
-(3, 'KTXPQRVIZL', '2020-02-20 11:35:00', '2020-07-31 19:35:00', 'flat', '105', '0', '500', 1, 5, 0, 0, 1, '2020-02-06 11:52:50', 1, '2020-03-18 17:28:40', '<p>testing</p>', 1),
-(4, '8AR77QFDG6', '2020-02-09 19:20:00', '2020-07-31 19:25:00', 'flat', '20', '0', '100', 1, 1, 0, 0, 1, '2020-02-10 19:24:51', 1, '2020-02-10 19:24:51', '<p>hello</p>', 1),
-(5, '8X5VA9DP1A', '2020-02-09 19:20:00', '2020-09-30 19:30:00', 'percentage', '10', '200', '100', 1, 10, 0, 0, 1, '2020-02-10 19:32:46', 1, '2020-02-10 19:32:46', '<p>aaaaaa</p>', 1),
-(15, 'OKO3Q541E2', '2020-03-18 16:33:00', '2020-04-05 23:55:00', 'percentage', '10', '500', '100', 1, 12, 1, 0, 1, '2020-03-18 16:38:52', 1, '2020-03-18 16:38:52', '<p>vfcvdfgdfgd</p>', 1),
-(16, '9MGHSVR33V', '2020-03-24 12:15:00', '2022-03-31 23:55:00', 'flat', '0', '0', '100', 1, 1, 1, 0, 1, '2020-03-24 12:18:51', 1, '2020-03-24 12:24:17', '<p>test</p>', 1),
-(17, 'G56541Y51R', '2020-04-02 13:10:00', '2020-05-10 23:55:00', 'percentage', '12', '300', '100', 1, 1, 1, 0, 1, '2020-04-02 13:11:28', 1, '2020-04-02 13:11:28', '<p>dfgsdgfsdgsdfgsd</p>', 1),
-(18, '41EDBSP0X0', '2020-04-02 13:11:00', '2020-05-10 23:55:00', 'percentage', '12', '200', '100', 1, 1, 1, 0, 1, '2020-04-02 13:12:12', 1, '2020-04-02 13:12:12', '<p>fgdgfdgd</p>', 1),
-(19, 'MQSHFHJ0Y4', '2020-04-02 13:12:00', '2020-05-10 23:55:00', 'percentage', '10', '300', '100', 0, 50, 0, 0, 1, '2020-04-02 13:12:44', 1, '2020-04-02 13:12:44', '', 1),
-(20, 'S48LD2W1XT', '2020-04-03 15:17:00', '2020-05-10 23:55:00', 'percentage', '10', '200', '100', 1, 1, 1, 0, 1, '2020-04-03 15:17:57', 1, '2020-04-03 15:17:57', '<p>fgdgdgdfg</p>', 1),
-(21, 'AF3M2S1QAQ', '2020-04-03 15:23:00', '2020-05-10 23:55:00', 'percentage', '10', '500', '100', 1, 1, 1, 360, 1, '2020-04-03 15:23:39', 1, '2020-04-03 15:23:39', '<p>fgdgdgfd</p>', 1),
-(22, 'XRDEHBXXOF', '2020-04-03 15:24:00', '2020-05-10 23:55:00', 'percentage', '10', '500', '100', 1, 50, 0, 0, 1, '2020-04-03 15:24:44', 1, '2020-04-03 15:24:44', '<p>sdfsdfsdf</p>', 1),
-(23, '4SIDZK852P', '2020-04-03 15:33:00', '1970-01-01 05:30:00', 'percentage', '5', '300', '100', 1, 50, 0, 360, 1, '2020-04-03 15:35:20', 1, '2020-04-03 16:16:29', '<p>dfgsgfsdf</p>', 1);
+(1, 'J8YPSP3X6E', '2020-02-05 19:25:00', '2021-04-30 19:55:00', 'flat', 50.00, 0.00, 500.00, 1, 1, 1, 0, 1, '2020-02-05 19:28:46', 1, '2020-02-07 13:53:25', '<p>terms and condition</p>', 1),
+(3, 'KTXPQRVIZL', '2020-02-20 11:35:00', '2020-07-31 19:35:00', 'flat', 105.00, 100.00, 500.00, 1, 5, 0, 0, 1, '2020-02-06 11:52:50', 1, '2020-06-11 22:51:12', '<p>testing</p>', 1),
+(4, '8AR77QFDG6', '2020-02-09 19:20:00', '2020-07-31 19:25:00', 'flat', 20.00, 0.00, 100.00, 1, 1, 0, 0, 1, '2020-02-10 19:24:51', 1, '2020-02-10 19:24:51', '<p>hello</p>', 1),
+(5, '8X5VA9DP1A', '2020-02-09 19:20:00', '2020-09-30 19:30:00', 'percentage', 10.00, 200.00, 100.00, 1, 3, 0, 30, 1, '2020-02-10 19:32:46', 1, '2020-02-10 19:32:46', '<p>aaaaaa</p>', 1),
+(15, 'OKO3Q541E2', '2020-03-18 16:33:00', '2020-04-05 23:55:00', 'percentage', 10.00, 500.00, 100.00, 1, 12, 1, 0, 1, '2020-03-18 16:38:52', 1, '2020-03-18 16:38:52', '<p>vfcvdfgdfgd</p>', 1),
+(16, '9MGHSVR33V', '2020-03-24 12:15:00', '2022-03-31 23:55:00', 'flat', 0.00, 0.00, 100.00, 1, 1, 1, 0, 1, '2020-03-24 12:18:51', 1, '2020-03-24 12:24:17', '<p>test</p>', 1),
+(17, 'G56541Y51R', '2020-04-02 13:10:00', '2020-05-10 23:55:00', 'percentage', 12.00, 300.00, 100.00, 1, 1, 1, 0, 1, '2020-04-02 13:11:28', 1, '2020-04-02 13:11:28', '<p>dfgsdgfsdgsdfgsd</p>', 1),
+(18, '41EDBSP0X0', '2020-04-02 13:11:00', '2020-05-10 23:55:00', 'percentage', 12.00, 200.00, 100.00, 1, 1, 1, 0, 1, '2020-04-02 13:12:12', 1, '2020-04-02 13:12:12', '<p>fgdgfdgd</p>', 1),
+(19, 'MQSHFHJ0Y4', '2020-04-02 13:12:00', '2020-05-10 23:55:00', 'percentage', 10.00, 300.00, 100.00, 0, 50, 0, 0, 1, '2020-04-02 13:12:44', 1, '2020-04-02 13:12:44', '', 1),
+(20, 'S48LD2W1XT', '2020-04-03 15:17:00', '2020-05-10 23:55:00', 'percentage', 10.00, 200.00, 100.00, 1, 1, 1, 0, 1, '2020-04-03 15:17:57', 1, '2020-04-03 15:17:57', '<p>fgdgdgdfg</p>', 1),
+(21, 'AF3M2S1QAQ', '2020-04-03 15:23:00', '2020-05-10 23:55:00', 'percentage', 10.00, 500.00, 100.00, 1, 1, 1, 360, 1, '2020-04-03 15:23:39', 1, '2020-04-03 15:23:39', '<p>fgdgdgfd</p>', 1),
+(22, 'XRDEHBXXOF', '2020-04-03 15:24:00', '2020-05-10 23:55:00', 'percentage', 10.00, 500.00, 100.00, 1, 50, 0, 0, 1, '2020-04-03 15:24:44', 1, '2020-04-03 15:24:44', '<p>sdfsdfsdf</p>', 1),
+(23, '4SIDZK852P', '2020-04-03 15:33:00', '1970-01-01 05:30:00', 'percentage', 5.00, 300.00, 100.00, 1, 50, 0, 360, 1, '2020-04-03 15:35:20', 1, '2020-04-03 16:16:29', '<p>dfgsgfsdf</p>', 1),
+(26, '5MQ0PG7M36', '2020-04-20 18:55:00', '2020-05-31 23:55:00', 'flat', 10.00, 0.00, 500.00, 1, 10, 0, 180, 1, '2020-04-24 10:49:03', 1, '2020-04-24 14:51:14', '<p>Test and Test</p>', 1),
+(27, 'V064UAJQRZ', '2020-04-20 18:55:00', '2020-04-30 23:55:00', 'flat', 150.00, 0.00, 200.00, 1, 1, 0, 0, 1, '2020-04-20 18:55:06', 1, '2020-04-20 18:55:06', '<p>Test</p>', 1);
 
 -- --------------------------------------------------------
 
@@ -1484,14 +1484,12 @@ INSERT INTO `mcs_coupon` (`couponId`, `couponCode`, `effectiveDate`, `expiryDate
 -- Table structure for table `mcs_date_format`
 --
 
-DROP TABLE IF EXISTS `mcs_date_format`;
-CREATE TABLE IF NOT EXISTS `mcs_date_format` (
-  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_date_format` (
+  `id` bigint(20) UNSIGNED NOT NULL,
   `js` varchar(20) NOT NULL,
   `php` varchar(20) NOT NULL,
-  `sql` varchar(20) DEFAULT NULL,
-  UNIQUE KEY `id` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8;
+  `sql` varchar(20) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
 -- Dumping data for table `mcs_date_format`
@@ -1511,12 +1509,10 @@ INSERT INTO `mcs_date_format` (`id`, `js`, `php`, `sql`) VALUES
 -- Table structure for table `mcs_departments`
 --
 
-DROP TABLE IF EXISTS `mcs_departments`;
-CREATE TABLE IF NOT EXISTS `mcs_departments` (
-  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
-  `name` varchar(30) NOT NULL,
-  UNIQUE KEY `id` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=40 DEFAULT CHARSET=latin1;
+CREATE TABLE `mcs_departments` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `name` varchar(30) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `mcs_departments`
@@ -1569,13 +1565,71 @@ INSERT INTO `mcs_departments` (`id`, `name`) VALUES
 -- Table structure for table `mcs_document_types`
 --
 
-DROP TABLE IF EXISTS `mcs_document_types`;
-CREATE TABLE IF NOT EXISTS `mcs_document_types` (
-  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_document_types` (
+  `id` bigint(20) UNSIGNED NOT NULL,
   `type` varchar(20) NOT NULL,
-  `code` varchar(2) NOT NULL,
-  UNIQUE KEY `id` (`id`)
+  `code` varchar(2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `mcs_expenses`
+--
+
+CREATE TABLE `mcs_expenses` (
+  `id` int(11) NOT NULL,
+  `date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `reference` varchar(50) NOT NULL,
+  `amount` decimal(25,4) NOT NULL,
+  `note` varchar(1000) DEFAULT NULL,
+  `created_by` varchar(55) NOT NULL,
+  `attachment` varchar(55) DEFAULT NULL,
+  `category_id` int(11) DEFAULT NULL,
+  `expense_cost` decimal(25,4) NOT NULL,
+  `tax_rate` decimal(25,4) NOT NULL,
+  `tax_type` enum('inclusive','exclusive') NOT NULL DEFAULT 'inclusive',
+  `tax_value` decimal(25,4) NOT NULL,
+  `total` decimal(25,4) NOT NULL,
+  `client_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `mcs_expenses`
+--
+
+INSERT INTO `mcs_expenses` (`id`, `date`, `reference`, `amount`, `note`, `created_by`, `attachment`, `category_id`, `expense_cost`, `tax_rate`, `tax_type`, `tax_value`, `total`, `client_id`) VALUES
+(21, '2018-01-25 21:52:00', 'E1', '600.0000', '', '1', NULL, 1, '571.4300', '5.0000', 'inclusive', '28.5700', '600.0000', 1),
+(22, '2018-01-25 22:37:00', 'E2', '6000.0000', '', '1', NULL, 1, '6000.0000', '0.0000', 'inclusive', '0.0000', '6000.0000', 1),
+(23, '2018-01-25 22:39:00', 'E3', '7000.0000', '', '1', NULL, 1, '7000.0000', '12.0000', 'exclusive', '840.0000', '7840.0000', 1),
+(24, '2018-01-27 19:51:00', 'Gr1', '300.0000', '', '1', NULL, 2, '300.0000', '12.0000', 'exclusive', '36.0000', '336.0000', 1),
+(25, '2018-02-01 16:40:00', 'Test_Expense_Cat_01', '100.0000', '', '1', NULL, 3, '95.2400', '5.0000', 'inclusive', '4.7600', '100.0000', 1),
+(26, '2018-02-01 16:51:00', 'Test_Expense_Cat_02', '100.0000', '<p>dfdgdgfgvbvbvbv</p>', '1', '0423914cdb5d4878adfb983777b06e1a.txt', 5, '100.0000', '5.0000', 'exclusive', '5.0000', '105.0000', 1),
+(27, '2018-06-17 20:36:00', 'E/2018/0001', '100.0000', '', '1', NULL, 2, '98.0400', '2.0000', 'inclusive', '1.9600', '100.0000', 1),
+(29, '2020-07-30 15:57:00', 'Lunch01', '250.0000', '<p>bbb</p>', '1', NULL, 3, '238.1000', '5.0000', 'inclusive', '11.9000', '250.0000', 1);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `mcs_expense_categories`
+--
+
+CREATE TABLE `mcs_expense_categories` (
+  `id` int(11) NOT NULL,
+  `name` varchar(55) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `client_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `mcs_expense_categories`
+--
+
+INSERT INTO `mcs_expense_categories` (`id`, `name`, `user_id`, `client_id`) VALUES
+(1, 'Salary3', 1, 1),
+(2, 'TestG', 1, 1),
+(3, 'Lunch Expense', 1, 1),
+(5, 'Snacks Expense', 1, 1);
 
 -- --------------------------------------------------------
 
@@ -1583,25 +1637,23 @@ CREATE TABLE IF NOT EXISTS `mcs_document_types` (
 -- Table structure for table `mcs_facility`
 --
 
-DROP TABLE IF EXISTS `mcs_facility`;
-CREATE TABLE IF NOT EXISTS `mcs_facility` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_facility` (
+  `id` int(11) NOT NULL,
   `name` varchar(50) NOT NULL,
   `price` float(20,2) NOT NULL,
   `client_id` bigint(20) NOT NULL,
   `create_date` datetime NOT NULL,
   `create_by` int(11) NOT NULL,
   `update_by` int(11) NOT NULL,
-  `update_date` datetime NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=latin1;
+  `update_date` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `mcs_facility`
 --
 
 INSERT INTO `mcs_facility` (`id`, `name`, `price`, `client_id`, `create_date`, `create_by`, `update_by`, `update_date`) VALUES
-(5, 'A.C', 500.00, 1, '2020-01-27 15:36:32', 1, 0, '0000-00-00 00:00:00'),
+(5, 'A.C', 50.00, 1, '2020-01-27 15:36:32', 1, 1, '2020-05-17 02:13:04'),
 (6, 'T.V', 200.00, 1, '2020-01-27 15:36:40', 1, 0, '0000-00-00 00:00:00'),
 (7, 'Fan', 1200.00, 1, '2020-01-27 15:36:46', 1, 1, '2020-02-13 18:26:28'),
 (9, 'Facility 2', 102.30, 1, '2020-01-27 18:27:10', 1, 1, '2020-01-28 10:48:31'),
@@ -1610,7 +1662,13 @@ INSERT INTO `mcs_facility` (`id`, `name`, `price`, `client_id`, `create_date`, `
 (14, 'Test Admin 2', 510.25, 2, '2020-01-30 17:45:09', 23, 23, '2020-01-30 17:51:21'),
 (15, 'SPA ', 2000.00, 1, '2020-03-12 12:53:25', 1, 1, '2020-03-12 12:53:25'),
 (16, 'ROOM CLEANING', 0.00, 1, '2020-03-12 15:18:29', 1, 1, '2020-03-12 15:18:29'),
-(17, 'test user 1', 1000.00, 1, '2020-03-24 18:23:46', 49, 49, '2020-03-24 18:25:58');
+(17, 'test user 1', 1000.00, 1, '2020-03-24 18:23:46', 49, 49, '2020-03-24 18:25:58'),
+(18, 'AC', 1000.00, 1, '2020-05-10 03:27:39', 1, 1, '2020-05-10 03:27:39'),
+(19, 'AC', 5000.00, 1, '2020-05-10 03:28:44', 1, 1, '2020-05-10 03:28:44'),
+(20, 'SPA', 0.00, 1, '2020-05-17 02:16:21', 1, 1, '2020-05-17 02:16:21'),
+(21, '00', 0.00, 1, '2020-05-17 22:19:07', 1, 1, '2020-05-17 22:19:07'),
+(22, '512', 12.00, 1, '2020-05-17 22:22:39', 1, 1, '2020-05-17 22:22:39'),
+(23, 'Facility 3', 300.22, 1, '2020-06-04 13:05:27', 1, 1, '2020-06-04 13:05:27');
 
 -- --------------------------------------------------------
 
@@ -1618,15 +1676,13 @@ INSERT INTO `mcs_facility` (`id`, `name`, `price`, `client_id`, `create_date`, `
 -- Table structure for table `mcs_groupdepartmentcoupon`
 --
 
-DROP TABLE IF EXISTS `mcs_groupdepartmentcoupon`;
-CREATE TABLE IF NOT EXISTS `mcs_groupdepartmentcoupon` (
-  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_groupdepartmentcoupon` (
+  `id` bigint(20) NOT NULL,
   `coupon_id` int(11) NOT NULL,
   `group_id` int(11) NOT NULL,
   `dept_id` int(11) NOT NULL,
-  `client_id` int(11) NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=78 DEFAULT CHARSET=latin1;
+  `client_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `mcs_groupdepartmentcoupon`
@@ -1635,7 +1691,7 @@ CREATE TABLE IF NOT EXISTS `mcs_groupdepartmentcoupon` (
 INSERT INTO `mcs_groupdepartmentcoupon` (`id`, `coupon_id`, `group_id`, `dept_id`, `client_id`) VALUES
 (17, 1, 1, 0, 1),
 (18, 4, 1, 0, 1),
-(19, 5, 0, 0, 1),
+(19, 5, 5, 0, 1),
 (20, 6, 0, 0, 1),
 (21, 7, 0, 0, 1),
 (22, 8, 3, 1, 1),
@@ -1664,8 +1720,6 @@ INSERT INTO `mcs_groupdepartmentcoupon` (`id`, `coupon_id`, `group_id`, `dept_id
 (45, 15, 3, 1, 1),
 (46, 15, 3, 2, 1),
 (47, 15, 3, 4, 1),
-(48, 3, 3, 2, 1),
-(49, 3, 3, 7, 1),
 (58, 16, 1, 0, 1),
 (59, 16, 2, 0, 1),
 (60, 16, 3, 2, 1),
@@ -1684,7 +1738,15 @@ INSERT INTO `mcs_groupdepartmentcoupon` (`id`, `coupon_id`, `group_id`, `dept_id
 (73, 21, 3, 2, 1),
 (74, 21, 3, 3, 1),
 (75, 22, 0, 0, 1),
-(77, 23, 0, 0, 1);
+(77, 23, 0, 0, 1),
+(125, 26, 1, 1, 1),
+(126, 26, 2, 1, 1),
+(127, 26, 2, 2, 1),
+(128, 26, 3, 1, 1),
+(129, 26, 3, 2, 1),
+(130, 26, 3, 3, 1),
+(133, 3, 3, 2, 1),
+(134, 3, 3, 7, 1);
 
 -- --------------------------------------------------------
 
@@ -1692,25 +1754,24 @@ INSERT INTO `mcs_groupdepartmentcoupon` (`id`, `coupon_id`, `group_id`, `dept_id
 -- Table structure for table `mcs_groups`
 --
 
-DROP TABLE IF EXISTS `mcs_groups`;
-CREATE TABLE IF NOT EXISTS `mcs_groups` (
-  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_groups` (
+  `id` bigint(20) UNSIGNED NOT NULL,
   `name` varchar(20) NOT NULL,
   `description` varchar(100) NOT NULL,
-  UNIQUE KEY `id` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8;
+  `department` tinyint(1) NOT NULL DEFAULT '1'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
 -- Dumping data for table `mcs_groups`
 --
 
-INSERT INTO `mcs_groups` (`id`, `name`, `description`) VALUES
-(1, 'admin', 'Admin'),
-(2, 'operator', 'Operator'),
-(3, 'employee', 'Employee'),
-(4, 'agency', 'Agency'),
-(5, 'external', 'External'),
-(6, 'hotel_operator', 'Hotel Operator');
+INSERT INTO `mcs_groups` (`id`, `name`, `description`, `department`) VALUES
+(1, 'admin', 'Admin', 1),
+(2, 'operator', 'Operator', 1),
+(3, 'employee', 'Employee', 1),
+(4, 'agency', 'Agency', 0),
+(5, 'external', 'External', 0),
+(6, 'hotel_operator', 'Hotel Operator', 0);
 
 -- --------------------------------------------------------
 
@@ -1718,9 +1779,8 @@ INSERT INTO `mcs_groups` (`id`, `name`, `description`) VALUES
 -- Table structure for table `mcs_hotel_amenities`
 --
 
-DROP TABLE IF EXISTS `mcs_hotel_amenities`;
-CREATE TABLE IF NOT EXISTS `mcs_hotel_amenities` (
-  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_hotel_amenities` (
+  `id` bigint(20) UNSIGNED NOT NULL,
   `hotel_id` int(11) NOT NULL,
   `amenity_id` int(11) NOT NULL,
   `description` text,
@@ -1728,17 +1788,14 @@ CREATE TABLE IF NOT EXISTS `mcs_hotel_amenities` (
   `create_by` int(11) NOT NULL,
   `update_date` datetime NOT NULL,
   `update_by` int(11) NOT NULL,
-  `client_id` int(11) NOT NULL,
-  UNIQUE KEY `id` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=89 DEFAULT CHARSET=latin1;
+  `client_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `mcs_hotel_amenities`
 --
 
 INSERT INTO `mcs_hotel_amenities` (`id`, `hotel_id`, `amenity_id`, `description`, `create_date`, `create_by`, `update_date`, `update_by`, `client_id`) VALUES
-(49, 38, 3, 'Space for 20 Cars', '2020-02-17 12:07:45', 1, '2020-02-17 12:07:45', 1, 1),
-(50, 38, 4, 'Chargable', '2020-02-17 12:07:45', 1, '2020-02-17 12:07:45', 1, 1),
 (51, 41, 4, 'Chargable', '2020-02-17 12:07:45', 1, '2020-02-17 12:07:45', 1, 1),
 (52, 41, 3, 'Space for 20 Cars', '2020-02-17 12:07:45', 1, '2020-02-17 12:07:45', 1, 1),
 (53, 48, 1, '', '2020-02-17 16:30:43', 1, '2020-02-17 16:30:43', 1, 1),
@@ -1753,7 +1810,28 @@ INSERT INTO `mcs_hotel_amenities` (`id`, `hotel_id`, `amenity_id`, `description`
 (85, 52, 2, 'Gym', '2020-03-24 13:04:51', 1, '2020-03-24 13:04:51', 1, 1),
 (86, 52, 3, 'Car parking', '2020-03-24 13:04:51', 1, '2020-03-24 13:04:51', 1, 1),
 (87, 52, 4, 'Pick Up & Drop', '2020-03-24 13:04:51', 1, '2020-03-24 13:04:51', 1, 1),
-(88, 52, 5, 'Doctor On Call', '2020-03-24 13:04:51', 1, '2020-03-24 13:04:51', 1, 1);
+(88, 52, 5, 'Doctor On Call', '2020-03-24 13:04:51', 1, '2020-03-24 13:04:51', 1, 1),
+(96, 53, 1, 'Swimming Pool', '2020-04-17 12:38:11', 1, '2020-04-17 12:38:11', 1, 1),
+(97, 53, 2, 'Gym', '2020-04-17 12:38:11', 1, '2020-04-17 12:38:11', 1, 1),
+(98, 53, 3, 'Car parking', '2020-04-17 12:38:11', 1, '2020-04-17 12:38:11', 1, 1),
+(99, 53, 4, 'Pick Up & Drop', '2020-04-17 12:38:11', 1, '2020-04-17 12:38:11', 1, 1),
+(100, 53, 5, 'Doctor On Call', '2020-04-17 12:38:11', 1, '2020-04-17 12:38:11', 1, 1),
+(101, 53, 6, 'Bar', '2020-04-17 12:38:11', 1, '2020-04-17 12:38:11', 1, 1),
+(102, 53, 7, 'Lawn', '2020-04-17 12:38:11', 1, '2020-04-17 12:38:11', 1, 1),
+(105, 54, 1, 'Swimming Pool', '2020-04-17 12:47:21', 1, '2020-04-17 12:47:21', 1, 1),
+(106, 54, 2, 'Gym', '2020-04-17 12:47:21', 1, '2020-04-17 12:47:21', 1, 1),
+(117, 55, 1, '', '2020-05-15 02:56:51', 1, '2020-05-15 02:56:51', 1, 1),
+(118, 55, 2, '', '2020-05-15 02:56:51', 1, '2020-05-15 02:56:51', 1, 1),
+(119, 56, 3, '', '2020-05-17 02:46:55', 1, '2020-05-17 02:46:55', 1, 1),
+(120, 57, 3, 'XXX', '2020-05-18 23:05:39', 1, '2020-05-18 23:05:39', 1, 1),
+(123, 58, 3, 'AAA', '2020-05-31 03:15:28', 1, '2020-05-31 03:15:28', 1, 1),
+(124, 58, 8, 'BBB', '2020-05-31 03:15:28', 1, '2020-05-31 03:15:28', 1, 1),
+(125, 39, 1, '4pm to 7pm', '2020-06-16 20:33:56', 1, '2020-06-16 20:33:56', 1, 1),
+(126, 39, 2, '7AM to 1PM', '2020-06-16 20:33:57', 1, '2020-06-16 20:33:57', 1, 1),
+(127, 39, 3, '10 cars', '2020-06-16 20:33:57', 1, '2020-06-16 20:33:57', 1, 1),
+(128, 39, 4, 'Chargeable', '2020-06-16 20:33:57', 1, '2020-06-16 20:33:57', 1, 1),
+(129, 38, 3, 'Space for 20 Cars', '2020-06-16 21:45:27', 1, '2020-06-16 21:45:27', 1, 1),
+(130, 38, 4, 'Chargable', '2020-06-16 21:45:27', 1, '2020-06-16 21:45:27', 1, 1);
 
 -- --------------------------------------------------------
 
@@ -1761,53 +1839,79 @@ INSERT INTO `mcs_hotel_amenities` (`id`, `hotel_id`, `amenity_id`, `description`
 -- Table structure for table `mcs_hotel_category`
 --
 
-DROP TABLE IF EXISTS `mcs_hotel_category`;
-CREATE TABLE IF NOT EXISTS `mcs_hotel_category` (
-  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_hotel_category` (
+  `id` bigint(20) NOT NULL,
   `hotel_id` int(11) NOT NULL,
   `cat_id` int(11) NOT NULL,
   `adult_capacity` int(11) NOT NULL,
   `child_capacity` int(11) NOT NULL,
-  `price` float NOT NULL,
+  `price` float(20,2) NOT NULL,
   `create_date` datetime NOT NULL,
   `create_by` int(11) NOT NULL,
   `update_date` datetime NOT NULL,
   `update_by` int(11) NOT NULL,
-  `client_id` int(11) NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=100 DEFAULT CHARSET=latin1;
+  `client_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `mcs_hotel_category`
 --
 
 INSERT INTO `mcs_hotel_category` (`id`, `hotel_id`, `cat_id`, `adult_capacity`, `child_capacity`, `price`, `create_date`, `create_by`, `update_date`, `update_by`, `client_id`) VALUES
-(4, 41, 24, 2, 2, 800, '0000-00-00 00:00:00', 1, '0000-00-00 00:00:00', 1, 1),
-(5, 41, 19, 2, 2, 900, '0000-00-00 00:00:00', 1, '0000-00-00 00:00:00', 1, 1),
-(6, 41, 20, 2, 2, 700, '0000-00-00 00:00:00', 1, '0000-00-00 00:00:00', 1, 1),
-(7, 42, 24, 2, 2, 800, '0000-00-00 00:00:00', 1, '0000-00-00 00:00:00', 1, 1),
-(8, 42, 19, 2, 2, 150, '0000-00-00 00:00:00', 1, '0000-00-00 00:00:00', 1, 1),
-(9, 42, 20, 2, 2, 500.8, '0000-00-00 00:00:00', 1, '0000-00-00 00:00:00', 1, 1),
-(10, 43, 24, 2, 2, 980, '0000-00-00 00:00:00', 1, '0000-00-00 00:00:00', 1, 1),
-(11, 43, 19, 2, 2, 400, '0000-00-00 00:00:00', 1, '0000-00-00 00:00:00', 1, 1),
-(12, 43, 20, 2, 2, 200, '0000-00-00 00:00:00', 1, '0000-00-00 00:00:00', 1, 1),
-(70, 39, 24, 2, 2, 1200, '2020-02-17 12:07:45', 1, '2020-02-17 12:07:45', 1, 1),
-(71, 39, 19, 2, 2, 7200, '2020-02-17 12:07:45', 1, '2020-02-17 12:07:45', 1, 1),
-(72, 39, 20, 2, 2, 12000, '2020-02-17 12:07:45', 1, '2020-02-17 12:07:45', 1, 1),
-(73, 47, 24, 2, 2, 500, '2020-02-17 16:29:12', 1, '2020-02-17 16:29:12', 1, 1),
-(74, 47, 20, 4, 4, 700, '2020-02-17 16:29:12', 1, '2020-02-17 16:29:12', 1, 1),
-(75, 48, 24, 2, 2, 500, '2020-02-17 16:30:43', 1, '2020-02-17 16:30:43', 1, 1),
-(76, 48, 20, 4, 4, 700, '2020-02-17 16:30:43', 1, '2020-02-17 16:30:43', 1, 1),
-(77, 38, 24, 2, 2, 1200, '2020-02-25 00:00:00', 1, '2020-02-25 00:00:00', 1, 1),
-(78, 38, 19, 2, 2, 1400, '0000-00-00 00:00:00', 0, '0000-00-00 00:00:00', 0, 1),
-(79, 38, 20, 2, 2, 1300, '0000-00-00 00:00:00', 0, '0000-00-00 00:00:00', 0, 1),
-(89, 51, 24, 4, 2, 1200, '2020-03-19 11:23:51', 1, '2020-03-19 11:23:51', 1, 1),
-(90, 51, 19, 2, 0, 500, '2020-03-19 11:23:51', 1, '2020-03-19 11:23:51', 1, 1),
-(91, 51, 20, 2, 1, 2000, '2020-03-19 11:23:51', 1, '2020-03-19 11:23:51', 1, 1),
-(96, 52, 24, 2, 2, 5000, '2020-03-24 13:04:51', 1, '2020-03-24 13:04:51', 1, 1),
-(97, 52, 19, 2, 2, 3000, '2020-03-24 13:04:51', 1, '2020-03-24 13:04:51', 1, 1),
-(98, 52, 20, 2, 2, 10000, '2020-03-24 13:04:51', 1, '2020-03-24 13:04:51', 1, 1),
-(99, 52, 24, 2, 2, 15000, '2020-03-24 13:04:51', 1, '2020-03-24 13:04:51', 1, 1);
+(4, 41, 24, 2, 2, 800.00, '0000-00-00 00:00:00', 1, '0000-00-00 00:00:00', 1, 1),
+(5, 41, 19, 2, 2, 900.00, '0000-00-00 00:00:00', 1, '0000-00-00 00:00:00', 1, 1),
+(6, 41, 20, 2, 2, 700.00, '0000-00-00 00:00:00', 1, '0000-00-00 00:00:00', 1, 1),
+(7, 42, 24, 2, 2, 800.00, '0000-00-00 00:00:00', 1, '0000-00-00 00:00:00', 1, 1),
+(8, 42, 19, 2, 2, 150.00, '0000-00-00 00:00:00', 1, '0000-00-00 00:00:00', 1, 1),
+(9, 42, 20, 2, 2, 500.80, '0000-00-00 00:00:00', 1, '0000-00-00 00:00:00', 1, 1),
+(10, 43, 24, 2, 2, 980.00, '0000-00-00 00:00:00', 1, '0000-00-00 00:00:00', 1, 1),
+(11, 43, 19, 2, 2, 400.00, '0000-00-00 00:00:00', 1, '0000-00-00 00:00:00', 1, 1),
+(12, 43, 20, 2, 2, 200.00, '0000-00-00 00:00:00', 1, '0000-00-00 00:00:00', 1, 1),
+(73, 47, 24, 2, 2, 500.00, '2020-02-17 16:29:12', 1, '2020-02-17 16:29:12', 1, 1),
+(74, 47, 20, 4, 4, 700.00, '2020-02-17 16:29:12', 1, '2020-02-17 16:29:12', 1, 1),
+(75, 48, 24, 2, 2, 500.00, '2020-02-17 16:30:43', 1, '2020-02-17 16:30:43', 1, 1),
+(76, 48, 20, 4, 4, 700.00, '2020-02-17 16:30:43', 1, '2020-02-17 16:30:43', 1, 1),
+(89, 51, 24, 4, 2, 1200.00, '2020-03-19 11:23:51', 1, '2020-03-19 11:23:51', 1, 1),
+(90, 51, 19, 2, 0, 500.00, '2020-03-19 11:23:51', 1, '2020-03-19 11:23:51', 1, 1),
+(91, 51, 20, 2, 1, 2000.00, '2020-03-19 11:23:51', 1, '2020-03-19 11:23:51', 1, 1),
+(96, 52, 24, 2, 2, 5000.00, '2020-03-24 13:04:51', 1, '2020-03-24 13:04:51', 1, 1),
+(97, 52, 19, 2, 2, 3000.00, '2020-03-24 13:04:51', 1, '2020-03-24 13:04:51', 1, 1),
+(98, 52, 20, 2, 2, 10000.00, '2020-03-24 13:04:51', 1, '2020-03-24 13:04:51', 1, 1),
+(99, 52, 24, 2, 2, 15000.00, '2020-03-24 13:04:51', 1, '2020-03-24 13:04:51', 1, 1),
+(103, 53, 19, 0, 0, 0.00, '2020-04-17 12:38:10', 1, '2020-04-17 12:38:10', 1, 1),
+(104, 53, 20, 0, 0, 0.00, '2020-04-17 12:38:10', 1, '2020-04-17 12:38:10', 1, 1),
+(105, 53, 24, 0, 0, 0.00, '2020-04-17 12:38:11', 1, '2020-04-17 12:38:11', 1, 1),
+(109, 54, 19, 2, 2, 800.00, '2020-04-17 12:47:20', 1, '2020-04-17 12:47:20', 1, 1),
+(110, 54, 20, 2, 2, 1800.00, '2020-04-17 12:47:20', 1, '2020-04-17 12:47:20', 1, 1),
+(111, 54, 24, 2, 2, 1200.00, '2020-04-17 12:47:21', 1, '2020-04-17 12:47:21', 1, 1),
+(121, 55, 19, 2, 2, 1000.00, '2020-05-15 02:56:51', 1, '2020-05-15 02:56:51', 1, 1),
+(122, 55, 20, 2, 0, 1000.00, '2020-05-15 02:56:51', 1, '2020-05-15 02:56:51', 1, 1),
+(123, 56, 19, 2, 2, 12.00, '2020-05-17 02:46:55', 1, '2020-05-17 02:46:55', 1, 1),
+(124, 56, 20, 2, 0, 12.00, '2020-05-17 02:46:55', 1, '2020-05-17 02:46:55', 1, 1),
+(125, 57, 19, 0, 0, 0.00, '2020-05-18 23:05:39', 1, '2020-05-18 23:05:39', 1, 1),
+(129, 58, 19, 2, 2, 1000.00, '2020-05-31 03:15:28', 1, '2020-05-31 03:15:28', 1, 1),
+(130, 58, 25, 10, 10, 200.00, '2020-05-31 03:15:28', 1, '2020-05-31 03:15:28', 1, 1),
+(141, 59, 19, 2, 2, 200.00, '2020-06-04 13:35:47', 1, '2020-06-04 13:35:47', 1, 1),
+(142, 59, 20, 2, 2, 400.00, '2020-06-04 13:35:47', 1, '2020-06-04 13:35:47', 1, 1),
+(143, 59, 24, 2, 2, 600.00, '2020-06-04 13:35:47', 1, '2020-06-04 13:35:47', 1, 1),
+(144, 59, 25, 2, 2, 800.00, '2020-06-04 13:35:47', 1, '2020-06-04 13:35:47', 1, 1),
+(145, 59, 26, 2, 2, 1000.00, '2020-06-04 13:35:47', 1, '2020-06-04 13:35:47', 1, 1),
+(151, 60, 19, 2, 2, 1000.00, '2020-06-09 15:47:47', 1, '2020-06-09 15:47:47', 1, 1),
+(152, 60, 20, 2, 2, 1500.00, '2020-06-09 15:47:47', 1, '2020-06-09 15:47:47', 1, 1),
+(153, 60, 24, 2, 2, 5000.00, '2020-06-09 15:47:47', 1, '2020-06-09 15:47:47', 1, 1),
+(154, 60, 25, 2, 2, 3000.00, '2020-06-09 15:47:47', 1, '2020-06-09 15:47:47', 1, 1),
+(155, 60, 26, 2, 2, 3500.00, '2020-06-09 15:47:47', 1, '2020-06-09 15:47:47', 1, 1),
+(156, 65, 19, 2, 2, 1000.00, '2020-06-09 17:13:56', 1, '2020-06-09 17:13:56', 1, 1),
+(157, 65, 20, 2, 2, 1500.00, '2020-06-09 17:13:57', 1, '2020-06-09 17:13:57', 1, 1),
+(158, 65, 24, 2, 2, 5000.00, '2020-06-09 17:13:57', 1, '2020-06-09 17:13:57', 1, 1),
+(159, 65, 25, 2, 2, 3000.00, '2020-06-09 17:13:57', 1, '2020-06-09 17:13:57', 1, 1),
+(160, 65, 26, 2, 2, 3500.00, '2020-06-09 17:13:57', 1, '2020-06-09 17:13:57', 1, 1),
+(161, 39, 19, 2, 2, 7200.00, '2020-06-16 20:33:56', 1, '2020-06-16 20:33:56', 1, 1),
+(162, 39, 20, 2, 2, 12000.00, '2020-06-16 20:33:56', 1, '2020-06-16 20:33:56', 1, 1),
+(163, 39, 24, 2, 2, 1200.00, '2020-06-16 20:33:56', 1, '2020-06-16 20:33:56', 1, 1),
+(164, 38, 19, 2, 2, 1400.00, '2020-06-16 21:45:27', 1, '2020-06-16 21:45:27', 1, 1),
+(165, 38, 20, 2, 2, 1300.00, '2020-06-16 21:45:27', 1, '2020-06-16 21:45:27', 1, 1),
+(166, 38, 24, 2, 2, 1200.00, '2020-06-16 21:45:27', 1, '2020-06-16 21:45:27', 1, 1);
 
 -- --------------------------------------------------------
 
@@ -1815,45 +1919,62 @@ INSERT INTO `mcs_hotel_category` (`id`, `hotel_id`, `cat_id`, `adult_capacity`, 
 -- Table structure for table `mcs_hotel_image`
 --
 
-DROP TABLE IF EXISTS `mcs_hotel_image`;
-CREATE TABLE IF NOT EXISTS `mcs_hotel_image` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_hotel_image` (
+  `id` int(11) NOT NULL,
   `hotel_id` int(11) NOT NULL,
   `image` varchar(100) NOT NULL,
-  `create_date` datetime NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=123 DEFAULT CHARSET=latin1;
+  `show_img` enum('No','Yes') NOT NULL,
+  `create_date` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `mcs_hotel_image`
 --
 
-INSERT INTO `mcs_hotel_image` (`id`, `hotel_id`, `image`, `create_date`) VALUES
-(97, 40, '9185720200203170641.jpeg', '2020-02-03 17:06:42'),
-(98, 40, '6893620200203170642.jpeg', '2020-02-03 17:06:42'),
-(99, 38, '7065120200206140309.jpeg', '2020-02-06 14:03:09'),
-(100, 38, '272220200206140309.jpeg', '2020-02-06 14:03:09'),
-(101, 38, '9064020200206140309.jpeg', '2020-02-06 14:03:09'),
-(103, 39, '9903520200206140434.jpeg', '2020-02-06 14:04:34'),
-(104, 39, '7630920200206140434.jpeg', '2020-02-06 14:04:34'),
-(105, 41, '6321720200207132045.jpeg', '2020-02-07 13:20:46'),
-(106, 42, '9301420200207132507.jpeg', '2020-02-07 13:25:07'),
-(107, 43, '4865720200207132612.jpeg', '2020-02-07 13:26:12'),
-(108, 43, '2881120200207132612.jpeg', '2020-02-07 13:26:12'),
-(109, 43, '8908020200207132612.jpeg', '2020-02-07 13:26:12'),
-(110, 44, '9031920200207132812.jpeg', '2020-02-07 13:28:12'),
-(111, 44, '8878420200207132812.jpeg', '2020-02-07 13:28:12'),
-(112, 45, '6990320200207133029.jpeg', '2020-02-07 13:30:29'),
-(113, 45, '9153720200207133029.jpeg', '2020-02-07 13:30:29'),
-(114, 45, '3557120200207133029.jpeg', '2020-02-07 13:30:29'),
-(115, 45, '244420200207133029.jpeg', '2020-02-07 13:30:29'),
-(116, 46, '6766920200217162802.jpeg', '2020-02-17 16:28:02'),
-(117, 47, '6275920200217162912.jpeg', '2020-02-17 16:29:12'),
-(118, 48, '3087120200217163043.jpeg', '2020-02-17 16:30:43'),
-(119, 52, '9766520200324130302.jpeg', '2020-03-24 13:03:02'),
-(120, 52, '6601520200324130302.jpeg', '2020-03-24 13:03:02'),
-(121, 52, '3337720200324130302.jpeg', '2020-03-24 13:03:02'),
-(122, 52, '4921220200324130302.jpeg', '2020-03-24 13:03:02');
+INSERT INTO `mcs_hotel_image` (`id`, `hotel_id`, `image`, `show_img`, `create_date`) VALUES
+(97, 40, '9185720200203170641.jpeg', 'No', '2020-02-03 17:06:42'),
+(98, 40, '6893620200203170642.jpeg', 'No', '2020-02-03 17:06:42'),
+(99, 38, '7065120200206140309.jpeg', 'No', '2020-02-06 14:03:09'),
+(100, 38, '272220200206140309.jpeg', 'No', '2020-02-06 14:03:09'),
+(101, 38, '9064020200206140309.jpeg', 'No', '2020-02-06 14:03:09'),
+(103, 39, '9903520200206140434.jpeg', 'No', '2020-02-06 14:04:34'),
+(104, 39, '7630920200206140434.jpeg', 'Yes', '2020-02-06 14:04:34'),
+(105, 41, '6321720200207132045.jpeg', 'No', '2020-02-07 13:20:46'),
+(106, 42, '9301420200207132507.jpeg', 'No', '2020-02-07 13:25:07'),
+(107, 43, '4865720200207132612.jpeg', 'No', '2020-02-07 13:26:12'),
+(108, 43, '2881120200207132612.jpeg', 'No', '2020-02-07 13:26:12'),
+(109, 43, '8908020200207132612.jpeg', 'No', '2020-02-07 13:26:12'),
+(110, 44, '9031920200207132812.jpeg', 'No', '2020-02-07 13:28:12'),
+(111, 44, '8878420200207132812.jpeg', 'No', '2020-02-07 13:28:12'),
+(112, 45, '6990320200207133029.jpeg', 'No', '2020-02-07 13:30:29'),
+(113, 45, '9153720200207133029.jpeg', 'No', '2020-02-07 13:30:29'),
+(114, 45, '3557120200207133029.jpeg', 'No', '2020-02-07 13:30:29'),
+(115, 45, '244420200207133029.jpeg', 'No', '2020-02-07 13:30:29'),
+(116, 46, '6766920200217162802.jpeg', 'No', '2020-02-17 16:28:02'),
+(117, 47, '6275920200217162912.jpeg', 'No', '2020-02-17 16:29:12'),
+(118, 48, '3087120200217163043.jpeg', 'No', '2020-02-17 16:30:43'),
+(119, 52, '9766520200324130302.jpeg', 'No', '2020-03-24 13:03:02'),
+(120, 52, '6601520200324130302.jpeg', 'No', '2020-03-24 13:03:02'),
+(121, 52, '3337720200324130302.jpeg', 'No', '2020-03-24 13:03:02'),
+(122, 52, '4921220200324130302.jpeg', 'No', '2020-03-24 13:03:02'),
+(123, 53, '3201220200417123524.jpeg', 'No', '2020-04-17 12:35:24'),
+(124, 53, '6145920200417123524.jpeg', 'No', '2020-04-17 12:35:25'),
+(125, 53, '5705520200417123525.jpeg', 'No', '2020-04-17 12:35:25'),
+(126, 53, '4424120200417123525.jpeg', 'No', '2020-04-17 12:35:25'),
+(127, 54, '8072520200417124158.jpeg', 'No', '2020-04-17 12:41:58'),
+(128, 59, '5313720200604133049.jpeg', 'No', '2020-06-04 13:30:50'),
+(129, 60, '6820320200609150555.jpeg', 'No', '2020-06-09 15:05:55'),
+(130, 60, '6406820200609150555.jpeg', 'No', '2020-06-09 15:05:55'),
+(131, 60, '4302620200609150555.jpeg', 'No', '2020-06-09 15:05:55'),
+(135, 62, '5824220200609162334.jpeg', 'No', '2020-06-09 16:23:34'),
+(136, 62, '7832620200609162334.jpeg', 'No', '2020-06-09 16:23:34'),
+(137, 62, '9712820200609162334.jpeg', 'No', '2020-06-09 16:23:34'),
+(138, 63, '1291520200609162531.jpeg', 'No', '2020-06-09 16:25:31'),
+(139, 63, '3291320200609162531.jpeg', 'No', '2020-06-09 16:25:31'),
+(140, 63, '3615120200609162531.jpeg', 'Yes', '2020-06-09 16:25:32'),
+(141, 65, '8189020200609165353.jpeg', 'No', '2020-06-09 16:53:53'),
+(142, 65, '6065320200609165353.jpeg', 'No', '2020-06-09 16:53:53'),
+(144, 65, '8039820200609171223.jpeg', 'Yes', '2020-06-09 17:12:23');
 
 -- --------------------------------------------------------
 
@@ -1861,20 +1982,20 @@ INSERT INTO `mcs_hotel_image` (`id`, `hotel_id`, `image`, `create_date`) VALUES
 -- Table structure for table `mcs_hotel_master`
 --
 
-DROP TABLE IF EXISTS `mcs_hotel_master`;
-CREATE TABLE IF NOT EXISTS `mcs_hotel_master` (
-  `id` int(20) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_hotel_master` (
+  `id` int(20) NOT NULL,
   `hotel_name` varchar(100) NOT NULL,
   `addrs` varchar(200) NOT NULL,
   `street` varchar(200) NOT NULL,
   `city` varchar(50) NOT NULL,
   `state` varchar(50) NOT NULL,
   `country` varchar(100) NOT NULL,
-  `pin_code` int(10) NOT NULL,
+  `pin_code` varchar(6) NOT NULL,
   `latitude` varchar(200) NOT NULL,
   `longitude` varchar(200) NOT NULL,
   `contact` int(10) NOT NULL,
-  `description` text,
+  `long_description` text NOT NULL,
+  `description` varchar(400) DEFAULT NULL,
   `checkin_time` time NOT NULL,
   `checkout_time` time NOT NULL,
   `create_date` datetime NOT NULL,
@@ -1883,26 +2004,39 @@ CREATE TABLE IF NOT EXISTS `mcs_hotel_master` (
   `update_by` int(11) NOT NULL,
   `client_id` int(20) NOT NULL,
   `status` enum('Active','Deactive','Comming_Soon') NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=53 DEFAULT CHARSET=latin1 ROW_FORMAT=COMPACT;
+  `booking_before_day` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 ROW_FORMAT=COMPACT;
 
 --
 -- Dumping data for table `mcs_hotel_master`
 --
 
-INSERT INTO `mcs_hotel_master` (`id`, `hotel_name`, `addrs`, `street`, `city`, `state`, `country`, `pin_code`, `latitude`, `longitude`, `contact`, `description`, `checkin_time`, `checkout_time`, `create_date`, `create_by`, `update_date`, `update_by`, `client_id`, `status`) VALUES
-(38, 'Moon Light', 'puri', '33/2/A VIP Road', '429', '26', '', 746512, '345345.6575676', '456345345.567876g', 1234567890, '', '10:00:00', '09:00:00', '2020-02-03 16:55:18', 1, '2020-02-17 12:07:45', 1, 1, 'Active'),
-(39, 'Night Vila', 'kolkata', 'EB Block Salt lake sec-5', '641', '36', 'India', 700071, '9790799.34545645', '345435.345456456', 1234567890, '<p>On the Insert tab, the galleries include items that are designed to coordinate with the overall look of your document. You can use these galleries to insert tables, headers, footers, lists, cover pages, and other document building blocks. When you create pictures, charts, or diagrams, they also coordinate with your current document look.</p>', '10:00:00', '09:00:00', '2020-02-03 17:05:46', 1, '2020-02-06 14:04:34', 1, 1, 'Active'),
-(40, 'test', 'dfgdsgg', 'dsg4564', '4', '2', 'India', 123456, 'ert456456', '4565675675676', 1234567890, '', '10:00:00', '09:00:00', '2020-02-03 17:06:41', 1, '2020-02-04 14:14:25', 23, 2, 'Active'),
-(41, 'Hotel 1', 'Maniktala , post garden', 'Garder Vila', '641', '36', 'india', 700001, '0.4546541161651', '0.4154554', 2147483647, '', '10:00:00', '09:00:00', '2020-02-07 13:20:45', 1, '2020-02-07 13:20:45', 1, 1, 'Active'),
-(42, 'Hotel 2', 'Naihati', 'Baharia', '644', '36', 'India', 897845, '.0521654165', '.0465465', 1223455678, '', '10:00:00', '09:00:00', '2020-02-07 13:25:07', 1, '2020-02-07 13:25:07', 1, 1, 'Active'),
-(43, 'Anita Apartment', 'Belgharia', 'R.R.Road', '641', '36', 'India', 789564, '12.04552125415', '1321.148546546874', 2147483647, '', '10:00:00', '09:00:00', '2020-02-07 13:26:12', 1, '2020-02-07 13:26:12', 1, 1, 'Comming_Soon'),
-(44, 'Mangaldip Plaza', 'Konaveli', 'Konaveli road ', '308', '20', 'India', 866660, '465.41668', '4141.54545454', 2147483647, '', '10:00:00', '09:00:00', '2020-02-07 13:28:12', 1, '2020-02-07 13:28:12', 1, 1, 'Active'),
-(45, 'Rodenhorse Building', 'Chirupella ', 'Ashmira road', '498', '31', 'India', 566662, '416541.436546464684864', '651.165464654', 2147483647, '', '10:00:00', '09:00:00', '2020-02-07 13:30:29', 1, '2020-02-07 13:30:29', 1, 1, 'Active'),
-(48, 'test hotel', 'Belgharia', '', '548', '35', 'India', 700056, '345345.6575676', '456345345.567876g', 1234567891, NULL, '10:00:00', '09:00:00', '2020-02-17 16:30:43', 1, '2020-02-17 16:30:43', 1, 1, 'Active'),
-(50, 'Test Hotel', 'puri', '', '5', '2', 'India', 746512, '', '', 1234567890, NULL, '00:00:00', '00:00:00', '2020-03-03 14:07:40', 1, '2020-03-20 18:40:57', 1, 1, 'Active'),
-(51, 'BOLAKA', 'new digha', '', '647', '36', 'India', 700001, '', '', 2147483647, NULL, '00:00:00', '00:00:00', '2020-03-12 12:49:07', 1, '2020-03-19 11:23:51', 1, 1, 'Active'),
-(52, 'Test new', 'Abc', '', '641', '36', 'India', 700710, '65757567.ghjjghjghj', '65787987l.thfhdfhgf', 2147483647, NULL, '00:00:00', '00:00:00', '2020-03-24 13:03:02', 1, '2020-03-24 13:04:51', 1, 1, 'Active');
+INSERT INTO `mcs_hotel_master` (`id`, `hotel_name`, `addrs`, `street`, `city`, `state`, `country`, `pin_code`, `latitude`, `longitude`, `contact`, `long_description`, `description`, `checkin_time`, `checkout_time`, `create_date`, `create_by`, `update_date`, `update_by`, `client_id`, `status`, `booking_before_day`) VALUES
+(38, 'Moon Light', 'puri', '33/2/A VIP Road', '429', '26', 'India', '746512', '345345.6575676', '456345345.567876g', 1234567890, 'ghdghdhdg', 'ghdh', '10:00:00', '09:00:00', '2020-02-03 16:55:18', 1, '2020-06-16 21:45:27', 1, 1, 'Active', 10),
+(39, 'Night Vila', 'kolkata', 'EB Block Salt lake sec-5', '641', '36', 'India', '700071', '9790799.34545645', '345435.345456456', 1234567890, 'On the Insert tab, the galleries include items that are designed to coordinate with the overall look of your document. You can use these galleries to insert tables, headers, footers, lists, cover pages, and other document building blocks. When you create pictures, charts, or diagrams, they also coordinate with your current document look.', 'On the Insert tab, the galleries include items that are designed to coordinate with the overall look of your document. You can use these galleries to insert tables, headers, footers, lists, cover pages, and other document building blocks. When you create pictures, charts, or diagrams, they also coordinate with your current document look.', '10:00:00', '09:00:00', '2020-02-03 17:05:46', 1, '2020-06-16 20:33:56', 1, 1, 'Active', 30),
+(40, 'test', 'dfgdsgg', 'dsg4564', '4', '2', 'India', '123456', 'ert456456', '4565675675676', 1234567890, '', '', '10:00:00', '09:00:00', '2020-02-03 17:06:41', 1, '2020-02-04 14:14:25', 23, 2, 'Active', 0),
+(41, 'Hotel 1', 'Maniktala , post garden', 'Garder Vila', '641', '36', 'india', '700001', '0.4546541161651', '0.4154554', 2147483647, '', '', '10:00:00', '09:00:00', '2020-02-07 13:20:45', 1, '2020-02-07 13:20:45', 1, 1, 'Active', 0),
+(42, 'Hotel 2', 'Naihati', 'Baharia', '644', '36', 'India', '897845', '.0521654165', '.0465465', 1223455678, '', '', '10:00:00', '09:00:00', '2020-02-07 13:25:07', 1, '2020-02-07 13:25:07', 1, 1, 'Active', 0),
+(43, 'Anita Apartment', 'Belgharia', 'R.R.Road', '641', '36', 'India', '789564', '12.04552125415', '1321.148546546874', 2147483647, '', '', '10:00:00', '09:00:00', '2020-02-07 13:26:12', 1, '2020-02-07 13:26:12', 1, 1, 'Comming_Soon', 0),
+(44, 'Mangaldip Plaza', 'Konaveli', 'Konaveli road ', '308', '20', 'India', '866660', '465.41668', '4141.54545454', 2147483647, '', '', '10:00:00', '09:00:00', '2020-02-07 13:28:12', 1, '2020-02-07 13:28:12', 1, 1, 'Active', 0),
+(45, 'Rodenhorse Building', 'Chirupella ', 'Ashmira road', '498', '31', 'India', '566662', '416541.436546464684864', '651.165464654', 2147483647, '', '', '10:00:00', '09:00:00', '2020-02-07 13:30:29', 1, '2020-02-07 13:30:29', 1, 1, 'Active', 0),
+(48, 'test hotel', 'Belgharia', '', '548', '35', 'India', '700056', '345345.6575676', '456345345.567876g', 1234567891, '', NULL, '10:00:00', '09:00:00', '2020-02-17 16:30:43', 1, '2020-02-17 16:30:43', 1, 1, 'Active', 0),
+(50, 'Test Hotel', 'puri', '', '5', '2', 'India', '746512', '', '', 1234567890, '', NULL, '00:00:00', '00:00:00', '2020-03-03 14:07:40', 1, '2020-03-20 18:40:57', 1, 1, 'Active', 0),
+(51, 'BOLAKA', 'new digha', '', '647', '36', 'India', '700001', '', '', 2147483647, '', NULL, '00:00:00', '00:00:00', '2020-03-12 12:49:07', 1, '2020-03-19 11:23:51', 1, 1, 'Active', 0),
+(52, 'Test new', 'Abc', '', '641', '36', 'India', '700710', '65757567.ghjjghjghj', '65787987l.thfhdfhgf', 2147483647, '', NULL, '00:00:00', '00:00:00', '2020-03-24 13:03:02', 1, '2020-03-24 13:04:51', 1, 1, 'Active', 0),
+(53, 'a', 'Abc', '', '641', '36', 'India', '700710', '65757567.ghjjghjghj', '65787987l.thfhdfhgf', 2147483647, '', NULL, '00:00:00', '00:00:00', '2020-04-17 12:35:24', 1, '2020-04-17 12:38:10', 1, 1, 'Active', 60),
+(54, 'b', 'Abc', '', '641', '36', 'India', '700710', '65757567.ghjjghjghj', '65787987l.thfhdfhgf', 2147483647, '', '<p>fgdggsg</p>', '00:00:00', '00:00:00', '2020-04-17 12:41:58', 1, '2020-04-17 12:47:20', 1, 1, 'Active', 60),
+(55, 'MAYUR VILLA', 'KKKKKK', '', '632', '36', 'India', '214748', '', '', 2147483647, '', '<p>MULTI STORED HOTEL</p>', '00:00:00', '00:00:00', '2020-05-15 02:38:34', 1, '2020-05-15 02:56:51', 1, 1, 'Active', 111111),
+(56, 'ZZZ', 'XXX', '', '382', '23', 'India', '11111', '', '', 11112222, '<p>BBB</p>', '<p>AAA</p>', '00:00:00', '00:00:00', '2020-05-17 02:46:55', 1, '2020-05-17 02:46:55', 1, 1, 'Active', 30),
+(57, 'PROMOD VILLA', 'BELGHORIA', '', '645', '36', 'India', '0', '', '', 12, '', '<p xss=removed>111111111111111111111111111111111111111111111111111111111111111111</p>', '00:00:00', '00:00:00', '2020-05-18 23:05:39', 1, '2020-05-18 23:05:39', 1, 1, 'Active', 10),
+(58, 'HOTEL MAYURBIHAR', 'DIGHA', '', '654', '36', 'India', '214748', '', '', 5656, '', '<p>DELUXE HOTEL</p>', '00:00:00', '00:00:00', '2020-05-31 03:15:28', 1, '2020-05-31 03:15:28', 1, 1, 'Active', 60),
+(59, 'Test newfdgfhdgf', 'Abc', '', '641', '36', 'India', '123456', '65757567.ghjjghjghj', '65787987l.thfhdfhgf', 2147483647, '<p>dfghdgfhdfhgdf</p>', '<p>ghfdhdgh</p>', '00:00:00', '00:00:00', '2020-06-04 13:30:49', 1, '2020-06-04 13:35:46', 1, 1, 'Active', 10),
+(60, 'test test test', 'shyamnagar', '', '641', '36', 'India', '743144', '65757567.ghjjghjghj', '65787987l.thfhdfhgf', 2147483647, '<p>sdfgsdgfdsfgds</p>', '<p>dsgdsfgsdgf</p>', '10:30:00', '09:30:00', '2020-06-09 15:05:55', 1, '2020-06-09 15:47:47', 1, 1, 'Active', 10),
+(62, 'Test new2', 'shyamnagar', '', '641', '36', 'India', '743144', '65757567.ghjjghjghj', '65787987l.thfhdfhgf', 2147483647, '<p>dsfgsdgdsfg</p>', '<p>fgdgfsdgf</p>', '10:00:00', '09:00:00', '2020-06-09 16:23:34', 1, '2020-06-09 16:23:34', 1, 1, 'Active', 10),
+(63, 'kk', 'shyamnagar', '', '641', '36', 'India', '743144', '65757567.ghjjghjghj', '65787987l.thfhdfhgf', 2147483647, '<p>ghjkghkgh</p>', '<p>ghjgkjghjk</p>', '10:00:00', '09:00:00', '2020-06-09 16:25:31', 1, '2020-06-09 16:25:31', 1, 1, 'Active', 10),
+(65, 'Test New 5', 'Shyamnagar', '', '641', '36', 'India', '743144', '65757567.ghjjghjghj', '65787987l.thfhdfhgf', 2147483647, '<p>dfasdfasdfasd</p>', '<p>asdfadsfasdfa</p>', '10:00:00', '09:00:00', '2020-06-09 16:53:53', 1, '2020-06-09 17:13:56', 1, 1, 'Active', 10),
+(66, 'XXXXX', 'FDZFDF', '', '98', '6', 'India', '0', '', '', 11, '<p>FSDFSF</p>', '<p>LKDLKSFKK</p>', '00:00:00', '00:00:00', '2020-06-11 22:57:11', 1, '2020-06-11 22:57:11', 1, 1, 'Active', 10),
+(67, 'YYY', 'GVDFGVFDGV', '', '132', '12', 'India', '0', '', '', 0, '<p>FDFFDGFDFG</p>', '<p>KJDKSJDSDK</p>', '00:00:00', '00:00:00', '2020-06-11 23:04:43', 1, '2020-06-11 23:04:43', 1, 1, 'Active', 10);
 
 -- --------------------------------------------------------
 
@@ -1910,13 +2044,11 @@ INSERT INTO `mcs_hotel_master` (`id`, `hotel_name`, `addrs`, `street`, `city`, `
 -- Table structure for table `mcs_login_attempts`
 --
 
-DROP TABLE IF EXISTS `mcs_login_attempts`;
-CREATE TABLE IF NOT EXISTS `mcs_login_attempts` (
-  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_login_attempts` (
+  `id` bigint(20) UNSIGNED NOT NULL,
   `ip_address` varbinary(16) NOT NULL,
   `login` varchar(100) NOT NULL,
-  `time` int(11) UNSIGNED DEFAULT NULL,
-  UNIQUE KEY `id` (`id`)
+  `time` int(11) UNSIGNED DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- --------------------------------------------------------
@@ -1925,14 +2057,12 @@ CREATE TABLE IF NOT EXISTS `mcs_login_attempts` (
 -- Table structure for table `mcs_menu`
 --
 
-DROP TABLE IF EXISTS `mcs_menu`;
-CREATE TABLE IF NOT EXISTS `mcs_menu` (
-  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_menu` (
+  `id` bigint(20) NOT NULL,
   `li_class_name` varchar(200) NOT NULL,
   `menu_name` varchar(200) NOT NULL,
-  `icon_class` varchar(200) NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=latin1;
+  `icon_class` varchar(200) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `mcs_menu`
@@ -1940,12 +2070,15 @@ CREATE TABLE IF NOT EXISTS `mcs_menu` (
 
 INSERT INTO `mcs_menu` (`id`, `li_class_name`, `menu_name`, `icon_class`) VALUES
 (4, 'mm_auth mm_customers mm_suppliers mm_billers', 'Users', 'fa fa-users'),
-(5, 'mm_facility_controller', 'Facility', 'fa fa-tasks'),
-(6, 'mm_category_controller', 'Room Types', 'fa fa-tasks'),
+(5, 'mm_facility_controller', 'Facility', 'fa fa-bath'),
+(6, 'mm_category_controller', 'Room Types', 'fa fa-home'),
 (7, 'mm_hotel_controller', 'Hotel', 'fa fa-building'),
-(8, 'mm_offer_condition_controller', 'Price Rules', 'fa fa-tasks'),
+(8, 'mm_offer_condition_controller', 'Price Rules', 'fa fa-inr'),
 (9, 'mm_coupon', 'Coupon', 'fas fa-tags'),
-(10, 'mm_booking_controller', 'Booking', 'fa fa-bookmark');
+(10, 'mm_booking_controller', 'Booking', 'fa fa-bookmark'),
+(11, 'mm_amenities', 'Amenities', 'fa fa-universal-access'),
+(12, 'mm_userquery_controller', 'User Query', 'fa fa-address-book'),
+(13, 'mm_expenses', 'Expenses', 'fa fa-cart-arrow-down');
 
 -- --------------------------------------------------------
 
@@ -1953,8 +2086,7 @@ INSERT INTO `mcs_menu` (`id`, `li_class_name`, `menu_name`, `icon_class`) VALUES
 -- Table structure for table `mcs_migrations`
 --
 
-DROP TABLE IF EXISTS `mcs_migrations`;
-CREATE TABLE IF NOT EXISTS `mcs_migrations` (
+CREATE TABLE `mcs_migrations` (
   `version` bigint(20) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
@@ -1971,15 +2103,13 @@ INSERT INTO `mcs_migrations` (`version`) VALUES
 -- Table structure for table `mcs_notifications`
 --
 
-DROP TABLE IF EXISTS `mcs_notifications`;
-CREATE TABLE IF NOT EXISTS `mcs_notifications` (
-  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_notifications` (
+  `id` bigint(20) UNSIGNED NOT NULL,
   `comment` text NOT NULL,
   `date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `from_date` datetime DEFAULT NULL,
   `till_date` datetime DEFAULT NULL,
-  `scope` tinyint(1) NOT NULL DEFAULT '3',
-  UNIQUE KEY `id` (`id`)
+  `scope` tinyint(1) NOT NULL DEFAULT '3'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- --------------------------------------------------------
@@ -1988,9 +2118,8 @@ CREATE TABLE IF NOT EXISTS `mcs_notifications` (
 -- Table structure for table `mcs_other_charges`
 --
 
-DROP TABLE IF EXISTS `mcs_other_charges`;
-CREATE TABLE IF NOT EXISTS `mcs_other_charges` (
-  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_other_charges` (
+  `id` bigint(20) UNSIGNED NOT NULL,
   `name` varchar(100) NOT NULL,
   `type` enum('flat','percent') NOT NULL,
   `value` float NOT NULL,
@@ -1998,9 +2127,8 @@ CREATE TABLE IF NOT EXISTS `mcs_other_charges` (
   `create_date` datetime NOT NULL,
   `update_by` int(11) NOT NULL,
   `update_date` datetime NOT NULL,
-  `client_id` int(11) NOT NULL,
-  UNIQUE KEY `id` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=latin1 ROW_FORMAT=COMPACT;
+  `client_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 ROW_FORMAT=COMPACT;
 
 --
 -- Dumping data for table `mcs_other_charges`
@@ -2016,14 +2144,12 @@ INSERT INTO `mcs_other_charges` (`id`, `name`, `type`, `value`, `create_by`, `cr
 -- Table structure for table `mcs_permissions`
 --
 
-DROP TABLE IF EXISTS `mcs_permissions`;
-CREATE TABLE IF NOT EXISTS `mcs_permissions` (
-  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_permissions` (
+  `id` bigint(20) UNSIGNED NOT NULL,
   `user_id` int(11) NOT NULL,
   `menu_id` bigint(20) NOT NULL,
-  `submenu_id` bigint(20) NOT NULL,
-  UNIQUE KEY `id` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8;
+  `submenu_id` bigint(20) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
 -- Dumping data for table `mcs_permissions`
@@ -2034,7 +2160,15 @@ INSERT INTO `mcs_permissions` (`id`, `user_id`, `menu_id`, `submenu_id`) VALUES
 (10, 49, 5, 33),
 (11, 49, 5, 34),
 (12, 49, 5, 40),
-(13, 49, 5, 39);
+(13, 49, 5, 39),
+(14, 52, 4, 0),
+(15, 52, 5, 0),
+(16, 52, 5, 33),
+(17, 52, 5, 34),
+(18, 52, 5, 40),
+(19, 52, 5, 39),
+(20, 52, 6, 0),
+(21, 52, 7, 0);
 
 -- --------------------------------------------------------
 
@@ -2042,12 +2176,11 @@ INSERT INTO `mcs_permissions` (`id`, `user_id`, `menu_id`, `submenu_id`) VALUES
 -- Table structure for table `mcs_room`
 --
 
-DROP TABLE IF EXISTS `mcs_room`;
-CREATE TABLE IF NOT EXISTS `mcs_room` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_room` (
+  `id` int(11) NOT NULL,
   `hotel_id` int(11) NOT NULL,
   `room_no` varchar(50) NOT NULL,
-  `floor_no` int(11) NOT NULL,
+  `floor_no` varchar(11) NOT NULL,
   `bed_capacity` int(11) NOT NULL,
   `client_id` int(11) NOT NULL,
   `status` enum('Available','Booking','Hold','Blocked') NOT NULL,
@@ -2055,21 +2188,30 @@ CREATE TABLE IF NOT EXISTS `mcs_room` (
   `create_by` int(11) NOT NULL,
   `create_date` datetime NOT NULL,
   `update_by` int(11) NOT NULL,
-  `update_date` datetime NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=47 DEFAULT CHARSET=latin1;
+  `update_date` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `mcs_room`
 --
 
 INSERT INTO `mcs_room` (`id`, `hotel_id`, `room_no`, `floor_no`, `bed_capacity`, `client_id`, `status`, `bed_type`, `create_by`, `create_date`, `update_by`, `update_date`) VALUES
-(41, 39, '10', 1, 0, 1, 'Available', 0, 1, '2020-03-26 17:36:41', 1, '2020-03-26 17:36:41'),
-(42, 39, '11', 1, 0, 1, 'Available', 0, 1, '2020-03-26 17:36:59', 1, '2020-03-26 17:36:59'),
-(43, 39, '12', 1, 0, 1, 'Available', 0, 1, '2020-03-26 17:48:27', 1, '2020-03-26 17:48:27'),
-(44, 39, '13', 1, 0, 1, 'Available', 0, 1, '2020-03-26 18:33:09', 1, '2020-03-26 18:33:09'),
-(45, 39, '14', 1, 0, 1, 'Available', 0, 1, '2020-03-26 19:11:35', 1, '2020-03-26 19:11:35'),
-(46, 38, '11', 1, 0, 1, 'Available', 0, 1, '2020-04-03 11:23:37', 1, '2020-04-03 11:23:37');
+(41, 39, '10', '1', 0, 1, 'Available', 0, 1, '2020-03-26 17:36:41', 1, '2020-03-26 17:36:41'),
+(42, 39, '11', '1', 0, 1, 'Available', 0, 1, '2020-03-26 17:36:59', 1, '2020-03-26 17:36:59'),
+(43, 39, '12', '1', 0, 1, 'Available', 0, 1, '2020-03-26 17:48:27', 1, '2020-03-26 17:48:27'),
+(44, 39, '13', '1', 0, 1, 'Available', 0, 1, '2020-03-26 18:33:09', 1, '2020-03-26 18:33:09'),
+(45, 39, '14', '1', 0, 1, 'Available', 0, 1, '2020-03-26 19:11:35', 1, '2020-03-26 19:11:35'),
+(46, 38, '11', '1', 0, 1, 'Available', 0, 1, '2020-04-03 11:23:37', 1, '2020-04-03 11:23:37'),
+(47, 56, 'AAA', '0', 0, 1, 'Available', 0, 1, '2020-05-17 02:55:38', 1, '2020-05-17 02:55:38'),
+(48, 39, 'ABC', '0', 0, 1, 'Available', 0, 1, '2020-05-19 03:48:26', 1, '2020-05-19 03:48:26'),
+(49, 58, '123', '0', 0, 1, 'Available', 0, 1, '2020-05-31 03:32:11', 1, '2020-05-31 03:32:11'),
+(50, 58, '30', '3', 0, 1, 'Available', 0, 1, '2020-05-31 03:37:35', 1, '2020-05-31 03:37:35'),
+(51, 58, '30', '3', 0, 1, 'Available', 0, 1, '2020-05-31 03:39:34', 1, '2020-05-31 03:39:34'),
+(67, 39, '1234', '1', 0, 1, 'Available', 0, 1, '2020-06-02 15:43:28', 1, '2020-06-02 15:43:28'),
+(69, 38, '501', '1', 0, 1, 'Available', 0, 1, '2020-06-04 14:13:12', 1, '2020-06-04 14:13:12'),
+(70, 60, '11', '1', 0, 1, 'Available', 0, 1, '2020-06-09 15:39:43', 1, '2020-06-09 15:39:43'),
+(71, 65, '1', '1', 0, 1, 'Available', 0, 1, '2020-06-09 17:16:56', 1, '2020-06-09 17:16:56'),
+(72, 39, '500', '5', 0, 1, 'Available', 0, 1, '2020-06-24 13:00:06', 1, '2020-06-24 13:00:06');
 
 -- --------------------------------------------------------
 
@@ -2077,9 +2219,8 @@ INSERT INTO `mcs_room` (`id`, `hotel_id`, `room_no`, `floor_no`, `bed_capacity`,
 -- Table structure for table `mcs_room_type`
 --
 
-DROP TABLE IF EXISTS `mcs_room_type`;
-CREATE TABLE IF NOT EXISTS `mcs_room_type` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_room_type` (
+  `id` int(11) NOT NULL,
   `hotel_id` bigint(20) NOT NULL,
   `room_id` int(11) NOT NULL,
   `room_type` int(11) NOT NULL COMMENT 'category_id',
@@ -2087,9 +2228,8 @@ CREATE TABLE IF NOT EXISTS `mcs_room_type` (
   `parity` int(11) DEFAULT NULL,
   `create_by` int(11) NOT NULL,
   `create_date` datetime NOT NULL,
-  `client_id` int(11) NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=69 DEFAULT CHARSET=latin1;
+  `client_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `mcs_room_type`
@@ -2112,7 +2252,35 @@ INSERT INTO `mcs_room_type` (`id`, `hotel_id`, `room_id`, `room_type`, `price`, 
 (65, 39, 45, 20, 0.00, 3, 1, '2020-03-26 19:11:35', 1),
 (66, 38, 46, 24, 0.00, 3, 1, '2020-04-03 11:23:37', 1),
 (67, 38, 46, 19, 0.00, 2, 1, '2020-04-03 11:23:37', 1),
-(68, 38, 46, 20, 0.00, 1, 1, '2020-04-03 11:23:37', 1);
+(68, 38, 46, 20, 0.00, 1, 1, '2020-04-03 11:23:37', 1),
+(69, 56, 47, 19, 0.00, 1, 1, '2020-05-17 02:55:38', 1),
+(70, 56, 47, 20, 0.00, 2, 1, '2020-05-17 02:55:38', 1),
+(73, 39, 48, 19, 0.00, 1, 1, '2020-05-19 03:48:26', 1),
+(74, 58, 49, 19, 0.00, 1, 1, '2020-05-31 03:32:11', 1),
+(75, 58, 49, 25, 0.00, 2, 1, '2020-05-31 03:32:11', 1),
+(76, 58, 50, 19, 0.00, 1, 1, '2020-05-31 03:37:35', 1),
+(77, 58, 50, 25, 0.00, 2, 1, '2020-05-31 03:37:35', 1),
+(78, 58, 51, 19, 0.00, 1, 1, '2020-05-31 03:39:34', 1),
+(79, 58, 51, 25, 0.00, 2, 1, '2020-05-31 03:39:34', 1),
+(80, 39, 67, 19, 0.00, 1, 1, '2020-06-02 15:43:28', 1),
+(81, 39, 67, 20, 0.00, 2, 1, '2020-06-02 15:43:28', 1),
+(82, 39, 67, 24, 0.00, 3, 1, '2020-06-02 15:43:28', 1),
+(83, 38, 69, 19, 0.00, 1, 1, '2020-06-04 14:13:12', 1),
+(84, 38, 69, 20, 0.00, 2, 1, '2020-06-04 14:13:12', 1),
+(85, 38, 69, 24, 0.00, 3, 1, '2020-06-04 14:13:12', 1),
+(86, 60, 70, 19, 0.00, 1, 1, '2020-06-09 15:39:43', 1),
+(87, 60, 70, 20, 0.00, 2, 1, '2020-06-09 15:39:43', 1),
+(88, 60, 70, 24, 0.00, 3, 1, '2020-06-09 15:39:43', 1),
+(89, 60, 70, 25, 0.00, 4, 1, '2020-06-09 15:39:43', 1),
+(90, 60, 70, 26, 0.00, 5, 1, '2020-06-09 15:39:43', 1),
+(91, 65, 71, 19, 0.00, 1, 1, '2020-06-09 17:16:57', 1),
+(92, 65, 71, 20, 0.00, 2, 1, '2020-06-09 17:16:57', 1),
+(93, 65, 71, 24, 0.00, 3, 1, '2020-06-09 17:16:57', 1),
+(94, 65, 71, 25, 0.00, 4, 1, '2020-06-09 17:16:57', 1),
+(95, 65, 71, 26, 0.00, 5, 1, '2020-06-09 17:16:57', 1),
+(96, 39, 72, 19, 0.00, 1, 1, '2020-06-24 13:00:06', 1),
+(97, 39, 72, 20, 0.00, 2, 1, '2020-06-24 13:00:06', 1),
+(98, 39, 72, 24, 0.00, 3, 1, '2020-06-24 13:00:06', 1);
 
 -- --------------------------------------------------------
 
@@ -2120,8 +2288,7 @@ INSERT INTO `mcs_room_type` (`id`, `hotel_id`, `room_id`, `room_type`, `price`, 
 -- Table structure for table `mcs_sessions`
 --
 
-DROP TABLE IF EXISTS `mcs_sessions`;
-CREATE TABLE IF NOT EXISTS `mcs_sessions` (
+CREATE TABLE `mcs_sessions` (
   `id` varchar(40) NOT NULL,
   `ip_address` varchar(45) NOT NULL,
   `timestamp` int(10) UNSIGNED NOT NULL DEFAULT '0',
@@ -2161,9 +2328,8 @@ INSERT INTO `mcs_sessions` (`id`, `ip_address`, `timestamp`, `data`) VALUES
 -- Table structure for table `mcs_settings`
 --
 
-DROP TABLE IF EXISTS `mcs_settings`;
-CREATE TABLE IF NOT EXISTS `mcs_settings` (
-  `setting_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_settings` (
+  `setting_id` bigint(20) UNSIGNED NOT NULL,
   `logo` varchar(255) NOT NULL,
   `logo2` varchar(255) NOT NULL,
   `site_name` varchar(55) NOT NULL,
@@ -2209,9 +2375,8 @@ CREATE TABLE IF NOT EXISTS `mcs_settings` (
   `symbol` varchar(50) DEFAULT NULL,
   `barcode_separator` varchar(2) NOT NULL DEFAULT '_',
   `barcode_img` tinyint(1) NOT NULL DEFAULT '1',
-  `disable_editing` smallint(6) DEFAULT '90',
-  UNIQUE KEY `setting_id` (`setting_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8;
+  `disable_editing` smallint(6) DEFAULT '90'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
 -- Dumping data for table `mcs_settings`
@@ -2226,12 +2391,10 @@ INSERT INTO `mcs_settings` (`setting_id`, `logo`, `logo2`, `site_name`, `languag
 -- Table structure for table `mcs_state`
 --
 
-DROP TABLE IF EXISTS `mcs_state`;
-CREATE TABLE IF NOT EXISTS `mcs_state` (
-  `StCode` int(11) NOT NULL AUTO_INCREMENT,
-  `StateName` varchar(150) DEFAULT NULL,
-  PRIMARY KEY (`StCode`)
-) ENGINE=MyISAM AUTO_INCREMENT=37 DEFAULT CHARSET=latin1;
+CREATE TABLE `mcs_state` (
+  `StCode` int(11) NOT NULL,
+  `StateName` varchar(150) DEFAULT NULL
+) ENGINE=MyISAM DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `mcs_state`
@@ -2281,9 +2444,8 @@ INSERT INTO `mcs_state` (`StCode`, `StateName`) VALUES
 -- Table structure for table `mcs_submenu`
 --
 
-DROP TABLE IF EXISTS `mcs_submenu`;
-CREATE TABLE IF NOT EXISTS `mcs_submenu` (
-  `submenu_id` bigint(20) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_submenu` (
+  `submenu_id` bigint(20) NOT NULL,
   `menu_id` bigint(20) NOT NULL,
   `li_id` varchar(100) NOT NULL,
   `href` varchar(100) NOT NULL,
@@ -2292,9 +2454,8 @@ CREATE TABLE IF NOT EXISTS `mcs_submenu` (
   `status` enum('Action','Not_Action') NOT NULL,
   `page_type` enum('Page','Model') NOT NULL,
   `menu_order` int(11) NOT NULL,
-  `active` tinyint(1) NOT NULL DEFAULT '1',
-  PRIMARY KEY (`submenu_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=64 DEFAULT CHARSET=latin1;
+  `active` tinyint(1) NOT NULL DEFAULT '1'
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `mcs_submenu`
@@ -2333,7 +2494,12 @@ INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, 
 (60, 8, '', 'admin/offer-condition/delete-condition', '', 'Delete Price Rule', 'Action', 'Page', 4, 1),
 (61, 9, '', 'admin/coupon/edit', '', 'Edit Coupon', 'Action', 'Page', 3, 1),
 (62, 9, '', 'admin/coupon/delete', '', 'Delete Coupon', 'Action', 'Page', 4, 1),
-(63, 9, '', 'admin/coupon/view', '', 'View Coupon', 'Action', 'Page', 5, 1);
+(63, 9, '', 'admin/coupon/view', '', 'View Coupon', 'Action', 'Page', 5, 1),
+(64, 11, 'amenities_add', 'admin/amenities/add', 'fa fa-plus-circle', 'Add_Amenity', 'Not_Action', 'Model', 1, 1),
+(65, 11, 'amenities_index', 'admin/amenities', 'fa fa-list', 'List Amenities', 'Not_Action', 'Page', 2, 1),
+(66, 12, 'userquery_controller_index', 'admin/query', 'fa fa-list', 'List Query', 'Not_Action', 'Page', 1, 1),
+(67, 13, 'expenses_index', 'admin/expenses', 'fa fa-list', 'List_Expenses', 'Not_Action', 'Page', 1, 1),
+(68, 13, 'expenses_add_expense', 'admin/expenses/add_expense', 'fa fa-plus-circle', 'Add_Expense', 'Not_Action', 'Model', 2, 1);
 
 -- --------------------------------------------------------
 
@@ -2341,14 +2507,12 @@ INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, 
 -- Table structure for table `mcs_usercoupon`
 --
 
-DROP TABLE IF EXISTS `mcs_usercoupon`;
-CREATE TABLE IF NOT EXISTS `mcs_usercoupon` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_usercoupon` (
+  `id` int(11) NOT NULL,
   `coupon_id` varchar(100) NOT NULL,
   `user_id` int(11) NOT NULL,
-  `client_id` int(11) NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=latin1;
+  `client_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `mcs_usercoupon`
@@ -2358,7 +2522,10 @@ INSERT INTO `mcs_usercoupon` (`id`, `coupon_id`, `user_id`, `client_id`) VALUES
 (6, '23', 1, 1),
 (7, '23', 39, 1),
 (8, '23', 41, 1),
-(9, '23', 48, 1);
+(9, '23', 48, 1),
+(10, '27', 1, 1),
+(11, '27', 23, 1),
+(12, '27', 39, 1);
 
 -- --------------------------------------------------------
 
@@ -2366,9 +2533,8 @@ INSERT INTO `mcs_usercoupon` (`id`, `coupon_id`, `user_id`, `client_id`) VALUES
 -- Table structure for table `mcs_users`
 --
 
-DROP TABLE IF EXISTS `mcs_users`;
-CREATE TABLE IF NOT EXISTS `mcs_users` (
-  `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_users` (
+  `id` int(11) UNSIGNED NOT NULL,
   `last_ip_address` varbinary(45) DEFAULT NULL,
   `ip_address` varbinary(45) NOT NULL,
   `username` varchar(100) NOT NULL,
@@ -2394,7 +2560,7 @@ CREATE TABLE IF NOT EXISTS `mcs_users` (
   `department_id` bigint(20) UNSIGNED DEFAULT '0',
   `city` varchar(50) NOT NULL,
   `state` varchar(50) NOT NULL,
-  `pincode` int(6) NOT NULL,
+  `pincode` varchar(6) NOT NULL,
   `user_type` set('Internal','External','Agency') NOT NULL,
   `client_id` int(11) NOT NULL,
   `no_of_discount` int(11) NOT NULL,
@@ -2403,29 +2569,110 @@ CREATE TABLE IF NOT EXISTS `mcs_users` (
   `create_right` tinyint(4) NOT NULL,
   `edit_right` tinyint(4) NOT NULL,
   `view_right` tinyint(4) NOT NULL,
-  `hotel_id` int(11) NOT NULL,
-  PRIMARY KEY (`id`),
-  KEY `group_id` (`group_id`),
-  KEY `group_id_2` (`group_id`,`company_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=52 DEFAULT CHARSET=utf8;
+  `hotel_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
 -- Dumping data for table `mcs_users`
 --
 
 INSERT INTO `mcs_users` (`id`, `last_ip_address`, `ip_address`, `username`, `password`, `salt`, `email`, `activation_code`, `forgotten_password_code`, `forgotten_password_time`, `remember_code`, `created_on`, `last_login`, `active`, `first_name`, `last_name`, `company`, `phone`, `avatar`, `gender`, `group_id`, `company_id`, `address`, `department_id`, `city`, `state`, `pincode`, `user_type`, `client_id`, `no_of_discount`, `use_of_discount`, `d_o_b`, `create_right`, `edit_right`, `view_right`, `hotel_id`) VALUES
-(1, 0x3a3a31, 0x0000, 'owner', '7e65b78a579ae59cfba8d83226ac5cb58c0561f3', NULL, 'sales@mahiruho.com', NULL, NULL, NULL, '2d7910889a8c28e7d7abdbd2afb7d09ff20b45f4', 1351661704, 1586765079, 1, 'MCS', 'Admin', 'MCS', '012345678', NULL, 'male', 1, NULL, '<p>Kolkata</p>', 0, 'Kolkata', 'West Bengal', 700056, '', 1, 0, 0, '1990-04-05', 0, 0, 0, 0),
-(23, 0x3a3a31, 0x3a3a31, 'rahul', '1bf6dd7a381d43738362a53b4b3ade2b9a355b30', NULL, 'rahul@gmail.com', NULL, NULL, NULL, NULL, 1580382541, 1582521514, 1, 'Rahul', 'Das', NULL, '1234567890', NULL, 'male', 1, NULL, '<p>Kolkata</p>', 1, '', '', 0, '', 2, 0, 0, '0000-00-00', 0, 0, 0, 0),
-(37, NULL, '', 'joy', '7e65b78a579ae59cfba8d83226ac5cb58c0561f3', NULL, 'joy@gmail.com', NULL, NULL, NULL, NULL, 1580382541, 1582521514, 1, 'Joy', NULL, NULL, NULL, '2e7f24d9eba2c848881c9441ee6a7bc6.jpg', NULL, 5, NULL, '', 0, '', '', 0, 'Internal', 1, 0, 0, '0000-00-00', 0, 0, 0, 0),
-(39, 0x3a3a31, 0x3a3a31, 'biplab4846', '9d5c4dcba21e0dfaae04ab85e60e11fe71520939', NULL, 'biplab.das@mahiruho.com', NULL, NULL, NULL, NULL, 1582717527, 1583934033, 1, 'Biplab', 'Das', NULL, '9062849489', NULL, 'male', 5, NULL, 'VERNER LANE', 0, 'Kolkata', 'West Bengal', 700056, '', 1, 0, 0, '0000-00-00', 0, 0, 0, 0),
-(41, NULL, 0x3a3a31, 'devuser', '2e451fbd04b44964bc66a7f63f4238b88f3492d5', NULL, 'test@mahiruho.com', NULL, NULL, NULL, NULL, 1583223847, 1583223847, 1, 'Dev', 'Test', NULL, '1980442200', NULL, 'male', 5, NULL, '1021 MOREHEAD MEDICAL DR, SUITE A', 0, 'Dhemaji', 'Assam', 800056, '', 1, 0, 0, '0000-00-00', 0, 0, 0, 0),
-(45, NULL, 0x3a3a31, 'william3622', '84fecea7646de561449467f705cbd17b99210c73', NULL, 'hjyznwwdzs_1583316828@tfbnw.net', NULL, NULL, NULL, NULL, 1583318333, 1583318333, 1, 'William', 'Wongsen', NULL, '', NULL, 'male', 5, NULL, '', 0, '', '', 743155, '', 0, 0, 0, '0000-00-00', 0, 0, 0, 0),
-(46, 0x3a3a31, 0x3a3a31, 'open7128', '0473c7b5a980dfcef4c0d6609ec63fc95217cb75', NULL, 'open_abqjpda_user@tfbnw.net', NULL, NULL, NULL, NULL, 1583321407, 1583909291, 1, 'Open', 'User', NULL, NULL, NULL, 'female', 5, NULL, '', 0, '', '', 0, '', 0, 0, 0, '1983-03-11', 0, 0, 0, 0),
-(47, NULL, 0x3a3a31, 'gaurav8419', 'c22207dea546269b923f39804aad6a8a91c090e9', NULL, 'gauravsingh.8026@gmail.com', NULL, NULL, NULL, NULL, 1583411810, 1583411810, 1, 'Gaurav', 'Singh', NULL, NULL, NULL, 'male', 5, NULL, 'Belgharia', 0, '', '', 0, '', 0, 0, 0, '1991-08-26', 0, 0, 0, 0),
-(48, NULL, 0x3139322e3136382e302e313039, 'payel123', '09149836a3119ab0e85758dd49e34e6d5b6315b6', NULL, 'payel@gmail.com', NULL, NULL, NULL, NULL, 1584003994, 1584003994, 1, 'PAYEL', 'BHATTACHERJEE', NULL, '9830123456', NULL, 'female', 1, NULL, 'ICHAPUR', 0, 'North 24 Parganas', 'West Bengal', 700000, '', 1, 0, 0, '0000-00-00', 0, 0, 0, 0),
-(49, 0x3a3a31, 0x3a3a31, 'test', 'e642201486103a9e5fb4daa930e6febce7a2b9d2', NULL, 'test@gmail.com', NULL, NULL, NULL, NULL, 1585052354, 1585053284, 1, 'test', 'test', NULL, '1234567890', NULL, 'male', 2, NULL, 'kolkata', 0, 'Kolkata', 'West Bengal', 700710, '', 1, 0, 0, '0000-00-00', 0, 0, 0, 0),
-(50, NULL, 0x3a3a31, 'abc123', '6778f6fbd8e21cfac3c1ce4dc860431a4dfbb462', NULL, 'abc@gmail.com', NULL, NULL, NULL, NULL, 1585834442, 1585834442, 1, 'abc', 'xyz', NULL, '1234567890', NULL, 'male', 2, NULL, 'kolkata', 0, 'Kolkata', 'West Bengal', 700710, '', 1, 0, 0, '0000-00-00', 0, 0, 0, 0),
-(51, NULL, 0x3a3a31, 'xyz123', 'bf4f67164a2b2fd4bac840d27e6039a6aafa66b7', NULL, 'xyz@gmail.com', NULL, NULL, NULL, NULL, 1585834674, 1585834674, 1, 'xyz', 'xyz', NULL, '1234567890', NULL, 'male', 6, NULL, 'kolkata', 0, 'Kolkata', 'West Bengal', 700710, '', 1, 0, 0, '0000-00-00', 0, 0, 0, 39);
+(1, 0x3a3a31, 0x0000, 'owner', '7e65b78a579ae59cfba8d83226ac5cb58c0561f3', NULL, 'sales@mahiruho.com', NULL, NULL, NULL, '2d7910889a8c28e7d7abdbd2afb7d09ff20b45f4', 1351661704, 1596193690, 1, 'MCS', 'Admin', 'MCS', '012345678', NULL, 'male', 1, NULL, '<p>Kolkata</p>', 0, 'Kolkata', 'West Bengal', '700056', '', 1, 0, 0, '1990-04-05', 0, 0, 0, 0),
+(23, 0x3a3a31, 0x3a3a31, 'rahul', '1bf6dd7a381d43738362a53b4b3ade2b9a355b30', NULL, 'rahul@gmail.com', NULL, NULL, NULL, NULL, 1580382541, 1582521514, 1, 'Rahul', 'Das', NULL, '1234567890', NULL, 'male', 1, NULL, '<p>Kolkata</p>', 1, '', '', '0', '', 2, 0, 0, '0000-00-00', 0, 0, 0, 0),
+(37, NULL, '', 'joy', '7e65b78a579ae59cfba8d83226ac5cb58c0561f3', NULL, 'joy@gmail.com', NULL, NULL, NULL, NULL, 1580382541, 1582521514, 1, 'Joy', 'singh', NULL, '1234567891', '2e7f24d9eba2c848881c9441ee6a7bc6.jpg', 'male', 5, NULL, '102/a chandra road', 0, 'kolkata', 'West Bengal', '700101', 'Internal', 1, 0, 0, '1992-05-05', 0, 0, 0, 0),
+(39, 0x3a3a31, 0x3a3a31, 'biplab4846', '9d5c4dcba21e0dfaae04ab85e60e11fe71520939', NULL, 'biplab.das@mahiruho.com', NULL, NULL, NULL, NULL, 1582717527, 1583934033, 1, 'Biplab', 'Das', NULL, '9062849489', NULL, 'male', 5, NULL, 'VERNER LANE', 0, 'Kolkata', 'West Bengal', '700056', '', 1, 0, 0, '0000-00-00', 0, 0, 0, 0),
+(41, NULL, 0x3a3a31, 'devuser', '2e451fbd04b44964bc66a7f63f4238b88f3492d5', NULL, 'test@mahiruho.com', NULL, NULL, NULL, NULL, 1583223847, 1583223847, 1, 'Dev', 'Test', NULL, '1980442200', NULL, 'male', 5, NULL, '1021 MOREHEAD MEDICAL DR, SUITE A', 0, 'Dhemaji', 'Assam', '800056', '', 1, 0, 0, '0000-00-00', 0, 0, 0, 0),
+(45, NULL, 0x3a3a31, 'william3622', '84fecea7646de561449467f705cbd17b99210c73', NULL, 'hjyznwwdzs_1583316828@tfbnw.net', NULL, NULL, NULL, NULL, 1583318333, 1583318333, 1, 'William', 'Wongsen', NULL, '', NULL, 'male', 5, NULL, '', 0, '', '', '743155', '', 0, 0, 0, '0000-00-00', 0, 0, 0, 0),
+(46, 0x3139322e3136382e312e313034, 0x3a3a31, 'open7128', '0473c7b5a980dfcef4c0d6609ec63fc95217cb75', NULL, 'open_abqjpda_user@tfbnw.net', 'e9a1c2ed402b125427893d91b0ad770b25302dbf', NULL, NULL, NULL, 1583321407, 1588174142, 0, 'Open', 'User', NULL, NULL, NULL, 'female', 5, NULL, '', 0, '', '', '0', '', 0, 0, 0, '1983-03-11', 0, 0, 0, 0),
+(47, NULL, 0x3a3a31, 'gaurav8419', 'c22207dea546269b923f39804aad6a8a91c090e9', NULL, 'gauravsingh.8026@gmail.com', NULL, NULL, NULL, NULL, 1583411810, 1583411810, 1, 'Gaurav', 'Singh', NULL, '9038647079', NULL, NULL, 5, NULL, '4 no. rail gate, (Texmaco)', 0, 'Kolkata', 'West Bengal', '700056', '', 0, 0, 0, '0000-00-00', 0, 0, 0, 0),
+(48, NULL, 0x3139322e3136382e302e313039, 'payel123', '09149836a3119ab0e85758dd49e34e6d5b6315b6', NULL, 'payel@gmail.com', NULL, NULL, NULL, NULL, 1584003994, 1584003994, 1, 'PAYEL', 'BHATTACHERJEE', NULL, '9830123456', NULL, 'female', 1, NULL, 'ICHAPUR', 0, 'North 24 Parganas', 'West Bengal', '700000', '', 1, 0, 0, '0000-00-00', 0, 0, 0, 0),
+(49, 0x3a3a31, 0x3a3a31, 'test', 'e642201486103a9e5fb4daa930e6febce7a2b9d2', NULL, 'test@gmail.com', NULL, NULL, NULL, NULL, 1585052354, 1585053284, 1, 'test', 'test', NULL, '1234567890', NULL, 'male', 2, NULL, 'kolkata', 0, 'Kolkata', 'West Bengal', '700710', '', 1, 0, 0, '0000-00-00', 0, 0, 0, 0),
+(50, NULL, 0x3a3a31, 'abc123', '6778f6fbd8e21cfac3c1ce4dc860431a4dfbb462', NULL, 'abc@gmail.com', NULL, NULL, NULL, NULL, 1585834442, 1585834442, 1, 'abc', 'xyz', NULL, '1234567890', NULL, 'male', 2, NULL, 'kolkata', 0, 'Kolkata', 'West Bengal', '700710', '', 1, 0, 0, '0000-00-00', 0, 0, 0, 0),
+(51, 0x3a3a31, 0x3a3a31, 'xyz123', '7e65b78a579ae59cfba8d83226ac5cb58c0561f3', NULL, 'xyz@gmail.com', NULL, NULL, NULL, NULL, 1585834674, 1587728955, 1, 'xyz', 'xyz', NULL, '1234567890', NULL, 'male', 5, NULL, 'kolkata', 0, 'Kolkata', 'West Bengal', '700710', '', 1, 0, 0, '0000-00-00', 0, 0, 0, 39),
+(52, NULL, 0x3130332e37352e3136322e313830, 'payel12345', 'be44534f3098c74bc013c343b4048e566b266a3f', NULL, 'pb@gmail.com', NULL, NULL, NULL, NULL, 1589060601, 1589060601, 1, 'PAYEL', 'BHATTACHERJEE', NULL, '9830123123', NULL, 'female', 1, NULL, 'ICHAPUR, NORTH 24 PGS, WEST BENGAL', 0, '', '', '0', '', 1, 0, 0, '0000-00-00', 0, 0, 0, 0),
+(53, NULL, 0x3130332e3134342e3137332e3138, 'qqqqqq', 'c4604834a170806e8b1dc9dd7d3e2353df692c48', NULL, '', NULL, NULL, NULL, NULL, 1589649832, 1589649832, 1, 'sssss', 'ttttt', NULL, '', NULL, 'male', 1, NULL, '', 0, 'Kollam', 'Kerala', '232424', '', 1, 0, 0, '0000-00-00', 0, 0, 0, 0),
+(54, NULL, 0x3130332e37352e3136322e313832, 'aqaqaq', 'a5157192645e912488d6b64d6275f99a5b0e6727', NULL, 'xyz@abc.com', NULL, NULL, NULL, NULL, 1591809412, 1591809412, 1, 'FDFDFDF', 'FCGFBGFGF', NULL, 'FBGFGFGF', NULL, 'male', 3, NULL, 'fsdfsfsf', 1, 'Champhai', 'Mizoram', '214748', '', 1, 0, 0, '0000-00-00', 0, 0, 0, 0),
+(55, NULL, 0x3130332e37352e3136322e313832, 'ssssss', '695bf486fbf3cb2f54cf93eedb6a72aa801eae62', NULL, 'abc@xyz.com', NULL, NULL, NULL, NULL, 1591809543, 1591809543, 1, 'FDFDF', 'SDXSCDS', NULL, 'CSDCSDFCSD', NULL, 'male', 3, NULL, 'ddfdff', 1, 'Bhojpur', 'Bihar', '242424', '', 1, 0, 0, '0000-00-00', 0, 0, 0, 0),
+(56, NULL, 0x3130332e37352e3136322e313832, 'xxxxx', '50e8c86317fa3b7707bab6f4ea9b4b6f6c7a3539', NULL, 'aaa@bbb.com', NULL, NULL, NULL, NULL, 1592230722, 1592230722, 1, 'FGDGDFG', 'FFGFGF', NULL, 'DGXGFFXG', NULL, 'female', 2, NULL, 'FDFDFVG', 0, 'North and Middle Andama', 'Andaman and Nicobar Island (UT)', '214748', '', 1, 0, 0, '0000-00-00', 0, 0, 0, 0),
+(57, NULL, 0x3a3a31, 'test123', 'a081e9d3cb3efb26d9fe4139fe7653792a0780f4', NULL, 'test555@gmail.com', NULL, NULL, NULL, NULL, 1592319174, 1592319174, 1, 'Test 555', 'Test1 555', NULL, '1234567890', NULL, 'male', 3, NULL, 'kolkata', 1, 'Kolkata', 'West Bengal', '123456', '', 1, 0, 0, '0000-00-00', 0, 0, 0, 0),
+(58, NULL, 0x3a3a31, 'imcoder', '10238d9a020851aef704b79d0522b9604227e91c', NULL, 'gauravsingh.8026@hotmail.com', NULL, NULL, NULL, NULL, 1592811030, 1592811030, 1, 'Gaurav', 'Singh', NULL, '9038647079', NULL, 'male', 3, NULL, '4 no. rail gate, (Texmaco)', 3, 'Kolkata', 'West Bengal', '700056', '', 1, 0, 0, '1991-08-26', 0, 0, 0, 0);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `mcs_users_query`
+--
+
+CREATE TABLE `mcs_users_query` (
+  `id` int(11) NOT NULL,
+  `token_id` varchar(30) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `first_name` varchar(50) NOT NULL,
+  `last_name` varchar(50) NOT NULL,
+  `email` varchar(50) NOT NULL,
+  `contact` bigint(10) NOT NULL,
+  `create_date` datetime NOT NULL,
+  `update_date` datetime NOT NULL,
+  `update_by` int(10) NOT NULL,
+  `status` enum('Open','Close') NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+--
+-- Dumping data for table `mcs_users_query`
+--
+
+INSERT INTO `mcs_users_query` (`id`, `token_id`, `user_id`, `first_name`, `last_name`, `email`, `contact`, `create_date`, `update_date`, `update_by`, `status`) VALUES
+(44, 'OHEAWZL3O3', 51, 'Test', 'Testa', 'xyz@gmail.com', 1234567890, '2020-04-21 18:52:16', '2020-04-24 17:31:23', 0, 'Close'),
+(45, 'EOALZOEAO6', 0, 'Rahul', 'Das', 'kng.rd.rahul786@gmail.com', 8981481176, '2020-04-22 17:36:19', '0000-00-00 00:00:00', 0, 'Open'),
+(46, 'ZOSA3OSWWS', 51, 'Rahul', 'Das', 'xyz@gmail.com', 8981481176, '2020-04-22 17:39:41', '0000-00-00 00:00:00', 0, 'Open'),
+(47, '6W3L3LOH6', 0, 'Rahul', 'Das', 'kng.rd.rahul786@gmail.com', 8981481176, '2020-04-24 17:08:06', '0000-00-00 00:00:00', 0, 'Open'),
+(48, 'S3OLE6LHH', 0, 'Rahul', 'Das', 'kng.rd.rahul786@gmail.com', 8981481176, '2020-04-24 17:08:18', '2020-04-24 17:17:16', 0, 'Open'),
+(49, '6HSSL6AW6O', 48, 'PAYEL', 'BHATTACHERJEE', 'payel@gmail.com', 9830123456, '2020-05-30 01:40:02', '0000-00-00 00:00:00', 0, 'Open'),
+(50, 'AO3ZL6SH', 49, 'Text', 'xyz', 'test@gmail.com', 1234567890, '2020-06-01 13:02:50', '0000-00-00 00:00:00', 0, 'Open'),
+(51, '6WEHAZSLW', 45, 'XYZ', 'XYZ', 'hjyznwwdzs_1583316828@tfbnw.net', 1234567890, '2020-06-01 13:07:57', '2020-06-01 14:01:10', 0, 'Close'),
+(52, 'ELAHZHLHA', 45, 'XYZ', 'XYZ', 'hjyznwwdzs_1583316828@tfbnw.net', 1234567890, '2020-06-01 13:42:07', '2020-06-02 15:56:29', 0, 'Open'),
+(53, 'AZHHZZHLH6', 45, 'William', 'Wongsen', 'hjyznwwdzs_1583316828@tfbnw.net', 1234567890, '2020-06-01 13:55:44', '0000-00-00 00:00:00', 0, 'Open');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `mcs_users_query_msg`
+--
+
+CREATE TABLE `mcs_users_query_msg` (
+  `id` int(11) NOT NULL,
+  `query_id` int(11) NOT NULL,
+  `token_id` varchar(30) NOT NULL,
+  `query` text NOT NULL,
+  `upd_file` varchar(100) NOT NULL,
+  `create_date` datetime NOT NULL,
+  `create_by` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+--
+-- Dumping data for table `mcs_users_query_msg`
+--
+
+INSERT INTO `mcs_users_query_msg` (`id`, `query_id`, `token_id`, `query`, `upd_file`, `create_date`, `create_by`) VALUES
+(10, 44, 'OHEAWZL3O3', 'This is only for test', '3143320200424170818.jpg', '2020-04-21 18:52:16', 0),
+(46, 44, 'OHEAWZL3O3', '<p>Hello</p>', '', '2020-04-21 20:35:44', 1),
+(47, 45, 'EOALZOEAO6', 'adsfasfasdfasdf', '', '2020-04-22 17:36:19', 0),
+(48, 46, 'ZOSA3OSWWS', 'dfgdgsdgfsdgsd', '', '2020-04-22 17:39:41', 0),
+(50, 44, 'OHEAWZL3O3', 'Test from user side.', '', '2020-04-22 18:40:57', 0),
+(51, 47, '6W3L3LOH6', 'fgdgdfg', '1079420200424170806.xlsx', '2020-04-24 17:08:06', 0),
+(52, 48, 'S3OLE6LHH', 'fgdgdfg', '3143320200424170818.jpg', '2020-04-24 17:08:18', 0),
+(53, 48, 'S3OLE6LHH', '<p>dfgsdgfdsgfdsf</p>', '6299120200424171716.jpg', '2020-04-24 17:17:16', 1),
+(54, 44, 'OHEAWZL3O3', 'cvdgdsfgsdgdfs', '', '2020-04-24 17:21:34', 0),
+(55, 44, 'OHEAWZL3O3', 'sdsfsdfsdf', '1466620200424172257.jpg', '2020-04-24 17:22:57', 0),
+(56, 49, '6HSSL6AW6O', 'TESTING MY QUERY FUNCTIONALITY.', '', '2020-05-30 01:40:02', 0),
+(57, 50, 'AO3ZL6SH', 'dfgsdgfsdgfsdfg', '9077420200601130250.jpg', '2020-06-01 13:02:50', 0),
+(58, 51, '6WEHAZSLW', 'test query', '3377620200601130757.jpg', '2020-06-01 13:07:57', 0),
+(59, 51, '6WEHAZSLW', '<p>ghdfhdhdfhg</p>', '', '2020-06-01 13:34:25', 1),
+(60, 51, '6WEHAZSLW', 'gdhdfghdghfdfgh', '', '2020-06-01 13:40:34', 0),
+(61, 52, 'ELAHZHLHA', 'dssdfgdsgfdsgf', '', '2020-06-01 13:42:07', 0),
+(62, 53, 'AZHHZZHLH6', 'Test Now', '', '2020-06-01 13:55:44', 0),
+(63, 52, 'ELAHZHLHA', '<p>test</p>', '', '2020-06-02 15:51:02', 1),
+(64, 52, 'ELAHZHLHA', 'hello', '', '2020-06-02 15:56:29', 0);
 
 -- --------------------------------------------------------
 
@@ -2433,15 +2680,13 @@ INSERT INTO `mcs_users` (`id`, `last_ip_address`, `ip_address`, `username`, `pas
 -- Table structure for table `mcs_user_coupon`
 --
 
-DROP TABLE IF EXISTS `mcs_user_coupon`;
-CREATE TABLE IF NOT EXISTS `mcs_user_coupon` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_user_coupon` (
+  `id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
   `coupon_code` varchar(200) NOT NULL,
   `create_date` datetime NOT NULL,
   `use_date` datetime NOT NULL,
-  `valid_up_to` datetime NOT NULL,
-  PRIMARY KEY (`id`)
+  `valid_up_to` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 -- --------------------------------------------------------
@@ -2450,337 +2695,22 @@ CREATE TABLE IF NOT EXISTS `mcs_user_coupon` (
 -- Table structure for table `mcs_user_logins`
 --
 
-DROP TABLE IF EXISTS `mcs_user_logins`;
-CREATE TABLE IF NOT EXISTS `mcs_user_logins` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `mcs_user_logins` (
+  `id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
   `company_id` int(11) DEFAULT NULL,
   `ip_address` varbinary(16) NOT NULL,
   `login` varchar(100) NOT NULL,
-  `time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=316 DEFAULT CHARSET=utf8;
+  `time` timestamp NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
 -- Dumping data for table `mcs_user_logins`
 --
 
 INSERT INTO `mcs_user_logins` (`id`, `user_id`, `company_id`, `ip_address`, `login`, `time`) VALUES
-(1, 1, NULL, 0x3a3a31, 'owner', '2020-01-07 05:28:47'),
-(2, 1, NULL, 0x3a3a31, 'owner', '2020-01-07 11:27:40'),
-(3, 1, NULL, 0x3a3a31, 'owner', '2020-01-07 13:17:16'),
-(4, 1, NULL, 0x3a3a31, 'owner', '2020-01-09 06:01:46'),
-(5, 1, NULL, 0x3a3a31, 'owner', '2020-01-16 05:40:37'),
-(6, 1, NULL, 0x3a3a31, 'owner', '2020-01-16 08:05:21'),
-(7, 1, NULL, 0x3a3a31, 'owner', '2020-01-21 10:40:09'),
-(8, 1, NULL, 0x3a3a31, 'owner', '2020-01-21 11:32:14'),
-(9, 1, NULL, 0x3a3a31, 'owner', '2020-01-21 13:09:04'),
-(10, 1, NULL, 0x3a3a31, 'owner', '2020-01-21 13:16:06'),
-(11, 1, NULL, 0x3a3a31, 'owner', '2020-01-21 13:27:52'),
-(12, 1, NULL, 0x3a3a31, 'owner', '2020-01-22 05:25:00'),
-(13, 1, NULL, 0x3a3a31, 'owner', '2020-01-22 05:25:25'),
-(14, 1, NULL, 0x3a3a31, 'owner', '2020-01-22 05:40:06'),
-(15, 1, NULL, 0x3a3a31, 'owner', '2020-01-22 05:40:27'),
-(16, 1, NULL, 0x3a3a31, 'owner', '2020-01-22 05:40:34'),
-(17, 1, NULL, 0x3a3a31, 'owner', '2020-01-22 05:49:57'),
-(18, 1, NULL, 0x3a3a31, 'owner', '2020-01-22 05:50:27'),
-(19, 1, NULL, 0x3a3a31, 'owner', '2020-01-22 05:52:18'),
-(20, 1, NULL, 0x3a3a31, 'owner', '2020-01-22 05:56:29'),
-(21, 1, NULL, 0x3a3a31, 'owner', '2020-01-22 06:08:42'),
-(22, 1, NULL, 0x3a3a31, 'owner', '2020-01-22 06:16:18'),
-(23, 1, NULL, 0x3a3a31, 'owner', '2020-01-22 06:22:38'),
-(24, 1, NULL, 0x3a3a31, 'owner', '2020-01-22 06:53:01'),
-(25, 1, NULL, 0x3a3a31, 'owner', '2020-01-22 07:04:56'),
-(26, 1, NULL, 0x3a3a31, 'owner', '2020-01-22 08:04:06'),
-(27, 1, NULL, 0x3a3a31, 'owner', '2020-01-22 09:29:26'),
-(28, 1, NULL, 0x3a3a31, 'owner', '2020-01-22 09:30:54'),
-(29, 1, NULL, 0x3a3a31, 'owner', '2020-01-22 09:32:16'),
-(30, 1, NULL, 0x3a3a31, 'owner', '2020-01-22 09:32:40'),
-(31, 1, NULL, 0x3a3a31, 'owner', '2020-01-22 09:34:54'),
-(32, 1, NULL, 0x3a3a31, 'owner', '2020-01-22 13:21:50'),
-(33, 1, NULL, 0x3a3a31, 'owner', '2020-01-24 07:36:55'),
-(34, 1, NULL, 0x3a3a31, 'owner', '2020-01-24 10:03:29'),
-(35, 1, NULL, 0x3a3a31, 'owner', '2020-01-24 10:11:42'),
-(36, 1, NULL, 0x3a3a31, 'owner', '2020-01-24 10:37:02'),
-(37, 1, NULL, 0x3a3a31, 'owner', '2020-01-27 05:18:36'),
-(38, 1, NULL, 0x3a3a31, 'owner', '2020-01-27 05:39:31'),
-(39, 1, NULL, 0x3a3a31, 'owner', '2020-01-27 05:43:30'),
-(40, 1, NULL, 0x3a3a31, 'owner', '2020-01-27 05:49:30'),
-(41, 1, NULL, 0x3a3a31, 'owner', '2020-01-27 05:57:37'),
-(42, 1, NULL, 0x3a3a31, 'owner', '2020-01-27 10:09:24'),
-(43, 1, NULL, 0x3a3a31, 'owner', '2020-01-28 05:00:47'),
-(44, 1, NULL, 0x3a3a31, 'owner', '2020-01-28 05:09:02'),
-(45, 1, NULL, 0x3a3a31, 'owner', '2020-01-28 05:28:46'),
-(46, 1, NULL, 0x3a3a31, 'owner', '2020-01-28 07:40:49'),
-(47, 1, NULL, 0x3a3a31, 'owner', '2020-01-30 05:05:19'),
-(48, 1, NULL, 0x3a3a31, 'owner', '2020-01-30 05:08:27'),
-(49, 1, NULL, 0x3a3a31, 'owner', '2020-01-30 06:22:21'),
-(50, 1, NULL, 0x3a3a31, 'owner', '2020-01-30 06:48:44'),
-(51, 1, NULL, 0x3a3a31, 'owner', '2020-01-30 06:48:53'),
-(52, 1, NULL, 0x3a3a31, 'owner', '2020-01-30 06:56:13'),
-(53, 1, NULL, 0x3a3a31, 'owner', '2020-01-30 06:59:28'),
-(54, 1, NULL, 0x3a3a31, 'owner', '2020-01-30 06:59:47'),
-(55, 1, NULL, 0x3a3a31, 'owner', '2020-01-30 07:02:02'),
-(56, 1, NULL, 0x3a3a31, 'owner', '2020-01-30 07:02:19'),
-(57, 1, NULL, 0x3a3a31, 'owner', '2020-01-30 07:03:26'),
-(58, 1, NULL, 0x3a3a31, 'owner', '2020-01-30 07:04:33'),
-(59, 1, NULL, 0x3a3a31, 'owner', '2020-01-30 07:06:36'),
-(60, 1, NULL, 0x3a3a31, 'owner', '2020-01-30 08:10:15'),
-(61, 1, NULL, 0x3a3a31, 'owner', '2020-01-30 09:14:27'),
-(62, 1, NULL, 0x3a3a31, 'owner', '2020-01-30 09:15:43'),
-(63, 1, NULL, 0x3a3a31, 'owner', '2020-01-30 10:08:08'),
-(64, 1, NULL, 0x3a3a31, 'owner', '2020-01-30 10:48:57'),
-(65, 1, NULL, 0x3a3a31, 'owner', '2020-01-30 10:52:05'),
-(66, 1, NULL, 0x3a3a31, 'owner', '2020-01-30 10:55:02'),
-(67, 1, NULL, 0x3a3a31, 'owner', '2020-01-30 10:56:18'),
-(68, 1, NULL, 0x3a3a31, 'owner', '2020-01-30 10:56:35'),
-(69, 1, NULL, 0x3a3a31, 'owner', '2020-01-30 10:57:53'),
-(70, 1, NULL, 0x3a3a31, 'owner', '2020-01-30 11:00:47'),
-(71, 23, NULL, 0x3a3a31, 'rahul', '2020-01-30 11:16:26'),
-(72, 23, NULL, 0x3a3a31, 'rahul', '2020-01-30 12:14:31'),
-(73, 1, NULL, 0x3a3a31, 'owner', '2020-01-30 12:17:50'),
-(74, 1, NULL, 0x3a3a31, 'owner', '2020-01-30 12:49:57'),
-(75, 1, NULL, 0x3a3a31, 'owner', '2020-01-30 13:02:03'),
-(76, 1, NULL, 0x3a3a31, 'owner', '2020-01-31 05:17:29'),
-(77, 1, NULL, 0x3a3a31, 'owner', '2020-01-31 05:18:15'),
-(78, 23, NULL, 0x3a3a31, 'rahul', '2020-01-31 05:33:15'),
-(79, 1, NULL, 0x3a3a31, 'owner', '2020-01-31 06:08:26'),
-(80, 1, NULL, 0x3a3a31, 'owner', '2020-01-31 10:53:10'),
-(81, 23, NULL, 0x3a3a31, 'rahul', '2020-01-31 10:53:28'),
-(82, 1, NULL, 0x3a3a31, 'owner', '2020-02-03 05:16:51'),
-(83, 23, NULL, 0x3a3a31, 'rahul', '2020-02-03 05:59:06'),
-(84, 1, NULL, 0x3a3a31, 'owner', '2020-02-03 06:04:43'),
-(85, 1, NULL, 0x3a3a31, 'owner', '2020-02-03 06:39:49'),
-(86, 1, NULL, 0x3a3a31, 'owner', '2020-02-03 08:13:13'),
-(87, 23, NULL, 0x3a3a31, 'rahul', '2020-02-03 10:23:27'),
-(88, 23, NULL, 0x3a3a31, 'rahul', '2020-02-03 11:05:27'),
-(89, 1, NULL, 0x3a3a31, 'owner', '2020-02-03 12:06:32'),
-(90, 1, NULL, 0x3a3a31, 'owner', '2020-02-03 12:44:19'),
-(91, 23, NULL, 0x3a3a31, 'rahul', '2020-02-03 13:08:36'),
-(92, 1, NULL, 0x3a3a31, 'owner', '2020-02-04 05:14:58'),
-(93, 23, NULL, 0x3a3a31, 'rahul', '2020-02-04 05:15:25'),
-(94, 1, NULL, 0x3a3a31, 'owner', '2020-02-04 05:18:22'),
-(95, 1, NULL, 0x3a3a31, 'owner', '2020-02-04 05:50:19'),
-(96, 23, NULL, 0x3a3a31, 'rahul', '2020-02-04 08:35:06'),
-(97, 1, NULL, 0x3a3a31, 'owner', '2020-02-04 09:56:55'),
-(98, 1, NULL, 0x3a3a31, 'owner', '2020-02-05 05:27:23'),
-(99, 1, NULL, 0x3a3a31, 'owner', '2020-02-05 05:33:53'),
-(100, 1, NULL, 0x3a3a31, 'owner', '2020-02-05 05:36:04'),
-(101, 23, NULL, 0x3a3a31, 'rahul', '2020-02-05 05:36:28'),
-(102, 23, NULL, 0x3a3a31, 'rahul', '2020-02-05 06:58:38'),
-(103, 1, NULL, 0x3a3a31, 'owner', '2020-02-05 06:58:48'),
-(104, 23, NULL, 0x3a3a31, 'rahul', '2020-02-05 09:42:43'),
-(105, 1, NULL, 0x3a3a31, 'owner', '2020-02-05 11:05:47'),
-(106, 1, NULL, 0x3a3a31, 'owner', '2020-02-05 11:26:38'),
-(107, 1, NULL, 0x3a3a31, 'owner', '2020-02-05 11:29:05'),
-(108, 1, NULL, 0x3a3a31, 'owner', '2020-02-05 12:38:46'),
-(109, 1, NULL, 0x3a3a31, 'owner', '2020-02-05 12:42:18'),
-(110, 1, NULL, 0x3a3a31, 'owner', '2020-02-05 12:49:05'),
-(111, 1, NULL, 0x3a3a31, 'owner', '2020-02-05 12:53:32'),
-(112, 1, NULL, 0x3a3a31, 'owner', '2020-02-05 12:54:41'),
-(113, 1, NULL, 0x3a3a31, 'owner', '2020-02-06 05:26:53'),
-(114, 1, NULL, 0x3a3a31, 'owner', '2020-02-06 05:34:45'),
-(115, 1, NULL, 0x3a3a31, 'owner', '2020-02-06 05:34:45'),
-(116, 23, NULL, 0x3a3a31, 'rahul', '2020-02-06 05:37:09'),
-(117, 1, NULL, 0x3a3a31, 'owner', '2020-02-06 06:11:41'),
-(118, 1, NULL, 0x3a3a31, 'owner', '2020-02-06 07:55:51'),
-(119, 23, NULL, 0x3a3a31, 'rahul', '2020-02-06 09:41:39'),
-(120, 1, NULL, 0x3a3a31, 'owner', '2020-02-07 05:17:01'),
-(121, 23, NULL, 0x3a3a31, 'rahul', '2020-02-07 05:17:26'),
-(122, 1, NULL, 0x3a3a31, 'owner', '2020-02-07 05:21:33'),
-(123, 1, NULL, 0x3a3a31, 'owner', '2020-02-07 05:35:29'),
-(124, 1, NULL, 0x3a3a31, 'owner', '2020-02-07 06:28:26'),
-(125, 1, NULL, 0x3a3a31, 'owner', '2020-02-07 09:52:21'),
-(126, 1, NULL, 0x3a3a31, 'owner', '2020-02-07 12:41:36'),
-(127, 1, NULL, 0x3a3a31, 'owner', '2020-02-10 07:08:41'),
-(128, 1, NULL, 0x3a3a31, 'owner', '2020-02-10 07:09:55'),
-(129, 23, NULL, 0x3a3a31, 'rahul', '2020-02-10 07:10:14'),
-(130, 23, NULL, 0x3a3a31, 'rahul', '2020-02-10 07:17:35'),
-(131, 1, NULL, 0x3a3a31, 'owner', '2020-02-10 07:50:02'),
-(132, 23, NULL, 0x3a3a31, 'rahul', '2020-02-10 11:15:29'),
-(133, 1, NULL, 0x3a3a31, 'owner', '2020-02-10 11:18:12'),
-(134, 1, NULL, 0x3a3a31, 'owner', '2020-02-11 05:37:11'),
-(135, 23, NULL, 0x3a3a31, 'rahul', '2020-02-11 05:37:21'),
-(136, 1, NULL, 0x3a3a31, 'owner', '2020-02-11 05:47:31'),
-(137, 1, NULL, 0x3a3a31, 'owner', '2020-02-11 07:17:01'),
-(138, 1, NULL, 0x3a3a31, 'owner', '2020-02-11 10:03:54'),
-(139, 1, NULL, 0x3a3a31, 'owner', '2020-02-12 05:39:07'),
-(140, 1, NULL, 0x3a3a31, 'owner', '2020-02-12 05:51:22'),
-(141, 1, NULL, 0x3a3a31, 'owner', '2020-02-12 06:27:18'),
-(142, 23, NULL, 0x3a3a31, 'rahul', '2020-02-12 07:54:15'),
-(143, 1, NULL, 0x3a3a31, 'owner', '2020-02-12 13:19:02'),
-(144, 1, NULL, 0x3a3a31, 'owner', '2020-02-13 05:44:49'),
-(145, 1, NULL, 0x3a3a31, 'owner', '2020-02-13 06:02:17'),
-(146, 23, NULL, 0x3a3a31, 'rahul', '2020-02-13 06:02:42'),
-(147, 1, NULL, 0x3a3a31, 'owner', '2020-02-13 06:03:48'),
-(148, 1, NULL, 0x3a3a31, 'owner', '2020-02-13 06:47:22'),
-(149, 1, NULL, 0x3a3a31, 'owner', '2020-02-13 13:06:06'),
-(150, 1, NULL, 0x3a3a31, 'owner', '2020-02-14 06:05:40'),
-(151, 1, NULL, 0x3a3a31, 'owner', '2020-02-14 06:39:18'),
-(152, 1, NULL, 0x3a3a31, 'owner', '2020-02-14 06:48:30'),
-(153, 23, NULL, 0x3a3a31, 'rahul', '2020-02-14 09:10:20'),
-(154, 1, NULL, 0x3a3a31, 'owner', '2020-02-14 10:09:36'),
-(155, 1, NULL, 0x3a3a31, 'owner', '2020-02-14 10:34:17'),
-(156, 1, NULL, 0x3a3a31, 'owner', '2020-02-17 05:16:13'),
-(157, 23, NULL, 0x3a3a31, 'rahul', '2020-02-17 05:16:46'),
-(158, 1, NULL, 0x3a3a31, 'owner', '2020-02-17 05:25:05'),
-(159, 1, NULL, 0x3a3a31, 'owner', '2020-02-17 05:53:55'),
-(160, 1, NULL, 0x3a3a31, 'owner', '2020-02-18 05:15:38'),
-(161, 1, NULL, 0x3a3a31, 'owner', '2020-02-18 05:32:56'),
-(162, 1, NULL, 0x3a3a31, 'owner', '2020-02-18 05:59:50'),
-(163, 23, NULL, 0x3a3a31, 'rahul', '2020-02-18 06:26:57'),
-(164, 23, NULL, 0x3a3a31, 'rahul', '2020-02-18 12:51:07'),
-(165, 1, NULL, 0x3a3a31, 'owner', '2020-02-18 13:07:05'),
-(166, 1, NULL, 0x3a3a31, 'owner', '2020-02-19 05:23:50'),
-(167, 23, NULL, 0x3a3a31, 'rahul', '2020-02-19 05:25:25'),
-(168, 1, NULL, 0x3a3a31, 'owner', '2020-02-19 07:09:05'),
-(169, 1, NULL, 0x3a3a31, 'owner', '2020-02-19 10:16:17'),
-(170, 1, NULL, 0x3a3a31, 'owner', '2020-02-20 05:31:41'),
-(171, 1, NULL, 0x3a3a31, 'owner', '2020-02-20 05:45:53'),
-(172, 23, NULL, 0x3a3a31, 'rahul', '2020-02-20 11:10:15'),
-(173, 23, NULL, 0x3a3a31, 'rahul', '2020-02-20 11:13:55'),
-(174, 1, NULL, 0x3a3a31, 'owner', '2020-02-21 06:04:16'),
-(175, 1, NULL, 0x3a3a31, 'owner', '2020-02-21 07:52:42'),
-(176, 1, NULL, 0x3a3a31, 'owner', '2020-02-21 08:05:55'),
-(177, 1, NULL, 0x3a3a31, 'owner', '2020-02-21 12:21:05'),
-(178, 23, NULL, 0x3a3a31, 'rahul', '2020-02-24 05:18:54'),
-(179, 1, NULL, 0x3a3a31, 'owner', '2020-02-24 05:20:09'),
-(180, 1, NULL, 0x3a3a31, 'owner', '2020-02-24 05:27:45'),
-(181, 1, NULL, 0x3a3a31, 'owner', '2020-02-24 05:35:59'),
-(182, 1, NULL, 0x3a3a31, 'owner', '2020-02-24 06:43:38'),
-(183, 1, NULL, 0x3a3a31, 'owner', '2020-02-24 07:07:17'),
-(184, 1, NULL, 0x3a3a31, 'owner', '2020-02-24 09:58:49'),
-(185, 1, NULL, 0x3a3a31, 'owner', '2020-02-25 05:51:28'),
-(186, 1, NULL, 0x3a3a31, 'owner', '2020-02-25 05:52:18'),
-(187, 1, NULL, 0x3a3a31, 'owner', '2020-02-25 06:17:17'),
-(188, 1, NULL, 0x3a3a31, 'owner', '2020-02-25 07:06:05'),
-(189, 1, NULL, 0x3a3a31, 'owner', '2020-02-25 09:46:25'),
-(190, 1, NULL, 0x3a3a31, 'owner', '2020-02-25 09:49:48'),
-(191, 1, NULL, 0x3a3a31, 'owner', '2020-02-25 10:12:13'),
-(192, 1, NULL, 0x3a3a31, 'owner', '2020-02-25 10:21:01'),
-(193, 1, NULL, 0x3a3a31, 'owner', '2020-02-26 05:21:16'),
-(194, 1, NULL, 0x3a3a31, 'owner', '2020-02-26 05:45:41'),
-(195, 1, NULL, 0x3a3a31, 'owner', '2020-02-26 06:19:41'),
-(196, 1, NULL, 0x3a3a31, 'owner', '2020-02-27 05:37:39'),
-(197, 1, NULL, 0x3a3a31, 'owner', '2020-02-27 05:40:45'),
-(198, 1, NULL, 0x3a3a31, 'owner', '2020-02-27 05:58:41'),
-(199, 1, NULL, 0x3a3a31, 'owner', '2020-02-27 06:24:33'),
-(200, 1, NULL, 0x3a3a31, 'owner', '2020-02-27 09:46:36'),
-(201, 1, NULL, 0x3a3a31, 'owner', '2020-02-27 12:48:28'),
-(202, 1, NULL, 0x3a3a31, 'owner', '2020-02-27 13:38:14'),
-(203, 1, NULL, 0x3a3a31, 'owner', '2020-02-28 05:15:51'),
-(204, 1, NULL, 0x3a3a31, 'owner', '2020-02-28 05:19:25'),
-(205, 1, NULL, 0x3a3a31, 'owner', '2020-02-28 05:52:21'),
-(206, 1, NULL, 0x3a3a31, 'owner', '2020-02-28 06:04:01'),
-(207, 1, NULL, 0x3a3a31, 'owner', '2020-02-28 11:21:05'),
-(208, 1, NULL, 0x3a3a31, 'owner', '2020-02-28 12:13:32'),
-(209, 1, NULL, 0x3a3a31, 'owner', '2020-03-02 05:12:05'),
-(210, 1, NULL, 0x3a3a31, 'owner', '2020-03-02 05:21:26'),
-(211, 1, NULL, 0x3a3a31, 'owner', '2020-03-02 05:54:37'),
-(212, 1, NULL, 0x3a3a31, 'owner', '2020-03-02 06:12:45'),
-(213, 1, NULL, 0x3a3a31, 'owner', '2020-03-02 13:36:03'),
-(214, 1, NULL, 0x3a3a31, 'owner', '2020-03-03 05:27:57'),
-(215, 1, NULL, 0x3a3a31, 'owner', '2020-03-03 06:32:00'),
-(216, 1, NULL, 0x3a3a31, 'owner', '2020-03-03 07:47:49'),
-(217, 1, NULL, 0x3a3a31, 'owner', '2020-03-03 07:48:11'),
-(218, 1, NULL, 0x3a3a31, 'owner', '2020-03-03 07:49:05'),
-(219, 1, NULL, 0x3a3a31, 'owner', '2020-03-03 08:31:08'),
-(220, 1, NULL, 0x3a3a31, 'owner', '2020-03-03 10:02:55'),
-(221, 1, NULL, 0x3a3a31, 'owner', '2020-03-03 10:04:18'),
-(222, 1, NULL, 0x3a3a31, 'owner', '2020-03-03 10:04:59'),
-(223, 1, NULL, 0x3a3a31, 'owner', '2020-03-03 10:05:39'),
-(224, 1, NULL, 0x3a3a31, 'owner', '2020-03-03 10:06:58'),
-(225, 1, NULL, 0x3a3a31, 'owner', '2020-03-03 10:07:04'),
-(226, 1, NULL, 0x3a3a31, 'owner', '2020-03-03 10:10:39'),
-(227, 1, NULL, 0x3a3a31, 'owner', '2020-03-03 10:12:52'),
-(228, 1, NULL, 0x3a3a31, 'owner', '2020-03-03 10:13:34'),
-(229, 1, NULL, 0x3a3a31, 'owner', '2020-03-03 10:13:59'),
-(230, 1, NULL, 0x3a3a31, 'owner', '2020-03-03 10:15:07'),
-(231, 1, NULL, 0x3a3a31, 'owner', '2020-03-03 10:17:57'),
-(232, 1, NULL, 0x3a3a31, 'owner', '2020-03-03 10:21:32'),
-(233, 1, NULL, 0x3a3a31, 'owner', '2020-03-03 10:22:25'),
-(234, 1, NULL, 0x3a3a31, 'owner', '2020-03-03 10:25:24'),
-(235, 1, NULL, 0x3a3a31, 'owner', '2020-03-03 10:33:04'),
-(236, 1, NULL, 0x3a3a31, 'owner', '2020-03-03 10:40:33'),
-(237, 1, NULL, 0x3a3a31, 'owner', '2020-03-03 10:42:57'),
-(238, 1, NULL, 0x3a3a31, 'owner', '2020-03-04 06:09:42'),
-(239, 1, NULL, 0x3a3a31, 'owner', '2020-03-04 06:16:35'),
-(240, 1, NULL, 0x3a3a31, 'owner', '2020-03-04 09:40:26'),
-(241, 46, NULL, 0x3a3a31, 'open7128', '2020-03-04 12:03:46'),
-(242, 1, NULL, 0x3a3a31, 'owner', '2020-03-04 12:57:52'),
-(243, 1, NULL, 0x3a3a31, 'owner', '2020-03-04 13:01:25'),
-(244, 1, NULL, 0x3a3a31, 'owner', '2020-03-04 13:14:29'),
-(245, 46, NULL, 0x3a3a31, 'open7128', '2020-03-04 13:16:34'),
-(246, 46, NULL, 0x3a3a31, 'open7128', '2020-03-04 13:17:13'),
-(247, 46, NULL, 0x3a3a31, 'open7128', '2020-03-04 13:17:38'),
-(248, 46, NULL, 0x3a3a31, 'open7128', '2020-03-04 13:27:43'),
-(249, 1, NULL, 0x3a3a31, 'owner', '2020-03-04 13:28:08'),
-(250, 1, NULL, 0x3a3a31, 'owner', '2020-03-04 13:32:21'),
-(251, 46, NULL, 0x3a3a31, 'open7128', '2020-03-04 13:32:57'),
-(252, 1, NULL, 0x3a3a31, 'owner', '2020-03-05 06:12:41'),
-(253, 1, NULL, 0x3a3a31, 'owner', '2020-03-05 07:43:01'),
-(254, 1, NULL, 0x3a3a31, 'owner', '2020-03-05 08:14:26'),
-(255, 1, NULL, 0x3a3a31, 'owner', '2020-03-05 09:28:39'),
-(256, 1, NULL, 0x3a3a31, 'owner', '2020-03-05 10:10:00'),
-(257, 1, NULL, 0x3a3a31, 'owner', '2020-03-05 12:59:37'),
-(258, 46, NULL, 0x3a3a31, 'open7128', '2020-03-05 13:02:06'),
-(259, 46, NULL, 0x3a3a31, 'open7128', '2020-03-05 13:02:27'),
-(260, 1, NULL, 0x3a3a31, 'owner', '2020-03-05 13:21:10'),
-(261, 1, NULL, 0x3a3a31, 'owner', '2020-03-06 07:37:35'),
-(262, 1, NULL, 0x3a3a31, 'owner', '2020-03-06 08:44:00'),
-(263, 1, NULL, 0x3a3a31, 'owner', '2020-03-06 10:59:07'),
-(264, 1, NULL, 0x3a3a31, 'owner', '2020-03-11 05:17:59'),
-(265, 1, NULL, 0x3a3a31, 'owner', '2020-03-11 05:31:14'),
-(266, 46, NULL, 0x3a3a31, 'open7128', '2020-03-11 05:58:31'),
-(267, 46, NULL, 0x3a3a31, 'open7128', '2020-03-11 06:48:12'),
-(268, 1, NULL, 0x3a3a31, 'owner', '2020-03-11 06:49:09'),
-(269, 1, NULL, 0x3a3a31, 'owner', '2020-03-11 07:46:59'),
-(270, 39, NULL, 0x3a3a31, 'biplab.das@mahiruho.com', '2020-03-11 13:31:49'),
-(271, 39, NULL, 0x3a3a31, 'biplab.das@mahiruho.com', '2020-03-11 13:40:33'),
-(272, 1, NULL, 0x3139322e3136382e302e313132, 'owner', '2020-03-12 06:30:56'),
-(273, 1, NULL, 0x3139322e3136382e302e313039, 'owner', '2020-03-12 06:51:10'),
-(274, 1, NULL, 0x3139322e3136382e302e313039, 'owner', '2020-03-12 07:08:12'),
-(275, 1, NULL, 0x3139322e3136382e302e313132, 'owner', '2020-03-12 07:29:15'),
-(276, 1, NULL, 0x3a3a31, 'owner', '2020-03-12 10:45:33'),
-(277, 1, NULL, 0x3139322e3136382e302e313031, 'owner', '2020-03-13 06:17:43'),
-(278, 1, NULL, 0x3139322e3136382e302e313038, 'owner', '2020-03-13 06:38:19'),
-(279, 1, NULL, 0x3139322e3136382e302e313039, 'owner', '2020-03-13 06:48:48'),
-(280, 1, NULL, 0x3139322e3136382e302e313034, 'owner', '2020-03-16 05:38:07'),
-(281, 1, NULL, 0x3a3a31, 'owner', '2020-03-16 09:30:32'),
-(282, 1, NULL, 0x3139322e3136382e302e313035, 'owner', '2020-03-18 05:28:21'),
-(283, 1, NULL, 0x3139322e3136382e302e313035, 'owner', '2020-03-18 05:56:34'),
-(284, 1, NULL, 0x3139322e3136382e302e313035, 'owner', '2020-03-18 06:17:11'),
-(285, 1, NULL, 0x3a3a31, 'owner', '2020-03-18 06:18:34'),
-(286, 1, NULL, 0x3a3a31, 'owner', '2020-03-18 08:46:13'),
-(287, 1, NULL, 0x3a3a31, 'owner', '2020-03-19 05:30:42'),
-(288, 1, NULL, 0x3139322e3136382e302e313133, 'owner', '2020-03-19 06:44:49'),
-(289, 1, NULL, 0x3a3a31, 'owner', '2020-03-20 05:27:32'),
-(290, 1, NULL, 0x3a3a31, 'owner', '2020-03-20 10:56:54'),
-(291, 1, NULL, 0x3a3a31, 'owner', '2020-03-24 06:45:39'),
-(292, 49, NULL, 0x3a3a31, 'test', '2020-03-24 12:19:57'),
-(293, 49, NULL, 0x3a3a31, 'test', '2020-03-24 12:34:44'),
-(294, 1, NULL, 0x3a3a31, 'owner', '2020-03-25 06:16:32'),
-(295, 1, NULL, 0x3a3a31, 'owner', '2020-03-26 06:19:17'),
-(296, 1, NULL, 0x3a3a31, 'owner', '2020-03-26 11:06:48'),
-(297, 1, NULL, 0x3a3a31, 'owner', '2020-03-30 05:24:33'),
-(298, 1, NULL, 0x3a3a31, 'owner', '2020-03-30 12:21:30'),
-(299, 1, NULL, 0x3a3a31, 'owner', '2020-03-31 09:28:39'),
-(300, 1, NULL, 0x3a3a31, 'owner', '2020-03-31 11:29:23'),
-(301, 1, NULL, 0x3a3a31, 'owner', '2020-04-01 06:07:39'),
-(302, 1, NULL, 0x3a3a31, 'owner', '2020-04-01 10:20:17'),
-(303, 1, NULL, 0x3a3a31, 'owner', '2020-04-01 12:45:28'),
-(304, 1, NULL, 0x3a3a31, 'owner', '2020-04-02 07:34:01'),
-(305, 1, NULL, 0x3a3a31, 'owner', '2020-04-03 05:34:26'),
-(306, 1, NULL, 0x3a3a31, 'owner', '2020-04-06 07:15:23'),
-(307, 1, NULL, 0x3a3a31, 'owner', '2020-04-06 10:52:32'),
-(308, 1, NULL, 0x3a3a31, 'owner', '2020-04-06 10:56:56'),
-(309, 1, NULL, 0x3a3a31, 'owner', '2020-04-07 06:47:32'),
-(310, 1, NULL, 0x3a3a31, 'owner', '2020-04-07 10:56:11'),
-(311, 1, NULL, 0x3a3a31, 'owner', '2020-04-08 05:22:07'),
-(312, 1, NULL, 0x3a3a31, 'owner', '2020-04-09 05:46:04'),
-(313, 1, NULL, 0x3a3a31, 'owner', '2020-04-09 08:24:06'),
-(314, 1, NULL, 0x3a3a31, 'owner', '2020-04-13 08:02:53'),
-(315, 1, NULL, 0x3a3a31, 'owner', '2020-04-13 08:04:39');
+(1, 1, NULL, 0x3a3a31, 'owner', '2020-07-30 14:43:30'),
+(2, 1, NULL, 0x3a3a31, 'owner', '2020-07-31 11:08:10');
 
 -- --------------------------------------------------------
 
@@ -2788,17 +2718,567 @@ INSERT INTO `mcs_user_logins` (`id`, `user_id`, `company_id`, `ip_address`, `log
 -- Table structure for table `tags`
 --
 
-DROP TABLE IF EXISTS `tags`;
-CREATE TABLE IF NOT EXISTS `tags` (
-  `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+CREATE TABLE `tags` (
+  `id` int(10) UNSIGNED NOT NULL,
   `slug` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
   `name` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
   `meta_keyword` text COLLATE utf8_unicode_ci NOT NULL,
   `meta_description` text COLLATE utf8_unicode_ci NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT '0000-00-00 00:00:00',
-  `updated_at` timestamp NOT NULL DEFAULT '0000-00-00 00:00:00',
-  PRIMARY KEY (`id`)
+  `updated_at` timestamp NOT NULL DEFAULT '0000-00-00 00:00:00'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `mcs_amenities`
+--
+ALTER TABLE `mcs_amenities`
+  ADD UNIQUE KEY `id` (`id`);
+
+--
+-- Indexes for table `mcs_bed`
+--
+ALTER TABLE `mcs_bed`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `mcs_booking`
+--
+ALTER TABLE `mcs_booking`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `mcs_booking_extra_expances`
+--
+ALTER TABLE `mcs_booking_extra_expances`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `mcs_booking_payment`
+--
+ALTER TABLE `mcs_booking_payment`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `mcs_booking_room`
+--
+ALTER TABLE `mcs_booking_room`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `mcs_booking_room_facility`
+--
+ALTER TABLE `mcs_booking_room_facility`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `mcs_category`
+--
+ALTER TABLE `mcs_category`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `mcs_category_facility`
+--
+ALTER TABLE `mcs_category_facility`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `mcs_chat`
+--
+ALTER TABLE `mcs_chat`
+  ADD UNIQUE KEY `id` (`id`);
+
+--
+-- Indexes for table `mcs_checkin_details`
+--
+ALTER TABLE `mcs_checkin_details`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `mcs_city`
+--
+ALTER TABLE `mcs_city`
+  ADD PRIMARY KEY (`DistCode`),
+  ADD KEY `StCode` (`StCode`);
+
+--
+-- Indexes for table `mcs_client`
+--
+ALTER TABLE `mcs_client`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `mcs_client_offer_condition`
+--
+ALTER TABLE `mcs_client_offer_condition`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `mcs_client_offer_condition_room_type`
+--
+ALTER TABLE `mcs_client_offer_condition_room_type`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `mcs_coupon`
+--
+ALTER TABLE `mcs_coupon`
+  ADD UNIQUE KEY `couponId` (`couponId`);
+
+--
+-- Indexes for table `mcs_date_format`
+--
+ALTER TABLE `mcs_date_format`
+  ADD UNIQUE KEY `id` (`id`);
+
+--
+-- Indexes for table `mcs_departments`
+--
+ALTER TABLE `mcs_departments`
+  ADD UNIQUE KEY `id` (`id`);
+
+--
+-- Indexes for table `mcs_document_types`
+--
+ALTER TABLE `mcs_document_types`
+  ADD UNIQUE KEY `id` (`id`);
+
+--
+-- Indexes for table `mcs_expenses`
+--
+ALTER TABLE `mcs_expenses`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `mcs_expense_categories`
+--
+ALTER TABLE `mcs_expense_categories`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `id` (`id`);
+
+--
+-- Indexes for table `mcs_facility`
+--
+ALTER TABLE `mcs_facility`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `mcs_groupdepartmentcoupon`
+--
+ALTER TABLE `mcs_groupdepartmentcoupon`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `mcs_groups`
+--
+ALTER TABLE `mcs_groups`
+  ADD UNIQUE KEY `id` (`id`);
+
+--
+-- Indexes for table `mcs_hotel_amenities`
+--
+ALTER TABLE `mcs_hotel_amenities`
+  ADD UNIQUE KEY `id` (`id`);
+
+--
+-- Indexes for table `mcs_hotel_category`
+--
+ALTER TABLE `mcs_hotel_category`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `mcs_hotel_image`
+--
+ALTER TABLE `mcs_hotel_image`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `mcs_hotel_master`
+--
+ALTER TABLE `mcs_hotel_master`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `mcs_login_attempts`
+--
+ALTER TABLE `mcs_login_attempts`
+  ADD UNIQUE KEY `id` (`id`);
+
+--
+-- Indexes for table `mcs_menu`
+--
+ALTER TABLE `mcs_menu`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `mcs_notifications`
+--
+ALTER TABLE `mcs_notifications`
+  ADD UNIQUE KEY `id` (`id`);
+
+--
+-- Indexes for table `mcs_other_charges`
+--
+ALTER TABLE `mcs_other_charges`
+  ADD UNIQUE KEY `id` (`id`);
+
+--
+-- Indexes for table `mcs_permissions`
+--
+ALTER TABLE `mcs_permissions`
+  ADD UNIQUE KEY `id` (`id`);
+
+--
+-- Indexes for table `mcs_room`
+--
+ALTER TABLE `mcs_room`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `mcs_room_type`
+--
+ALTER TABLE `mcs_room_type`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `mcs_settings`
+--
+ALTER TABLE `mcs_settings`
+  ADD UNIQUE KEY `setting_id` (`setting_id`);
+
+--
+-- Indexes for table `mcs_state`
+--
+ALTER TABLE `mcs_state`
+  ADD PRIMARY KEY (`StCode`);
+
+--
+-- Indexes for table `mcs_submenu`
+--
+ALTER TABLE `mcs_submenu`
+  ADD PRIMARY KEY (`submenu_id`);
+
+--
+-- Indexes for table `mcs_usercoupon`
+--
+ALTER TABLE `mcs_usercoupon`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `mcs_users`
+--
+ALTER TABLE `mcs_users`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `group_id` (`group_id`),
+  ADD KEY `group_id_2` (`group_id`,`company_id`);
+
+--
+-- Indexes for table `mcs_users_query`
+--
+ALTER TABLE `mcs_users_query`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `mcs_users_query_msg`
+--
+ALTER TABLE `mcs_users_query_msg`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `mcs_user_coupon`
+--
+ALTER TABLE `mcs_user_coupon`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `mcs_user_logins`
+--
+ALTER TABLE `mcs_user_logins`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tags`
+--
+ALTER TABLE `tags`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `mcs_amenities`
+--
+ALTER TABLE `mcs_amenities`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+
+--
+-- AUTO_INCREMENT for table `mcs_bed`
+--
+ALTER TABLE `mcs_bed`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
+-- AUTO_INCREMENT for table `mcs_booking`
+--
+ALTER TABLE `mcs_booking`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=72;
+
+--
+-- AUTO_INCREMENT for table `mcs_booking_extra_expances`
+--
+ALTER TABLE `mcs_booking_extra_expances`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `mcs_booking_payment`
+--
+ALTER TABLE `mcs_booking_payment`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=96;
+
+--
+-- AUTO_INCREMENT for table `mcs_booking_room`
+--
+ALTER TABLE `mcs_booking_room`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=128;
+
+--
+-- AUTO_INCREMENT for table `mcs_booking_room_facility`
+--
+ALTER TABLE `mcs_booking_room_facility`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `mcs_category`
+--
+ALTER TABLE `mcs_category`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+
+--
+-- AUTO_INCREMENT for table `mcs_category_facility`
+--
+ALTER TABLE `mcs_category_facility`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=73;
+
+--
+-- AUTO_INCREMENT for table `mcs_chat`
+--
+ALTER TABLE `mcs_chat`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=72;
+
+--
+-- AUTO_INCREMENT for table `mcs_checkin_details`
+--
+ALTER TABLE `mcs_checkin_details`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=78;
+
+--
+-- AUTO_INCREMENT for table `mcs_city`
+--
+ALTER TABLE `mcs_city`
+  MODIFY `DistCode` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=659;
+
+--
+-- AUTO_INCREMENT for table `mcs_client`
+--
+ALTER TABLE `mcs_client`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `mcs_client_offer_condition`
+--
+ALTER TABLE `mcs_client_offer_condition`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=54;
+
+--
+-- AUTO_INCREMENT for table `mcs_client_offer_condition_room_type`
+--
+ALTER TABLE `mcs_client_offer_condition_room_type`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=82;
+
+--
+-- AUTO_INCREMENT for table `mcs_coupon`
+--
+ALTER TABLE `mcs_coupon`
+  MODIFY `couponId` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
+
+--
+-- AUTO_INCREMENT for table `mcs_date_format`
+--
+ALTER TABLE `mcs_date_format`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- AUTO_INCREMENT for table `mcs_departments`
+--
+ALTER TABLE `mcs_departments`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=40;
+
+--
+-- AUTO_INCREMENT for table `mcs_document_types`
+--
+ALTER TABLE `mcs_document_types`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `mcs_expenses`
+--
+ALTER TABLE `mcs_expenses`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
+
+--
+-- AUTO_INCREMENT for table `mcs_expense_categories`
+--
+ALTER TABLE `mcs_expense_categories`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT for table `mcs_facility`
+--
+ALTER TABLE `mcs_facility`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
+
+--
+-- AUTO_INCREMENT for table `mcs_groupdepartmentcoupon`
+--
+ALTER TABLE `mcs_groupdepartmentcoupon`
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=135;
+
+--
+-- AUTO_INCREMENT for table `mcs_groups`
+--
+ALTER TABLE `mcs_groups`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- AUTO_INCREMENT for table `mcs_hotel_amenities`
+--
+ALTER TABLE `mcs_hotel_amenities`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=131;
+
+--
+-- AUTO_INCREMENT for table `mcs_hotel_category`
+--
+ALTER TABLE `mcs_hotel_category`
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=167;
+
+--
+-- AUTO_INCREMENT for table `mcs_hotel_image`
+--
+ALTER TABLE `mcs_hotel_image`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=145;
+
+--
+-- AUTO_INCREMENT for table `mcs_hotel_master`
+--
+ALTER TABLE `mcs_hotel_master`
+  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=68;
+
+--
+-- AUTO_INCREMENT for table `mcs_login_attempts`
+--
+ALTER TABLE `mcs_login_attempts`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `mcs_menu`
+--
+ALTER TABLE `mcs_menu`
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+
+--
+-- AUTO_INCREMENT for table `mcs_notifications`
+--
+ALTER TABLE `mcs_notifications`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `mcs_other_charges`
+--
+ALTER TABLE `mcs_other_charges`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `mcs_permissions`
+--
+ALTER TABLE `mcs_permissions`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+
+--
+-- AUTO_INCREMENT for table `mcs_room`
+--
+ALTER TABLE `mcs_room`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=73;
+
+--
+-- AUTO_INCREMENT for table `mcs_room_type`
+--
+ALTER TABLE `mcs_room_type`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=99;
+
+--
+-- AUTO_INCREMENT for table `mcs_settings`
+--
+ALTER TABLE `mcs_settings`
+  MODIFY `setting_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `mcs_state`
+--
+ALTER TABLE `mcs_state`
+  MODIFY `StCode` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
+
+--
+-- AUTO_INCREMENT for table `mcs_submenu`
+--
+ALTER TABLE `mcs_submenu`
+  MODIFY `submenu_id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=69;
+
+--
+-- AUTO_INCREMENT for table `mcs_usercoupon`
+--
+ALTER TABLE `mcs_usercoupon`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+
+--
+-- AUTO_INCREMENT for table `mcs_users`
+--
+ALTER TABLE `mcs_users`
+  MODIFY `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=59;
+
+--
+-- AUTO_INCREMENT for table `mcs_users_query`
+--
+ALTER TABLE `mcs_users_query`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=54;
+
+--
+-- AUTO_INCREMENT for table `mcs_users_query_msg`
+--
+ALTER TABLE `mcs_users_query_msg`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=65;
+
+--
+-- AUTO_INCREMENT for table `mcs_user_coupon`
+--
+ALTER TABLE `mcs_user_coupon`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `mcs_user_logins`
+--
+ALTER TABLE `mcs_user_logins`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `tags`
+--
+ALTER TABLE `tags`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

@@ -195,3 +195,6 @@ $route['admin/query/close'] = "Userquery_Controller/query_close";
 // start expenses //
 $route['admin/expenses'] = "Expenses";
 $route['admin/expenses/add_expense'] = "Expenses/add_expense";
+$route['admin/expenses/edit_expense/(:any)'] = "Expenses/edit_expense/$1";
+$route['admin/expenses/expense_note/(:any)'] = "Expenses/expense_note/$1";
+$route['admin/expenses/expense_actions'] = "Expenses/expense_actions";

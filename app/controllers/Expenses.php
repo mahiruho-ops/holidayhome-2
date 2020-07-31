@@ -18,22 +18,22 @@ class Expenses extends MY_Controller
 	public function index($id = null)
     {
     	
-        $this->sma->checkPermissions();
+        
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
         $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => lang('expenses')));
-        $meta = array('page_title' => lang('expenses'), 'bc' => $bc,'user_permission_id' => json_decode($this->controller_permission()));
-        $this->page_construct('purchases/expenses', $meta, $this->data);
+        $meta = array('page_title' => lang('expenses'), 'bc' => $bc);
+        $this->page_construct('expenses/expenses', $meta, $this->data);
     }
     public function getExpenses()
     {
-        $this->sma->checkPermissions('expenses');
-        $detail_link = anchor('purchases/expense_note/$1', '<i class="fa fa-file-text-o"></i> ' . lang('expense_note'), 'data-toggle="modal" data-target="#myModal2"');
-        $edit_link = anchor('purchases/edit_expense/$1', '<i class="fa fa-edit"></i> ' . lang('edit_expense'), 'data-toggle="modal" data-target="#myModal"');
+        
+        $detail_link = anchor('admin/expenses/expense_note/$1', '<i class="fa fa-file-text-o"></i> ' . lang('Expense_note'), 'data-toggle="modal" data-target="#myModal2"');
+        $edit_link = anchor('admin/expenses/edit_expense/$1', '<i class="fa fa-edit"></i> ' . lang('Edit_expense'), 'data-toggle="modal" data-target="#myModal"');
         //$attachment_link = '<a href="'.base_url('assets/uploads/$1').'" target="_blank"><i class="fa fa-chain"></i></a>';
-        $delete_link = "<a href='#' class='po' title='<b>" . $this->lang->line("delete_expense") . "</b>' data-content=\"<p>"
-        . lang('r_u_sure') . "</p><a class='btn btn-danger po-delete' href='" . site_url('purchases/delete_expense/$1') . "'>"
+        $delete_link = "<a href='#' class='po' title='<b>" . $this->lang->line("Delete_expense") . "</b>' data-content=\"<p>"
+        . lang('r_u_sure') . "</p><a class='btn btn-danger po-delete' href='" . site_url('admin/expenses/delete_expense/$1') . "'>"
         . lang('i_m_sure') . "</a> <button class='btn po-close'>" . lang('no') . "</button>\"  rel='popover'><i class=\"fa fa-trash-o\"></i> "
-        . lang('delete_expense') . "</a>";
+        . lang('Delete_expense') . "</a>";
         $action = '<div class="text-center"><div class="btn-group text-left">'
         . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
         . lang('actions') . ' <span class="caret"></span></button>
@@ -49,9 +49,7 @@ class Expenses extends MY_Controller
             ->from('expenses')
             ->join('expense_categories', 'expense_categories.id=expenses.category_id', 'left')
             ->group_by('expenses.id');
-        if (!$this->Owner && !$this->Admin && !$this->session->userdata('view_right')) {
             $this->datatables->where('created_by', $this->session->userdata('user_id'));
-        }
         //$this->datatables->edit_column("attachment", $attachment_link, "attachment");
         $this->datatables->add_column("Actions", $action, "id");
         echo $this->datatables->generate();
@@ -59,13 +57,13 @@ class Expenses extends MY_Controller
 
     public function expense_note($id = null)
     {
-        $expense = $this->purchases_model->getExpenseByID($id);
+        $expense = $this->Expense_model->getExpenseByID($id);
         $this->data['user'] = $this->site->getUser($expense->created_by);
-        $this->data['category'] = $expense->category_id ? $this->purchases_model->getExpenseCategoryByID($expense->category_id) : NULL;
-        $this->data['warehouse'] = $expense->warehouse_id ? $this->site->getWarehouseByID($expense->warehouse_id) : NULL;
+        $this->data['category'] = $expense->category_id ? $this->Expense_model->getExpenseCategoryByID($expense->category_id) : NULL;
+        
         $this->data['expense'] = $expense;
         $this->data['page_title'] = $this->lang->line("expense_note");
-        $this->load->view($this->theme . 'purchases/expense_note', $this->data);
+        $this->load->view($this->theme . 'expenses/expense_note', $this->data);
     }
     public function add_expense()
     {
@@ -89,7 +87,8 @@ class Expenses extends MY_Controller
                 'tax_rate' => $this->input->post('taxRate',true),
                 'tax_type' => $this->input->post('tax_type',true),
                 'tax_value' => $this->input->post('tax',true),
-                'total' => $this->input->post('total',true)
+                'total' => $this->input->post('total',true),
+                'client_id'=> $this->Client_id,
             );
             if ($_FILES['userfile']['size'] > 0) {
                 $this->load->library('upload');
@@ -130,8 +129,7 @@ class Expenses extends MY_Controller
     }
     public function edit_expense($id = null)
     {
-        $this->sma->checkPermissions('edit', true);
-        $this->load->helper('security');
+        
         if ($this->input->get('id')) {
             $id = $this->input->get('id');
         }
@@ -152,12 +150,13 @@ class Expenses extends MY_Controller
                 'created_by' => $this->session->userdata('user_id'),
                 'note' => $this->input->post('note', true),
                 'category_id' => $this->input->post('category', true),
-                'warehouse_id' => $this->input->post('warehouse', true),
+                
                 'expense_cost' => $this->input->post('expenseCost',true),
                 'tax_rate' => $this->input->post('taxRate',true),
                 'tax_type' => $this->input->post('tax_type',true),
                 'tax_value' => $this->input->post('tax',true),
-                'total' => $this->input->post('total',true)
+                'total' => $this->input->post('total',true),
+                'client_id'=> $this->Client_id,
             );
             if ($_FILES['userfile']['size'] > 0) {
                 $this->load->library('upload');
@@ -180,26 +179,26 @@ class Expenses extends MY_Controller
             $this->session->set_flashdata('error', validation_errors());
             redirect($_SERVER["HTTP_REFERER"]);
         }
-        if ($this->form_validation->run() == true && $this->purchases_model->updateExpense($id, $data)) {
+        if ($this->form_validation->run() == true && $this->Expense_model->updateExpense($id, $data)) {
             $this->session->set_flashdata('message', lang("expense_updated"));
-            redirect("purchases/expenses");
+            redirect("admin/expenses");
         } else {
             $this->data['error'] = (validation_errors() ? validation_errors() : $this->session->flashdata('error'));
-            $this->data['expense'] = $this->purchases_model->getExpenseByID($id);
-            $this->data['warehouses'] = $this->site->getAllWarehouses();
+            $this->data['expense'] = $this->Expense_model->getExpenseByID($id);
+            
             $this->data['modal_js'] = $this->site->modal_js();
-            $this->data['categories'] = $this->purchases_model->getExpenseCategories();
-            $this->load->view($this->theme . 'purchases/edit_expense', $this->data);
+            $this->data['categories'] = $this->Expense_model->getExpenseCategories();
+            $this->load->view($this->theme . 'expenses/edit_expense', $this->data);
         }
     }
     public function delete_expense($id = null)
     {
-        $this->sma->checkPermissions('delete', true);
+        
         if ($this->input->get('id')) {
             $id = $this->input->get('id');
         }
-        $expense = $this->purchases_model->getExpenseByID($id);
-        if ($this->purchases_model->deleteExpense($id)) {
+        $expense = $this->Expense_model->getExpenseByID($id);
+        if ($this->Expense_model->deleteExpense($id)) {
             if ($expense->attachment) {
                 unlink($this->upload_path . $expense->attachment);
             }
@@ -212,16 +211,21 @@ class Expenses extends MY_Controller
             $this->session->set_flashdata('warning', lang('access_denied'));
             redirect($_SERVER["HTTP_REFERER"]);
         }
+
         $this->form_validation->set_rules('form_action', lang("form_action"), 'required');
         if ($this->form_validation->run() == true) {
-            if (!empty($_POST['val'])) {
+        	//var_dump($_POST['val']);die();
                 if ($this->input->post('form_action') == 'delete') {
-                    $this->sma->checkPermissions('delete');
-                    foreach ($_POST['val'] as $id) {
-                        $this->purchases_model->deleteExpense($id);
-                    }
-                    $this->session->set_flashdata('message', $this->lang->line("expenses_deleted"));
-                    redirect($_SERVER["HTTP_REFERER"]);
+            		if (!empty($_POST['val'])) {
+	                    foreach ($_POST['val'] as $id) {
+	                        $this->Expense_model->deleteExpense($id);
+	                    }
+	                    $this->session->set_flashdata('message', "Expense deleted successfully");
+	                    redirect($_SERVER["HTTP_REFERER"]);
+                    } else {
+		                $this->session->set_flashdata('error',"No expense selected");
+		                redirect($_SERVER["HTTP_REFERER"]);
+		            }
                 }
                 if ($this->input->post('form_action') == 'export_excel' || $this->input->post('form_action') == 'export_pdf') {
                     $this->load->library('excel');
@@ -231,22 +235,42 @@ class Expenses extends MY_Controller
                     $this->excel->getActiveSheet()->SetCellValue('B1', lang('reference'));
                     $this->excel->getActiveSheet()->SetCellValue('C1', lang('amount'));
                     $this->excel->getActiveSheet()->SetCellValue('D1', lang('note'));
-                    $this->excel->getActiveSheet()->SetCellValue('E1', lang('created_by'));
+                    $this->excel->getActiveSheet()->SetCellValue('E1', "Category");
+                    $this->excel->getActiveSheet()->SetCellValue('F1', lang('created_by'));
                     $row = 2;
-                    foreach ($_POST['val'] as $id) {
-                        $expense = $this->purchases_model->getExpenseByID($id);
-                        $user = $this->site->getUser($expense->created_by);
-                        $this->excel->getActiveSheet()->SetCellValue('A' . $row, $this->sma->hrld($expense->date));
-                        $this->excel->getActiveSheet()->SetCellValue('B' . $row, $expense->reference);
-                        $this->excel->getActiveSheet()->SetCellValue('C' . $row, $this->sma->formatMoney($expense->amount));
-                        $this->excel->getActiveSheet()->SetCellValue('D' . $row, $expense->note);
-                        $this->excel->getActiveSheet()->SetCellValue('E' . $row, $user->first_name . ' ' . $user->last_name);
-                        $row++;
-                    }
+                    if (!empty($_POST['val'])) {
+	                    foreach ($_POST['val'] as $id) {
+	                        $expense = $this->Expense_model->getExpenseByID($id);
+	                        $user = $this->site->getUser($expense->created_by);
+	                        $this->excel->getActiveSheet()->SetCellValue('A' . $row, $this->sma->hrld($expense->date));
+	                        $this->excel->getActiveSheet()->SetCellValue('B' . $row, $expense->reference);
+	                        $this->excel->getActiveSheet()->SetCellValue('C' . $row, $this->sma->formatMoney($expense->amount));
+	                        $this->excel->getActiveSheet()->SetCellValue('D' . $row, $expense->note);
+	                        $this->excel->getActiveSheet()->SetCellValue('E' . $row, $expense->name);
+	                        $this->excel->getActiveSheet()->SetCellValue('F' . $row, $user->first_name . ' ' . $user->last_name);
+	                        $row++;
+	                    }
+                	}
+                	else
+                	{
+                		$expenses = $this->Expense_model->getExpenses($this->Client_id);
+                		foreach ($expenses as $expense) {
+	                        
+	                        $this->excel->getActiveSheet()->SetCellValue('A' . $row, $this->sma->hrld($expense->date));
+	                        $this->excel->getActiveSheet()->SetCellValue('B' . $row, $expense->reference);
+	                        $this->excel->getActiveSheet()->SetCellValue('C' . $row, $this->sma->formatMoney($expense->amount));
+	                        $this->excel->getActiveSheet()->SetCellValue('D' . $row, $expense->note);
+	                        $this->excel->getActiveSheet()->SetCellValue('E' . $row, $expense->name);
+	                        $this->excel->getActiveSheet()->SetCellValue('F' . $row, $expense->first_name . ' ' . $expense->last_name);
+	                        $row++;
+	                    }
+
+                	}
                     $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(20);
                     $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(20);
                     $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(35);
                     $this->excel->getActiveSheet()->getColumnDimension('E')->setWidth(20);
+                    $this->excel->getActiveSheet()->getColumnDimension('F')->setWidth(20);
                     $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
                     $filename = 'expenses_' . date('Y_m_d_H_i_s');
                     if ($this->input->post('form_action') == 'export_pdf') {
@@ -276,10 +300,7 @@ class Expenses extends MY_Controller
                     }
                     redirect($_SERVER["HTTP_REFERER"]);
                 }
-            } else {
-                $this->session->set_flashdata('error', $this->lang->line("no_expense_selected"));
-                redirect($_SERVER["HTTP_REFERER"]);
-            }
+           
         } else {
             $this->session->set_flashdata('error', validation_errors());
             redirect($_SERVER["HTTP_REFERER"]);
