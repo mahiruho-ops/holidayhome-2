@@ -40,12 +40,24 @@ if ($hotel_id) {
                 $.ajax({'dataType': 'json', 'type': 'POST', 'url': sSource, 'data': aoData, 'success': fnCallback});
             },
             "aoColumns": [{"bSortable": false,
-                "mRender": checkbox}, null, null,null,null,null,null,{"bSortable":false}],
+                "mRender": checkbox}, null, null,null,null,null,null,{"mRender": currencyFormat},{"mRender": currencyFormat},{"mRender": currencyFormat},{"bSortable":false}],
             'fnRowCallback': function (nRow, aData, iDisplayIndex) {
                 nRow.className = 'booking-dtl';
                 $(nRow).attr('data-booking_id',aData[7]);
                 return nRow;
             },
+            "fnFooterCallback": function (nRow, aaData, iStart, iEnd, aiDisplay) {
+                var booking=0,paid = 0,due=0;
+                for (var i = 0; i < aaData.length; i++) {
+                    booking += parseFloat(aaData[aiDisplay[i]][7]);
+                    paid += parseFloat(aaData[aiDisplay[i]][8]);
+                    due += parseFloat(aaData[aiDisplay[i]][9]);
+                }
+                var nCells = nRow.getElementsByTagName('th');
+                nCells[7].innerHTML = currencyFormat(booking);
+                nCells[8].innerHTML = currencyFormat(paid);
+                nCells[9].innerHTML = currencyFormat(due);
+            }
         }).fnSetFilteringDelay().dtFilter([
             {column_number: 1, filter_default_label: "[DD-MM-YYYY]", filter_type: "text", data: []},
             {column_number: 2, filter_default_label: "[DD-MM-YYYY]", filter_type: "text", data: []},
@@ -71,16 +83,22 @@ if ($hotel_id) {
                 <th class="col-xs-2">Hotel Detail</th>
                 <th class="col-xs-2">User Detail</th>
                 <th class="col-xs-2">Status</th>
+                <th class="col-xs-2">Booking amount</th>
+                <th class="col-xs-2">Collected amount</th>
+                <th class="col-xs-2">Due</th>
                 <th style="width:80px;" class="col-xs-2"><?php echo lang('actions'); ?></th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td colspan="10" class="dataTables_empty"><?= lang('loading_data_from_server') ?></td>
+                <td colspan="11" class="dataTables_empty"><?= lang('loading_data_from_server') ?></td>
             </tr>
             </tbody>
             <tfoot class="dtFilter">
             <tr class="active">
+                <th></th>
+                <th></th>
+                <th></th>
                 <th></th>
                 <th></th>
                 <th></th>

@@ -45,7 +45,7 @@ class Expenses extends MY_Controller
         </div></div>';
         $this->load->library('datatables');
         $this->datatables
-            ->select($this->db->dbprefix('expenses') . ".id as id, date, reference, {$this->db->dbprefix('expense_categories')}.name as category, expense_cost,tax_rate,tax_value,total, note, attachment", false)
+            ->select($this->db->dbprefix('expenses') . ".id as id, date, reference, {$this->db->dbprefix('expense_categories')}.name as category, expense_cost,tax_rate,tax_value,total, note, attachment,payment_status", false)
             ->from('expenses')
             ->join('expense_categories', 'expense_categories.id=expenses.category_id', 'left')
             ->group_by('expenses.id');
@@ -89,6 +89,7 @@ class Expenses extends MY_Controller
                 'tax_value' => $this->input->post('tax',true),
                 'total' => $this->input->post('total',true),
                 'client_id'=> $this->Client_id,
+                'payment_status'=>$this->input->post('status')
             );
             if ($_FILES['userfile']['size'] > 0) {
                 $this->load->library('upload');
@@ -237,6 +238,7 @@ class Expenses extends MY_Controller
                     $this->excel->getActiveSheet()->SetCellValue('D1', lang('note'));
                     $this->excel->getActiveSheet()->SetCellValue('E1', "Category");
                     $this->excel->getActiveSheet()->SetCellValue('F1', lang('created_by'));
+                    $this->excel->getActiveSheet()->SetCellValue('G1', "Status");
                     $row = 2;
                     if (!empty($_POST['val'])) {
 	                    foreach ($_POST['val'] as $id) {
@@ -248,6 +250,7 @@ class Expenses extends MY_Controller
 	                        $this->excel->getActiveSheet()->SetCellValue('D' . $row, $expense->note);
 	                        $this->excel->getActiveSheet()->SetCellValue('E' . $row, $expense->name);
 	                        $this->excel->getActiveSheet()->SetCellValue('F' . $row, $user->first_name . ' ' . $user->last_name);
+	                        $this->excel->getActiveSheet()->SetCellValue('G' . $row, strtoupper($expense->payment_status));
 	                        $row++;
 	                    }
                 	}
@@ -262,6 +265,7 @@ class Expenses extends MY_Controller
 	                        $this->excel->getActiveSheet()->SetCellValue('D' . $row, $expense->note);
 	                        $this->excel->getActiveSheet()->SetCellValue('E' . $row, $expense->name);
 	                        $this->excel->getActiveSheet()->SetCellValue('F' . $row, $expense->first_name . ' ' . $expense->last_name);
+	                        $this->excel->getActiveSheet()->SetCellValue('G' . $row, strtoupper($expense->payment_status));
 	                        $row++;
 	                    }
 
@@ -271,6 +275,7 @@ class Expenses extends MY_Controller
                     $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(35);
                     $this->excel->getActiveSheet()->getColumnDimension('E')->setWidth(20);
                     $this->excel->getActiveSheet()->getColumnDimension('F')->setWidth(20);
+                    $this->excel->getActiveSheet()->getColumnDimension('G')->setWidth(20);
                     $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
                     $filename = 'expenses_' . date('Y_m_d_H_i_s');
                     if ($this->input->post('form_action') == 'export_pdf') {

@@ -43,6 +43,17 @@
                        class="pa form-control kb-pad amount" required="required"/>
             </div>
             <div class="form-group">
+                <?=lang('status','status')?>
+                <?php
+                    echo form_dropdown('status',array(
+                        ''=>'',
+                        'fully paid'=>'Fully Paid',
+                        'partially paid'=>'Partially Paid',
+                        'no payment'=>'No Payment',
+                    ),set_value('status',$expense->payment_status),'id="status" class="form-control" data-placeholder="Select payment status" required');
+                ?>
+            </div>
+            <div class="form-group">
                 <label for="taxRate">GST</label>
                 <div class="input-group input-group-select">
                         <?php

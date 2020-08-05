@@ -139,7 +139,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                             }
                         ?>
                         <tr>
-                            <td colspan="3" style="text-align: right !important;">Room Amount&nbsp;&nbsp;:</td>
+                            <td colspan="3" style="text-align: right !important;">Room Cost&nbsp;&nbsp;:</td>
                             <td id="total_room_price" class="text-right">
                                 <input type="hidden" name="all_room_price" id="all_room_price" value="<?=$total_room_price?>"><?=$total_room_price?>
                             </td>
@@ -154,14 +154,14 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                         <option value="">Select Coupon</option>
                                     </select>
                                 </div>
-                                 &nbsp;&nbsp; :
+                                 &nbsp;&nbsp;:
                             </td>
                             <td id="coupon_discount_amount_td" class="text-right">0.00</td>
                             <input type="hidden" name="coupon_discount_amount" id="coupon_discount_amount" value="0.00">
                         </tr>
                         <tr>
                             <td colspan="3" style="text-align: right !important;">
-                                Total Amount &nbsp;&nbsp; :
+                                Total Amount &nbsp;&nbsp;:
                             </td>
                             <td id="total_amount_td" class="text-right">0.00</td>
                             <input type="hidden" name="total_amount" id="total_amount" value="0.00">
@@ -211,7 +211,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                         </tr>
                         <tr>
                             <td colspan="3" style="text-align: right !important;">
-                                Additional Discount
+                                Additional Discount &nbsp;&nbsp;:
                             </td>
                             <td>
                                 <input type="text" name="additional_discount"  id="additional_discount" class="form-control text-right" value="0.00">
@@ -219,7 +219,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                         </tr>
                         <tr>
                             <td colspan="3" style="text-align: right !important;">
-                                Pay Amount &nbsp;&nbsp; :
+                                Payable Amount &nbsp;&nbsp;:
                             </td>
                             <td>
                                 <input type="text" name="pay_amount" id="pay_amount" class="form-control text-right" value="0.00" autocomplete="off">
@@ -227,7 +227,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                         </tr>
                         <tr>
                             <td colspan="3" style="text-align: right !important;">
-                                Due Amount &nbsp;&nbsp; :
+                                Due Amount &nbsp;&nbsp;:
                             </td>
                             <td>
                                 <input type="text" name="due_amount" id="due_amount" value="0.00" class="form-control text-right" readonly>

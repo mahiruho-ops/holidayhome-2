@@ -471,12 +471,14 @@ class Ajax extends CI_Controller
                 $hotel_id=$q->row()->hotel_id;
             }
             $this->datatables
-            ->select('booking.id,DATE_FORMAT(mcs_booking.create_date,"%d-%m-%Y %h:%i %p") as create_date,DATE_FORMAT(mcs_booking.from_date,"%d-%m-%Y %h:%i %p") as from_date,DATE_FORMAT(mcs_booking.to_date,"%d-%m-%Y %h:%i %p") as to_date, concat(hotel_name ,"," ,StateName, "," ,DistrictName) as address,concat(first_name," ",last_name,", ",phone ) as user_dtl, booking.status ')
+            ->select("booking.id,DATE_FORMAT(mcs_booking.create_date,'%d-%m-%Y %h:%i %p') as create_date,DATE_FORMAT(mcs_booking.from_date,'%d-%m-%Y %h:%i %p') as from_date,DATE_FORMAT(mcs_booking.to_date,'%d-%m-%Y %h:%i %p') as to_date, concat(hotel_name ,', ',StateName, ',' ,DistrictName) as address,concat(first_name,' ',last_name,', ',phone ) as user_dtl, booking.status, booking.gross_amount, sum(ifnull({$this->db->dbprefix(booking_payment)}.amount,0)) as paid,({$this->db->dbprefix(booking)}.gross_amount-sum(ifnull({$this->db->dbprefix(booking_payment)}.amount,0))) as due")
             ->from("booking")
             ->join('hotel_master','booking.hotel_id=hotel_master.id','left')
             ->join('state','hotel_master.state=state.StCode','left')
             ->join('city','city.DistCode=hotel_master.city','left')
             ->join('users','users.id=booking.user_id','left')
+            ->join('booking_payment','booking_payment.booking_id=booking.id and booking_payment.failed=0','left')
+            ->group_by('booking.id')
             ->where('booking.client_id',$this->Client_id)
             ->where('booking.from_date between "'.$this->input->post('first_date').'" and "'.$this->input->post('last_date').'"');
             if($this->input->post('hotel_id')!=0 || $this->input->post('hotel_id')!='0'){
@@ -487,6 +489,7 @@ class Ajax extends CI_Controller
                     $this->db->where('booking.hotel_id',$hotel_id);
                 }
             }
+            //$this->datatables->add_column("Payment Status","$1","booking.gross_amount-paid");
             $this->datatables->add_column("Actions", $action, "encrypt_sha1(booking.id)");
             echo $this->datatables->generate();
         }

@@ -1101,13 +1101,15 @@ function is_numeric(mixed_var) {
 function is_float(mixed_var) {
   return +mixed_var === mixed_var && (!isFinite(mixed_var) || !! (mixed_var % 1));
 }
-function decimalFormat(x) {
+function decimalFormat(x,type,full) {
+    
     if (x != null) {
         return '<div class="text-center">'+formatNumber(x)+'</div>';
     } else {
         return '<div class="text-center">0</div>';
     }
 }
+
 function currencyFormat(x) {
     if (x != null) {
         return '<div class="text-right">'+formatMoney(x)+'</div>';

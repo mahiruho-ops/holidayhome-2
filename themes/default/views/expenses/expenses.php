@@ -26,10 +26,10 @@
             "aoColumns": [{
                 "bSortable": false,
                 "mRender": checkbox
-            }, {"mRender": fld}, null, null, {"mRender": currencyFormat},{"mRender":decimalFormat},{"mRender":currencyFormat},{"mRender":currencyFormat}, null, {
+            }, {"mRender": fld,"sClass":"text-nowrap"}, null, null, {"mRender": currencyFormat},{"mRender":decimalFormat},{"mRender":currencyFormat},{"mRender":currencyFormat}, {"bVisible":false}, {
                 "bSortable": false,
                 "mRender": attachment
-            }, {"bSortable": false}],
+            }, {"sClass":"text-capitalize text-nowrap"},{"bSortable": false}],
             'fnRowCallback': function (nRow, aData, iDisplayIndex) {
                 var oSettings = oTable.fnSettings();
                 nRow.id = aData[0];
@@ -54,6 +54,7 @@
             {column_number: 3, filter_default_label: "[<?=lang('category');?>]", filter_type: "text", data: []},
             {column_number: 5, filter_default_label: "[<?=lang('GST Rate');?>]", filter_type: "text", data: []},
             {column_number: 8, filter_default_label: "[<?=lang('note');?>]", filter_type: "text", data: []},
+            {column_number: 10, filter_default_label: "[Status]", filter_type: "select", data: ["no payment","fully paid","partially paid"]},
            // {column_number: 6, filter_default_label: "[<?=lang('created_by');?>]", filter_type: "text", data: []},
         ], "footer");
 
@@ -128,12 +129,13 @@
                             
                             <th style="min-width:30px; width: 30px; text-align: center;"><i class="fa fa-chain"></i>
                             </th>
+                            <th>Status</th>
                             <th style="width:100px;"><?= lang("actions"); ?></th>
                         </tr>
                         </thead>
                         <tbody>
                         <tr>
-                            <td colspan="11" class="dataTables_empty"><?= lang('loading_data_from_server'); ?></td>
+                            <td colspan="12" class="dataTables_empty"><?= lang('loading_data_from_server'); ?></td>
                         </tr>
                         </tbody>
                         <tfoot class="dtFilter">
@@ -151,6 +153,7 @@
                             <th></th>
                             <th style="min-width:30px; width: 30px; text-align: center;"><i class="fa fa-chain"></i>
                             </th>
+                            <th></th>
                             <th style="width:100px; text-align: center;"><?= lang("actions"); ?></th>
                         </tr>
                         </tfoot>
