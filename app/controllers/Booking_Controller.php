@@ -133,6 +133,7 @@ class Booking_Controller extends MY_Controller
 					'create_date' 			=> date("Y-m-d H:i:s"),
 					'update_date' 			=> date("Y-m-d H:i:s"),
 					'payment_mode' 			=> $this->input->post('payment_mode'),
+					'sd' 					=> $this->input->post('sd')
 				);
 			foreach ($this->input->post('room') as $booking_key => $booking_value) {
 				$exp_not_select_room = explode(',',$booking_value['not_select_room']);

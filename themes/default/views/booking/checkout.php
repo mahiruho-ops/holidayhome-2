@@ -219,6 +219,14 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                         </tr>
                         <tr>
                             <td colspan="3" style="text-align: right !important;">
+                                Security Deposit &nbsp;&nbsp;:
+                            </td>
+                            <td>
+                                <input type="text" name="sd"  id="sd" min="0" class="form-control text-right" value="0.00">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" style="text-align: right !important;">
                                 Payable Amount &nbsp;&nbsp;:
                             </td>
                             <td>
@@ -368,8 +376,11 @@ $(document).on("blur","#additional_discount",function(){
         $.fn.net_amount_calculation();
     }
 })
+$(document).on('change',"#sd",function(){
+        $.fn.net_amount_calculation();
+});
 $(document).on("keyup","#pay_amount",function(){
-    var pay_amount = (parseFloat($("#gross_amount").val()) - parseFloat($("#additional_discount").val())).toFixed(2);
+    var pay_amount = (parseFloat($("#gross_amount").val()) - parseFloat($("#additional_discount").val()) + parseFloat($("#sd").val())).toFixed(2);
     if($("#pay_amount").val()!=''){
         if(parseFloat(pay_amount) >= parseFloat($("#pay_amount").val())){
             $("#due_amount").val((parseFloat(pay_amount) - parseFloat($("#pay_amount").val())).toFixed(2));
@@ -398,6 +409,9 @@ $.fn.net_amount_calculation = function(){
     exp_gross_amount = gross_amount.split(".");
     $("#additional_discount_td").html("0."+exp_gross_amount[1]);
     $("#additional_discount").val("0."+exp_gross_amount[1]);
-    $("#pay_amount").val((parseFloat(gross_amount) - parseFloat($("#additional_discount").val())).toFixed(2));
+    var sd = $("#sd").val();
+    sd = sd == "" || isNaN(sd) ? 0 : parseFloat(sd);
+    console.log(sd);
+    $("#pay_amount").val((parseFloat(gross_amount) - parseFloat($("#additional_discount").val()) + sd).toFixed(2));
 }
 </script>
