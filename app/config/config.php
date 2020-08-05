@@ -17,6 +17,7 @@ date_default_timezone_set('Asia/Kolkata');
 | environments.
 |
 */
+//$config['base_url'] = 'https://demo.mretailstore.com/holidayhome2/';
 $config['base_url'] = 'http://localhost/Holidayhome2/';
 
 /*

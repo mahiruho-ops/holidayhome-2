@@ -66,6 +66,7 @@ $db['default'] = array(
 	'hostname' => 'localhost',
 	'username' => 'root',
 	'password' => '',
+	//'password' => 'yXr6mcb9WtiRDgtG',
 	'database' => 'holidayhome2',
 	'dbdriver' => 'mysqli',
 	'dbprefix' => 'mcs_',

@@ -280,7 +280,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                             </p>
                             <p><strong>Accommodates : </strong><?=$roomType['category_detail']['adult_capacity']?> Adult, <?=$roomType['category_detail']['child_capacity']?> Child</p>
                             
-                            
+                            <p><strong>Available rooms : </strong><?=count($roomType['available_rooms'])?></p>
                             <div class="form-inline">
                                 <div class="form-group">
                                     <label>No. of Room : </label>

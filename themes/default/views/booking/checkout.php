@@ -129,19 +129,19 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                 </td>
                                 <td class="text-right">
                                     <input type="hidden" name="room[<?=$room_dtl_key?>][not_select_room]" value="<?=implode($not_select_room,',')?>">
-                                    <input type="hidden" name="room[<?=$room_dtl_key?>][rate]" value="<?=$room_dtl_value->price?>"><?=$room_dtl_value->price?>
+                                    <input type="hidden" name="room[<?=$room_dtl_key?>][rate]" value="<?=$room_dtl_value->price?>"><?=$this->sma->formatMoney($room_dtl_value->price)?>
                                 </td>
                                 <td class="text-right">
-                                    <input type="hidden" name="room[<?=$room_dtl_key?>][cost]" value="<?=$room_dtl_value->total_room_price?>"><?=$room_dtl_value->total_room_price* ($diff->days==0?1:$diff->days)?>
+                                    <input type="hidden" name="room[<?=$room_dtl_key?>][cost]" value="<?=$room_dtl_value->total_room_price?>"><?=$this->sma->formatMoney($room_dtl_value->total_room_price* ($diff->days==0?1:$diff->days))?>
                                 </td>
                             </tr>
                         <?php
                             }
                         ?>
                         <tr>
-                            <td colspan="3" style="text-align: right !important;">Room Cost&nbsp;&nbsp;:</td>
+                            <td colspan="3" style="text-align: right !important;">Room cost&nbsp;&nbsp;:</td>
                             <td id="total_room_price" class="text-right">
-                                <input type="hidden" name="all_room_price" id="all_room_price" value="<?=$total_room_price?>"><?=$total_room_price?>
+                                <input type="hidden" name="all_room_price" id="all_room_price" value="<?=$total_room_price?>"><?=$this->sma->formatMoney($total_room_price)?>
                             </td>
                         </tr>
                         <tr>
@@ -149,19 +149,22 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                 Coupon
                             </td>
                             <td style="text-align: right !important;">
-                                <div class="col-sm-11">
+                                <div class="form-group col-sm-11">
                                     <select name="coupon" id="coupon" class="form-control coupon_select">
                                         <option value="">Select Coupon</option>
                                     </select>
                                 </div>
                                  &nbsp;&nbsp;:
                             </td>
-                            <td id="coupon_discount_amount_td" class="text-right">0.00</td>
-                            <input type="hidden" name="coupon_discount_amount" id="coupon_discount_amount" value="0.00">
+                            <td  class="text-right">
+                                <span id="coupon_discount_amount_td">0.00</span>
+
+                                <input type="hidden" name="coupon_discount_amount" id="coupon_discount_amount" value="0.00">
+                            </td>
                         </tr>
                         <tr>
                             <td colspan="3" style="text-align: right !important;">
-                                Total Amount &nbsp;&nbsp;:
+                                Taxable amount &nbsp;&nbsp;:
                             </td>
                             <td id="total_amount_td" class="text-right">0.00</td>
                             <input type="hidden" name="total_amount" id="total_amount" value="0.00">
@@ -170,8 +173,11 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                             <td colspan="3" style="text-align: right !important;">
                                 GST &nbsp;&nbsp;:
                             </td>
-                            <td id="gst_charge" class="text-right"><?=$total_gst_price?></td>
-                            <input type="hidden" name="gst_price" value="<?=$total_gst_price?>" id="gst_price">
+                            <td class="text-right">
+                                <span id="gst_charge"><?=$this->sma->formatMoney($total_gst_price)?></span>
+                                
+                                <input type="hidden" name="gst_price" value="<?=$total_gst_price?>" id="gst_price">
+                            </td>
                         </tr>
                         <?php
                             $total_tax_charge = '';
@@ -193,56 +199,74 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                         <input type="text" id="tax_charge_<?=$tax_key?>" name="tax_charge[]" class="form-control tax_charge text-right" value="<?=$tax_value->value.($tax_value->type=="percent"?"%":"")?>">
                                     </div>&nbsp;&nbsp;:
                                 </td>
-                                <td>
-                                    <input type="text" name="tax_charge_amount[]" id="tax_charge_amount_<?=$tax_key?>" value="<?=$tax_charge?>" class="form-control text-right" readonly>
+                                <td class="text-right">
+                                    <input type="hidden" name="tax_charge_amount[]" id="tax_charge_amount_<?=$tax_key?>" value="<?=$tax_charge?>" class="form-control text-right" readonly>
+                                    <span id="tax_charge_span_<?=$tax_key?>"><?=$this->sma->formatMoney($tax_charge)?></span>
                                 </td>
                             </tr>
                         <?php
                             }
                         ?>
                         <input type="hidden" name="total_tax_charge" id="total_tax_charge" value="<?=$total_tax_charge?>">
-                        
                         <tr>
                             <td colspan="3" style="text-align: right !important;">
-                                Gross Amount &nbsp;&nbsp;:
+                                Bill amount &nbsp;&nbsp;:
                             </td>
-                            <td id="gross_amount_td" class="text-right"></td>
-                            <input type="hidden" name="gross_amount" id="gross_amount" value="0.00">
+                            <td id="bill_amount_td" class="text-right"></td>
+                            
                         </tr>
                         <tr>
                             <td colspan="3" style="text-align: right !important;">
-                                Additional Discount &nbsp;&nbsp;:
-                            </td>
-                            <td>
-                                <input type="text" name="additional_discount"  id="additional_discount" class="form-control text-right" value="0.00">
-                            </td>
-                        </tr>
-                        <tr>
-                            <td colspan="3" style="text-align: right !important;">
-                                Security Deposit &nbsp;&nbsp;:
+                                Security deposit &nbsp;&nbsp;:
                             </td>
                             <td>
                                 <input type="text" name="sd"  id="sd" min="0" class="form-control text-right" value="0.00">
                             </td>
                         </tr>
+
                         <tr>
                             <td colspan="3" style="text-align: right !important;">
-                                Payable Amount &nbsp;&nbsp;:
+                                Subtotal amount &nbsp;&nbsp;:
+                            </td>
+                            <td id="gross_amount_td" class="text-right"></td>
+                            
+                        </tr>
+                        <tr>
+                            <td colspan="3" style="text-align: right !important;">
+                                Additional discount &nbsp;&nbsp;:
+                            </td>
+                            <td>
+                                <input type="text" name="additional_discount" min="0" id="additional_discount" class="form-control text-right" value="">
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td colspan="3" class="text-right">Net amount &nbsp;&nbsp;:</td>
+                            <td class="text-right">
+                                <span id="net_amount">0.00</span>
+                                <input type="hidden" name="gross_amount" id="gross_amount" value="0.00">    
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td colspan="3" class="text-right text-success">
+                                Paying now &nbsp;&nbsp;:
                             </td>
                             <td>
                                 <input type="text" name="pay_amount" id="pay_amount" class="form-control text-right" value="0.00" autocomplete="off">
                             </td>
                         </tr>
                         <tr>
-                            <td colspan="3" style="text-align: right !important;">
-                                Due Amount &nbsp;&nbsp;:
+                            <td colspan="3" class="text-right text-danger">
+                                Due &nbsp;&nbsp;:
                             </td>
-                            <td>
-                                <input type="text" name="due_amount" id="due_amount" value="0.00" class="form-control text-right" readonly>
+                            <td class="text-right text-danger">
+                                <span id="due_span"></span>
+                                <input type="hidden" name="due_amount" id="due_amount" value="0.00" class="form-control text-right">
                             </td>
                         </tr>
                         <tr>
-                            <td colspan="3" style="text-align: right !important;">Payment Mode &nbsp;&nbsp; :</td>
+                            <td colspan="3" style="text-align: right !important;">Payment mode &nbsp;&nbsp; :</td>
                             <td>
                                 <select name="payment_mode" id="payment_mode" class="form-control" required>
                                     <option value="">Select Payment Mode</option>
@@ -267,44 +291,58 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
 
 <script>
 var temp_val ='';
-$(document).on('change',".room",function(){
-    var exp_id = $(this).attr("id").split("_");  
-    var room_count = $("#room_count_"+exp_id[1]).val();
-    var value = $(this).val();
-    var id = $(this).attr("id");
-    if(value!= null){
-        if(parseInt(room_count) < value.length){
-            toastr.error('You can not select more than room from room count !');
-            value = temp_val;
-            $("#"+id).select2('val',value);
-        }else{
-            temp_val = value;
-        }
-    }
-});
+
+var tax_key = <?=$tax_key?>;
 $(document).ready(function(){
-    $("#total_amount_td").html((parseFloat($("#all_room_price").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
+    $(document).on('change',".room",function(){
+        var exp_id = $(this).attr("id").split("_");  
+        var room_count = $("#room_count_"+exp_id[1]).val();
+        var value = $(this).val();
+        var id = $(this).attr("id");
+        if(value!= null){
+            if(parseInt(room_count) < value.length){
+                toastr.error('You can not select more than room from room count !');
+                value = temp_val;
+                $("#"+id).select2('val',value);
+            }else{
+                temp_val = value;
+            }
+        }
+    });
+    $("#total_amount_td").html(currencyFormat((parseFloat($("#all_room_price").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2)));
     $("#total_amount").val((parseFloat($("#all_room_price").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
     $.fn.myFunction();
     $.fn.net_amount_calculation();
-});
-var tax_key = <?=$tax_key?>;
-$(document).on("blur",".tax_charge",function(){
-    var sum = 0;
-    var id = $(this).attr("id");
-    var id_ext = id.split("_");
-    var tax_charge_val = $("#tax_charge_"+id_ext[2]).val();
-    var tax_charge_val_length = tax_charge_val.split("%");
-    if(tax_charge_val_length.length > 1 && tax_charge_val_length.length==2){
-        $("#tax_charge_amount_"+id_ext[2]).val((parseFloat($("#all_room_price").val()) * parseFloat(tax_charge_val_length[0]) / 100).toFixed(2));
-    }else{
-        $("#tax_charge_amount_"+id_ext[2]).val(parseFloat(tax_charge_val_length[0]).toFixed(2));
-    }
-    for (var index =0; index <= tax_key; index++) {
-        sum = parseFloat(sum) + parseFloat($("#tax_charge_amount_"+index).val());
-    }
-    $("#total_tax_charge").val(parseFloat(sum).toFixed(2));
-    $.fn.net_amount_calculation();
+
+    $(document).on("blur",".tax_charge",function(){
+        var sum = 0;
+        var id = $(this).attr("id");
+        var id_ext = id.split("_");
+        var tax_charge_val = $("#tax_charge_"+id_ext[2]).val();
+        var tax_charge_val_length = tax_charge_val.split("%");
+        var tax_charge_amount = 0;
+        if(tax_charge_val_length.length > 1 && tax_charge_val_length.length==2){
+            tax_charge_amount = (parseFloat($("#all_room_price").val()) * parseFloat(tax_charge_val_length[0]) / 100).toFixed(2);
+            $("#tax_charge_amount_"+id_ext[2]).val(tax_charge_amount);
+            $("#tax_charge_span_" + id_ext[2]).html(currencyFormat(tax_charge_amount));
+        }else{
+            tax_charge_amount = parseFloat(tax_charge_val_length[0]).toFixed(2);
+            $("#tax_charge_amount_"+id_ext[2]).val(tax_charge_amount);
+            $("#tax_charge_span_" + id_ext[2]).html(currencyFormat(tax_charge_amount));
+        }
+        for (var index =0; index <= tax_key; index++) {
+            sum = parseFloat(sum) + parseFloat($("#tax_charge_amount_"+index).val());
+        }
+        $("#total_tax_charge").val(parseFloat(sum).toFixed(2));
+        $.fn.net_amount_calculation();
+    });
+    $(document).on("change","#coupon",function(){
+        $.fn.coupon_charge_calculate();
+    });
+    $(document).on('keyup','#sd, #pay_amount',function(){
+        $.fn.net_amount_calculation();
+    });
+    $(document).on('change','#additional_discount',$.fn.net_amount_calculation);
 });
 $.fn.myFunction = function() {
     var array_data={};
@@ -322,9 +360,6 @@ $.fn.myFunction = function() {
         }
     });
 }
-$(document).on("change","#coupon",function(){
-    $.fn.coupon_charge_calculate();
-});
 $.fn.coupon_charge_calculate = function(){
     var coupon_id = $("#coupon").val();
     if(coupon_id!=''){
@@ -336,18 +371,18 @@ $.fn.coupon_charge_calculate = function(){
             success:function(res){
                 if(res.discountType=="flat"){
                     $("#coupon_discount_amount").val(parseFloat(res.discountValue).toFixed(2));
-                    $("#coupon_discount_amount_td").html(parseFloat(res.discountValue).toFixed(2));
+                    $("#coupon_discount_amount_td").html(currencyFormat(parseFloat(res.discountValue).toFixed(2)));
                 }else{
                     var discount_val = (parseFloat($("#all_room_price").val()) * (parseFloat(res.discountValue) / 100)).toFixed(2);
                     if(parseFloat(res.maximumDiscount) >= parseFloat(discount_val)){
                         $("#coupon_discount_amount").val(parseFloat(discount_val).toFixed(2));
-                        $("#coupon_discount_amount_td").html(parseFloat(discount_val).toFixed(2));
+                        $("#coupon_discount_amount_td").html(currencyFormat(parseFloat(discount_val).toFixed(2)));
                     }else{
                         $("#coupon_discount_amount").val(parseFloat(res.maximumDiscount).toFixed(2));
-                        $("#coupon_discount_amount_td").html(parseFloat(res.maximumDiscount).toFixed(2));
+                        $("#coupon_discount_amount_td").html(currencyFormat(parseFloat(res.maximumDiscount).toFixed(2)));
                     }
                 }
-                $("#total_amount_td").html((parseFloat($("#all_room_price").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
+                $("#total_amount_td").html(currencyFormat((parseFloat($("#all_room_price").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2)));
                 $("#total_amount").val((parseFloat($("#all_room_price").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
                 $.fn.net_amount_calculation();
             }
@@ -360,58 +395,70 @@ $.fn.coupon_charge_calculate = function(){
         $("#total_amount_td").html((parseFloat($("#all_room_price").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
     }
 }
-$(document).on("keyup","#additional_discount",function(){
-    if($(this).val()!=''){
-        if($.isNumeric($(this).val())){
-            if(parseFloat($("#additional_discount").val()) <= parseFloat($("#gross_amount").val())){
-                $("#pay_amount").val((parseFloat($("#gross_amount").val()) - parseFloat($("#additional_discount").val())).toFixed(2));
-            }else{
-                $.fn.net_amount_calculation();
-            }
-        }   
-    }
-});
-$(document).on("blur","#additional_discount",function(){
-    if($("#additional_discount").val()==''){
-        $.fn.net_amount_calculation();
-    }
-})
-$(document).on('change',"#sd",function(){
-        $.fn.net_amount_calculation();
-});
-$(document).on("keyup","#pay_amount",function(){
-    var pay_amount = (parseFloat($("#gross_amount").val()) - parseFloat($("#additional_discount").val()) + parseFloat($("#sd").val())).toFixed(2);
-    if($("#pay_amount").val()!=''){
-        if(parseFloat(pay_amount) >= parseFloat($("#pay_amount").val())){
-            $("#due_amount").val((parseFloat(pay_amount) - parseFloat($("#pay_amount").val())).toFixed(2));
-        }else{
-            toastr.error('Payable amount can not be more than Rs. '+pay_amount);
-            $("#pay_amount").val((parseFloat($("#gross_amount").val()) - parseFloat($("#additional_discount").val())).toFixed(2));
-            $("#due_amount").val("0.00");
-        }
-    }
-});
-$(document).on('blur',"#pay_amount",function(){
-    if($("#pay_amount").val()==''){
-        $("#pay_amount").val((parseFloat($("#gross_amount").val()) - parseFloat($("#additional_discount").val())).toFixed(2));
-        $("#due_amount").val("0.00");
-    }
-});
+// $(document).on("keyup","#additional_discount",function(){
+//     if($(this).val()!=''){
+//         if($.isNumeric($(this).val())){
+//             if(parseFloat($("#additional_discount").val()) <= parseFloat($("#gross_amount").val())){
+//                 $("#pay_amount").val((parseFloat($("#gross_amount").val()) - parseFloat($("#additional_discount").val())).toFixed(2));
+//             }else{
+//                 $.fn.net_amount_calculation();
+//             }
+//         }   
+//     }
+// });
+// $(document).on("blur","#additional_discount",function(){
+//     if($("#additional_discount").val()==''){
+//         $.fn.net_amount_calculation();
+//     }
+// })
+// $(document).on('change',"#sd",function(){
+//         $.fn.net_amount_calculation();
+// });
+// $(document).on("keyup","#pay_amount",function(){
+//     var pay_amount = (parseFloat($("#gross_amount").val()) - parseFloat($("#additional_discount").val()) + parseFloat($("#sd").val())).toFixed(2);
+//     if($("#pay_amount").val()!=''){
+//         if(parseFloat(pay_amount) >= parseFloat($("#pay_amount").val())){
+//             $("#due_amount").val((parseFloat(pay_amount) - parseFloat($("#pay_amount").val())).toFixed(2));
+//         }else{
+//             toastr.error('Payable amount can not be more than Rs. '+pay_amount);
+//             $("#pay_amount").val(pay_amount);
+//             $("#due_amount").val("0.00");
+//         }
+//     }
+// });
+// $(document).on('blur',"#pay_amount",function(){
+//     if($("#pay_amount").val()==''){
+//         $("#pay_amount").val((parseFloat($("#gross_amount").val()) - parseFloat($("#additional_discount").val())).toFixed(2));
+//         $("#due_amount").val("0.00");
+//     }
+// });
 $.fn.net_amount_calculation = function(){
     var total_amount = parseFloat($("#total_amount").val());
     var gst = parseFloat($("#gst_price").val());
     var service_charge = parseFloat($("#total_tax_charge").val());
-    var gross_amount=0;
-    var exp_gross_amount=0;
-    gross_amount = (parseFloat(total_amount) + parseFloat(gst) + parseFloat(service_charge)).toFixed(2);
-    $("#gross_amount_td").html(gross_amount);
-    $("#gross_amount").val(gross_amount);
-    exp_gross_amount = gross_amount.split(".");
-    $("#additional_discount_td").html("0."+exp_gross_amount[1]);
-    $("#additional_discount").val("0."+exp_gross_amount[1]);
     var sd = $("#sd").val();
     sd = sd == "" || isNaN(sd) ? 0 : parseFloat(sd);
-    console.log(sd);
-    $("#pay_amount").val((parseFloat(gross_amount) - parseFloat($("#additional_discount").val()) + sd).toFixed(2));
+    var additional_discount = $("#additional_discount").val();
+    
+    var bill_amount_td =parseFloat((total_amount + gst + service_charge).toFixed(2)); 
+
+    $("#bill_amount_td").html(currencyFormat(bill_amount_td));
+    var gross_amount = parseFloat((bill_amount_td + sd).toFixed(2));
+    $("#gross_amount_td").html(currencyFormat(gross_amount));
+
+    additional_discount = (additional_discount.trim()=="" || isNaN(additional_discount) ?  gross_amount - Math.floor(gross_amount) : parseFloat(additional_discount)).toFixed(2);
+    
+    //$("#additional_discount_td").html("0."+exp_gross_amount[1]);
+    $("#additional_discount").val(additional_discount);
+    var payable = gross_amount - additional_discount;
+    $("#gross_amount").val(payable);
+    $("#net_amount").html(currencyFormat(payable));
+    var paying_now = parseFloat($("#pay_amount").val());
+    if($("#pay_amount").val()==""){
+        $("#pay_amount").val(payable);
+        paying_now = payable;
+    }
+    $("#due_amount").val(payable - paying_now);
+    $("#due_span").html(currencyFormat(payable-paying_now));
 }
 </script>
