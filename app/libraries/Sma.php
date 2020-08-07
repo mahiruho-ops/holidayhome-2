@@ -156,6 +156,7 @@ class Sma
 
     public function hrsd($sdate)
     {
+        //var_dump($this->dateFormats['php_sdate'],strtotime($sdate));die();
         if ($sdate) {
             return date($this->dateFormats['php_sdate'], strtotime($sdate));
         } else {

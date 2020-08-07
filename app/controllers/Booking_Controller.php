@@ -124,7 +124,7 @@ class Booking_Controller extends MY_Controller
 					'total_room_amount' 	=> $this->input->post('all_room_price'),
 					'tax_amount' 			=> $this->input->post('gst_price'),
 					'additional_tax' 		=> $this->input->post('total_tax_charge'),
-					'total_amount' 			=> $this->input->post('total_amount'),
+					'total_amount' 			=> $this->input->post('bill_amount'),
 					'coupon_id' 			=> $this->input->post('coupon'),
 					'coupon_discount' 		=> $this->input->post('coupon_discount_amount'),
 					'discount_amount' 		=> $this->input->post('additional_discount'),

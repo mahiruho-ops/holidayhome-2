@@ -82,6 +82,7 @@ $route['logout'] = "user/profile/logout";
 $route['query'] = "user/Query";
 $route['query/reply'] ='user/Query/reply';
 $route['query/view'] = "user/Query/query_view";
+$route['pay/(:any)'] = "user/Booking/pay_through_link/$1";
 // $route['signup'] = "user/home/user_signup";
 // $route['about'] = "user/home/about";
 //  End Frontend User  //

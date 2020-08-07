@@ -201,4 +201,39 @@ class Booking extends MY_Controller
 			redirect($_SERVER['HTTP_REFERER']); 
 		}
 	}
+
+	function pay_through_link($order_id)
+	{
+		/*$data_result = array(
+                            'user_id' => $user_id,
+                            'amount' => $booking['pay_amount'] ,
+                            'order_id' => $booking_id_data['order_id'],
+                            'payment_method' => $booking['payment_mode'], 
+                            'booking_id' => $booking_id_data['booking_id'] ,
+                            'client_id' => $booking_id_data['client_id']
+                        );*/
+        //var_dump($this);die();
+        $booking = $this->Booking_Model->get_booking_detail_by_order_id($order_id);
+        $booked_for = $this->site->getUser($booking->user_id);
+        $rooms=$this->Booking_Model->getBookedRoomByBookingId($booking->id);
+        $payments=$this->Payment_Model->getSuccessfullPaymentDetail($booking->id);
+        $hotel = $this->Booking_Model->get_hotel_details($booking->hotel_id,1);
+        $this->data['booking'] = $booking;
+        $this->data['booked_for'] = $booked_for;
+        $this->data['rooms'] =$rooms;
+        $this->data['payments'] = $payments;
+        $this->data['hotel'] = $hotel;
+        $this->data['header'] = 'headerLink';
+        $this->data['footer'] = 'footerLink';
+		$this->page_userconstruct('booking/pay_through_link',$this->data);
+	}
+
+	public function pay()
+	{
+		$result = $this->input->post();
+		unset($result['token']);
+		$data_result = $this->helper->buildGetQuery($result);
+		$this->session->set_userdata(array('failed_booking'=>$result['booking_id']));
+					redirect("Payment_Controller/make_payment/?".$data_result);
+	}
 }

@@ -4013,3 +4013,20 @@ dropdown-menu::before{
 .visibile-hidden{
     visibility: hidden;
 }
+.payMode{
+    display:flex;
+    align-item:center;
+    justify-content: flex-end;
+    
+}
+.payMode span{
+    font-weight: 600;
+    margin-right:5px;
+}
+.payMode .radioBtns{
+    display: flex;
+    align-items: center;
+}
+.payMode .radioBtns input[type=radio]{
+    margin-top: 3px;
+}

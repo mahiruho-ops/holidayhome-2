@@ -43,6 +43,28 @@ class MY_Controller extends CI_Controller
         $this->data['m'] = $this->m;
         $this->data['v'] = $this->v;
         $this->loggedIn = $this->sma->logged_in();
+        if ($sd = $this->site->getDateFormat($this->Settings->dateformat)) {
+            $dateFormats = array(
+                'js_sdate' => $sd->js,
+                'php_sdate' => $sd->php,
+                'mysq_sdate' => $sd->sql,
+                'js_ldate' => $sd->js . ' hh:ii',
+                'php_ldate' => $sd->php . ' H:i',
+                'mysql_ldate' => $sd->sql . ' %H:%i',
+            );
+        } else {
+            $dateFormats = array(
+                'js_sdate' => 'mm-dd-yyyy',
+                // 'php_sdate' => 'm-d-Y',
+                'php_sdate' => 'D, d M, Y',
+                'mysq_sdate' => '%m-%d-%Y',
+                'js_ldate' => 'mm-dd-yyyy hh:ii:ss',
+                'php_ldate' => 'm-d-Y H:i:s',
+                'mysql_ldate' => '%m-%d-%Y %T',
+            );
+        }
+        $this->dateFormats = $dateFormats;
+        $this->data['dateFormats'] = $dateFormats;
         //
         if ($this->loggedIn) {
             
@@ -52,26 +74,7 @@ class MY_Controller extends CI_Controller
             $this->Client_id = $this->helper->decrypt_sha1($this->session->userdata('client_id'));
             $this->Operator = $this->sma->in_group('operator') ? true : null;
             $this->data['Operator'] = $this->operator;
-            if ($sd = $this->site->getDateFormat($this->Settings->dateformat)) {
-                $dateFormats = array(
-                    'js_sdate' => $sd->js,
-                    'php_sdate' => $sd->php,
-                    'mysq_sdate' => $sd->sql,
-                    'js_ldate' => $sd->js . ' hh:ii',
-                    'php_ldate' => $sd->php . ' H:i',
-                    'mysql_ldate' => $sd->sql . ' %H:%i',
-                );
-            } else {
-                $dateFormats = array(
-                    'js_sdate' => 'mm-dd-yyyy',
-                    // 'php_sdate' => 'm-d-Y',
-                    'php_sdate' => 'D, d M, Y',
-                    'mysq_sdate' => '%m-%d-%Y',
-                    'js_ldate' => 'mm-dd-yyyy hh:ii:ss',
-                    'php_ldate' => 'm-d-Y H:i:s',
-                    'mysql_ldate' => '%m-%d-%Y %T',
-                );
-            }
+            
 
             if (!$this->Admin) {
                 $gp = $this->site->checkPermissions();
@@ -80,8 +83,7 @@ class MY_Controller extends CI_Controller
             } else {
                 $this->data['GP'] = null;
             }
-            $this->dateFormats = $dateFormats;
-            $this->data['dateFormats'] = $dateFormats;
+            
             //$this->data['user_permission_id'] = $this->controller_permission();
             $this->load->language('calendar');
             //$this->default_currency = $this->Settings->currency_code;
@@ -184,9 +186,9 @@ class MY_Controller extends CI_Controller
             $meta['m'] = $data['m'];
             $meta['v'] = $data['v'];
             $meta['menu'] = $this->site->get_menu_dlt();
-            $head = empty($data['header']) ? true : $data['header'];
-            $foot = empty($data['footer']) ? true : $data['footer'];
-            //var_dump($meta);die();
+            $head = !isset($data['header']) ? true : $data['header'];
+            $foot = !isset($data['footer']) ? true : $data['footer'];
+            //var_dump($head,$foot,$data['footer']);die();
             if ($head === true) {
                 $this->load->view(public_view . 'include/header', $meta);
             }

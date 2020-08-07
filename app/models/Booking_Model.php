@@ -9,11 +9,14 @@ class Booking_Model extends CI_Model
     public $room_combination_data = array();
 
     public function get_hotel_details($hotel_id,$object=false){
-        $this->db->select('hotel_master.*,state.stateName,city.DistrictName as cityName')
+        // (select image from {$this->db->dbprefix('hotel_image')} where {$this->db->dbprefix('hotel_image')}.hotel_id={$this->db->dbprefix('booking')}.hotel_id limit 1) as image
+        $this->db->select('hotel_master.*,state.stateName,city.DistrictName as cityName,image')
             ->from('hotel_master')
             ->join('city','city.DistCode=hotel_master.city','left')
             ->join('state','state.StCode=hotel_master.state','left')
-            ->where('id', $hotel_id);
+            ->join('hotel_image','hotel_image.hotel_id=hotel_master.id','left')
+            ->where('hotel_master.id', $hotel_id)
+            ->group_by('hotel_master.id');
         $q = $this->db->get();
         if(!$object)
             return $q->row_array();
@@ -380,7 +383,7 @@ class Booking_Model extends CI_Model
         $bookingdata['update_by'] = $this->session->userdata('user_id');
         $bookingdata['user_id'] = $user_id;
         $bookingdata['order_id'] = $this->random_strings(5).strtotime(date('Y-m-d H:i:s'));
-        $bookingdata['gross_amount'] = $bookingdata['gross_amount'] - $bookingdata['discount_amount'];
+        //$bookingdata['gross_amount'] = $bookingdata['gross_amount'];
         if($bookingdata['payment_mode']=="cash"){
             if($bookingdata['pay_amount']!=$bookingdata['gross_amount']){
                 $bookingdata['status'] ="Hold";

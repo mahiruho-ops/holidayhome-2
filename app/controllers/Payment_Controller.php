@@ -175,19 +175,21 @@ class Payment_Controller extends MY_Controller
 
     }
     public function make_payment(){
-        if (!$this->loggedIn) {
-            redirect('admin/login');
-        }
+        // if (!$this->loggedIn) {
+        //     redirect('admin/login');
+        // }
         $this->helper->decrypt_get();
+        //var_dump($_GET);die();
         extract($_GET);
         $user=$this->site->getUser($user_id);
-        $client_dtl=$this->Booking_Model->get_client_detail($this->Client_id);
+        $client_dtl=$this->Booking_Model->get_client_detail($client_id);
         
         $this->data['user']=$user;
         
         $amount=(float)$amount;
         $this->data['amount']=$amount;
         $this->data['client_dtl']=$client_dtl;
+        //    var_dump($this,$payment_method);die();
 
         if($payment_method=='razorpay'){
             $this->load->library('Razor');

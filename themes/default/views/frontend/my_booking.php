@@ -34,7 +34,7 @@
 			                </h3>
 			                <address>
 			                    <?=$value->addrs?><br>
-			                    <?=$value->DistrictName . ", " .  $value->StateName . ", Pin - " . $value->pin_code?><br>
+			                    <?=$value->cityName . ", " .  $value->stateName . ", Pin - " . $value->pin_code?><br>
 			                </address>
 
 			                <span><?="<strong>{$this->sma->hrsd($value->from_date)}</strong> to <strong>{$this->sma->hrsd($value->to_date)}</strong>"?></span>

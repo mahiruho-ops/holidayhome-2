@@ -167,7 +167,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                 Taxable amount &nbsp;&nbsp;:
                             </td>
                             <td id="total_amount_td" class="text-right">0.00</td>
-                            <input type="hidden" name="total_amount" id="total_amount" value="0.00">
+                            
                         </tr>
                         <tr>
                             <td colspan="3" style="text-align: right !important;">
@@ -211,6 +211,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                         <tr>
                             <td colspan="3" style="text-align: right !important;">
                                 Bill amount &nbsp;&nbsp;:
+                                <input type="hidden" name="bill_amount" id="bill_amount" value="0.00">
                             </td>
                             <td id="bill_amount_td" class="text-right"></td>
                             
@@ -433,7 +434,7 @@ $.fn.coupon_charge_calculate = function(){
 //     }
 // });
 $.fn.net_amount_calculation = function(){
-    var total_amount = parseFloat($("#total_amount").val());
+    var total_amount = parseFloat($("#all_room_price").val());
     var gst = parseFloat($("#gst_price").val());
     var service_charge = parseFloat($("#total_tax_charge").val());
     var sd = $("#sd").val();
@@ -441,7 +442,7 @@ $.fn.net_amount_calculation = function(){
     var additional_discount = $("#additional_discount").val();
     
     var bill_amount_td =parseFloat((total_amount + gst + service_charge).toFixed(2)); 
-
+    $("#bill_amount").val(bill_amount_td);
     $("#bill_amount_td").html(currencyFormat(bill_amount_td));
     var gross_amount = parseFloat((bill_amount_td + sd).toFixed(2));
     $("#gross_amount_td").html(currencyFormat(gross_amount));
