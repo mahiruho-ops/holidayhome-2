@@ -213,13 +213,14 @@ class Booking extends MY_Controller
                             'client_id' => $booking_id_data['client_id']
                         );*/
         //var_dump($this);die();
+        $this->session->unset_userdata('link_order_id');
         $booking = $this->Booking_Model->get_booking_detail_by_order_id($order_id);
-        $booked_for = $this->site->getUser($booking->user_id);
+        //$booked_for = $this->site->getUser($booking->user_id);
         $rooms=$this->Booking_Model->getBookedRoomByBookingId($booking->id);
         $payments=$this->Payment_Model->getSuccessfullPaymentDetail($booking->id);
         $hotel = $this->Booking_Model->get_hotel_details($booking->hotel_id,1);
         $this->data['booking'] = $booking;
-        $this->data['booked_for'] = $booked_for;
+        //$this->data['booked_for'] = $booked_for;
         $this->data['rooms'] =$rooms;
         $this->data['payments'] = $payments;
         $this->data['hotel'] = $hotel;
@@ -230,6 +231,7 @@ class Booking extends MY_Controller
 
 	public function pay()
 	{
+		$this->session->set_userdata('link_order_id',$this->input->post('order_id'));
 		$result = $this->input->post();
 		unset($result['token']);
 		$data_result = $this->helper->buildGetQuery($result);

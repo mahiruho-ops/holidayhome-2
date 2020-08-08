@@ -254,7 +254,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                 Paying now &nbsp;&nbsp;:
                             </td>
                             <td>
-                                <input type="text" name="pay_amount" id="pay_amount" class="form-control text-right" value="0.00" autocomplete="off">
+                                <input type="text" name="pay_amount" id="pay_amount" class="form-control text-right" value="" autocomplete="off">
                             </td>
                         </tr>
                         <tr>
@@ -269,12 +269,23 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                         <tr>
                             <td colspan="3" style="text-align: right !important;">Payment mode &nbsp;&nbsp; :</td>
                             <td>
+                                <div class="form-group">
                                 <select name="payment_mode" id="payment_mode" class="form-control" required>
                                     <option value="">Select Payment Mode</option>
+                                    <option value="pay_through_link">Send Payment Link</option>
                                     <option value="cash">Cash</option>
                                     <option value="razorpay">RazorPay</option>
                                     <option value="paytm">PayTm</option>
                                 </select>
+                            </div>
+                            </td>
+                        </tr>
+                        <tr class="hide" id="link_email_tr">
+                            <td colspan="3" class="text-right">Email address &nbsp;&nbsp; :</td>
+                            <td>
+                                <div class="form-group">
+                                    <input type="email" name="link_email" class="form-control" value="<?=$user_dtl->email?>">
+                                </div>
                             </td>
                         </tr>
                     </table>
@@ -295,6 +306,15 @@ var temp_val ='';
 
 var tax_key = <?=$tax_key?>;
 $(document).ready(function(){
+    // $("#payment_mode").change(function(){
+        
+    // });
+    $(document).on('change','#payment_mode',function(){
+        if($(this).val()=='pay_through_link')
+            $("#link_email_tr").removeClass('hide');
+        else
+            $("#link_email_tr").addClass('hide');
+    });
     $(document).on('change',".room",function(){
         var exp_id = $(this).attr("id").split("_");  
         var room_count = $("#room_count_"+exp_id[1]).val();

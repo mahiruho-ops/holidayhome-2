@@ -186,7 +186,40 @@ class Booking_Controller extends MY_Controller
 						$this->session->set_flashdata('message','Hotel Booked Successfully, Id is'.$result['booking_id'].' !');
 						redirect(AUTHOR_URL.'booking/view?id='.$this->helper->encrypt_sha1($result['booking_id'],true));
 					}
-				}else{
+				}elseif($this->input->post('payment_mode')=="pay_through_link")
+				{
+
+					//send email
+					$url = base_url("pay/{$result['order_id']}");
+
+					
+					$config = Array(
+						'protocol' => 'smtp',
+						'smtp_host' => 'mahiruho.com',
+						'smtp_port' => 587,
+						'smtp_user' => 'holidayhome@mahiruho.com',
+						'smtp_pass' => 'HolidayHome@1234',
+						'mailtype' => 'html',
+						'charset' => 'iso-8859-1',
+						'wordwrap' => TRUE
+					);
+					$this->load->library('email', $config);
+					$this->email->set_newline("\r\n");
+					$this->email->from('holidayhome@mahiruho.com');
+					$this->email->to($this->input->post('link_email'));
+					$this->email->subject("Payment Link");
+					$this->email->message("Please click on the link given below to make payment.\r\n" . $url);
+					if($this->email->send())
+					{
+						//return true;
+						redirect(AUTHOR_URL.'booking/view?id='.$this->helper->encrypt_sha1($result['booking_id'],true));
+					}
+					else
+					{
+						show_error($this->email->print_debugger());
+					}
+				}
+				else{
 					$data_result = $this->helper->buildGetQuery($result);
 					$this->session->set_userdata(array('failed_booking'=>$result['booking_id']));
 					redirect("Payment_Controller/make_payment/?".$data_result);

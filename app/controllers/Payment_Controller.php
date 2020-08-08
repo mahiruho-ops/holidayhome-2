@@ -5,7 +5,7 @@ class Payment_Controller extends MY_Controller
     function __construct()
     {
         parent::__construct();
-        $this->check_permission();
+        //$this->check_permission();
     }
     public function payment()
     {
@@ -13,9 +13,7 @@ class Payment_Controller extends MY_Controller
             redirect('admin/login');
         }
         if ($this->input->post('pay_method')) {
-            // print_r($this->input->post('pay_method'));
-            // require_once("../paytm_gateway/config_paytm.php");
-            // require_once("../paytm_gateway/encdec_paytm.php");
+           
             header("Pragma: no-cache");
             header("Cache-Control: no-cache");
             header("Expires: 0");
@@ -41,21 +39,9 @@ class Payment_Controller extends MY_Controller
             $paramList["CHANNEL_ID"] = $CHANNEL_ID;
             $paramList["TXN_AMOUNT"] = $TXN_AMOUNT;
             $paramList["WEBSITE"] = PAYTM_MERCHANT_WEBSITE;
-            // $paramList["EMAIL"] = $EMAIL; //Email ID of customer
-            // $paramList["VERIFIED_BY"] = "EMAIL"; //
-            // $paramList["IS_USER_VERIFIED"] = "YES"; //
-            // $paramList["EMAIL"] = $EMAIL;
-            // $paramList[$this->security->get_csrf_token_name()] = $this->security->get_csrf_hash();
+            
             $paramList["CALLBACK_URL"] = base_url('Payment_Controller/paytmResponse');
-            /*
-            $paramList["CALLBACK_URL"] = "http://localhost/PaytmKit/pgResponse.php";
-            $paramList["MSISDN"] = $MSISDN; //Mobile number of customer
-            $paramList["EMAIL"] = $EMAIL; //Email ID of customer
-            $paramList["VERIFIED_BY"] = "EMAIL"; //
-            $paramList["IS_USER_VERIFIED"] = "YES"; //
-
-             */
-
+           
             //Here checksum string will return by getChecksumFromArray() function.
             $checkSum = getChecksumFromArray($paramList, PAYTM_MERCHANT_KEY);
             echo "<html>
@@ -81,29 +67,7 @@ class Payment_Controller extends MY_Controller
             </form>
             </body>
             </html>";
-            // $dt = '';
-            // foreach ($paramList as $key => $value) {
-            //     $dt .= '<input type="hidden" name="' . $key . '" value="' . $value . '">';
-            // }
-            // $data['hidden'] = $dt;
-            // $data['checkSum'] = $checkSum;
-            // $this->load->view($this->theme . 'payment/paytmRedirect', $data);
-            // echo "<pre>";
-            // print_r($dt);
-            // die();
-
-            // $this->data['order_id'] = $this->input->post('order_id');
-            // $this->data['amount'] = $this->input->post('amount');
-            // if($this->input->post('pay_method')=='razorpay'){
-            //     // $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => AUTHOR_URL.'hotel/list-room', 'page' => lang('Room Master')), array('link' => '#', 'page' => 'List'));
-            //     // $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
-            //     // $this->page_construct('payment/razorpay', $meta, $this->data);
-            // }
-            // elseif ($this->input->post('pay_method')=='paytm') {
-            //     // $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => AUTHOR_URL.'hotel/list-room', 'page' => lang('Room Master')), array('link' => '#', 'page' => 'List'));
-            //     // $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
-            //     // $this->page_construct('payment/paytm', $meta, $this->data);
-            // }
+           
         } else {
             $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => AUTHOR_URL . 'hotel/list-room', 'page' => lang('Room Master')), array('link' => '#', 'page' => 'List'));
             $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
@@ -139,7 +103,15 @@ class Payment_Controller extends MY_Controller
                 $this->session->set_flashdata('messgae',$this->input->post('RESPMSG'));
                 
                 $this->session->unset_userdata(array('failed_booking'));
-                redirect(AUTHOR_URL.'booking/view?id='.$this->helper->encrypt_sha1($id,true));
+                $link_order_id = $this->session->userdata('link_order_id');
+                if($link_order_id == null)
+                {
+                    redirect(AUTHOR_URL.'booking/view?id='.$this->helper->encrypt_sha1($id,true));
+                }
+                else
+                {
+                    redirect("pay/$link_order_id");
+                }
             }
             // echo "<b>Checksum matched and following are the transaction details:</b>" . "<br/>";
             // $booking_dtl=$this->Bookin_Model->get_booking_detail($this->input->post('ORDERID'));
@@ -167,7 +139,16 @@ class Payment_Controller extends MY_Controller
         if($id){
             $this->session->set_flashdata('messgae','Payment Completed Successfully !');
             $this->session->unset_userdata(array('failed_booking'));
-            redirect(AUTHOR_URL.'booking/view?id='.$this->helper->encrypt_sha1($id,true));
+            $link_order_id = $this->session->userdata('link_order_id');
+            if($link_order_id == null)
+            {
+                redirect(AUTHOR_URL.'booking/view?id='.$this->helper->encrypt_sha1($id,true));
+            }
+            else
+            {
+                redirect("pay/$link_order_id");
+            }
+            //redirect(AUTHOR_URL.'booking/view?id='.$this->helper->encrypt_sha1($id,true));
         }
     }
     public function create_order($order_dtl){

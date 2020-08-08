@@ -217,7 +217,7 @@ class Sma
     public function send_email($to, $subject, $message, $from = null, $from_name = null, $attachment = null,$reply_to=null, $cc = null, $bcc = null)
     {
         $this->load->library('email');
-        $config['useragent'] = "Business Management System";
+        $config['useragent'] = "Holiday Home";
         $config['protocol'] = $this->Settings->protocol;
         $config['mailtype'] = "html";
         $config['crlf'] = "\r\n";

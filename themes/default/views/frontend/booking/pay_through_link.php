@@ -209,7 +209,7 @@
 	    		</div>
     		</div>
 <?php
-		var_dump($hotel,$booking,$booked_for,$rooms,$payments);
+		//var_dump($hotel,$booking,$booked_for,$rooms,$payments);
 		?>
 
 
