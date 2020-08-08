@@ -1,3 +1,10 @@
+<style type="text/css">
+	@media print{
+		.hotel-image .img{display: none;}
+		.printbutton{display: none;}
+	}
+</style>
+
 <section class="dynamic-inner">
 	<div class="container">
 		<?php if ($message || $this->session->flashdata('message')) { ?>
@@ -46,6 +53,7 @@
 			            	<div class="booking_status">
 			            		<?=$booking->status?>
 			            	</div>
+			            	<?= $this->sma->qrcode('link', urlencode(site_url(AUTHOR_URL."booking/checkin?id=".$id)), 2); ?>
 			                
 			            </div>
 			         
@@ -166,11 +174,13 @@
 												<td colspan="2" class="text-right">Due Amount</td>
 												<td class="text-right"><?=$this->sma->formatMoney($booking->gross_amount - $total_paid_amount)?></td>
 											</tr>
+
 										
 											
 									</tbody>
 								</table>
 							</div>
+							<button class="btn thm-btn btn-block printbutton" onclick="window.print();">Print</button>
 							<?php
 								}
 								if($total_paid_amount < $booking->gross_amount)
