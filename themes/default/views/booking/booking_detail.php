@@ -3,7 +3,7 @@
 <div class="box">
 	<div class="box-header">
 		<h2 class="blue">
-			<?="{$this->sma->hrsd($booking->from_date)} to {$this->sma->hrsd($booking->to_date)} | <strong>$booked_for->fullName</strong> | $hotel->hotel_name"?>
+			<?="{$this->sma->hrsd($booking->from_date)} to {$this->sma->hrsd($booking->to_date)} | <strong>$booked_for->fullName</strong> | $hotel->hotel_name | $booking->status"?>
 		</h2>
 	</div>
 	<div class="box-content">
@@ -43,6 +43,12 @@
 						
             			<?= $this->sma->qrcode('link', urlencode(site_url(AUTHOR_URL."booking/checkin?id=".$id)), 2); ?>
 						<?php
+							}
+							else
+							{
+							?>
+							<h3><?=$booking->status?></h3>
+							<?php
 							}
 						?>
             		</div>
@@ -101,6 +107,10 @@
 						<tr>
 							<td colspan="3" style="text-align: right !important;">Additional Discount</td>
 							<td class="text-right"><?=$booking->discount_amount?></td>
+						</tr>
+						<tr>
+							<td colspan="3" style="text-align: right !important;">SD</td>
+							<td class="text-right"><?=$booking->sd?></td>
 						</tr>
 						<tr>
 							<td colspan="3" style="text-align: right !important;">Gross Amount</td>

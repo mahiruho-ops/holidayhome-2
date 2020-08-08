@@ -254,7 +254,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                 Paying now &nbsp;&nbsp;:
                             </td>
                             <td>
-                                <input type="text" name="pay_amount" id="pay_amount" class="form-control text-right" value="" autocomplete="off">
+                                <input type="text" name="pay_amount" id="pay_amount" class="form-control text-right" value="0.00" autocomplete="off">
                             </td>
                         </tr>
                         <tr>
@@ -416,43 +416,7 @@ $.fn.coupon_charge_calculate = function(){
         $("#total_amount_td").html((parseFloat($("#all_room_price").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
     }
 }
-// $(document).on("keyup","#additional_discount",function(){
-//     if($(this).val()!=''){
-//         if($.isNumeric($(this).val())){
-//             if(parseFloat($("#additional_discount").val()) <= parseFloat($("#gross_amount").val())){
-//                 $("#pay_amount").val((parseFloat($("#gross_amount").val()) - parseFloat($("#additional_discount").val())).toFixed(2));
-//             }else{
-//                 $.fn.net_amount_calculation();
-//             }
-//         }   
-//     }
-// });
-// $(document).on("blur","#additional_discount",function(){
-//     if($("#additional_discount").val()==''){
-//         $.fn.net_amount_calculation();
-//     }
-// })
-// $(document).on('change',"#sd",function(){
-//         $.fn.net_amount_calculation();
-// });
-// $(document).on("keyup","#pay_amount",function(){
-//     var pay_amount = (parseFloat($("#gross_amount").val()) - parseFloat($("#additional_discount").val()) + parseFloat($("#sd").val())).toFixed(2);
-//     if($("#pay_amount").val()!=''){
-//         if(parseFloat(pay_amount) >= parseFloat($("#pay_amount").val())){
-//             $("#due_amount").val((parseFloat(pay_amount) - parseFloat($("#pay_amount").val())).toFixed(2));
-//         }else{
-//             toastr.error('Payable amount can not be more than Rs. '+pay_amount);
-//             $("#pay_amount").val(pay_amount);
-//             $("#due_amount").val("0.00");
-//         }
-//     }
-// });
-// $(document).on('blur',"#pay_amount",function(){
-//     if($("#pay_amount").val()==''){
-//         $("#pay_amount").val((parseFloat($("#gross_amount").val()) - parseFloat($("#additional_discount").val())).toFixed(2));
-//         $("#due_amount").val("0.00");
-//     }
-// });
+
 $.fn.net_amount_calculation = function(){
     var total_amount = parseFloat($("#all_room_price").val());
     var gst = parseFloat($("#gst_price").val());

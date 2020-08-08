@@ -1,6 +1,23 @@
 <section class="dynamic-inner">
 	<div class="container">
-		
+		<?php if ($message || $this->session->flashdata('message')) { ?>
+            <div class="alert alert-success">
+                <button data-dismiss="alert" class="close" type="button">×</button>
+                <?= $message ? $message : $this->session->flashdata('message'); ?>
+            </div>
+        <?php } ?>
+        <?php if ($error || $this->session->flashdata('error')) { ?>
+            <div class="alert alert-danger">
+                <button data-dismiss="alert" class="close" type="button">×</button>
+                <?= $error ? $error : $this->session->flashdata('error'); ?>
+            </div>
+        <?php } ?>
+        <?php if ($warning || $this->session->flashdata('warning')) { ?>
+            <div class="alert alert-warning">
+                <button data-dismiss="alert" class="close" type="button">×</button>
+                <?= $warning ? $warning : $this->session->flashdata('warning'); ?>
+            </div>
+        <?php } ?>
 		<div class="row">
 	        	<div class="col-md-8 col-md-offset-2 col-sm-12">
 			        <div class="hotel-item" id="panel_<?=$booking->booking_id?>">

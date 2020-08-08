@@ -96,22 +96,15 @@ class Payment_Controller extends MY_Controller
 
         //Verify all parameters received from Paytm pg to your application. Like MID received from paytm pg is same as your application’s MID, TXN_AMOUNT and ORDER_ID are same as what was sent by you to Paytm PG for initiating transaction etc.
         $isValidChecksum = verifychecksum_e($paramList, PAYTM_MERCHANT_KEY, $paytmChecksum); //will return TRUE or FALSE string.
-
+        $link_order_id = $this->session->userdata('link_order_id');
         if ($isValidChecksum == "TRUE") {
             $id=$this->Booking_Model->paytm_transaction_control();
             if($id){
-                $this->session->set_flashdata('messgae',$this->input->post('RESPMSG'));
+                $this->session->set_flashdata('messgae',"Payment successfull");
                 
                 $this->session->unset_userdata(array('failed_booking'));
-                $link_order_id = $this->session->userdata('link_order_id');
-                if($link_order_id == null)
-                {
-                    redirect(AUTHOR_URL.'booking/view?id='.$this->helper->encrypt_sha1($id,true));
-                }
-                else
-                {
-                    redirect("pay/$link_order_id");
-                }
+                
+                
             }
             // echo "<b>Checksum matched and following are the transaction details:</b>" . "<br/>";
             // $booking_dtl=$this->Bookin_Model->get_booking_detail($this->input->post('ORDERID'));
@@ -130,8 +123,18 @@ class Payment_Controller extends MY_Controller
             //     }
             // }
         } else {
-            echo "<b>Checksum mismatched.</b>";
+            $this->session->set_flashdata('error',"Payment failed");
+            // echo "<b>Checksum mismatched.</b>";
             //Process transaction as suspicious.
+        }
+
+        if($link_order_id == null)
+        {
+            redirect(AUTHOR_URL.'booking/view?id='.$this->helper->encrypt_sha1($id,true));
+        }
+        else
+        {
+            redirect("pay/$link_order_id");
         }
     }
     public function razorpay_success(){
@@ -140,6 +143,7 @@ class Payment_Controller extends MY_Controller
             $this->session->set_flashdata('messgae','Payment Completed Successfully !');
             $this->session->unset_userdata(array('failed_booking'));
             $link_order_id = $this->session->userdata('link_order_id');
+            $this->session->set_flashdata('messgae',"Payment successfull");
             if($link_order_id == null)
             {
                 redirect(AUTHOR_URL.'booking/view?id='.$this->helper->encrypt_sha1($id,true));
