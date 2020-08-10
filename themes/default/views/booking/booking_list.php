@@ -40,7 +40,7 @@ if ($hotel_id) {
                 $.ajax({'dataType': 'json', 'type': 'POST', 'url': sSource, 'data': aoData, 'success': fnCallback});
             },
             "aoColumns": [{"bSortable": false,
-                "mRender": checkbox}, null, null,null,null,null,null,{"mRender": currencyFormat},{"mRender": currencyFormat},{"mRender": currencyFormat},{"bSortable":false}],
+                "mRender": checkbox}, null, null,null,null,null,null,{"mRender": currencyFormat,"bSearchable":false},{"mRender": currencyFormat,"bSearchable":false},{"mRender": currencyFormat,"bSearchable":false},{"bSortable":false}],
             'fnRowCallback': function (nRow, aData, iDisplayIndex) {
                 nRow.className = 'booking-dtl';
                 $(nRow).attr('data-booking_id',aData[7]);
@@ -64,7 +64,7 @@ if ($hotel_id) {
             {column_number: 3, filter_default_label: "[DD-MM-YYYY]", filter_type: "text", data: []},
             {column_number: 4, filter_default_label: "[Hotel Detail]", filter_type: "text", data: []},
             {column_number: 5, filter_default_label: "[User Detail]", filter_type: "text", data: []},
-            {column_number: 6, filter_default_label: "[Status]", filter_type: "text", data: []},
+            {column_number: 6, filter_default_label: "Status", filter_type: "select", data: ['Booked','Hold','Canceled','CheckIn','CheckOut','Incomplete']},
         ], "footer");
     });
 </script>

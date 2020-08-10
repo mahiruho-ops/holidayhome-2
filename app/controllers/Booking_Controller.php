@@ -65,8 +65,10 @@ class Booking_Controller extends MY_Controller
 		$this->data['checkOutDate'] = $_GET['checkout'];
 		$this->data['hotel_id'] = $this->helper->encrypt_sha1($_GET['hotel_id']);
 		$this->data['hotel'] = $this->Booking_Model->hotel_summary($_GET['hotel_id'], $_GET['checkin'], $_GET['checkout']);
-		if(isset($this->data['hotel']['error']) && $this->data['hotel']['error']==0){
-			$this->session->set_flashdata('error','You can not book ('.$this->data['hotel']['data']->hotel_name.') before '.$this->data['hotel']['data']->booking_before_day.' days  !');
+		//hotel_detail
+
+		if(isset($this->data['hotel']['error']) && $this->data['hotel']['error']=='advance_booking_error'){
+			$this->session->set_flashdata('error',"Only <strong>{$this->data['hotel']['hotel_detail']['booking_before_day']} days</strong> of advance booking is allowed for <strong>{$this->data['hotel']['hotel_detail']['hotel_name']}</strong>");
 			redirect($_SERVER['HTTP_REFERER']);
 		}
 		$this->data['get_users']=$this->Booking_Model->get_user();

@@ -89,27 +89,24 @@ class Booking_Model extends CI_Model
 
     public function hotel_summary($hotel_id,$checkIn,$checkOut)
     {
-        $date1 = date_create(date("Y-m-d", strtotime($checkIn)));
-        $date2 = date_create(date("Y-m-d"));
-        $diff = date_diff($date1,$date2);
-        $this->db->select('id')
-        ->from('hotel_master')
-        ->where('id',$hotel_id)
-        ->where("booking_before_day>",$diff->days);
-        $query = $this->db->get()->row();
-        if(count($query)<=0){
-            $query = $this->db->get_where('hotel_master',array('id'=>$hotel_id))->row();
+        $checkinDate = date_create(date("Y-m-d", strtotime($checkIn)));
+        $currentDate = date_create(date("Y-m-d"));
+        $diff = date_diff($checkinDate,$currentDate);
+        
+        $hotel_detail=$this->get_hotel_details($hotel_id);
+        if($hotel_detail['booking_before_day'] != 0 && $hotel_detail['booking_before_day'] < $diff->days)
+        {
             $hotel = array(
-                'error' => 0, 
-                'data'=>$query
+                'error' => "advance_booking_error", 
+                'hotel_detail'=>$hotel_detail
             );
-            return $hotel;
+            return $hotel;   
         }
         $hotel = array(
             'room_types' => $this->availbleRoomsForHotel($hotel_id,$checkIn,$checkOut),
             'hotel_images' => $this->hotel_images($hotel_id),
             'amenities' => $this->get_hotel_amenities($hotel_id),
-            'hotel_detail'=>$this->get_hotel_details($hotel_id),
+            'hotel_detail'=>$hotel_detail,
             'room_count'=>$this->get_total_room_count($hotel_id)
         );
 
