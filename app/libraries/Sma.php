@@ -236,7 +236,7 @@ class Sma
         }
 
         $this->email->initialize($config);
-
+        //var_dump($config);die();
         if ($from && $from_name) {
             $this->email->from($from, $from_name);
         } elseif ($from) {

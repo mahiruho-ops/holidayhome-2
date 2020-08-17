@@ -73,11 +73,19 @@
 							}
 					?>
 						<tr>
-							<td colspan="3" style="text-align: right !important;">Total Room Price</td>
-							<td class="text-right"><?=$total_room_price?></td>
+							<td colspan="3" style="text-align: right !important;">Room Cost</td>
+							<td class="text-right"><?=$booking->total_room_amount?></td>
 						</tr>
 						<tr>
-							<td colspan="3" style="text-align: right !important;">GST Amount</td>
+							<td colspan="3" style="text-align: right !important;">Coupon Discount</td>
+							<td class="text-right"><?=$booking->coupon_discount?></td>
+						</tr>
+						<tr>
+							<td colspan="3" class="text-right">Taxable amount</td>
+							<td class="text-right"><?=$booking->total_room_amount - $booking->coupon_discount?></td>
+						</tr>
+						<tr>
+							<td colspan="3" style="text-align: right !important;">GST</td>
 							<td class="text-right"><?=$booking->tax_amount?></td>
 						</tr>
 						<tr>
@@ -85,9 +93,20 @@
 							<td class="text-right"><?=$booking->additional_tax?></td>
 						</tr>
 						<tr>
-							<td colspan="3" style="text-align: right !important;">Coupon Discount</td>
-							<td class="text-right"><?=$booking->coupon_discount?></td>
+							<td colspan="3" class="text-right">Bill amount</td>
+							<td class="text-right"><?=$booking->total_amount?></td>
 						</tr>
+
+						<tr>
+							<td colspan="3" class="text-right">Security Deposit</td>
+							<td class="text-right"><?=$booking->sd?></td>
+						</tr>
+
+						<tr>
+							<td colspan="3" class="text-right">Subtotal</td>
+							<td class="text-right"><?=$booking->total_amount + $booking->sd?></td>
+						</tr>
+
 						<tr>
 							<td colspan="3" style="text-align: right !important;">Additional Discount</td>
 							<td class="text-right"><?=$booking->discount_amount?></td>
@@ -113,10 +132,19 @@
                             <td>
                                 <select name="payment_mode" id="payment_mode" class="form-control" required>
                                     <option value="">Select Payment Mode</option>
+                                    <option value="pay_through_link">Send Payment Link</option>
                                     <option value="cash">Cash</option>
                                     <option value="razorpay">RazorPay</option>
                                     <option value="paytm">PayTm</option>
                                 </select>
+                            </td>
+                        </tr>
+                        <tr class="hide" id="link_email_tr">
+                            <td colspan="3" class="text-right">Email address &nbsp;&nbsp; :</td>
+                            <td>
+                                <div class="form-group">
+                                    <input type="email" name="link_email" class="form-control" value="<?=$booked_for->email?>">
+                                </div>
                             </td>
                         </tr>
 					<?php
@@ -137,22 +165,31 @@
 }
 </style>
 <script>
-$(document).on('blur',"#pay_amount",function(){
-    if($("#pay_amount").val()==''){
-        $("#pay_amount").val("<?=$booking->gross_amount?>");
-        $("#due_amount").val("0.00");
-    }
-});
-$(document).on("keyup","#pay_amount",function(){
-    var pay_amount = (parseFloat(<?=$booking->gross_amount?>)).toFixed(2);
-    if($("#pay_amount").val()!=''){
-        if(parseFloat(pay_amount) >= parseFloat($("#pay_amount").val())){
-            $("#due_amount").val((parseFloat(pay_amount) - parseFloat($("#pay_amount").val())).toFixed(2));
-        }else{
-            toastr.error('Payable amount can not be more than Rs. '+pay_amount);
-            $("#pay_amount").val("<?=$booking->gross_amount?>");
-            $("#due_amount").val("0.00");
-        }
-    }
-});
+	$(document).ready(function(){
+		
+		$(document).on('change','#payment_mode',function(){
+	        if($(this).val()=='pay_through_link')
+	            $("#link_email_tr").removeClass('hide');
+	        else
+	            $("#link_email_tr").addClass('hide');
+	    });
+		$(document).on('blur',"#pay_amount",function(){
+		    if($("#pay_amount").val()==''){
+		        $("#pay_amount").val("<?=$booking->gross_amount?>");
+		        $("#due_amount").val("0.00");
+		    }
+		});
+		$(document).on("keyup","#pay_amount",function(){
+		    var pay_amount = (parseFloat(<?=$booking->gross_amount?>)).toFixed(2);
+		    if($("#pay_amount").val()!=''){
+		        if(parseFloat(pay_amount) >= parseFloat($("#pay_amount").val())){
+		            $("#due_amount").val((parseFloat(pay_amount) - parseFloat($("#pay_amount").val())).toFixed(2));
+		        }else{
+		            toastr.error('Payable amount can not be more than Rs. '+pay_amount);
+		            $("#pay_amount").val("<?=$booking->gross_amount?>");
+		            $("#due_amount").val("0.00");
+		        }
+		    }
+		});
+	});
 </script>
