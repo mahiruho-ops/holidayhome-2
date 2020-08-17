@@ -200,7 +200,7 @@ class Booking_Controller extends MY_Controller
 						'smtp_host' => 'mahiruho.com',
 						'smtp_port' => 587,
 						'smtp_user' => 'holidayhome@mahiruho.com',
-						'smtp_pass' => 'HolidayHome@1234',
+						'smtp_pass' => '1-1Xa3{^@f)a',
 						'mailtype' => 'html',
 						'charset' => 'iso-8859-1',
 						'wordwrap' => TRUE
