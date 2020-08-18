@@ -277,7 +277,7 @@ class Sma
             //echo $this->email->print_debugger(); die();
             return true;
         } else {
-            //echo $this->email->print_debugger(); die();
+            echo $this->email->print_debugger(); die();
             return false;
         }
     }

@@ -566,14 +566,14 @@ class Booking_Controller extends MY_Controller
 				$result = $this->Booking_Model->incomplete_payment($user_data,$payment,$gross_amount,$this->helper->decrypt_sha1($this->input->post('booking_id')));
 				if($result['error']==0 && $result['booking_id']!='' && $result['booking_id'] >0){
 					$this->session->set_flashdata('message','Hotel Booked Successfully, Id is'.$result['booking_id'].' !');
-					redirect(AUTHOR_URL.'booking/view?id='.$this->input->post('booking_id'),true);
+					redirect(AUTHOR_URL.'booking/view?id='.urlencode($this->input->post('booking_id')),true);
 				}
 			}
 			elseif($this->input->post('payment_mode')=="pay_through_link")
 				{
 
 					$url = base_url("pay/{$order_id}");
-					$message = "Please click on the link given below to make payment.</br>" . $url;
+					$message = "<p>Please click on the link given below to make payment.<br/>" . $url."</p>";
 					if(!$this->sma->send_email($this->input->post('link_email'),"Payment link",$message,"holidayhome@mahiruho.com","Holiday Home"))
 					{
 						$this->session->set_flashdata("error","Email not sent");
@@ -600,7 +600,7 @@ class Booking_Controller extends MY_Controller
 					// $this->email->subject("Payment Link");
 					// $this->email->message("Please click on the link given below to make payment.\r\n" . $url);
 					
-					redirect(AUTHOR_URL.'booking/view?id='.$this->input->post('booking_id'),true);
+					redirect(AUTHOR_URL.'booking/view?id='.urlencode($this->input->post('booking_id')),true);
 				}else{
 				$result = array(
 					'user_id' => $user_data,
