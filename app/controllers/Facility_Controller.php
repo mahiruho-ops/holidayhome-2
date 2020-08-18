@@ -19,8 +19,8 @@ class Facility_Controller extends MY_Controller
             redirect('login');
         }
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' =>'#', 'page' => lang('Facilities')));
-        $meta = array('page_title' => 'Facility List', 'bc' => $bc);
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' =>'#', 'page' => "Inventories"));
+        $meta = array('page_title' => 'Inventories', 'bc' => $bc);
         $this->page_construct('facility/list_facility', $meta, $this->data);
     }
     public function create_facility(){

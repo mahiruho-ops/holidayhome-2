@@ -98,8 +98,8 @@ class Ajax extends CI_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor(AUTHOR_URL.'facility/update-facility?id=$1','<i class="fa fa-edit"></i> Edit Facility');
-            $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>Are you Sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'facility/delete-facility?id=$1' . "'>Yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-trash\"></i>Delete Facility</a>";
+            $edit_link = anchor(AUTHOR_URL.'facility/update-facility?id=$1','<i class="fa fa-edit"></i> Update');
+            $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>Are you Sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'facility/delete-facility?id=$1' . "'>Yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-trash\"></i>Delete</a>";
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action<span class="caret"></span></button>
             <ul class="dropdown-menu pull-right" role="menu">
@@ -107,7 +107,7 @@ class Ajax extends CI_Controller
                 <li>' . $delete_link . '</li>
             </ul>
             </div></div>';
-           $this->datatables->select('id,name,price')
+           $this->datatables->select('id,name,quantity,price')
             ->from('facility')
             ->where('client_id',$this->Client_id);
             $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)");

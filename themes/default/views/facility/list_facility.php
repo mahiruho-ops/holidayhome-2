@@ -19,13 +19,14 @@
             "aoColumns": [{
                 "bSortable": false,
                 "mRender": checkbox
-            },null, null,{"bSortable":false}],
-            'fnRowCallback': function (nRow, aData, iDisplayIndex) {
-                $(nRow).find('td:eq(1)').addClass('text-right');                
-            },
+            },null,null, null,{"bSortable":false}],
+            // 'fnRowCallback': function (nRow, aData, iDisplayIndex) {
+            //     $(nRow).find('td:eq(1)').addClass('text-right');                
+            // },
         }).fnSetFilteringDelay().dtFilter([
             {column_number: 1, filter_default_label: "[Facility Name]", filter_type: "text", data: []},
-            {column_number: 2, filter_default_label: "[Price]", filter_type: "text", data: []},
+            {column_number: 2, filter_default_label: "[Quantity]", filter_type: "text", data: []},
+            {column_number: 3, filter_default_label: "[Price]", filter_type: "text", data: []},
         ], "footer");
     });
 </script>
@@ -34,7 +35,7 @@
 ?>
 <div class="box">
     <div class="box-header">
-        <h2 class="blue"><i class="fa-fw fa fa-bath"></i>Facility List</h2>
+        <h2 class="blue"><i class="fa-fw fa fa-bath"></i>Inventories</h2>
         <div class="box-icon">
             <ul class="btn-tasks">
                 <li class="dropdown">
@@ -63,19 +64,21 @@
                             <th style="min-width:30px; width: 30px; text-align: center;">
                                 <input class="checkbox checkth" type="checkbox" name="check"/>
                             </th>
-                            <th class="col-xs-8">Facility Name</th>
+                            <th class="col-xs-6">Item</th>
+                            <th class="col-xs-2">Quantity</th>
                             <th class="col-xs-2">Price</th>
                             <th style="width:80px;">Action</th>
                         </tr>
                         </thead>
                         <tbody>
                         <tr>
-                            <td colspan="3" class="dataTables_empty"><?= lang('loading_data_from_server') ?></td>
+                            <td colspan="5" class="dataTables_empty"><?= lang('loading_data_from_server') ?></td>
                             
                         </tr>
                         </tbody>
                         <tfoot class="dtFilter">
                         <tr class="active">
+                            <th></th>
                             <th></th>
                             <th></th>
                             <th></th>
