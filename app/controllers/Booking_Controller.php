@@ -192,7 +192,7 @@ class Booking_Controller extends MY_Controller
 				{
 
 					$url = base_url("pay/{$result['order_id']}");
-					$message = "Please click on the link given below to make payment.</br>" . $url;
+					$message = "<p>Please click on the link given below to make payment.<br/>" . $url."</p>";
 					if(!$this->sma->send_email($this->input->post('link_email'),"Payment link",$message,"holidayhome@mahiruho.com","Holiday Home"))
 					{
 						$this->session->set_flashdata("error","Email not sent");
@@ -573,7 +573,7 @@ class Booking_Controller extends MY_Controller
 				{
 
 					$url = base_url("pay/{$order_id}");
-					$message = "<p>Please click on the link given below to make payment.<br/>" . $url."</p>";
+					$message = "<p>Please click <a href='$url'>here</a> to make payment.</p>";
 					if(!$this->sma->send_email($this->input->post('link_email'),"Payment link",$message,"holidayhome@mahiruho.com","Holiday Home"))
 					{
 						$this->session->set_flashdata("error","Email not sent");

@@ -77,8 +77,8 @@ class Facility_Controller extends MY_Controller
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
             $this->data['id'] = $id;
             $this->data['sel_facility'] = $this->Facility_Model->select_facility_by_id($id);
-            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => AUTHOR_URL.'facility', 'page' => lang('Facilities')),array('link'=>'#','page'=>$this->data['sel_facility']->name));
-            $meta = array('page_title' => lang('Add Facility'), 'bc' => $bc);
+            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => AUTHOR_URL.'facility', 'page' => "Inventories"),array('link'=>'#','page'=>$this->data['sel_facility']->name));
+            $meta = array('page_title' => $this->data['sel_facility']->name, 'bc' => $bc);
             $this->page_construct('facility/update_facility', $meta, $this->data);
         }
     }

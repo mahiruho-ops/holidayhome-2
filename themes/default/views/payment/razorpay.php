@@ -15,6 +15,7 @@
 </style>
 <!-- <form action="Hotel_Controller/success_pay" method="POST"> -->
 <?=form_open('Payment_Controller/razorpay_success')?>
+
 <script
     src="https://checkout.razorpay.com/v1/checkout.js"
     data-key="<?=$client_dtl->razorpay_dataKey?>" // Enter the Key ID generated from the Dashboard
@@ -33,6 +34,8 @@
 <input type="hidden" custom="Hidden Element" name="order_id" value="<?=$order_id?>">
 <input type="hidden" custom="Hidden Element" name="amount" value="<?=$amount?>">
 </form>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js" type="text/javascript">
+        </script>
 <script>
     $(document).ready(function(){
         $('.razorpay-payment-button').hide();
