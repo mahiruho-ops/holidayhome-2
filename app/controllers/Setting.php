@@ -42,7 +42,40 @@ class Setting extends MY_Controller
           $this->data['sel_user'] = $this->Settings_model->select_user_by_id($id);
           $this->page_construct('setting/create_user_permission', $meta, $this->data);
         }
-    }    
+    }   
+    
+    public function group($id)
+    {
+        if ($this->Admin) {
+        }else{
+            $this->session->set_flashdata('warning', lang('access_denied'));
+            redirect(isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : 'welcome');
+        }
+        $this->form_validation->set_rules('id', lang("Group id"), 'required');
+        if($this->form_validation->run() === true)
+        { 
+            $data = $this->input->post();
+        }
+        if($this->form_validation->run() === true && $this->Settings_model->update_group_permission($data,$id))
+        {
+            $this->session->set_flashdata("message","Group permissions updated successfully");
+            redirect(AUTHOR_URL."groups");
+        }
+        else
+        {
+          $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+          $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => base_url('admin/groups'), 'page' => 'Groups'), array('link' => '#', 'page' => 'Permission'));
+          $meta = array('page_title' => 'User Permission', 'bc' => $bc);
+          $this->load->model('Settings_model');
+          $this->data['menu'] = $this->Settings_model->menu_tree();
+          $this->data['id'] = $id;
+          $this->data['sel_permission'] = $this->Settings_model->activeGroupPermissions($id);
+          $this->data['group'] = $this->Auth_model->group($id)->row();
+          //var_dump($this->data['group']);die();
+          $this->page_construct('setting/group_permission', $meta, $this->data);
+        }
+
+    }
 	public function backup()
 	{
 		if ( ! $this->loggedIn) {

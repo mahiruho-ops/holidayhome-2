@@ -1755,27 +1755,28 @@ class Auth_model extends CI_Model
         }else{
             $url ='';
         }
-        $this->db->select()
-        ->from('submenu')
+        $this->db->from('submenu')
         ->where('href',$url);
         $query = $this->db->get()->row();
         if(count($query)>0)
         {
-            $menu = $query->menu_id;
-            $sub_menu = $query->submenu_id;
-            $row = $this->check_user_permission_url($menu,$sub_menu,$user_id);
-            return $row;
+            return $this->check_user_permission_url($query->menu_id,$query->submenu_id,$user_id);
         }
-        else
-        {
-            $row = 0;
-            return $row;
-        }
+        return 0;
     }
     public function check_user_permission_url($menu,$submenu,$user_id)
     {
         if(!empty($menu) && !empty($submenu))
         {
+            $user_group = $this->Site->getUserGroup($user_id);
+            $this->dn->where('menu_id',$menu)
+            ->where('submenu_id',$submenu)
+            ->where('group_id',$user_group->id);
+            $row = $this->db->count_all_results('group_permission');
+            if($row > 0)
+            {
+                return $row;
+            }
             $this->db->select()
             ->from('permissions')
             ->where('menu_id',$menu)
@@ -1783,8 +1784,10 @@ class Auth_model extends CI_Model
             ->where('user_id',$user_id);
             $query = $this->db->get();
             $row = $query->num_rows();
+            
             return $row;
         }
+        return 0;
     }
 
 

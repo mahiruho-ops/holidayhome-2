@@ -1,5 +1,5 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed');
-error_reporting(0);
+//error_reporting(0);
 class Booking_Model extends CI_Model
 {
     public function __construct()
@@ -123,9 +123,12 @@ class Booking_Model extends CI_Model
 
     public function getBookedRoomForHotel($hotel_id,$checkIn,$checkOut)
     {
-        $this->db->where("(from_date between '$checkIn' and '$checkOut' or to_date between '$checkIn' and '$checkOut')")
+        $this->db->select('booking_room.*')
+        ->where("(from_date between '$checkIn' and '$checkOut' or to_date between '$checkIn' and '$checkOut')")
         ->where('hotel_id',$hotel_id)
-        ->where('canceled',0);
+        ->where('canceled',0)
+        ->join('booking','booking.id=booking_room.booking_id')
+        ->where("booking.status not in ('CheckOut','Incomplete')");
         $bookedRoomForThisHotel = $this->db->get('booking_room')->result_array();
         return $bookedRoomForThisHotel;
     }

@@ -691,7 +691,7 @@ class Auth extends MY_Controller
 
     function edit_frontend_user($id = NULL)
     {
-        var_dump($id);die();
+        //var_dump($id);die();
         if ($this->input->post('id')) {
             $id = $this->input->post('id');
         }
@@ -1129,6 +1129,21 @@ class Auth extends MY_Controller
             $this->session->set_flashdata('message', 'user_deleted');
             redirect($_SERVER["HTTP_REFERER"]);
         }
+    }
+
+    function groups()
+    {
+        if ($this->Admin) {
+            
+        }else{
+            $this->session->set_flashdata('warning', lang("access_denied"));
+            redirect($_SERVER["HTTP_REFERER"]);
+        }
+
+        $this->data['groups'] = $this->site->getGroups();
+        $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => '#', 'page' => "Groups"));
+        $meta = array('page_title' => "Groups", 'bc' => $bc);
+        $this->page_construct('auth/groups', $meta, $this->data);
     }
 
 }

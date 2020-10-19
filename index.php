@@ -42,7 +42,7 @@ ini_set('max_execution_time', 120);
  * NOTE: If you change these, also change the error_reporting() code below
  */
 	//define('ENVIRONMENT', isset($_SERVER['CI_ENV']) ? $_SERVER['CI_ENV'] : 'development');
-	define('ENVIRONMENT', 'development');
+	define('ENVIRONMENT', 'production');
 
 /*
  *---------------------------------------------------------------
@@ -55,7 +55,7 @@ ini_set('max_execution_time', 120);
 switch (ENVIRONMENT)
 {
 	case 'development':
-		error_reporting(E_ALL & ~E_NOTICE);
+		error_reporting(E_ALL & ~E_NOTICE & ~E_WARNING);
 		ini_set('display_errors', E_ALL & ~E_NOTICE);
 	break;
 

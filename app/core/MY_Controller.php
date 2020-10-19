@@ -144,7 +144,8 @@ class MY_Controller extends CI_Controller
                 $user_id = $this->session->userdata('user_id');
                 $url = uri_string();
                 if (!empty($url)) {
-                    $row = $this->check_menu_url($url, $user_id);
+                   // $this->load->model("Auth_model");
+                    $row = $this->Auth_model->check_menu_url_id($url_val, $user_id);
                     if ($row > 0) {
                         return true;
                     } else {
@@ -176,6 +177,7 @@ class MY_Controller extends CI_Controller
             $meta['error'] = isset($data['error']) ? $data['error'] : $this->session->flashdata('error');
             $meta['warning'] = isset($data['warning']) ? $data['warning'] : $this->session->flashdata('warning');
             $meta['info'] = $this->site->getNotifications();
+
             $meta['events'] = $this->site->getUpcomingEvents();
             $meta['ip_address'] = $this->input->ip_address();
             $meta['Admin'] = $data['Admin'];

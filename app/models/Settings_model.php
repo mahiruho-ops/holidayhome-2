@@ -889,6 +889,7 @@ class Settings_model extends CI_Model
     }
     public function create_user_permission($data,$id)
     {
+        //var_dump($data);die();
         $check_permission_menu  = $this->db->get_where('permissions',array('user_id'=>$id))->result();
         if($check_permission_menu>0)
         {
@@ -925,6 +926,30 @@ class Settings_model extends CI_Model
             return true;
         }
     }
+    public function update_group_permission($data,$id)
+    {
+        //var_dump($data);die();
+        if ($data['id']==$id) 
+        {
+            unset($data['id']);
+            foreach ($data as $key => $value) {
+                
+                $exp_menu = explode("_", $key);
+                
+                if(count($exp_menu)>2 && count($exp_menu)<=4)
+                {
+                    $data = array(
+                            'group_id' => $id,
+                            'menu_id' => $exp_menu[1] ,
+                            'submenu_id' => $exp_menu[3] , 
+                        );
+                    $this->db->insert('group_permission',$data);
+                }
+                
+            }
+            return true;
+        }
+    }
     public function select_permission_menu($id)
     {
         $permission_menu = array();
@@ -939,6 +964,29 @@ class Settings_model extends CI_Model
             $this->db->select('submenu_id')
             ->from('permissions')
             ->where('menu_id',$menu_value->menu_id)
+            ->where('user_id',$id)
+            ->where('submenu_id!=','0');
+            $submenu = $this->db->get()->result();
+            $menu_value->child = $submenu; 
+        }
+        return $permission_menu;
+    }
+
+    public function activeGroupPermissions($id)
+    {
+        $permission_menu = array();
+        $this->db->select('id,menu_id')
+        ->from('group_permission')
+        ->where('group_id',$id)
+        ->group_by('menu_id');
+        $query = $this->db->get();
+        foreach ($query->result() as $menu_key => $menu_value) 
+        {
+            $permission_menu[] = $menu_value;
+            $this->db->select('submenu_id')
+            ->from('group_permission')
+            ->where('menu_id',$menu_value->menu_id)
+            ->where('group_id',$id)
             ->where('submenu_id!=','0');
             $submenu = $this->db->get()->result();
             $menu_value->child = $submenu; 

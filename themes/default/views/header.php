@@ -122,6 +122,12 @@
                                 <span class="text"> <?= lang('dashboard'); ?></span>
                             </a>
                         </li>
+                        <li class="mm_auth">
+                            <a href="<?=base_url('admin/groups') ?>">
+                                <i class="fa fa-dashboard"></i>
+                                <span class="text"> Groups</span>
+                            </a>
+                        </li>
                         
                             <?php
                                 if(!empty($menu))
