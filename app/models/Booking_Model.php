@@ -124,8 +124,8 @@ class Booking_Model extends CI_Model
     public function getBookedRoomForHotel($hotel_id,$checkIn,$checkOut)
     {
         $this->db->select('booking_room.*')
-        ->where("(from_date between '$checkIn' and '$checkOut' or to_date between '$checkIn' and '$checkOut')")
-        ->where('hotel_id',$hotel_id)
+        ->where("(booking_room.from_date between '$checkIn' and '$checkOut' or booking_room.to_date between '$checkIn' and '$checkOut')")
+        ->where('booking_room.hotel_id',$hotel_id)
         ->where('canceled',0)
         ->join('booking','booking.id=booking_room.booking_id')
         ->where("booking.status not in ('CheckOut','Incomplete')");

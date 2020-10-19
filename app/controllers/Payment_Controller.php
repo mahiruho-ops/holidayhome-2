@@ -96,38 +96,24 @@ class Payment_Controller extends MY_Controller
 
         //Verify all parameters received from Paytm pg to your application. Like MID received from paytm pg is same as your application’s MID, TXN_AMOUNT and ORDER_ID are same as what was sent by you to Paytm PG for initiating transaction etc.
         $isValidChecksum = verifychecksum_e($paramList, PAYTM_MERCHANT_KEY, $paytmChecksum); //will return TRUE or FALSE string.
-        $link_order_id = $this->session->userdata('link_order_id');
-        if ($isValidChecksum == "TRUE") {
-            $id=$this->Booking_Model->paytm_transaction_control();
-            if($id){
-                $this->session->set_flashdata('messgae',"Payment successfull");
-                
-                $this->session->unset_userdata(array('failed_booking'));
-                
-                
-            }
-            // echo "<b>Checksum matched and following are the transaction details:</b>" . "<br/>";
-            // $booking_dtl=$this->Bookin_Model->get_booking_detail($this->input->post('ORDERID'));
-            // if ($_POST["STATUS"] == "TXN_SUCCESS") {
-            //     echo "<b>Transaction status is success</b>" . "<br/>";
-            //     $total_paid_amnt=$this->Booking_Model->total_paid_booking_amount($booking_dtl->id);
-            //     //Process your transaction here as success transaction.
-            //     //Verify amount & order id received from Payment gateway with your application's order id and amount.
-            // } else {
-            //     echo "<b>Transaction status is failure</b>" . "<br/>";
-            // }
-
-            // if (isset($_POST) && count($_POST) > 0) {
-            //     foreach ($_POST as $paramName => $paramValue) {
-            //         echo "<br/>" . $paramName . " = " . $paramValue;
-            //     }
-            // }
-        } else {
-            $this->session->set_flashdata('error',"Payment failed");
-            // echo "<b>Checksum mismatched.</b>";
-            //Process transaction as suspicious.
+        //$link_order_id = $this->session->userdata('link_order_id');
+        $link_order_id = $_SESSION['link_order_id'];
+        $id=$this->Booking_Model->paytm_transaction_control();
+        if($id){
+            $this->session->set_flashdata('messgae',"Payment successfull");
+            
+            $this->session->unset_userdata(array('failed_booking'));
+            
+            
         }
-
+        // if ($isValidChecksum == "TRUE") {
+            
+        // } else {
+        //     $this->session->set_flashdata('error',"Payment failed");
+        //     // echo "<b>Checksum mismatched.</b>";
+        //     //Process transaction as suspicious.
+        // }
+        //var_dump($link_order_id);die();
         if($link_order_id == null)
         {
             redirect(AUTHOR_URL.'booking/view?id='.$this->helper->encrypt_sha1($id,true));
@@ -142,7 +128,7 @@ class Payment_Controller extends MY_Controller
         if($id){
             $this->session->set_flashdata('messgae','Payment Completed Successfully !');
             $this->session->unset_userdata(array('failed_booking'));
-            $link_order_id = $this->session->userdata('link_order_id');
+            $link_order_id = $_SESSION['link_order_id'];
             $this->session->set_flashdata('messgae',"Payment successfull");
             if($link_order_id == null)
             {
@@ -180,9 +166,10 @@ class Payment_Controller extends MY_Controller
             $this->load->library('Razor');
             $this->data['order_id']=$order_id;
             $this->data['razorpay_order_id']=$this->razor->create_order($client_dtl->razorpay_dataKey,$client_dtl->razorpay_secret_key,$amount*100,$order_id);
-            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => AUTHOR_URL.'hotel/list-room', 'page' => lang('Room Master')), array('link' => '#', 'page' => 'List'));
-            $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
-            $this->page_construct('payment/razorpay', $meta, $this->data);
+            // $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => AUTHOR_URL.'hotel/list-room', 'page' => lang('Room Master')), array('link' => '#', 'page' => 'List'));
+            // $meta = array('page_title' => 'Hotel List', 'bc' => $bc);
+            // $this->page_construct('payment/razorpay', $meta, $this->data);
+            $this->load->view($this->theme .'payment/razorpay',$this->data);
         }
         elseif($payment_method=='paytm'){
             $order_id=$order_id.'_'.strtotime("now");
@@ -232,6 +219,7 @@ class Payment_Controller extends MY_Controller
             $checkSum = getChecksumFromArray($paramList, PAYTM_MERCHANT_KEY);
             // print_r($checkSum);
             // die();
+           // var_dump($_SESSION['link_order_id']);
             echo "<html>
             <head>
             <title>Merchant Check Out Page</title>

@@ -413,7 +413,7 @@ class Hotel_Controller extends MY_Controller
         if($this->form_validation->run() === true && $this->Hotel_Model->edit_room($data,$id,$hotel_id))
         {
             $this->session->set_flashdata("message","Room Updated Successfully ");
-            redirect(AUTHOR_URL."hotel");
+            redirect(AUTHOR_URL."hotel/list-room?id=".urlencode($hotel_id));
         }
         else
         {

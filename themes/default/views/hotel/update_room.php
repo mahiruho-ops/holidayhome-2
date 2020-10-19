@@ -55,10 +55,23 @@
                                 <tbody>
                                 <?php
                                     foreach ($get_hotelcategory as $key => $value) {
+                                        $checked = "";
+                                        $disabled = "disabled";
+                                        $priority="";
+                                        foreach ($room_cat as $k => $val) {
+                                            if($value->cat_id==$val->room_type)
+                                            {
+                                                $checked = "checked";
+                                                $disabled="";
+                                                $priority = $val->parity;
+                                                break;
+                                            }
+                                        }
                                 ?>
+
                                 <tr>
                                     <td>
-                                        <input type="checkbox" name="category[]" value="<?=$value->cat_id?>" <?php foreach ($room_cat as $k => $val) { echo $value->cat_id==$val->room_type?'checked':''; }?>> 
+                                        <input type="checkbox" name="category[]" value="<?=$value->cat_id?>" data-gcheck="#room_cat_<?=$value->cat_id?>" <?=$checked?>> 
                                     </td>
                                     <th>
                                         <?=$value->name?>
@@ -73,7 +86,7 @@
                                         <?=$value->child_capacity?>
                                     </td>
                                     <td>
-                                        <input type="text" name='parity[]' class="form-control text-right" value="<?php foreach ($room_cat as $k => $val) { echo $value->cat_id==$val->room_type?$val->parity:''; }?>">
+                                        <input type="text" name='parity[]' class="form-control text-right" id="room_cat_<?=$value->cat_id?>" value="<?=$priority?>" <?=$disabled?>>
                                     </td>
                                 </tr>
                                 <?php

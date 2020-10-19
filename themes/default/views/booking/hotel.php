@@ -296,11 +296,15 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
         <?php
         }
 ?>
-<input type="submit" class="btn btn-primary" value="Book Now"/>
+    <div class="col-sm-12">
+        <input type="submit" class="btn btn-primary mb-5" value="Book Now"/>
+    </div>
 <?php
     }else{
 ?>
-    <h1>Room Not found</h1>
+    <div class="col-sm-12">
+        <p>Looks like your date is busy, Please try another date or another hotel.</p>
+    </div>
 <?php
     }
 ?>
