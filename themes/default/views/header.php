@@ -122,11 +122,26 @@
                                 <span class="text"> <?= lang('dashboard'); ?></span>
                             </a>
                         </li>
-                        <li class="mm_auth">
-                            <a href="<?=base_url('admin/groups') ?>">
-                                <i class="fa fa-dashboard"></i>
-                                <span class="text"> Groups</span>
-                            </a>
+                        <li class="mm_setting">
+                                <a href="#" class="dropmenu">
+                                    <i class="fa fa-users"></i>
+                                    <span class="text">Groups</span>
+                                    <span class="chevron closed"></span>
+                                </a>
+                                <ul>
+                                    <li id="setting_groups">
+                                        <a class="submenu" href="<?=base_url('admin/groups') ?>">
+                                            <i class="fa fa-list"></i>
+                                            <span class="text">List Groups</span>
+                                        </a>
+                                    </li>
+                                    <li id="setting_newgroup">
+                                        <a class="submenu" href="<?=base_url('admin/newgroup') ?>">
+                                            <i class="fa fa-plus"></i>
+                                            <span class="text">New group</span>
+                                        </a>
+                                    </li>
+                                </ul>
                         </li>
                         
                             <?php

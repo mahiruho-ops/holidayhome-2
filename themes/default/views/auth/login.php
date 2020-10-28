@@ -113,10 +113,10 @@
                         </div>
 
 
-                        <div class="confirm">
-                            <?php echo form_checkbox('remember', '1', FALSE, 'id="remember"'); ?>
-                            <label for="remember"><?= lang('remember_me') ?></label>
-                        </div>
+                        <!-- <div class="confirm">
+                            <?php // echo form_checkbox('remember', '1', FALSE, 'id="remember"'); ?>
+                             <label for="remember"><?= lang('remember_me') ?></label> 
+                        </div> -->
                         <?php if ($Settings->captcha) { ?>
                             <div class="form-group">
                                 <div class="controls row">

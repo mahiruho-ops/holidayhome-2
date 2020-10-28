@@ -97,23 +97,13 @@
                             <?= lang("group", "group"); ?>
                             <?php
                             foreach ($groups as $group) {
-                                    $gp[$group['id']] = $group['description'];
+                                    $gp[$group->id] = $group->description;
                             }
                             $group_id = (isset($_POST['group']) ? $_POST['group'] : '3');
                             echo form_dropdown('group', $gp, set_value('group',3), 'id="group" required="required" class="form-control select" style="width:100%;"');
                             ?>
                         </div>
-                        <div class="form-group">
-                            <?= lang("Department", "department_id"); ?>
-                            <?php
-                            foreach ($departments as $department) {
-                                    $dp[] = "Select Department";
-                                    $dp[$department->id] = $department->name;
-                            }
-
-                            echo form_dropdown('department_id', $dp,set_value('department_id'), 'id="department_id" required="required" class="form-control select" style="width:100%;" ' . ($group_id==3?"":"disabled"));
-                            ?>
-                        </div>
+                        
                         <div class="form-group">
                             <?= lang("Hotel", "hotel_id"); ?>
                             <?php

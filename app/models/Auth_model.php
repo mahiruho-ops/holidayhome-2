@@ -660,7 +660,7 @@ class Auth_model extends CI_Model
         $this->identity_column = filter_var($identity, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
         // $query = $this->db->select($this->identity_column . ', username, email, id, password, active, last_login, last_ip_address, avatar, gender, group_id, company_id, department_id, client_id')
         // $this->identity_column = valid_email($identity) ? 'email' : 'username';
-        $query = $this->db->select($this->identity_column . ', username, email, id, password, active, last_login, last_ip_address, avatar, gender, group_id, company_id, department_id, client_id,hotel_id,first_name')
+        $query = $this->db->select($this->identity_column . ', username, email, id, active, last_login, last_ip_address, avatar, gender, group_id, client_id,first_name,password_update_date')
             ->where($this->identity_column, $this->db->escape_str($identity))
             ->limit(1)
             ->get($this->tables['users']);
@@ -1347,11 +1347,9 @@ class Auth_model extends CI_Model
             'avatar' => $user->avatar,
             'gender' => $user->gender,
             'group_id' => $user->group_id,
-            'company_id' => $user->company_id,
-            'department_id'=>$user->department_id,
             'client_id' =>$this->helper->encrypt_sha1($user->client_id),
-            'hotel_id' => isset($user->hotel_id)?$user->hotel_id:null,
-            'first_name'=>$user->first_name
+            'first_name'=>$user->first_name,
+            'password_update_date'=>$user->password_update_date
         );
 //var_dump($session_data); die();
         $this->session->set_userdata($session_data);
@@ -1416,7 +1414,7 @@ class Auth_model extends CI_Model
 
         //get the user
         $this->trigger_events('extra_where');
-        $query = $this->db->select($this->identity_column . ', id, username, email, last_login, last_ip_address, avatar, gender, group_id, warehouse_id, biller_id, company_id, view_right, allow_discount, edit_right, show_cost,business_type, show_price,shop_type,tax_option')
+        $query = $this->db->select($this->identity_column . ', username, email, id, active, last_login, last_ip_address, avatar, gender, group_id, client_id,first_name,password_update_date')
             ->where($this->identity_column, get_cookie('identity'))
             ->where('remember_code', get_cookie('remember_code'))
             ->limit(1)

@@ -19,6 +19,12 @@
    </div>
    <div class="box-content">
       <div class="row">
+        <div class="col-md-12">
+            <div class="form-group">
+                <label for="groupName">Group name</label>
+                <input type="text" name="groupName" id="groupName" class="form-control" value="<?=set_value('groupName',$group->name)?>" required/>
+            </div>
+        </div>
          <?php
             foreach ($menu as $menu_key => $menu_value) 
             {

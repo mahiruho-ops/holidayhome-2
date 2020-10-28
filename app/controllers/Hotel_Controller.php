@@ -129,6 +129,7 @@ class Hotel_Controller extends MY_Controller
                 'booking_before_day'=> $this->input->post('booking_before_day') ,
                 'checkin_time'      => $this->input->post('checkin_time') ,
                 'checkout_time'     => $this->input->post('checkout_time'),
+                'caution_money'     => $this->input->post('caution_money')
             );
             $data_image = array();
             $i=0;
@@ -236,6 +237,7 @@ class Hotel_Controller extends MY_Controller
                 'booking_before_day'=> $this->input->post('booking_before_day') ,
                 'checkin_time'      => $this->input->post('checkin_time') ,
                 'checkout_time'     => $this->input->post('checkout_time'),
+                'caution_money'     => $this->input->post('caution_money')
             );
             $data_image = array();
             $i=0;

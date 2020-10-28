@@ -16,7 +16,7 @@
                             <tr>
                                 <td><?=strtoupper($group->name)?></td>
                            
-                                <td class="text-center"><a href="<?=base_url("admin/groups/{$group->id}")?>"><i class="fa fa-users"></i></a></td>
+                                <td class="text-center"><a href="<?=base_url("admin/groups/{$group->id}")?>"><i class="fa fa-edit"></i></a></td>
                             </tr>
                         <?php
                             }

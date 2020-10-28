@@ -76,7 +76,7 @@ echo form_hidden('id', $id);
                         <thead>
                             <tr>
                                 <th>Group</th>
-                                <th>Department</th>
+                                
                             </tr>
                         </thead>
                         <tbody>
@@ -104,21 +104,7 @@ echo form_hidden('id', $id);
                                                 <?=$group->description;?>
                                             </label>
                                         </td>
-                                        <td>
-                                            <?php
-                                                if($group->department)
-                                                {
-                                                    echo form_multiselect('groups['.$group->id.'][departments][]',$departments,set_value('groups['.$group->id.'][departments]',($gp_id==$group->id?$dp:'')),'id="department_'.$group->id.'" class="form-control group_department" placeholder="Select Departments" ' . $disabled);
-                                                }
-                                                else
-                                                {
-                                                ?>
-                                                    <input type="hidden" name="groups[<?=$group->id?>][departments][]" value="0" id="department_<?=$group->id?>"  <?=$disabled?> />
-                                                    NA
-                                                <?php
-                                                }
-                                            ?>
-                                        </td>
+                                        
                                     </tr>
                                     <?php
                                     }

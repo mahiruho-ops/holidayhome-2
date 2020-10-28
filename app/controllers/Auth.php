@@ -74,10 +74,10 @@ class Auth extends MY_Controller
         </div></div>';
         // $action = anchor('admin/users/profile/$1','<i class="fa fa-edit"></i>');
         $this->datatables
-            ->select($this->db->dbprefix('users').".id as id , first_name, last_name, email,phone,departments.name as department_name, concat(" . $this->db->dbprefix('groups') . ".description,if(".$this->db->dbprefix('users').".id=".ROOT_ADMIN_ID.",' | Site Admin','')) as name, active")
+            ->select($this->db->dbprefix('users').".id as id , first_name, last_name, email,phone,concat(" . $this->db->dbprefix('groups') . ".description,if(".$this->db->dbprefix('users').".id=".ROOT_ADMIN_ID.",' | Site Admin','')) as name, active")
             ->from("users")
             ->join('groups', 'users.group_id=groups.id', 'left')
-            ->join('departments','departments.id=users.department_id','left')
+            
             ->group_by('users.id')
             ->edit_column('active', '$1__$2', 'active, id')
             ->add_column("Actions", $action, "id,shop_id");
@@ -142,7 +142,7 @@ class Auth extends MY_Controller
             $this->session->set_flashdata('warning', "User does not exist.");
             redirect('admin/users');
         }
-        $groups = $this->ion_auth->groups()->result_array();
+        $groups = $this->site->getGroups(1);;
         $user->d_o_b = $user->d_o_b == "0000-00-00"?"" : $this->sma->hrsd($user->d_o_b);
         $this->data['csrf'] = $this->_get_csrf_nonce();
         $this->data['user'] = $user;
@@ -234,7 +234,7 @@ class Auth extends MY_Controller
             if ($this->ion_auth->login($this->input->post('identity'), $this->input->post('password'), $remember)) {
 
                 if ($this->Settings->mmode) {
-                    if (!$this->ion_auth->in_group('owner')) {
+                    if (!$this->ion_auth->in_group('superadmin')) {
                         $this->session->set_flashdata('error', lang('site_is_offline_plz_try_later'));
                         redirect('admin/logout');
                     }
@@ -584,7 +584,6 @@ class Auth extends MY_Controller
                 'phone' => $this->input->post('phone'),
                 'gender' => $this->input->post('gender'),
                 'group_id' => $this->input->post('group') ? $this->input->post('group') : '2',
-                'department_id' => empty($this->input->post('department_id'))?0:$this->input->post('department_id'),
                 'client_id' => $this->helper->decrypt_sha1($this->session->userdata('client_id')),
                 'state'=> $this->input->post('state'),
                 'city'=>$this->input->post('city'),
@@ -602,8 +601,9 @@ class Auth extends MY_Controller
         } else {
 
             $this->data['error'] = (validation_errors() ? validation_errors() : ($this->ion_auth->errors() ? $this->ion_auth->errors() : $this->session->flashdata('error')));
-            $this->data['groups'] = $this->ion_auth->groups()->result_array();
-            $this->data['departments'] = $this->site->getDepartments();
+            //$this->ion_auth->_ion_where = array('inbuilt'=>0);
+            //$this->data['groups'] = $this->ion_auth->groups()->result_array();
+            $this->data['groups'] = $this->site->getGroups(1);
             $this->data['sel_hotel'] = $this->Hotel_Model->select_hotel();
             $id = $this->session->userdata('user_id');
             $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/users'), 'page' => lang('users')), array('link' => '#', 'page' => lang('create_user')));
@@ -1131,19 +1131,8 @@ class Auth extends MY_Controller
         }
     }
 
-    function groups()
-    {
-        if ($this->Admin) {
-            
-        }else{
-            $this->session->set_flashdata('warning', lang("access_denied"));
-            redirect($_SERVER["HTTP_REFERER"]);
-        }
+    
 
-        $this->data['groups'] = $this->site->getGroups();
-        $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => '#', 'page' => "Groups"));
-        $meta = array('page_title' => "Groups", 'bc' => $bc);
-        $this->page_construct('auth/groups', $meta, $this->data);
-    }
+    
 
 }

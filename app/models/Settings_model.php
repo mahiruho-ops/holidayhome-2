@@ -931,7 +931,16 @@ class Settings_model extends CI_Model
         //var_dump($data);die();
         if ($data['id']==$id) 
         {
+            
+            $group = array(
+                'name'=>$data['groupName'],
+                'description'=>$data['groupName']
+            );
+            $this->db->where('id',$id);
+            $this->db->update('groups',$group);
             unset($data['id']);
+            unset($data['groupName']);
+            $this->db->delete('group_permission',array('group_id'=>$id));
             foreach ($data as $key => $value) {
                 
                 $exp_menu = explode("_", $key);
@@ -949,6 +958,37 @@ class Settings_model extends CI_Model
             }
             return true;
         }
+    }
+    public function newGroup($data)
+    {
+        //var_dump($data);die();
+        // if ($data['id']==$id) 
+        // {
+        // }
+        $group = array(
+            'name'=>$data['groupName'],
+            'description'=>$data['groupName']
+        );
+        $this->db->insert('groups',$group);
+        $id = $this->db->insert_id();
+        unset($data['groupName']);
+        //$this->db->delete('group_permission',array('group_id'=>$id));
+        foreach ($data as $key => $value) {
+            
+            $exp_menu = explode("_", $key);
+            
+            if(count($exp_menu)>2 && count($exp_menu)<=4)
+            {
+                $data = array(
+                        'group_id' => $id,
+                        'menu_id' => $exp_menu[1] ,
+                        'submenu_id' => $exp_menu[3] , 
+                    );
+                $this->db->insert('group_permission',$data);
+            }
+            
+        }
+        return true;
     }
     public function select_permission_menu($id)
     {

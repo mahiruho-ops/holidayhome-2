@@ -79,13 +79,7 @@
                     $group_array[$group->id] = $group->description;
                 }
                 $this->data['groups'] = $group_array;
-                $departments = $this->site->getDepartments();
-                $department_array = array();
-                foreach($departments as $department)
-                {
-                    $department_array[$department->id] = $department->name;
-                }
-                $this->data['departments'] = $department_array;
+                
                 $this->data['allGroups'] = $groups;
                 $users = $this->site->getUsers();
                 $user_array = array();
@@ -160,13 +154,7 @@
                     $group_array[$group->id] = $group->description;   
                 }
                 $this->data['groups'] = $group_array;
-                $departments = $this->site->getDepartments();
-                $department_array = array();
-                foreach($departments as $department)
-                {
-                    $department_array[$department->id] = $department->name;
-                }
-                $this->data['departments'] = $department_array;
+                
                 $this->data['allGroups'] = $groups;
                 $users = $this->site->getUsers();
                 $user_array = array();
@@ -228,13 +216,7 @@
                 $group_array[$group->id] = $group->description;
             }
             $this->data['groups'] = $group_array;
-            $departments = $this->site->getDepartments();
-            $department_array = array();
-            foreach($departments as $department)
-            {
-                $department_array[$department->id] = $department->name;
-            }
-            $this->data['departments'] = $department_array;
+            
             $this->data['sel_coupon'] = $this->Coupon_model->select_coupon_by_id($this->helper->decrypt_sha1($id));
             $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => AUTHOR_URL.'coupon/list', 'page' => lang('Coupons')), array('link' => '#', 'page' => lang('View_Coupon')));
             $meta = array('page_title' => lang('Coupons'), 'bc' => $bc);

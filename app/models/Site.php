@@ -50,8 +50,7 @@ class Site extends CI_Model
         if (!$id) {
             $id = $this->session->userdata('user_id');
         }
-        $this->db->select("users.*,users.id as user_id,departments.name as department_name,users.state as stateName,users.city as cityName,groups.name as groupName,concat({$this->db->dbprefix("users")}.first_name,' ',{$this->db->dbprefix("users")}.last_name) as fullName")
-        ->join('departments','departments.id = users.department_id','left')
+        $this->db->select("users.*,users.id as user_id,users.state as stateName,users.city as cityName,groups.name as groupName,concat({$this->db->dbprefix("users")}.first_name,' ',{$this->db->dbprefix("users")}.last_name) as fullName")
         ->join('groups','groups.id=users.group_id','left');
         
         $q = $this->db->get_where('users', array('users.id' => $id), 1);
@@ -61,16 +60,10 @@ class Site extends CI_Model
         return FALSE;
     }
      public function getUserall($id = NULL) {
-        // if (!$id) {
-        //     $id = $this->session->userdata('user_id');
-        // }
-        // $this->db->select("users.*,users.id as user_id,departments.name as department_name,users.state as stateName,users.city as cityName,groups.name as groupName,concat({$this->db->dbprefix("users")}.first_name,' ',{$this->db->dbprefix("users")}.last_name) as fullName")
-        // ->join('departments','departments.id = users.department_id','left')
-        // ->join('groups','groups.id=users.group_id','left');
-        $this->db->select("users.id as id , first_name, last_name, email,phone,departments.name as department_name, concat(" . $this->db->dbprefix('groups') . ".description,if(".$this->db->dbprefix('users').".id=".ROOT_ADMIN_ID.",' | Site Admin','')) as name, active,company")
+        
+        $this->db->select("users.id as id , first_name, last_name, email,phone,concat(" . $this->db->dbprefix('groups') . ".description,if(".$this->db->dbprefix('users').".id=".ROOT_ADMIN_ID.",' | Site Admin','')) as name, active,company")
             ->from("users")
             ->join('groups', 'users.group_id=groups.id', 'left')
-            ->join('departments','departments.id=users.department_id','left')
             ->group_by('users.id');
         $q= $this->db->get();
         // print_r("<pre>");
@@ -211,8 +204,10 @@ class Site extends CI_Model
         return FALSE;
     }
 
-    public function getGroups()
+    public function getGroups($onlyCustom = false)
     {
+        if($onlyCustom)
+            $this->db->where('inbuilt',0);
         $q = $this->db->get('groups');
         return $q->result();
     }
@@ -276,21 +271,7 @@ class Site extends CI_Model
             return $this->addVisitor($data);
         }
     }
-    function getDepartments($id=null)
-    {
-        if($id)
-            $this->db->where('id',$id)->limit(1);
-        $q = $this->db->get('departments');
-        // die($this->db->last_query());
-        if($q->num_rows() > 0){
-            if($id)
-            {
-                return $q->row();
-            }
-            return $q->result();
-        }
-        return FALSE;
-    }
+    
 
     function getDocumentTypes($id=null)
     {
@@ -466,10 +447,9 @@ class Site extends CI_Model
         return $this->db->get()->row();
     }
     public function getUsers(){
-        $this->db->select("users.id as user_id,first_name,last_name,groups.name as group_name,departments.name as department_name")
+        $this->db->select("users.id as user_id,first_name,last_name,groups.name as group_name")
         ->from('users')
-        ->join('groups','groups.id=users.group_id','left')
-        ->join('departments','departments.id=users.department_id','left');
+        ->join('groups','groups.id=users.group_id','left');
         $query = $this->db->get();
         return $query->result();
     }

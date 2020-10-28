@@ -18,32 +18,7 @@ class Coupon_model extends CI_Model
                 $this->db->insert('usercoupon',$user_info);
             }
         }
-        if(!empty($groups)){
-            foreach($groups as $group_id => $value){
-                if(isset($value['departments']))
-                {
-                    foreach ($value['departments'] as $department) {
-                        $info=array(
-                            'coupon_id' => $id,
-                            'group_id' => $group_id,
-                            'dept_id' => $department,
-                            'client_id' => $this->Client_id,
-                        );
-                        $this->db->insert('groupdepartmentcoupon',$info);
-                    }
-                }
-                else
-                {
-                    $info=array(
-                        'coupon_id' => $id,
-                        'group_id' => $group_id,
-                        'dept_id' => 0,
-                        'client_id' => $this->Client_id,
-                    );
-                    $this->db->insert('groupdepartmentcoupon',$info);
-                }
-            }
-        }
+        
         return true;
     }
     public function get_coupon_detail($id){
@@ -99,32 +74,7 @@ class Coupon_model extends CI_Model
                     $this->db->insert('usercoupon',$user_info);
                 }
             }
-            if(!empty($groups)){
-                foreach($groups as $group_id => $value){
-                    if(isset($value['departments']))
-                    {
-                        foreach ($value['departments'] as $department) {
-                            $info=array(
-                                'coupon_id' => $this->helper->decrypt_sha1($id),
-                                'group_id' => $group_id,
-                                'dept_id' => $department,
-                                'client_id' => $this->Client_id,
-                            );
-                            $this->db->insert('groupdepartmentcoupon',$info);
-                        }
-                    }
-                    else
-                    {
-                        $info=array(
-                            'coupon_id' => $this->helper->decrypt_sha1($id),
-                            'group_id' => $group_id,
-                            'dept_id' => 0,
-                            'client_id' => $this->Client_id,
-                        );
-                        $this->db->insert('groupdepartmentcoupon',$info);
-                    }
-                }
-            }
+            
             return true;
         }
     }
@@ -235,18 +185,9 @@ class Coupon_model extends CI_Model
         ->from('coupon')
         ->where('couponId',$id);
         $query = $this->db->get()->row();
-        $query->coupon_group = $this->coupon_group_department($id);
+        
         return $query;
     }
-    public function coupon_group_department($id){
-        $this->db->select('groupdepartmentcoupon.id as id,coupon_id,groups.name as group_name,group_id,group_concat(mcs_departments.name,"") as dept_name,dept_id,')
-        ->from('groupdepartmentcoupon')
-        ->join('groups','groupdepartmentcoupon.group_id=groups.id','left')
-        ->join('departments','groupdepartmentcoupon.dept_id=departments.id','left')
-        ->where('coupon_id',$id)
-        ->group_by('group_id');
-        $query = $this->db->get()->result();
-        return $query;
-    }
+    
 }
 ?>

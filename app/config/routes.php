@@ -183,9 +183,10 @@ $route['admin/amenities/edit'] = "Amenities/edit";
 
 //  Start User Permission  //
 $route['admin/user-permission/(:any)'] = "Setting/create_user_permission/$1";
-$route['admin/groups'] = "auth/groups";
-//$route['admin/groups/'] = "Auth/groups";
+$route['admin/groups'] = "Setting/groups";
+$route['admin/newgroup'] = "Setting/newgroup";
 $route['admin/groups/(:any)'] = "Setting/group/$1";
+$route['admin/setting'] = "Setting/index/";
 //  End User Permission  //
 
 //  Start Contact  //

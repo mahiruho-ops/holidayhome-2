@@ -190,6 +190,12 @@
                     <input type="text" name="checkout_time" id="checkout_time" class="form-control text-right time" placeholder="Please Enter CheckOut Time" value="<?=set_value('checkout_time')?>">
                 </div>
             </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="caution_money">Caution money</label>
+                    <input type="text" name="caution_money" id="caution_money" class="form-control text-right" placeholder="Please Enter Caution money" min="0" value="<?=set_value('caution_money')?>">
+                </div>
+            </div>
             <div class="col-sm-12">
                 <h4>Position on Google Map</h4>
                 <hr class="seperator">
