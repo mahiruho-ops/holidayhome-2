@@ -148,47 +148,7 @@ $(document).ready(function() {
                 } 
             }
         });
-    $("#subject").autocomplete({
-            // source: site.base_url+'tasks/get_subjects/' + $('#letter_type').val() + '/' + $('#subject').val(),
-            source: function (request, response) {
-                $.ajax({
-                    type: 'get',
-                    url: site.base_url + 'tasks/get_subjects',
-                    dataType: "json",
-                    data: {
-                        term: request.term,
-                        dt_type: $('#letter_type').val()
-                    },
-                    success: function (data) {
-                        $(this).removeClass('ui-autocomplete-loading');
-                        response(data);
-                    }
-                });
-            },
-            minLength: 0,
-            autoFocus: true,
-            delay: 250,
-            response: function (event, ui) {
-                
-            },
-            select: function (event, ui) {
-                // event.preventDefault();
-                // if (ui.item.id !== 0) {
-                //     $(this).val(ui.item.name);
-                //     $('#mobile').val(ui.item.mobile);
-                //     $('#email').val(ui.item.email).focus();
-                    
-                // } 
-            }
-        }).focus(function(){
-        	if($(this).val().trim() == "")
-        		$(this).keydown();
-        });
-    $(document).on('blur', '#suggest_product', function(e) {
-        if (! $(this).val()) {
-            $('#report_product_id').val('');
-        }
-    });
+    
     $('#random_num').click(function(){
         $(this).parent('.input-group').children('input').val(generateCardNo(8));
     });
@@ -448,27 +408,7 @@ $(document).ready(function() {
     }
     
 });
-    $('#supplier, #rsupplier, .rsupplier').select2({
-       minimumInputLength: 1,
-       ajax: {
-        url: site.base_url+"suppliers/suggestions",
-        dataType: 'json',
-        quietMillis: 15,
-        data: function (term, page) {
-            return {
-                term: term,
-                limit: 10
-            };
-        },
-        results: function (data, page) {
-            if(data.results != null) {
-                return { results: data.results };
-            } else {
-                return { results: [{id: '', text: 'No Match Found'}]};
-            }
-        }
-    }
-});
+  
     $('.input-tip').tooltip({placement: 'top', html: true, trigger: 'hover focus', container: 'body',
         title: function() {
             return $(this).attr('data-tip');
@@ -528,29 +468,7 @@ $(document).ready(function() {
     });
 });
 
-function suppliers(ele) {
-    $(ele).select2({
-       minimumInputLength: 1,
-       ajax: {
-        url: site.base_url+"suppliers/suggestions",
-        dataType: 'json',
-        quietMillis: 15,
-        data: function (term, page) {
-            return {
-                term: term,
-                limit: 10
-            };
-        },
-        results: function (data, page) {
-            if(data.results != null) {
-                return { results: data.results };
-            } else {
-                return { results: [{id: '', text: 'No Match Found'}]};
-            }
-        }
-    }
-});
-}
+
 function date_split(dp,$input){
     alert($input.val())
     //return false;
@@ -1200,6 +1118,10 @@ function user_status(x) {
     return y[0] == 1 ?
     '<a href="'+site.base_url+'auth/deactivate/'+ y[1] +'" data-toggle="modal" data-target="#myModal"><span class="label label-success"><i class="fa fa-check"></i> '+lang['active']+'</span></a>' :
     '<a href="'+site.base_url+'auth/activate/'+ y[1] +'"><span class="label label-danger"><i class="fa fa-times"></i> '+lang['inactive']+'</span><a/>';
+}
+function bool_to_yes_no(x)
+{
+    return x ? "<span class='text-success'>Yes</span>" : "<span class='text-danger'>No</span>";
 }
 function row_status(x) {
     if(x == null) {

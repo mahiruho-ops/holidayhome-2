@@ -18,6 +18,17 @@ class Coupon_model extends CI_Model
                 $this->db->insert('usercoupon',$user_info);
             }
         }
+        if(!empty($groups)){
+            foreach($groups as $group_id => $value){
+                $info=array(
+                    'coupon_id' => $id,
+                    'group_id' => $group_id,
+                    'dept_id' => 0,
+                    'client_id' => $this->Client_id,
+                );
+                $this->db->insert('groupdepartmentcoupon',$info);
+            }
+        }
         
         return true;
     }
@@ -30,11 +41,13 @@ class Coupon_model extends CI_Model
     }
     public function get_coupon_group($id){
         $this->db->distinct();
-        $this->db->select('group_id')
+        $this->db->select('group_id,name,description')
         ->from('groupdepartmentcoupon')
-        ->where('coupon_id',$this->helper->decrypt_sha1($id));
+        ->where('coupon_id',$this->helper->decrypt_sha1($id))
+        ->join('groups','groups.id=groupdepartmentcoupon.group_id',left);
+
         $q=$this->db->get();
-        return $q->result();
+        return $q->result_array();
     }
     public function get_coupon_group_dept($id){
         $this->db->select('group_id')
@@ -52,9 +65,10 @@ class Coupon_model extends CI_Model
         return $q;
     }
     public function get_coupon_user($id){
-        $this->db->select('user_id')
+        $this->db->select('user_id,first_name,last_name')
         ->from('usercoupon')
-        ->where('coupon_id',$this->helper->decrypt_sha1($id));
+        ->where('coupon_id',$this->helper->decrypt_sha1($id))
+        ->join('users','users.id=usercoupon.user_id');
         $q=$this->db->get();
         return $q->result();
     }
@@ -72,6 +86,17 @@ class Coupon_model extends CI_Model
                         'client_id' => $this->Client_id , 
                     );
                     $this->db->insert('usercoupon',$user_info);
+                }
+            }
+            if(!empty($groups)){
+                foreach($groups as $group_id => $value){
+                    $info=array(
+                        'coupon_id' =>$this->helper->decrypt_sha1($id),
+                        'group_id' => $group_id,
+                        'dept_id' => 0,
+                        'client_id' => $this->Client_id,
+                    );
+                    $this->db->insert('groupdepartmentcoupon',$info);
                 }
             }
             

@@ -1219,7 +1219,12 @@ class Auth_model extends CI_Model
 
             return FALSE;
         }
-
+        $hotels = array();
+        if(isset($data['hotels']))
+        {
+            $hotels = $data['hotels'];
+            unset($data['hotels']);
+        }
         // Filter the data passed
         $data = $this->_filter_data($this->tables['users'], $data);
 
@@ -1244,7 +1249,12 @@ class Auth_model extends CI_Model
             $this->set_error('update_unsuccessful');
             return FALSE;
         }
-
+        if(is_array($hotels) && count($hotels) > 0)
+        {
+            foreach($hotels as $hotel){
+                $this->db->insert('user_hotel',array('user_id'=>$user->id,'hotel_id'=>$hotel));
+            }
+        }
         $this->db->trans_commit();
 
         $this->trigger_events(array('post_update_user', 'post_update_user_successful'));

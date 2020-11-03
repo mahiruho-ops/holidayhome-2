@@ -1,4 +1,66 @@
     </div>
+    <div id="contactModal" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+
+            <!-- Modal content-->
+            <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Contact information</h4>
+            </div>
+            <div class="modal-body">
+                
+                <?php
+                    foreach($contacts as $contact)
+                    {
+                    ?>
+                    <div class="panel panel-primary">
+                        <div class="panel-heading">
+                            <h4 class="panel-title"><?=$contact->addressName?></h4>
+                        </div>
+                        <div class="panel-body para-withot-margin">
+                            <address>
+                                <p><?=$contact->addressLine1?></p>
+                                <?php
+                                    if(isset($contact->addressLine2) && !empty($contact->addressLine2))
+                                    {
+                                    ?>
+                                    <p><?=$contact->addressLine2?></p>
+                                    <?php
+                                    }
+                                ?>
+                                <p><?=$contact->city . " - " . $contact->pin . ", " . $contact->state?></p>
+                                <?php
+                                    if(isset($contact->contact) && !empty($contact->contact))
+                                    {
+                                    ?>
+                                    <p>Contact : <a href="tel:<?=$contact->contact?>"><?=$contact->contact?></a></p>
+                                    <?php
+                                    }
+                                ?>
+                                <?php
+                                    if(isset($contact->email) && !empty($contact->email))
+                                    {
+                                    ?>
+                                    <p>Email : <a href="mailto:<?=$contact->email?>"><?=$contact->email?></a></p>
+                                    <?php
+                                    }
+                                ?>
+
+                            </address>
+                        </div>
+                    </div>
+                    <?php
+                    }
+                ?>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+            </div>
+
+        </div>
+    </div>
     <!-- page-content -->
         <!-- Footer Section -->
         <?php
@@ -6,9 +68,9 @@
         {
         ?>
         <footer>
-            <div class="container">
+            <!-- <div class="container">
                 <div class="row">
-                    <!-- Address -->
+                    
                     <div class="col-sm-4 col-md-3">
                         <div class="footer-box address-inner">
                             <p>OFFICE OF THE MUNICIPAL COUNCILLORS, KAMARHATI </p>
@@ -62,37 +124,27 @@
                             </div>
                         </div>
                     </div>
-                    <!-- <div class="col-md-3 col-sm-6 hidden-sm">
-                        <div class="footer-box">
-                            <h4 class="footer-title">Flickr Gallery</h4>
-                            <ul class="gallery-list">
-                                <li> <a href="#"><img src="https://demo.mretailstore.com/holidayhome/themes/default/assets/frontend/images/flickr-1.jpg" alt=""></a></li>
-                                <li> <a href="#"><img src="https://demo.mretailstore.com/holidayhome/themes/default/assets/frontend/images/flickr-2.jpg" alt=""></a></li>
-                                <li> <a href="#"><img src="https://demo.mretailstore.com/holidayhome/themes/default/assets/frontend/images/flickr-3.jpg" alt=""></a></li>
-                                <li> <a href="#"><img src="https://demo.mretailstore.com/holidayhome/themes/default/assets/frontend/images/flickr-4.jpg" alt=""></a></li>
-                                <li> <a href="#"><img src="https://demo.mretailstore.com/holidayhome/themes/default/assets/frontend/images/flickr-5.jpg" alt=""></a></li>
-                                <li> <a href="#"><img src="https://demo.mretailstore.com/holidayhome/themes/default/assets/frontend/images/flickr-6.jpg" alt=""></a></li>
-                            </ul>
-                        </div>
-                    </div> -->
+                    
                 </div>
-            </div>
+            </div> -->
             <div class="sub-footer">
                 <div class="container">
                     <div class="row">
                         <div class="col-sm-5">
-                            <p>Copyright Kamarhati Municipality © 2020. All rights reserved</p>
+                            <p>Copyright E & NF Railway CB Ltd © <?=date("Y")?>. All rights reserved</p>
                         </div>
                         <div class="col-sm-7">
-                            <div class="footer-menu">
+                            <p class="text-right">
+                                Design &amp; developed by <a href="https:\\mahiruho.com">Mahiruho</a>
+                            </p>
+                            <!-- <div class="footer-menu">
                                 <ul>
                                     <li><a href="#">Home</a></li>
                                     <li><a href="#">About</a></li>
                                     <li><a href="<?=base_url('contact')?>">Contact</a></li>
-                                   <!--  <li><a href="#">Blog</a></li> -->
                                     
                                 </ul>
-                            </div>
+                            </div> -->
                         </div>
                     </div>
                 </div>

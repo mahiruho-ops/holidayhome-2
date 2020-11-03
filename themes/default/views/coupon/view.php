@@ -35,28 +35,83 @@
                             <input type="text" id="expiryDate" class="form-control datetime" value="<?=date("D, m M, Y H:i", strtotime($sel_coupon->expiryDate))?>" readonly>
                         </div>
                     </div>
-                    <div class="col-sm-12">
-                        <h4>User Group</h4>
-                        <hr class="seperator">
-                    </div>
-                    <div class="col-sm-12">
+                    <?php
+                        if($coupon_groups && count($coupon_groups)>0)
+                        {
+                        ?>
+                            <div class="col-sm-12">
+                                <h4>Group</h4>
+                                <hr class="seperator">
+                            </div>
+                            <div class="col-sm-12">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th class="col-sm-6">Group Name</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <?php
+                                            foreach ($coupon_groups as $coupon_group) {
+                                        ?>
+                                            <tr>
+                                                <?php
+                                                    if($coupon_group['group_id']=='-1' && $coupon_group['name']==null)
+                                                    {
+                                                    ?>
+                                                    <td>Shareholder</td>    
+                                                    <?php
+                                                    }
+                                                    else{
+                                                    ?>
+                                                        <td><?=$coupon_group['description']?></td>
+                                                    <?php
+                                                    }
+                                                ?>
+                                            </tr>
+                                        <?php
+                                            }
+                                        ?>
+                                        </tbody>
+                                </table>
+                            </div>
+                        <?php
+                        }
+                    ?>
+                    
+                    <?php
+                        if($coupon_users && count($coupon_users) > 0)
+                        {
+                        ?>
+                        <div class="col-sm-12">
+                            <h4>Users</h4>
+                            <hr class="seperator">
+                        </div>
+                        <div class="col-sm-12">
                         <table class="table table-bordered">
                             <thead>
-                                <th class="col-sm-6">Group Name</th>
-                                <th class="col-sm-6">Department Name</th>
+                                <tr>
+                                    <th class="col-sm-6">User name</th>
+                                </tr>
                             </thead>
+                            <tbody>
                                 <?php
-                                    foreach ($sel_coupon->coupon_group as $coupon_group_key => $coupon_group_value) {
+                                    foreach ($coupon_users as $coupon_user) {
                                 ?>
                                     <tr>
-                                        <td><?=$coupon_group_value->group_name?></td>
-                                        <td><?=$coupon_group_value->dept_name?></td>
+                                        
+                                        <td><?="{$coupon_user->first_name} {$coupon_user->last_name}"?></td>
+                                           
                                     </tr>
                                 <?php
                                     }
                                 ?>
+                                </tbody>
                         </table>
                     </div>
+                        <?php        
+                        }
+                    ?>
                     <div class="col-sm-12">
                         <h4>Discount Condition &amp; Amount</h4>
                         <hr class="seperator">

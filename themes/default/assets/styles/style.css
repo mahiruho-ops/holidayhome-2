@@ -1874,7 +1874,7 @@ animation: blink 1s steps(2, start) infinite;
         display: inline-block !important;
     }
     a.navbar-brand {
-        position: absolute;
+        /* position: absolute; */
         left: 15px;
     }
     .navbar-collapse {
@@ -2779,5 +2779,13 @@ h2.panel_header{
     }
     .input-group-addon{
         padding: 4px 12px;
+    }
+    #header>.container{
+        display :flex;
+    }
+    .clientLogo{
+        margin:auto;
+        font-size: large;
+        font-weight:bold;
     }
 /* Gaurav End */

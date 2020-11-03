@@ -1022,7 +1022,7 @@ class Ajax extends CI_Controller
         else{
             $new_user=$this->Coupon_model->check_new_user($user_id);
         
-            $user_dtl=$this->Coupon_model->get_user_info($user_id);
+            $user_dtl=$this->Site->getUser($user_id);
         }
         
         $client_id=$this->Coupon_model->get_client_byHotel($hotel_id);

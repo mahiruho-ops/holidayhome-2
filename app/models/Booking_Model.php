@@ -41,8 +41,8 @@ class Booking_Model extends CI_Model
         ->from('hotel_master')
         ->join('city','city.DistCode=hotel_master.city','left')
         ->join('state','state.StCode=hotel_master.state','left')
-        ->join('room_type','room_type.hotel_id=hotel_master.id','inner')
-        ->where("booking_before_day>",$diff->days);
+        ->join('room_type','room_type.hotel_id=hotel_master.id','inner');
+        //->where("booking_before_day >",$diff->days);
         if(!empty($client_id) && $client_id !=0)
         {
             $this->db->where('hotel_master.client_id',$client_id);
@@ -60,8 +60,20 @@ class Booking_Model extends CI_Model
         $this->db->group_by('hotel_master.id');
         $this->db->where('status','Active');
         $hotels = $this->db->get()->result_array();
-        //print_r($this->db->last_query());die();
+       // var_dump($hotels);die();
+        $result = array();
         foreach ($hotels as $key => &$hotel) {
+            $restriction_days = $this->Settings->advance_booking_days;
+            //var_dump($restriction_days);
+            if(!empty($hotel['booking_before_day']) && $hotel['booking_before_day'] > 0)
+            {
+                $restriction_days = $hotel['booking_before_day'];
+            }
+            //var_dump($diff,$restriction_days);
+            if($diff->days > $restriction_days)
+            {
+                continue;
+            }
             $categories = $this->availbleRoomsForHotel($hotel['id'],$CheckIn, $CheckOut);
             $urlArray = array(
                 'hotel_id'=>$hotel['id'],
@@ -80,8 +92,9 @@ class Booking_Model extends CI_Model
             $hotel['hotel_images'] = $this->hotel_images($hotel['id']);
             $hotel['amenities'] = $this->get_hotel_amenities($hotel['id']);
             $hotel['client_details'] = $this->get_hotel_client($hotel['client_id']);
+            $result[] = $hotel;
         }
-        return $hotels;
+        return $result;
     }
     public function get_hotel_client($client_id){
         return $this->db->get_where('client',array('id'=>$client_id))->row();
@@ -94,16 +107,25 @@ class Booking_Model extends CI_Model
         $diff = date_diff($checkinDate,$currentDate);
         
         $hotel_detail=$this->get_hotel_details($hotel_id);
-        if($hotel_detail['booking_before_day'] != 0 && $hotel_detail['booking_before_day'] < $diff->days)
+        $restriction_days = $this->Settings->advance_booking_days;
+            //var_dump($restriction_days);
+        if(!empty($hotel_detail['booking_before_day']) && $hotel_detail['booking_before_day'] > 0)
+        {
+            $restriction_days = $hotel_detail['booking_before_day'];
+        }
+            //var_dump($diff,$restriction_days);
+            
+        if($diff->days > $restriction_days)
         {
             $hotel = array(
                 'error' => "advance_booking_error", 
-                'hotel_detail'=>$hotel_detail
+                'hotel_detail'=>$hotel_detail,
+                'advance_booking_day'=>$restriction_days
             );
             return $hotel;   
         }
         $hotel = array(
-            'room_types' => $this->availbleRoomsForHotel($hotel_id,$checkIn,$checkOut),
+            'room_types' => $this->availbleRoomsForHotel($hotel_id,$checkIn,$checkOut,0,true),
             'hotel_images' => $this->hotel_images($hotel_id),
             'amenities' => $this->get_hotel_amenities($hotel_id),
             'hotel_detail'=>$hotel_detail,
@@ -153,6 +175,7 @@ class Booking_Model extends CI_Model
         {
             $this->db->where('room_type.room_type',$category_id);
         }
+        $this->db->where('room.status!=','Hold');
         $this->db->group_by('room.id');
         $availableRoomsForThisHotel = $this->db->get('room')->result_array();
         $categories= array();

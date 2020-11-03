@@ -177,6 +177,7 @@ class MY_Controller extends CI_Controller
             $meta['m'] = $data['m'];
             $meta['v'] = $data['v'];
             $meta['menu'] = $this->site->get_menu_dlt();
+            $meta['contacts'] = $this->site->get_contact_details();
             $head = !isset($data['header']) ? true : $data['header'];
             $foot = !isset($data['footer']) ? true : $data['footer'];
             //var_dump($head,$foot,$data['footer']);die();

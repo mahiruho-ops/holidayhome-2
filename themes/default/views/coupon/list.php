@@ -82,7 +82,7 @@
                         </thead>
                         <tbody>
                         <tr>
-                            <td colspan="8" class="dataTables_empty"><?= lang('loading_data_from_server') ?></td>
+                            <td colspan="9" class="dataTables_empty"><?= lang('loading_data_from_server') ?></td>
                             
                         </tr>
                         </tbody>

@@ -295,12 +295,12 @@
                                         
                                        <div class="pull-right">
                                             <label class="radio-inline">
-                                               <input type="radio" name="payment_mode" value="razorpay">
+                                               <input type="radio" name="payment_mode" value="razorpay" disabled>
                                                RazorPay
                                            </label>
                                        
                                            <label class="radio-inline">
-                                               <input type="radio" name="payment_mode" value="paytm">
+                                               <input type="radio" name="payment_mode" value="paytm" disabled>
                                                PayTm
                                            </label>
                                         </div>
@@ -316,6 +316,7 @@
                                 </tr>
                             </tbody>
                     	</table>
+                        <!--
                         <?php
                             if($this->session->userdata('user_id')!=''){
                         ?>
@@ -326,7 +327,9 @@
                     		<a href="<?=base_url('login')?>" class="thm-btn btn-block" >Please login to book</a>
                     	<?php
                     		}
-                    	?>
+                        ?>
+                        -->
+                        <button type="button" data-toggle="modal" data-target="#contactModal" class="btn btn-success btn-block pt-12 pb-12">Contact us to book</button>
                     </div>
                 </div>
                 <!-- help center -->

@@ -78,6 +78,7 @@
                 {
                     $group_array[$group->id] = $group->description;
                 }
+                $group_array[-1] = "Shareholder";
                 $this->data['groups'] = $group_array;
                 
                 $this->data['allGroups'] = $groups;
@@ -163,8 +164,9 @@
                 }
                 $this->data['users'] = $user_array;              
                 $this->data['coupon_dtl'] = $this->Coupon_model->get_coupon_detail($id);
-                $this->data['coupon_group'] = $this->Coupon_model->get_coupon_group($id);
-                $this->data['coupon_group_dept'] = $this->Coupon_model->get_coupon_group_dept($id);
+                $this->data['coupon_groups'] = $this->Coupon_model->get_coupon_group($id);
+                // var_dump($this->data['coupon_groups']);die();
+                //$this->data['coupon_group_dept'] = $this->Coupon_model->get_coupon_group_dept($id);
                 $this->data['coupon_user'] = $this->Coupon_model->get_coupon_user($id);
                 $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => AUTHOR_URL.'coupon/list', 'page' => 'Coupons'),array('link'=>'#','page'=>$this->data['coupon_dtl']->couponCode));
                 $meta = array('page_title' => lang('Coupons'), 'bc' => $bc);
@@ -186,7 +188,7 @@
             else{
                 $new_user=$this->Coupon_model->check_new_user($user_id);
             
-                $user_dtl=$this->Coupon_model->get_user_info($user_id);
+                $user_dtl=$this->Site->getUser($user_id);
             }
             
             $client_id=$this->Coupon_model->get_client_byHotel($hotel_id);
@@ -209,14 +211,10 @@
             $id = $this->input->get_post('id');
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
             $this->data['message'] = $this->session->flashdata('message');
-            $groups = $this->site->getGroups();
-            $group_array = array();
-            foreach($groups as $group)
-            {
-                $group_array[$group->id] = $group->description;
-            }
-            $this->data['groups'] = $group_array;
-            
+           
+            $this->data['coupon_groups'] = $this->Coupon_model->get_coupon_group($id);
+            $this->data['coupon_users'] = $this->Coupon_model->get_coupon_user($id);
+            //var_dump($this->data['coupon_groups']);die();
             $this->data['sel_coupon'] = $this->Coupon_model->select_coupon_by_id($this->helper->decrypt_sha1($id));
             $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => AUTHOR_URL.'coupon/list', 'page' => lang('Coupons')), array('link' => '#', 'page' => lang('View_Coupon')));
             $meta = array('page_title' => lang('Coupons'), 'bc' => $bc);

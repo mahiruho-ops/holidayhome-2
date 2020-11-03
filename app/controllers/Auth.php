@@ -63,7 +63,7 @@ class Auth extends MY_Controller
         $this->load->library('datatables');
 
         $edit_link = anchor('admin/users/profile/$1','<i class="fa fa-edit"></i> Edit user');
-        $permission_link = anchor('admin/user-permission/$1', '<i class="fa fa-file-text-o"></i> user Permission');
+        $permission_link = anchor('admin/user-permission/$1', '<i class="fa fa-file-text-o"></i> Permission');
         $action = '<div class="text-center"><div class="btn-group text-left">'
         . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
         . lang('Action') . ' <span class="caret"></span></button>
@@ -74,16 +74,16 @@ class Auth extends MY_Controller
         </div></div>';
         // $action = anchor('admin/users/profile/$1','<i class="fa fa-edit"></i>');
         $this->datatables
-            ->select($this->db->dbprefix('users').".id as id , first_name, last_name, email,phone,concat(" . $this->db->dbprefix('groups') . ".description,if(".$this->db->dbprefix('users').".id=".ROOT_ADMIN_ID.",' | Site Admin','')) as name, active")
+            ->select("{$this->db->dbprefix('users')}.id as id, concat({$this->db->dbprefix('users')}.first_name,' ', {$this->db->dbprefix('users')}.last_name) as full_name, email,phone,{$this->db->dbprefix('groups')}.description as name, active,is_management")
             ->from("users")
             ->join('groups', 'users.group_id=groups.id', 'left')
             
             ->group_by('users.id')
             ->edit_column('active', '$1__$2', 'active, id')
-            ->add_column("Actions", $action, "id,shop_id");
-        if (!$this->Admin) {
-            $this->datatables->unset_column('id');
-        }
+            ->add_column("Actions", $action, "id");
+            if (!$this->Admin) {
+                $this->datatables->unset_column('id');
+            }
         echo $this->datatables->generate();
     }
     
@@ -189,10 +189,12 @@ class Auth extends MY_Controller
             'type' => 'hidden',
             'value' => $user->id,
         );
+        $this->data['groupPermissions'] = $this->site->allGroupPermission();
         $this->data['id'] = $id;
         $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/users'), 'page' => lang('users')), array('link' => '#', 'page' => lang('profile')));
         $meta = array('page_title' => lang('profile'), 'bc' => $bc);
         $this->data['sel_hotel'] = $this->Hotel_Model->select_hotel();
+        $this->data['hotels'] = $this->site->getUserHotels($id);
         $this->page_construct('auth/profile', $meta, $this->data);
     }
 
@@ -589,22 +591,27 @@ class Auth extends MY_Controller
                 'city'=>$this->input->post('city'),
                 'pincode'=>$this->input->post('pincode'),
                 'd_o_b'=>$this->input->post('d_o_b'),
-                'hotel_id' => ($this->input->post('hotel_id')?$this->input->post('hotel_id'):0)
+                'pf_no'=>$this->input->post('pfno'),
+                'is_shareholder'=>($this->input->post('is_shareholder')) ? 1 : 0,
+                'is_management' => ($this->input->post('is_management')) ? 1 : 0
             );
+            
             $active = $this->input->post('status');
+            //var_dump($hotels);die();
         }
-        if ($this->form_validation->run() == true && $this->ion_auth->register($username, $password, $email, $additional_data, $active, $notify)) {
+        if ($this->form_validation->run() == true && $this->ion_auth->register($username, $password, $email, $additional_data, $active, $notify,$hotels)) {
 
             $this->session->set_flashdata('message', $this->ion_auth->messages());
             redirect("auth/users");
 
         } else {
-
+            $this->data['groupPermissions'] = $this->site->allGroupPermission();
             $this->data['error'] = (validation_errors() ? validation_errors() : ($this->ion_auth->errors() ? $this->ion_auth->errors() : $this->session->flashdata('error')));
             //$this->ion_auth->_ion_where = array('inbuilt'=>0);
             //$this->data['groups'] = $this->ion_auth->groups()->result_array();
             $this->data['groups'] = $this->site->getGroups(1);
             $this->data['sel_hotel'] = $this->Hotel_Model->select_hotel();
+            //$this->data['hotels'] = $this->site->getUserHotels();
             $id = $this->session->userdata('user_id');
             $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/users'), 'page' => lang('users')), array('link' => '#', 'page' => lang('create_user')));
             $meta = array('page_title' => lang('users'), 'bc' => $bc);
@@ -652,7 +659,10 @@ class Auth extends MY_Controller
                     'pincode'=>$this->input->post('pincode'),
                     //'d_o_b'=>($this->input->post('d_o_b') ? $this->sma->cidf($this->input->post('d_o_b')):''),
                     'd_o_b'=>$this->input->post('d_o_b'),
-                    'hotel_id' => ($this->input->post('hotel_id')?$this->input->post('hotel_id'):0)
+                    'hotels' => $this->input->post('hotel_id')?$this->input->post('hotel_id'):array(),
+                    'pf_no'=>$this->input->post('pfno'),
+                    'is_shareholder'=>($this->input->post('is_shareholder')) ? 1 : 0,
+                    'is_management' => ($this->input->post('is_management')) ? 1 : 0
                 );
                
             } else {

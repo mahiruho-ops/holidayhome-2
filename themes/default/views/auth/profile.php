@@ -113,6 +113,32 @@
                                                 </div>
                                             </div>
                                             <?php if($this->Admin){?>
+                                            <div class="form-group">
+                                                <label for="pfno">PF Account No</label>
+                                                <div class="controls">
+                                                    <input type="text" class="form-control" id="pfno" name="pfno" value="<?=set_value('pfno')?>" />
+                                                    
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="shareholder">Is shareholder?</label>
+                                                <div class="checkbox">
+                                                    
+                                                        <input type="checkbox" name="is_shareholder" id="shareholder" value="1" <?=set_checkbox("is_shareholder",1)?>/>
+                                                        Yes
+                                                    
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="management">From management?</label>
+                                                <div class="checkbox">
+                                                    
+                                                        <input type="checkbox" name="is_management" id="management" value="1" <?=set_checkbox("is_management",1)?>/>
+                                                        Yes
+                                                    
+                                                </div>
+                                            </div>
+                                            
                                             <!-- <div class="form-group">
                                                 <?= lang('status', 'status'); ?>
                                                 <?php
@@ -125,7 +151,7 @@
                                                 <?= lang("group", "group"); ?>
                                                     <?php
                                                         foreach ($groups as $group) {
-                                                            $gp[$group->id] = $group['description'];
+                                                            $gp[$group->id] = $group->description;
                                                         }
                                                         $group_id = (isset($_POST['group']) ? $_POST['group'] : $user->group_id);
                                                         echo form_dropdown('group', $gp, $group_id, 'id="group" required="required" class="form-control select" style="width:100%;"');
@@ -139,9 +165,9 @@
                                                     foreach ($sel_hotel as $hotel) {
                                                             $hm[$hotel->id] = $hotel->hotel_name;
                                                     }
-                                                    $hotel_id = (isset($_POST['hotel_id']) ? $_POST['hotel_id'] : $user->hotel_id);
+                                                    $hotel_id = set_value('hotel_id',$hotels);
 
-                                                    echo form_dropdown('hotel_id', $hm, $hotel_id, 'id="hotel_id" required="required" class="form-control select" style="width:100%;" ');
+                                                    echo form_dropdown('hotel_id[]', $hm, $hotel_id, 'id="hotel_id" required="required" class="form-control select" style="width:100%;" multiple');
                                                 ?>
                                             </div>
                                             <?php }?>
@@ -267,30 +293,32 @@
 </div>
 <script>
     var groups = <?=json_encode($groups)?>;
+    var group_permissions = <?=json_encode($groupPermissions)?>;
     $(function(){
         $('#change-password-form').bootstrapValidator({
                 message: 'Please enter/select a value',
                 submitButtons: 'input[type="submit"]'
         });
+        
+    
         $("#group").change(function(){
-            // $("#department_id").prop("disabled",$(this).val()!=3)
+            
             var group = $(this).val();
-            if(group==6){
+
+            var checkin_checkout_permission = group_permissions.find(x=>x.group_id==group && x.menu_name=="Booking" && (x.submenu_name=="Hotel_Checkin" || x.submenu_name=="Hotel_Checkout"))
+
+
+            if(checkin_checkout_permission!=undefined){
                 $("#hotel_id").prop('disabled',false);
             }else{
                 $("#hotel_id").select2('val','');
                 $("#hotel_id").prop('disabled',true);
             }
-            if(groups.find(x=>x.id==group).department == 1)
-            {
-                $("#department_id").prop("disabled",false);
-            }
-            else
-            {
-                $("#department_id").select2('val','');
-                $("#department_id").prop("disabled",true);   
-            }
+            
         }).change();
+
+    
+
 
     });
 

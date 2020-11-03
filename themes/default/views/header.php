@@ -56,7 +56,7 @@
     <header id="header" class="navbar">
         <div class="container">
             <a class="navbar-brand" href="<?=AUTHOR_URL ?>"><span class="logo"><img class="logo" src="themes/default/assets/images/logomretail.png" alt=""></span></a>
-            
+            <div class="clientLogo">E & NF Railway CB Ltd. SSWF Holiday Home Booking Management System</div>
             <div class="btn-group visible-xs pull-right btn-visible-sm">
                 <button class="navbar-toggle btn" type="button" data-toggle="collapse" data-target="#sidebar_menu">
                     <span class="fa fa-bars"></span>
@@ -70,24 +70,26 @@
             </div>
             <div class="header-nav">
                 <ul class="nav navbar-nav pull-right">
-
+                    <!-- <li>
+                        <span class="client-logo">E & NF Railway CB Ltd. SSWF Holiday Home Booking Management System</span>
+                    </li> -->
                     <li class="dropdown">
                         <a class="btn account dropdown-toggle" data-toggle="dropdown" href="#">
                             <img alt="" src="<?= $this->session->userdata('avatar') ? site_url() . 'assets/uploads/avatars/thumbs/' . $this->session->userdata('avatar') : base_url('assets/images/' . $this->session->userdata('gender') . '.png'); ?>" class="mini_avatar img-rounded"/>
 
                             <div class="user">
-                                <span><?= lang('welcome') ?> <?= $this->session->userdata('username'); ?><br><small>(<?=($this->Admin ? 'Admin-' : 'Operator-') . ($department ? $department->name : '')?>)</small></span>
+                                <span><?= lang('welcome') ?> <?= $this->session->userdata('username'); ?><br><small>(<?=($this->Admin ? 'Admin' : '')?>)</small></span>
                             </div>
                         </a>
                         <ul class="dropdown-menu pull-right">
                             <li>
-                                <a href="<?= site_url('users/profile/' . $this->session->userdata('user_id')); ?>">
+                                <a href="<?= site_url('admin/users/profile/' . $this->session->userdata('user_id')); ?>">
                                     <i class="fa fa-user"></i> <?= lang('profile'); ?>
                                 </a>
                             </li>
                             <?php if(!$this->Admin){?>
                             <li>
-                                <a href="<?= site_url('users/profile/' . $this->session->userdata('user_id') . '/#cpassword'); ?>"><i class="fa fa-key"></i> <?= lang('change_password'); ?>
+                                <a href="<?= site_url('admin/users/profile/' . $this->session->userdata('user_id') . '/#cpassword'); ?>"><i class="fa fa-key"></i> <?= lang('change_password'); ?>
                                 </a>
                             </li>
                             <?php }?>
@@ -122,7 +124,7 @@
                                 <span class="text"> <?= lang('dashboard'); ?></span>
                             </a>
                         </li>
-                        <li class="mm_setting">
+                       <!-- <li class="mm_setting">
                                 <a href="#" class="dropmenu">
                                     <i class="fa fa-users"></i>
                                     <span class="text">Groups</span>
@@ -143,7 +145,7 @@
                                     </li>
                                 </ul>
                         </li>
-                        
+                        -->
                             <?php
                                 if(!empty($menu))
                                 {

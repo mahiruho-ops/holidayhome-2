@@ -53,7 +53,7 @@ echo form_hidden('id', $id);
                         if(count($coupon_user)>0){
                             $userChecked = "checked";
                         }
-                        if(count($coupon_group)>0){
+                        if(count($coupon_groups)>0){
                             $groupChecked = "checked";
                         }
                         
@@ -83,24 +83,26 @@ echo form_hidden('id', $id);
                             <?php
                                 if($allGroups && count($allGroups) >0)
                                 {
+                                    
                                     $dp = '';
                                     foreach ($allGroups as $key => $group) {
+                                      //  var_dump($group);
                                         $checked = "";
                                         $disabled="disabled";
-                                        foreach ($coupon_group_dept as $coupon_group_dept_key => $coupon_group_dept_value) {
-                                            if($coupon_group_dept_value->group_id==$group->id){
-                                                $gp_id = $coupon_group_dept_value->group_id;
+                                        foreach ($coupon_groups as $coupon_group) {
+                                            if($coupon_group['group_id']==$group->id){
+                                                $gp_id = $coupon_group['group_id'];
                                                 $checked="checked";
-                                                $disabled="";
-                                                $group_dept = array_column($coupon_group_dept_value->dept, 'dept_id');
-                                                $dp = $group_dept;
+                                                
                                             }
+                                            
                                         }
+                                     //   die();
                                     ?>
                                     <tr>
                                         <td>
                                             <label>
-                                                <input type="checkbox" data-gcheck="#department_<?=$group->id?>" value="<?=$group->name?>" name="groups[<?=$group->id?>][name]" class="group_department_check_box" <?=$checked?>/>
+                                                <input type="checkbox" value="<?=$group->name?>" name="groups[<?=$group->id?>][name]" <?=$checked?>/>
                                                 <?=$group->description;?>
                                             </label>
                                         </td>
@@ -108,8 +110,18 @@ echo form_hidden('id', $id);
                                     </tr>
                                     <?php
                                     }
+
                                 }
                             ?>
+                            <tr>
+                                <td>
+                                    <label>
+                                        <input type="checkbox" value="Shareholder" name="groups[-1][name]"  <?=(array_search('-1', array_column($coupon_groups, 'group_id'))!== false ? 'checked':'')?>/>
+                                        Shareholder
+                                    </label>
+                                </td>
+                                
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -187,7 +199,7 @@ echo form_hidden('id', $id);
                 <div class="form-group">
                     <label for="description">Description</label>
                     <!-- <textarea name="description" id="description" ><?//=set_value('description')?set_value('description'):$coupon_dtl->description?></textarea> -->
-                    <input type="text" name="description" id="description" value="<?=set_value('description')?set_value('description'):$coupon_dtl->description?>" >
+                    <textarea name="description" class="form-control" id="description" rows="4"><?=set_value('description',$coupon_dtl->description)?></textarea>
                 </div>
             </div>
             <div class="col-lg-12">

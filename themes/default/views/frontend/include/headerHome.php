@@ -46,6 +46,7 @@ $pageName = explode('/', $url)[2];
                 <div class="container">
                 <!--Brand and toggle get grouped for better mobile display-->
                 <div class="navbar-header">
+                    <!--
                     <?php
                         if (!$this->loggedIn) {
                         ?>
@@ -82,12 +83,13 @@ $pageName = explode('/', $url)[2];
                         <?php
                         }
                     ?>
-
+                    -->
                     <a class="navbar-brand" href="<?=base_url()?>">
                         <img src="<?=base_url('themes/default/assets/frontend/images/logo.png')?>" class="img-resposive"
                             alt="">
                     </a>
                 </div>
+                <!--
                 <?php
                         if (!$this->loggedIn) {
                             ?>
@@ -129,7 +131,7 @@ $pageName = explode('/', $url)[2];
                     <?php
                         }
                     ?>
-                
+                -->
                 </div>  
                 <!-- /.container -->
             </nav>

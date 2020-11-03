@@ -46,6 +46,12 @@ class Site extends CI_Model
         return FALSE;
     }
 
+    public function get_contact_details()
+    {
+        return $this->db->get('contacts')->result();
+        
+    }
+
     public function getUser($id = NULL) {
         if (!$id) {
             $id = $this->session->userdata('user_id');
@@ -210,6 +216,30 @@ class Site extends CI_Model
             $this->db->where('inbuilt',0);
         $q = $this->db->get('groups');
         return $q->result();
+    }
+
+    public function allGroupPermission()
+    {
+        $this->db->select('groups.name,groups.description,groups.id as group_id,menu.menu_name,menu.id as menu_id,submenu.submenu_id,submenu.submenu_name')
+        ->from('groups')
+        ->join('group_permission','group_permission.group_id=groups.id','left')
+        ->join('menu','group_permission.menu_id=menu.id','left')
+        ->join('submenu','group_permission.submenu_id=submenu.submenu_id and group_permission.menu_id=submenu.menu_id','left')
+        ->where('groups.deleted',0);
+        //echo $this->db->get_compiled_select();die();
+        $q = $this->db->get();
+        return $q->result();
+    }
+
+    public function getUserHotels($id)
+    {
+        $q = $this->db->get_where('user_hotel',array('user_id'=>$id));
+        $hotels = array();
+        foreach($q->result() as $hotel)
+        {
+            $hotels[] = $hotel->hotel_id;
+        }
+        return $hotels;
     }
 
     public function getUserGroupID($user_id = false) {

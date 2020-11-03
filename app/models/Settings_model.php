@@ -50,17 +50,38 @@ class Settings_model extends CI_Model
         return FALSE;
     }
 
+    public function newContact($data)
+    {
+        if ($this->db->insert('contacts', $data)) {
+            return true;
+        }
+        return false;
+    }
+    public function updateContact($data,$id)
+    {
+        $this->db->where('id',$id);
+        if ($this->db->update('contacts', $data)) {
+            return true;
+        }
+        return false;
+    }
+
+    public function deleteContact($id)
+    {
+        $this->db->where('id',$id);
+        if($this->db->delete('contacts'))
+        {
+            return true;
+        }
+        return false;
+    }
+
     public function updateSetting($data)
     {
-
-
         $this->db->where('setting_id', 1);
-
         if ($this->db->update('settings', $data)) {
             return true;
         }
-
-
         return false;
     }
 

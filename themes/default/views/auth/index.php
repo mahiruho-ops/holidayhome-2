@@ -26,22 +26,27 @@ if($user_permission_id->user_permission->all_ids != ''){
                 });
                 $.ajax({'dataType': 'json', 'type': 'POST', 'url': sSource, 'data': aoData, 'success': fnCallback});
             },
-            "aoColumns": [{
-                "bSortable": false,
-                "mRender": checkbox
-            }, null, null, null,null,null, null, {"mRender": user_status}, {"bSortable": false,"sClass":"text-center"}],
+            "aoColumns": [
+                {
+                    "bSortable": false,
+                    "mRender": checkbox
+                }, null, null, null,null,
+                {"mRender": user_status,"sClass":"text-center"},
+                {"mRender": bool_to_yes_no,"sClass":"text-center"},
+                {"bSortable": false,"sClass":"text-center"}
+            ],
             'fnRowCallback': function (nRow, aData, iDisplayIndex) {
-                $(nRow).find('td:eq(4)').addClass('text-right');     
+                //$(nRow).find('td:eq(4)').addClass('text-right');     
             },
         }).fnSetFilteringDelay().dtFilter([
-            {column_number: 1, filter_default_label: "[<?=lang('first_name');?>]", filter_type: "text", data: []},
-            {column_number: 2, filter_default_label: "[<?=lang('last_name');?>]", filter_type: "text", data: []},
-            {column_number: 3, filter_default_label: "[<?=lang('email_address');?>]", filter_type: "text", data: []},
-            {column_number: 4, filter_default_label: "[<?=lang('Contact');?>]", filter_type: "text", data: []},
-            {column_number: 5, filter_default_label: "[<?=lang('Department');?>]", filter_type: "text", data: []},
-            {column_number: 6, filter_default_label: "[<?=lang('group');?>]", filter_type: "text", data: []},
+            {column_number: 1, filter_default_label: "[<?=lang('name');?>]", filter_type: "text", data: []},
+            // {column_number: 2, filter_default_label: "[<?=lang('last_name');?>]", filter_type: "text", data: []},
+            {column_number: 2, filter_default_label: "[<?=lang('email_address');?>]", filter_type: "text", data: []},
+            {column_number: 3, filter_default_label: "[<?=lang('Contact');?>]", filter_type: "text", data: []},
+            // {column_number: 5, filter_default_label: "[<?=lang('Department');?>]", filter_type: "text", data: []},
+            {column_number: 4, filter_default_label: "[<?=lang('group');?>]", filter_type: "text", data: []},
             {
-                column_number: 7, select_type: 'select2',
+                column_number: 5, select_type: 'select2',
                 select_type_options: {
                     placeholder: '<?=lang('status');?>',
                     width: '100%',
@@ -50,6 +55,17 @@ if($user_permission_id->user_permission->all_ids != ''){
                     allowClear: true
                 },
                 data: [{value: '1', label: '<?=lang('active');?>'}, {value: '0', label: '<?=lang('inactive');?>'}]
+            },
+            {
+                column_number: 6, select_type: 'select2',
+                select_type_options: {
+                    placeholder: 'Management',
+                    width: '100%',
+                    style: 'width:100%;',
+                    minimumResultsForSearch: -1,
+                    allowClear: true
+                },
+                data: [{value: '1', label: 'Yes'}, {value: '0', label: 'No'}]
             }
         ], "footer");
     });
@@ -69,25 +85,16 @@ if($user_permission_id->user_permission->all_ids != ''){
         <div class="box-icon">
             <ul class="btn-tasks">
                 <li class="dropdown">
-                    <a data-toggle="dropdown" class="dropdown-toggle" href="#"><i class="icon fa fa-tasks tip"
-                                                                                  data-placement="left"
-                                                                                  title="<?= lang("actions") ?>"></i></a>
+                    <a data-toggle="dropdown" class="dropdown-toggle" href="#">
+                        <i class="icon fa fa-tasks tip" data-placement="left" title="<?= lang("actions") ?>"></i>
+                    </a>
                     <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-            <?//php if ($Admin) { ?>
-                       <!--  <li><a href="<?= site_url('auth/create_user'); ?>"><i
-                                    class="fa fa-plus-circle"></i> <?= lang("add_user"); ?></a></li> -->
-            <?//php } ?>
-                        <li><a href="#" id="excel" data-action="export_excel"><i
-                                    class="fa fa-file-excel-o"></i> <?= lang('export_to_excel') ?></a></li>
-                        <li><a href="#" id="pdf" data-action="export_pdf"><i
-                                    class="fa fa-file-pdf-o"></i> <?= lang('export_to_pdf') ?></a></li>
-            <?//php if ($Admin) { ?>
-                        <!-- <li class="divider"></li>
-                        <li><a href="#" class="bpo" title="<b><?= $this->lang->line("delete_users") ?></b>"
-                               data-content="<p><?= lang('r_u_sure') ?></p><button type='button' class='btn btn-danger' id='delete' data-action='delete'><?= lang('i_m_sure') ?></a> <button class='btn bpo-close'><?= lang('no') ?></button>"
-                               data-html="true" data-placement="left"><i
-                                    class="fa fa-trash-o"></i> <?= lang('delete_users') ?></a></li> -->
-            <?//php } ?>
+                        <li>
+                            <a href="#" id="excel" data-action="export_excel"><i class="fa fa-file-excel-o"></i> <?= lang('export_to_excel') ?></a>
+                        </li>
+                        <li>
+                            <a href="#" id="pdf" data-action="export_pdf"><i class="fa fa-file-pdf-o"></i> <?= lang('export_to_pdf') ?></a>
+                        </li>
                     </ul>
                 </li>
             </ul>
@@ -106,19 +113,18 @@ if($user_permission_id->user_permission->all_ids != ''){
                             <th style="min-width:30px; width: 30px; text-align: center;">
                                 <input class="checkbox checkth" type="checkbox" name="check"/>
                             </th>
-                            <th class="col-xs-2"><?php echo lang('first_name'); ?></th>
-                            <th class="col-xs-2"><?php echo lang('last_name'); ?></th>
+                            <th class="col-xs-2">Name</th>
                             <th class="col-xs-2"><?php echo lang('email_address'); ?></th>
                             <th class="col-xs-2">Contact No</th>
-                            <th class="col-xs-2">Department</th>
-                            <th class="col-xs-1"><?php echo lang('group'); ?></th>
+                            <th class="col-xs-2"><?php echo lang('group'); ?></th>
                             <th style="width:100px;"><?php echo lang('status'); ?></th>
+                            <th style="width:100px;">Management</th>
                             <th style="width:80px;"><?php echo lang('actions'); ?></th>
                         </tr>
                         </thead>
                         <tbody>
                         <tr>
-                            <td colspan="9" class="dataTables_empty"><?= lang('loading_data_from_server') ?></td>
+                            <td colspan="8" class="dataTables_empty"><?= lang('loading_data_from_server') ?></td>
                         </tr>
                         </tbody>
                         <tfoot class="dtFilter">
@@ -130,9 +136,8 @@ if($user_permission_id->user_permission->all_ids != ''){
                             <th></th>
                             <th></th>
                             <th></th>
-                            <th></th>
-                            <th></th>
                             <th style="width:100px;"></th>
+                            <th></th>
                             <th style="width:85px;"><?= lang("actions"); ?></th>
                         </tr>
                         </tfoot>

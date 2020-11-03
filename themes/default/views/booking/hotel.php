@@ -219,6 +219,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
 </div>
 <div class="row">
 <?php
+//var_dump($hotel['room_types'][24][available_rooms]);die();
     if(count($hotel['room_types']) > 0)
     {
         foreach($hotel['room_types'] as $roomTypeKey=>$roomType){
@@ -279,8 +280,18 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                             ?>
                             </p>
                             <p><strong>Accommodates : </strong><?=$roomType['category_detail']['adult_capacity']?> Adult, <?=$roomType['category_detail']['child_capacity']?> Child</p>
-                            
-                            <p><strong>Available rooms : </strong><?=count($roomType['available_rooms'])?></p>
+                            <?php
+                                $managementCount = 0;
+                                foreach($roomType['available_rooms'] as $avlblRoom)
+                                {
+                                    //var_dump($avlblRoom);
+                                    if($avlblRoom['status']=="Blocked")
+                                    {
+                                        $managementCount++;
+                                    }
+                                }
+                            ?>
+                            <p><strong>Available rooms : </strong><?=count($roomType['available_rooms'])?><?=$managementCount>0 ? " ($managementCount management room(s))":""?></p>
                             <div class="form-inline">
                                 <div class="form-group">
                                     <label>No. of Room : </label>

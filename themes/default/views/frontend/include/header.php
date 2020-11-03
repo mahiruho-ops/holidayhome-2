@@ -49,6 +49,7 @@ $pageName = explode('/', $url)[2];
                 <div class="container-fluid">
                 <!--Brand and toggle get grouped for better mobile display-->
                 <div class="navbar-header">
+                    <!--
                     <?php
                         if (!$this->loggedIn) {
                         ?>
@@ -85,6 +86,7 @@ $pageName = explode('/', $url)[2];
                         <?php
                         }
                     ?>
+                    -->
                     <!-- <button class="navbar-toggle collapsed thm-btn" type="button" data-toggle="collapse" data-target="#filters">Filters</button> -->
                     <a class="navbar-brand" href="<?=base_url()?>">
                         <img src="<?=base_url('themes/default/assets/frontend/images/logo.png')?>" class="img-resposive"
@@ -110,7 +112,7 @@ $pageName = explode('/', $url)[2];
                             <input type="text" class="form-control locationAutoComplete" autofocus onclick="$(this).select();" placeholder="Search by location, or hotel" id="searchString-md" name="searchString" value="<?=set_value_get("searchString",get_cookie("searchString"))?>"/>
                             <input type="text" class="form-control daterange" name="daterange" id="daterange-md" value="<?=set_value_get("daterange",get_cookie('mcs_daterange'))?>" autocomplete="off" data-disable-touch-keyboard/>
                             <div class="input-group-btn">
-                                <button type="submit" value="submit" name="submit" role="button" class="thm-btn">Search &amp; book</button>
+                                <button type="submit" value="submit" name="submit" role="button" class="thm-btn">Search</button>
                             </div>
                         </div>
                     </div>
@@ -118,7 +120,7 @@ $pageName = explode('/', $url)[2];
                     
                     <?= form_close() ?>
                     
-
+                    <!--
                     <?php
                         if (!$this->loggedIn) {
                             ?>
@@ -160,6 +162,7 @@ $pageName = explode('/', $url)[2];
                     <?php
                         }
                     ?>
+                    -->
                 <!-- </div> -->
                  <!-- /.navbar-collapse -->
                 

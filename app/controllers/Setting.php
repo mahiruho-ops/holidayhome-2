@@ -25,7 +25,7 @@ class Setting extends MY_Controller
         $this->form_validation->set_rules('advance_booking_days', 'Advance booking days', 'required|numeric');
         $this->form_validation->set_rules('management_preference', 'Management preference', 'required|numeric');
         $this->form_validation->set_rules('management_booking_in_a_month', 'Management booking per month', 'required|numeric');
-        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        
         if($this->form_validation->run() === true)
         { 
             $data = $this->input->post();
@@ -37,13 +37,109 @@ class Setting extends MY_Controller
         }
         else
         {
+            $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
             $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => base_url('admin/setting'), 'page' => 'Setting'));
             $this->data['setting'] = $this->site->get_setting();
+            $this->data['contacts'] = $this->site->get_contact_details();
             $meta = array('page_title' => 'Setting', 'bc' => $bc);
             $this->load->model('Settings_model');
             $this->page_construct('setting/index', $meta, $this->data);
         }
     }
+    public function newcontact()
+    {
+        if ($this->Admin) {
+        }else{
+            $this->session->set_flashdata('warning', lang('access_denied'));
+            redirect(isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : 'welcome');
+        }
+        $this->form_validation->set_rules('newAddressName', 'Address name', 'required|max_length[50]');
+        $this->form_validation->set_rules('newAddressLine1', 'Advance booking days', 'required|max_length[200]');
+        $this->form_validation->set_rules('newAddressLine2', 'Advance booking days', 'max_length[200]');
+        $this->form_validation->set_rules('newPin', 'Pin code', 'required|numeric|max_length[7]');
+        $this->form_validation->set_rules('newCity', 'City', 'required|max_length[30]');
+        $this->form_validation->set_rules('newState', 'State', 'max_length[30]');
+        $this->form_validation->set_rules('newContact', 'Contact number', 'numeric|max_length[10]');
+        $this->form_validation->set_rules('newEmail', 'Email address', 'valid_email|max_length[30]');
+        if($this->form_validation->run() === true)
+        { 
+            $data = array(
+                "addressName" => $this->input->post("newAddressName"),
+                "addressLine1" => $this->input->post("newAddressLine1"),
+                "addressLine2" => $this->input->post("newAddressLine2"),
+                "pinCode" => $this->input->post("newPin"),
+                "city" => $this->input->post("newCity"),
+                "state" => $this->input->post("newState"),
+                "contact" => $this->input->post("newContact"),
+                "email" => $this->input->post("newEmail"),
+            );
+            //$data = $this->input->post();
+        }
+        if($this->form_validation->run() === true && $this->Settings_model->newContact($data))
+        {
+            $this->session->set_flashdata("message","New contact detail added successfully.");
+        }
+        else
+        {
+            $this->session->set_flashdata("error",(validation_errors()) ? validation_errors() :"Something went wrong!!!");
+        }
+        redirect(AUTHOR_URL."setting");
+    }
+
+    public function deletecontact($id)
+    {
+        if ($this->Admin) {
+        }else{
+            $this->session->set_flashdata('warning', lang('access_denied'));
+            redirect(isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : 'welcome');
+        }
+        if($this->Settings_model->deleteContact($id))
+        {
+            $this->session->set_flashdata('message',"Contact deleted successfully");
+        }
+        redirect("admin/setting");
+    }
+
+    public function updatecontact()
+    {
+        if ($this->Admin) {
+        }else{
+            $this->session->set_flashdata('warning', lang('access_denied'));
+            redirect(isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : 'welcome');
+        }
+        $this->form_validation->set_rules('addressName', 'Address name', 'required|max_length[50]');
+        $this->form_validation->set_rules('addressLine1', 'Advance booking days', 'required|max_length[200]');
+        $this->form_validation->set_rules('addressLine2', 'Advance booking days', 'max_length[200]');
+        $this->form_validation->set_rules('pin', 'Pin code', 'required|numeric|max_length[7]');
+        $this->form_validation->set_rules('city', 'City', 'required|max_length[30]');
+        $this->form_validation->set_rules('state', 'State', 'max_length[30]');
+        $this->form_validation->set_rules('contact', 'Contact number', 'numeric|max_length[10]');
+        $this->form_validation->set_rules('email', 'Email address', 'valid_email|max_length[30]');
+        if($this->form_validation->run() === true)
+        { 
+            $data = array(
+                "addressName" => $this->input->post("addressName"),
+                "addressLine1" => $this->input->post("addressLine1"),
+                "addressLine2" => $this->input->post("addressLine2"),
+                "pinCode" => $this->input->post("pin"),
+                "city" => $this->input->post("city"),
+                "state" => $this->input->post("state"),
+                "contact" => $this->input->post("contact"),
+                "email" => $this->input->post("email"),
+            );
+            //$data = $this->input->post();
+        }
+        if($this->form_validation->run() === true && $this->Settings_model->updateContact($data,$this->input->post('contactId')))
+        {
+            $this->session->set_flashdata("message","Contact detail updated successfully.");
+        }
+        else
+        {
+            $this->session->set_flashdata("error",(validation_errors()) ? validation_errors() :"Something went wrong!!!");
+        }
+        redirect(AUTHOR_URL."setting");
+    }
+
 	public function create_user_permission($id)
     {
         if ($this->Admin) {

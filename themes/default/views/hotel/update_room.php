@@ -32,8 +32,8 @@
                             <option value="0">Select Status</option>
                             <option value="Available" <?=$get_room->status=="Available"?"selected":""?>>Available</option>
                             <!-- <option value="Booking" <?=$get_room->status=="Booking"?"selected":""?>>Booking</option> -->
-                            <option value="Hold" <?=$get_room->status=="Hold"?"selected":""?>>Hold</option>
-                            <option value="Blocked" <?=$get_room->status=="Blocked"?"selected":""?>>Blocked</option>
+                            <option value="Hold" <?=$get_room->status=="Hold"?"selected":""?>>Under maintainance</option>
+                            <option value="Blocked" <?=$get_room->status=="Blocked"?"selected":""?>>Managemnet</option>
                         </select>
                     </div>
                 </div>

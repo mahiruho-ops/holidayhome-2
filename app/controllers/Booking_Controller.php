@@ -47,6 +47,7 @@ class Booking_Controller extends MY_Controller
 			}
 
 		}
+		//var_dump($this->data['hotels'][0]['hotel_images']);die();
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
         $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link'=>AUTHOR_URL.'booking/list','page'=>'Bookings'), array('link' => site_url('admin/booking/search'), 'page' => lang('Hotel Booking')));
         $meta = array('page_title' => 'Hotel Booking', 'bc' => $bc);
@@ -64,11 +65,11 @@ class Booking_Controller extends MY_Controller
 		$this->data['checkInDate'] = $_GET['checkin'];
 		$this->data['checkOutDate'] = $_GET['checkout'];
 		$this->data['hotel_id'] = $this->helper->encrypt_sha1($_GET['hotel_id']);
-		$this->data['hotel'] = $this->Booking_Model->hotel_summary($_GET['hotel_id'], $_GET['checkin'], $_GET['checkout']);
+		$this->data['hotel'] = $this->Booking_Model->hotel_summary($_GET['hotel_id'], $_GET['checkin'], $_GET['checkout'],0,true);
 		//hotel_detail
 
 		if(isset($this->data['hotel']['error']) && $this->data['hotel']['error']=='advance_booking_error'){
-			$this->session->set_flashdata('error',"Only <strong>{$this->data['hotel']['hotel_detail']['booking_before_day']} days</strong> of advance booking is allowed for <strong>{$this->data['hotel']['hotel_detail']['hotel_name']}</strong>");
+			$this->session->set_flashdata('error',"Only <strong>{$this->data['hotel']['advance_booking_day']} days</strong> of advance booking is allowed for <strong>{$this->data['hotel']['hotel_detail']['hotel_name']}</strong>");
 			redirect($_SERVER['HTTP_REFERER']);
 		}
 		$this->data['get_users']=$this->Booking_Model->get_user();

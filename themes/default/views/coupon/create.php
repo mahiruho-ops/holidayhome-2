@@ -64,14 +64,14 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
                     <label class="radio-inline"><input type="radio" name="userOrGroup" value="user" <?=$userChecked?>> Users</label>
                 </div>
             </div>
-            <div class="col-sm-3">
+            <!-- <div class="col-sm-3">
                 <div class="form-group">
                     <label for="visible_to_user">Visible To User</label>
-                        <input type="checkbox" name="visible_to_user" id="visible_to_user" value="1" <?php echo set_checkbox('visible_to_user', '1'); ?>>
+                        <input type="checkbox" name="visible_to_user" id="visible_to_user" value="1" <?php //echo set_checkbox('visible_to_user', '1'); ?>>
                     <div class="checkbox">
                     </div>
                 </div>
-            </div>
+            </div> -->
             <div class="col-sm-12">
                 <div class="table-responsive">
                     <table class="table table-bordered" id="groupTable">
@@ -97,7 +97,7 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
                                     <tr>
                                         <td>
                                             <label>
-                                                <input type="checkbox" data-gcheck="#department_<?=$group->id?>" value="<?=$group->name?>" name="groups[<?=$group->id?>][name]"  <?=$checked?>/>
+                                                <input type="checkbox" value="<?=$group->name?>" name="groups[<?=$group->id?>][name]"  <?=$checked?>/>
                                                 <?=$group->description;?>
                                             </label>
                                         </td>
@@ -107,6 +107,15 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
                                     }
                                 }
                             ?>
+                            <tr>
+                                <td>
+                                    <label>
+                                        <input type="checkbox" value="Shareholder" name="groups[-1][name]"  <?=isset($_POST['groups'][-1]) ? 'checked':''?>/>
+                                        Shareholder
+                                    </label>
+                                </td>
+                                
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -186,7 +195,7 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
                 <div class="form-group">
                     <label for="description">Description</label>
                     <!-- <textarea name="description" id="description" ><?=set_value('description')?></textarea> -->
-                    <input type="text" name="description" id="description" value="<?=set_value('description')?>" >
+                    <input type="text" name="description" id="description" class="form-control" value="<?=set_value('description')?>" >
                 </div>
             </div>
             

@@ -26,7 +26,17 @@
             "aoColumns": [{
                 "bSortable": false,
                 "mRender": checkbox
-            },null, null,{"bSearchable":false},null,{"bSortable":false}],
+            },null, null,{"bSearchable":false},{"mRender":function(x){
+                if(x == "Blocked")
+                {
+                    return "Management";
+                }
+                if(x == "Hold")
+                {
+                    return "Under maintainance";
+                }
+                return x;
+            }},{"bSortable":false}],
             'fnRowCallback': function (nRow, aData, iDisplayIndex) {
                 $(nRow).find('td:eq(0),td:eq(1)').addClass('text-right');
                 if(aData[5] == 'Deactive')
@@ -38,7 +48,17 @@
             
             {column_number: 1, filter_default_label: "[Room No]", filter_type: "text", data: []},
             {column_number: 2, filter_default_label: "[Floor No]", filter_type: "text", data: []},
-            {column_number: 4, filter_default_label: "[Status]", filter_type: "text", data: []},
+            {
+                column_number: 4, select_type: 'select2',
+                select_type_options: {
+                    placeholder: 'Status',
+                    width: '100%',
+                    style: 'width:100%;',
+                    minimumResultsForSearch: -1,
+                    allowClear: true
+                },
+                data: [{value: 'Available', label: 'Available'},{value:'Blocked',label:'Management'}, {value: 'Hold', label: 'Under maintainance'}]
+            }
         ], "footer");
     });
 </script>

@@ -44,22 +44,9 @@
 
 <div class="container">
     <div class="row">
-          <!----<div Class="col-sm-4"> <div class="text-center">
-                    
-                    <?php if ($Settings->logo2) {
-                            echo '<img src="' . site_url() . 'assets/uploads/logos/doctor.png" alt="' . $Settings->site_name . '" style="margin:30px 0px; width: 30%;" />';
-                        } ?></div></div>---->
-               <div Class="col-sm-12"> <div class="text-center">
-                    
-                    <?php if ($Settings->logo2) {
-                            echo '<img src="' . site_url() . 'themes/default/assets/images/logomretail-2.png" alt="' . $Settings->site_name . '" style="margin-bottom:10px;width: 25%;margin-top: 2%;" />';
-                        } ?></div></div>
-                 <!----<div Class="col-sm-4"> <div class="text-center">
-                    
-                    <?php if ($Settings->logo2) {
-                            echo '<img src="' . site_url() . 'assets/uploads/logos/doctor.png" alt="' . $Settings->site_name . '" style="margin:30px 0px; width: 30%;" />';
-                        } ?></div></div>---->
-
+        <div class="col-sm-4 col-sm-offset-4 text-center" style="margin-top:5%;margin-bottom:10px;">
+            <p class="clientLogo">E &amp; NF Railway CB Ltd. SSWF Holiday Home Booking Management System</p>
+        </div>
         <div id="content" class="col-sm-12 full">
             <div class="row">
 
@@ -158,10 +145,16 @@
             </div>
 
         </div>
-
+        
     </div>
-    <h2 style="padding-top:2%;" class="text-center">Technical support contact information : +91-00000 00000 </h2>
-    <h2  class="text-center">Sales support contact information : +91 00000 00000</h2>
+    <div class="text-center">
+                <?php if ($Settings->logo2) {
+                        echo '<img src="' . site_url() . 'themes/default/assets/images/logomretail-2.png" alt="' . $Settings->site_name . '" style="margin-bottom:10px;width: 25%;margin-top: 2%;" />';
+                    } ?>
+            </div>
+
+    <!--<h2 style="padding-top:2%;" class="text-center">Technical support contact information : +91-00000 00000 </h2>
+    <h2  class="text-center">Sales support contact information : +91 00000 00000</h2> -->
 
 </div>
 

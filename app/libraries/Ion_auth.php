@@ -215,7 +215,7 @@ class Ion_auth
         }
     }
 
-    public function register($username, $password, $email, $additional_data = array(), $active = FALSE, $notify = FALSE)
+    public function register($username, $password, $email, $additional_data = array(), $active = FALSE, $notify = FALSE,$hotels = array())
     { //need to test email activation
         $this->auth_model->trigger_events('pre_account_creation');
 
@@ -224,6 +224,10 @@ class Ion_auth
         if (!$email_activation || $active == '1') {
             $id = $this->auth_model->register($username, $password, $email, $additional_data, $active);
             if ($id !== FALSE) {
+                foreach($hotels as $hotel)
+                {
+                    $this->db->insert('user_hotel',array('user_id'=>$id,'hotel_id'=>$hotel));
+                }
                 if ($notify) {
                     $this->load->library('parser');
                     $parse_data = array(

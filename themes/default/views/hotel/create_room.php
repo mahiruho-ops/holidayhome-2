@@ -30,8 +30,8 @@
                         <select name="status" id="status" class="form-control" required>
                             <option value="0">Select Status</option>
                             <option value="Available" <?=set_value("status")=="Available"?"selected":""?>>Available</option>
-                            <option value="Hold" <?=set_value("status")=="Hold"?"selected":""?>>Hold</option>
-                            <option value="Blocked" <?=set_value("status")=="Blocked"?"selected":""?>>Blocked</option>
+                            <option value="Hold" <?=set_value("status")=="Hold"?"selected":""?>>Under maintainance</option>
+                            <option value="Blocked" <?=set_value("status")=="Blocked"?"selected":""?>>Management</option>
                         </select>
                     </div>
                 </div>

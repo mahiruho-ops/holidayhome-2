@@ -20,7 +20,7 @@
             
 
             
-            <?=$this->load->view(public_view. "include/search")?>
+            <?php $this->view(public_view. "include/search");?>
             
            
             <section class="hotel-inner">
