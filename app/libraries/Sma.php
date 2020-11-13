@@ -729,4 +729,23 @@ class Sma
         return $date;
     }
 
+    public function taxAsPerRate($taxArray,$rate)
+    {
+        foreach ($taxArray as $tax) {
+            if($tax->max_amount != null)
+            {
+                if($rate > $tax->min_amount && $rate <= $tax->max_amount)
+                {
+                    return $tax;
+                }
+            }
+            else
+            {
+                if($rate > $tax->min_amount)
+                    return $tax;
+            }
+        }
+        return (object)['tax_percentage'=>0];
+    }
+
 }

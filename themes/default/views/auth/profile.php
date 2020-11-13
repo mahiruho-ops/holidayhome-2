@@ -1,5 +1,5 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
-
+//var_dump($user);
  ?>
 
 <div class="row">
@@ -116,7 +116,7 @@
                                             <div class="form-group">
                                                 <label for="pfno">PF Account No</label>
                                                 <div class="controls">
-                                                    <input type="text" class="form-control" id="pfno" name="pfno" value="<?=set_value('pfno')?>" />
+                                                    <input type="text" class="form-control" id="pfno" name="pfno" value="<?=set_value('pfno',$user->pf_no)?>" />
                                                     
                                                 </div>
                                             </div>
@@ -124,7 +124,7 @@
                                                 <label for="shareholder">Is shareholder?</label>
                                                 <div class="checkbox">
                                                     
-                                                        <input type="checkbox" name="is_shareholder" id="shareholder" value="1" <?=set_checkbox("is_shareholder",1)?>/>
+                                                        <input type="checkbox" name="is_shareholder" id="shareholder" value="1" <?=($user->is_shareholder==1?"checked":"")?>/>
                                                         Yes
                                                     
                                                 </div>
@@ -133,7 +133,17 @@
                                                 <label for="management">From management?</label>
                                                 <div class="checkbox">
                                                     
-                                                        <input type="checkbox" name="is_management" id="management" value="1" <?=set_checkbox("is_management",1)?>/>
+                                                        <input type="checkbox" name="is_management" id="management" value="1" <?=($user->is_management==1? "checked":"")?>/>
+                                                        Yes
+                                                    
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label for="allow_cash">Allow Cash</label>
+                                                <div class="checkbox">
+                                                    
+                                                        <input type="checkbox" name="allow_cash" id="allow_cash" value="1" <?=($user->allow_cash==1? "checked":"")?>/>
                                                         Yes
                                                     
                                                 </div>

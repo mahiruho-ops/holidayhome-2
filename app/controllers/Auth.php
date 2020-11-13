@@ -593,7 +593,8 @@ class Auth extends MY_Controller
                 'd_o_b'=>$this->input->post('d_o_b'),
                 'pf_no'=>$this->input->post('pfno'),
                 'is_shareholder'=>($this->input->post('is_shareholder')) ? 1 : 0,
-                'is_management' => ($this->input->post('is_management')) ? 1 : 0
+                'is_management' => ($this->input->post('is_management')) ? 1 : 0,
+                'allow_cash' => ($this->input->post('allow_cash')) ? 1 : 0,
             );
             
             $active = $this->input->post('status');
@@ -662,7 +663,8 @@ class Auth extends MY_Controller
                     'hotels' => $this->input->post('hotel_id')?$this->input->post('hotel_id'):array(),
                     'pf_no'=>$this->input->post('pfno'),
                     'is_shareholder'=>($this->input->post('is_shareholder')) ? 1 : 0,
-                    'is_management' => ($this->input->post('is_management')) ? 1 : 0
+                    'is_management' => ($this->input->post('is_management')) ? 1 : 0,
+                    'allow_cash' => ($this->input->post('allow_cash')) ? 1 : 0,
                 );
                
             } else {

@@ -1011,8 +1011,8 @@ class Ajax extends CI_Controller
         $data = json_decode(stripslashes($_POST['data']));
         $user_id=empty($data->user_id) ? 0 : $data->user_id;
         $hotel_id=$data->hotel_id;
-        //var_dump($data,$user_id);die();
         $amount=$data->amount;
+        var_dump($data,$user_id,$amount);die();
         if($user_id==0){
             $new_user=1;
             $user_dtl['group_id']=5;

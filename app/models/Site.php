@@ -499,4 +499,13 @@ class Site extends CI_Model
         $result = $this->db->get()->result_array();
         return $result;
 	}
+
+    public function getValidTaxes($client_id)
+    {
+        $currentDate = date('Y-m-d');
+        $this->db->where("'$currentDate' between effective_date and expiry_date")
+        ->from('tax');
+        $q = $this->db->get();
+        return $q->result();
+    }
 }

@@ -72,6 +72,7 @@ class Booking_Controller extends MY_Controller
 			$this->session->set_flashdata('error',"Only <strong>{$this->data['hotel']['advance_booking_day']} days</strong> of advance booking is allowed for <strong>{$this->data['hotel']['hotel_detail']['hotel_name']}</strong>");
 			redirect($_SERVER['HTTP_REFERER']);
 		}
+
 		$this->data['get_users']=$this->Booking_Model->get_user();
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
         $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/details'), 'page' => lang('Hotel Details')));
@@ -99,22 +100,47 @@ class Booking_Controller extends MY_Controller
 		$this->data['hotel_images'] = $this->Booking_Model->hotel_images($hotel_id);
 		$this->data['checkin_date'] = $this->input->get("checkin");
 		$this->data['checkout_date'] = $this->input->get("checkout");
+		$this->data['taxes'] = $this->site->getValidTaxes($this->Client_id);
 		$user = $this->input->get('user');
-		if($user['user_id']==0)
-		{
-
-		}
 		$this->data['user_dtl'] = ($this->input->get('user')['user_id']==0?(object)$this->input->get('user'):$this->site->getUser($this->input->get('user')['user_id']));
 		$this->data['room_dtl'] = $this->Booking_Model->get_room_details_by_get_data($this->input->get('roomTypes'));
 		$this->data['tax']=$this->Booking_Model->select_tax();
+		$this->data['loggedInUser'] = $this->site->getUser();
         $this->page_construct('booking/checkout', $meta, $this->data);
+	}
+	public function final_review()
+	{
+		if ( ! $this->loggedIn) {
+            redirect('admin/login');
+		}
+		
+		$data = $this->input->post();
+
+		if(empty($data['user']['user_id']))
+		{
+			$data['user'] = $data['user'];
+		}
+		else
+			$data['user'] = (array)$this->site->getUser($data['user']['user_id']);
+
+		$data['hotel_detail'] = $this->Booking_Model->get_hotel_details($data['hotel_id']);
+		$data['hotel_images'] = $this->Booking_Model->hotel_images($data['hotel_id']);
+
+		$this->data['booking_data'] = $data;
+
+		$bc = array(array('link' => base_url(), 'page' => lang('home')),array('link' => site_url('admin/booking/list'), 'page' => lang('Bookings')),array('link' =>"#", 'page' => lang('Review')));
+		$meta = array('page_title' => 'Final Review', 'bc' => $bc);
+		
+		$this->page_construct('booking/final_review', $meta, $this->data);
+			
 	}
 	public function checkout_payment()
 	{
 		if ( ! $this->loggedIn) {
             redirect('admin/login');
 		}
-		if($this->input->post("hotel_id") && $this->input->post("checkin_date") && $this->input->post("checkout_date")){
+		if($this->input->post("hotel_id") && $this->input->post("checkin_date") && $this->input->post("checkout_date"))
+		{
 			if($this->input->post("user")["user_id"]==0){
 				$user_data = $this->input->post("user");
 			}else{

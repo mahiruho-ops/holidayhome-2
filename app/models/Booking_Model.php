@@ -305,22 +305,29 @@ class Booking_Model extends CI_Model
     
     public function get_room_details_by_get_data($room_types){
         arsort($room_types);
+        //var_dump($room_types);
         $data = array();
         $rooms_list = array();
         foreach ($room_types as $room_types_key => $room_types_value) {
+            $data[$room_types_key] = new stdClass();
             $data[$room_types_key]->category_id = $room_types_value['category_id'];
             $data[$room_types_key]->price = $room_types_value['price'];
             $data[$room_types_key]->roomCount = $room_types_value['roomCount'];
             $data[$room_types_key]->categoryname= $room_types_value['name'];
             $data[$room_types_key]->total_room_price = $room_types_value['price'] * $room_types_value['roomCount'];
             $available_rooms = unserialize(base64_decode($room_types_value['available_rooms']));
+            //var_dump($available_rooms);
                 foreach ($available_rooms as $available_rooms_key => $available_rooms_value) {
+                    $rooms_list[$available_rooms_key] = new stdClass();
                     $rooms_list[$available_rooms_key]->room_id = $available_rooms_value['id'];
                     $rooms_list[$available_rooms_key]->room_no = $available_rooms_value['room_no'];
+                    $rooms_list[$available_rooms_key]->status = $available_rooms_value['status'];
                 }
             $data[$room_types_key]->room = $rooms_list;
             $rooms_list = array();
+            //var_dump($data[$room_types_key]->room);
         }
+        //var_dump($data);
         return $data;
     }
     public function select_tax(){

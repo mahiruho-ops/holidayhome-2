@@ -1,5 +1,6 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "validator"');
+// var_dump($taxes);
 ?>
 <div class="panel panel-success">
 <div class="panel-heading">
@@ -17,7 +18,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
 </div>
 <?=form_close()?>
 <?php
-    echo form_open("Booking_Controller/checkout_payment", 'id="action-form" data-toggle = "validator"');
+    echo form_open("Booking_Controller/final_review", 'id="action-form" data-toggle = "validator"');
     echo form_hidden("hotel_id",$hotel_id);
     echo form_hidden("checkin_date",$checkin_date);
     echo form_hidden("checkout_date",$checkout_date);
@@ -59,7 +60,13 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
             </div>
             <div class="col-md-6">
                 <h3 class="header">
-                    Booking For : <?="$user_dtl->first_name $user_dtl->last_name"?>
+                    Booking For : <?="$user_dtl->first_name $user_dtl->last_name"?><?php
+                    if($user_dtl->is_management){
+                    ?>
+                        (Management)
+                    <?php
+                    }
+                    ?>
                 </h3>
                 <address>
                     <?=$user_dtl->address?><br>
@@ -74,14 +81,24 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                         <h4 class="panel-title">Room Detail</h4>
                     </div>
                     <table class="table table-responsive">
-                        <tr>
-                            <thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="3" class="text-right">Booking type &nbsp;&nbsp;: </td>
+                                <td class="text-right">
+                                    <label><input type="radio" name="booking_type" value="general" id="generalCheck" checked=""> General</label>
+                                    <label><input type="radio" name="booking_type" value="inspection" id="inspectionCheck"> Inspection</label>
+                                </td>
+                            </tr>
+                        
+                        
+                            <tr>
                                 <th>Room </th>                
                                 <th>Allocate Room</th>
-                                <th>Rate/night</th>
-                                <th>Cost</th>
-                            </thead>
-                        </tr>
+                                <th class="text-right">Rate/night</th>
+                                <th class="text-right">Cost</th>
+                            </tr>
+                        
+                        
                         <?php
                             $date1 = date_create($checkin_date);
                             $date2 = date_create($checkout_date);
@@ -95,13 +112,16 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                 {
                                     continue;
                                 }
-                                if($room_dtl_value->price>0 && $room_dtl_value->price<=1000){
-                                    $gst='';
-                                }elseif ($room_dtl_value->price>1000 && $room_dtl_value->price<=7500) {
-                                    $gst=12;
-                                }elseif ($room_dtl_value->price>7500) {
-                                    $gst=18;
-                                }
+                                // if($room_dtl_value->price>0 && $room_dtl_value->price<=1000){
+                                //     $gst='';
+                                // }elseif ($room_dtl_value->price>1000 && $room_dtl_value->price<=7500) {
+                                //     $gst=12;
+                                // }elseif ($room_dtl_value->price>7500) {
+                                //     $gst=18;
+                                // }
+                                $gstObject = $this->sma->taxAsPerRate($taxes,$room_dtl_value->price);
+                                //var_dump($gstObject);
+                                $gst = $gstObject->tax_percentage;
                                 $total = ($room_dtl_value->total_room_price * ($diff->days==0?1:$diff->days));
                                 $total_gst = $total * ($gst/100);
                                 $total_gst_price +=$total_gst;
@@ -121,7 +141,10 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                             foreach ($room_dtl_value->room as $room_key => $room_value) {
                                                 $not_select_room[$room_value->room_id]=$room_value->room_id;
                                         ?>
-                                            <option value="<?=$room_value->room_id?>"><?=$room_value->room_no?></option>
+                                            <option value="<?=$room_value->room_id?>" data-ismanagement='<?=$room_value->status=="Blocked"?"true":"false"?>'>
+                                                <?=$room_value->room_no?>
+                                                <?=$room_value->status=="Blocked"?"(M)":""?>        
+                                            </option>
                                         <?php
                                             }
                                         ?>
@@ -220,8 +243,9 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                             <td colspan="3" style="text-align: right !important;">
                                 Security deposit &nbsp;&nbsp;:
                             </td>
-                            <td>
-                                <input type="text" name="sd"  id="sd" min="0" class="form-control text-right" value="0.00">
+                            <td class="text-right">
+                                <input type="hidden" name="sd"  id="sd" min="0" class="form-control text-right" value="<?=$this->sma->formatDecimal($hotel_detail['caution_money'],2)?>" readonly>
+                                <?=$this->sma->formatMoney($hotel_detail['caution_money'])?>
                             </td>
                         </tr>
 
@@ -237,19 +261,20 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                 Additional discount &nbsp;&nbsp;:
                             </td>
                             <td>
-                                <input type="text" name="additional_discount" min="0" id="additional_discount" class="form-control text-right" value="">
+                                <input type="hidden" name="additional_discount" min="0" id="additional_discount" class="form-control text-right" value="">
+                                <span id="additional_discount_currency">0.00</span>
                             </td>
                         </tr>
                         
                         <tr>
-                            <td colspan="3" class="text-right">Net amount &nbsp;&nbsp;:</td>
+                            <td colspan="3" class="text-right">Net Payable Amount &nbsp;&nbsp;:</td>
                             <td class="text-right">
                                 <span id="net_amount">0.00</span>
                                 <input type="hidden" name="gross_amount" id="gross_amount" value="0.00">    
                             </td>
                         </tr>
 
-                        <tr>
+                        <tr class="hide">
                             <td colspan="3" class="text-right text-success">
                                 Paying now &nbsp;&nbsp;:
                             </td>
@@ -257,7 +282,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                 <input type="text" name="pay_amount" id="pay_amount" class="form-control text-right" value="0.00" autocomplete="off">
                             </td>
                         </tr>
-                        <tr>
+                        <tr class="hide">
                             <td colspan="3" class="text-right text-danger">
                                 Due &nbsp;&nbsp;:
                             </td>
@@ -268,16 +293,25 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                         </tr>
                         <tr>
                             <td colspan="3" style="text-align: right !important;">Payment mode &nbsp;&nbsp; :</td>
-                            <td>
+                            <td class="text-right">
                                 <div class="form-group">
-                                <select name="payment_mode" id="payment_mode" class="form-control" required>
-                                    <option value="">Select Payment Mode</option>
-                                    <option value="pay_through_link">Send Payment Link</option>
-                                    <option value="cash">Cash</option>
-                                    <option value="razorpay">RazorPay</option>
-                                    <option value="paytm">PayTm</option>
-                                </select>
-                            </div>
+                                    <select name="payment_mode" id="payment_mode" class="form-control" required>
+                                        <option value="">Select Payment Mode</option>
+                                        <!-- <option value="pay_through_link">Send Payment Link</option> -->
+                                        <?php
+                                            if($loggedInUser->allow_cash)
+                                            {
+                                            ?>
+                                                <option value="cash">Cash</option>
+                                            <?php
+                                            }
+                                        ?>
+                                        <!-- <option value="razorpay">RazorPay</option>
+                                        <option value="paytm">PayTm</option> -->
+                                        <option value="bank">Online</option>
+                                    </select>
+                                </div>
+                                <span class="hide" id="paymentNotApplicable">Not Applicable</span>
                             </td>
                         </tr>
                         <tr class="hide" id="link_email_tr">
@@ -288,12 +322,13 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                 </div>
                             </td>
                         </tr>
+                    </tbod>
                     </table>
                     
                 </div>
             </div>
             <div class="col-lg-12 clearfix">
-                <button type="submit" class="btn btn-primary pull-right">Pay Now</button>
+                <button type="submit" class="btn btn-primary pull-right">Proceed</button>
             </div>
             
         </div>
@@ -309,24 +344,42 @@ $(document).ready(function(){
     // $("#payment_mode").change(function(){
         
     // });
+    $("#inspectionCheck").on('ifChecked',function(){
+        toastr.warning('This boking will go for approval.');
+        $.fn.net_amount_calculation();
+    })
+    $("#generalCheck").on('ifChecked',function(){
+        // toastr.warning('This boking will go for approval.');
+        $.fn.net_amount_calculation();
+    })
     $(document).on('change','#payment_mode',function(){
         if($(this).val()=='pay_through_link')
             $("#link_email_tr").removeClass('hide');
         else
             $("#link_email_tr").addClass('hide');
     });
-    $(document).on('change',".room",function(){
+    $(document).on('change',".room",function(e){
+
         var exp_id = $(this).attr("id").split("_");  
         var room_count = $("#room_count_"+exp_id[1]).val();
         var value = $(this).val();
         var id = $(this).attr("id");
+        
         if(value!= null){
             if(parseInt(room_count) < value.length){
                 toastr.error('You can not select more than room from room count !');
                 value = temp_val;
                 $("#"+id).select2('val',value);
+                return false;
             }else{
                 temp_val = value;
+            }
+        }
+        if(e.added)
+        {
+            if($(e.added.element[0]).data('ismanagement')==true)
+            {
+                toastr.warning("You have selected an management marked room, this booking request will go for approval.");
             }
         }
     });
@@ -423,26 +476,39 @@ $.fn.net_amount_calculation = function(){
     var service_charge = parseFloat($("#total_tax_charge").val());
     var sd = $("#sd").val();
     sd = sd == "" || isNaN(sd) ? 0 : parseFloat(sd);
-    var additional_discount = $("#additional_discount").val();
-    
+    // var additional_discount = $("#additional_discount").val();
+    var additional_discount;
     var bill_amount_td =parseFloat((total_amount + gst + service_charge).toFixed(2)); 
     $("#bill_amount").val(bill_amount_td);
     $("#bill_amount_td").html(currencyFormat(bill_amount_td));
     var gross_amount = parseFloat((bill_amount_td + sd).toFixed(2));
     $("#gross_amount_td").html(currencyFormat(gross_amount));
 
-    additional_discount = (additional_discount.trim()=="" || isNaN(additional_discount) ?  gross_amount - Math.floor(gross_amount) : parseFloat(additional_discount)).toFixed(2);
-    
+    // additional_discount = (additional_discount.trim()=="" || isNaN(additional_discount) ?  gross_amount - Math.floor(gross_amount) : parseFloat(additional_discount)).toFixed(2);
+    if($("#inspectionCheck").is(':checked'))
+    {
+        additional_discount = gross_amount;
+        $("#payment_mode").prop('disabled',true).closest('.form-group').hide();
+        $("#paymentNotApplicable").addClass('show').removeClass('hide');
+    }
+    else
+    {
+        additional_discount = gross_amount - Math.floor(gross_amount);
+        $("#payment_mode").prop('disabled',false).closest('.form-group').show();
+        $("#paymentNotApplicable").removeClass('show').addClass('hide');
+    }
     //$("#additional_discount_td").html("0."+exp_gross_amount[1]);
     $("#additional_discount").val(additional_discount);
+    $("#additional_discount_currency").html(currencyFormat(additional_discount));
     var payable = gross_amount - additional_discount;
     $("#gross_amount").val(payable);
     $("#net_amount").html(currencyFormat(payable));
-    var paying_now = parseFloat($("#pay_amount").val());
-    if($("#pay_amount").val()==""){
-        $("#pay_amount").val(payable);
-        paying_now = payable;
-    }
+    // var paying_now = parseFloat($("#pay_amount").val());
+    paying_now = payable;
+    $("#pay_amount").val(payable);
+    // if($("#pay_amount").val()==""){
+    // }
+    paying_now = payable;
     $("#due_amount").val(payable - paying_now);
     $("#due_span").html(currencyFormat(payable-paying_now));
 }

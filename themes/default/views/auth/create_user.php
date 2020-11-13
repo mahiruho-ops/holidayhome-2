@@ -112,6 +112,15 @@
                             </div>
                         </div>
                         <div class="form-group">
+                            <label for="allow_cash">Allow Cash</label>
+                            <div class="checkbox">
+                                
+                                    <input type="checkbox" name="allow_cash" id="allow_cash" value="1" <?=set_checkbox("allow_cash",1)?>/>
+                                    Yes
+                                
+                            </div>
+                        </div>
+                        <div class="form-group">
                             <?= lang('User_Status', 'status'); ?>
                             <?php
                             $opt = array(1 => lang('active'), 0 => lang('inactive'));

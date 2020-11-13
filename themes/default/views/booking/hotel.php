@@ -36,7 +36,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
             <?php
                 foreach ($get_users as $key => $value) {
             ?>
-                <option value="<?=$value->id?>"><?=$value->first_name?> <?=$value->last_name?></option>
+                <option value="<?=$value->id?>"><?=$value->first_name?> <?=$value->last_name?> <?=$value->is_management?"(M)":""?></option>
             <?php
                 }
             ?>
