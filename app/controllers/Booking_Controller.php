@@ -136,16 +136,13 @@ class Booking_Controller extends MY_Controller
 	}
 	public function checkout_payment()
 	{
+		//var_dump($this->input->post('room'));die();
 		if ( ! $this->loggedIn) {
             redirect('admin/login');
 		}
 		if($this->input->post("hotel_id") && $this->input->post("checkin_date") && $this->input->post("checkout_date"))
 		{
-			if($this->input->post("user")["user_id"]==0){
 				$user_data = $this->input->post("user");
-			}else{
-				$user_data = $this->input->post("user");
-			}
 				$booking = array(
 					'hotel_id' 				=> $this->input->post('hotel_id') , 
 					'from_date' 			=> $this->input->post("checkin_date") ,
@@ -166,8 +163,8 @@ class Booking_Controller extends MY_Controller
 				);
 			foreach ($this->input->post('room') as $booking_key => $booking_value) {
 				$exp_not_select_room = explode(',',$booking_value['not_select_room']);
-				if($booking_value['room_id']){
-					foreach ($booking_value['room_id'] as $key => $value) {
+				if($booking_value['room_ids']){
+					foreach ($booking_value['room_ids'] as $key => $value) {
 						$booking_room_data[] = array(
 							'from_date' => $this->input->post("checkin_date") , 
 							'to_date' => $this->input->post("checkout_date") , 
@@ -207,6 +204,7 @@ class Booking_Controller extends MY_Controller
 			}
 			$booking_rooms = array_column($booking_room_data,'room_id');
 			$match = array_intersect($available_rooms, $booking_rooms);
+			//var_dump($user_data,$booking,$booking_room_data); die();
 			if (!array_diff($booking_rooms,$match)) 
 			{
 				$result = $this->Booking_Model->booking($user_data,$booking,$booking_room_data);
@@ -215,9 +213,9 @@ class Booking_Controller extends MY_Controller
 						$this->session->set_flashdata('message','Hotel Booked Successfully, Id is'.$result['booking_id'].' !');
 						redirect(AUTHOR_URL.'booking/view?id='.$this->helper->encrypt_sha1($result['booking_id'],true));
 					}
-				}elseif($this->input->post('payment_mode')=="pay_through_link")
+				}else
 				{
-
+						//if($this->input->post('payment_mode')=="pay_through_link")
 					$url = base_url("pay/{$result['order_id']}");
 					$message = "<p>Please click on the link given below to make payment.<br/>" . $url."</p>";
 					if(!$this->sma->send_email($this->input->post('link_email'),"Payment link",$message,"holidayhome@mahiruho.com","Holiday Home"))
@@ -248,11 +246,11 @@ class Booking_Controller extends MY_Controller
 					
 					redirect(AUTHOR_URL.'booking/view?id='.$this->helper->encrypt_sha1($result['booking_id'],true));
 				}
-				else{
-					$data_result = $this->helper->buildGetQuery($result);
-					$this->session->set_userdata(array('failed_booking'=>$result['booking_id']));
-					redirect("Payment_Controller/make_payment/?".$data_result);
-				}
+				// else{
+				// 	$data_result = $this->helper->buildGetQuery($result);
+				// 	$this->session->set_userdata(array('failed_booking'=>$result['booking_id']));
+				// 	redirect("Payment_Controller/make_payment/?".$data_result);
+				// }
 			}else{
 				$this->session->set_flashdata('error','Room is not Available !');
 				redirect(AUTHOR_URL.'booking/search'); 

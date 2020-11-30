@@ -1,12 +1,225 @@
 <?php
-	echo form_hidden($booking_data);
+	echo form_open('Booking_Controller/checkout_payment');
+	$is_management = false;
+	foreach ($booking_data['room'] as $room_category_id => &$room_category) {
+		if(count($room_category['room_id']) > 0)
+		{
+			foreach ($room_category['room_id'] as $selected_rooms) {
+				$selected_rooms_array = explode('_', $selected_rooms);
+				if(count($selected_rooms_array) > 2)
+				{
+					if($selected_rooms_array[2] == 'true')
+					{
+						$is_management = true;
+					}
+					$room_category['room_no'][] = $selected_rooms_array[1];
+					$room_category['room_ids'][] = $selected_rooms_array[0];
+				}
+			}
+		}
+	}
+	//var_dump($booking_data['room']);
+	echo form_hidden($booking_data,true);
+	$goForApproval = false;
+	if($is_management || $booking_data['booking_type'] == 'inspection' || $booking_data['payment_mode'] == 'cash')
+	{
+		$goForApproval = true;
+	}
+	//var_dump($booking_data,$booking_data['room'],$is_management,$goForApproval);
 ?>
 
 <div class="box">
 	<div class="box-header">
-		<h2 class="blue">Final Review</h2>
+		<!-- <h2 class="blue">Final Review</h2> -->
+		<h2 class="blue"><i class="fa-fw fa fa-hotel"></i><?="{$booking_data['hotel_detail']['hotel_name']} | {$this->sma->hrsd($booking_data['checkin_date'])} - {$this->sma->hrsd($booking_data['checkout_date'])}"?></h2>
 	</div>
 	<div class="box-content">
-		<?php var_dump($booking_data)?>
+		<?php //var_dump($booking_data)?>
+		<div class="row">
+			<div class="col-md-6">
+                
+                <div class="row">
+                    <div class="col-md-2">
+                        <img class="img-thumbnail" src = "<?=base_url('assets/uploads/hotel_image/').$booking_data['hotel_images'][0]['image']?>"/>
+                    </div>
+                    <div class="col-md-10">
+                        <h3 class="header"><?=$booking_data['hotel_detail']['hotel_name']?></h3>
+                        <address>
+                            <?=$booking_data['hotel_detail']['addrs']?><br>
+                            <?=$booking_data['hotel_detail']['cityName'] . ", " .  $booking_data['hotel_detail']['stateName'] . ", Pin - " . $booking_data['hotel_detail']['pin_code']?><br>
+                            <abbr title="Phone">P:</abbr> <?=$booking_data['hotel_detail']['contact']?>
+                        </address>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h3 class="header">
+                    Booking For : <?="{$booking_data['user']['first_name']} {$booking_data['user']['last_name']}"?><?php
+                    if($booking_data['user']['is_management']){
+                    ?>
+                        (Management)
+                    <?php
+                    }
+                    ?>
+                </h3>
+                <address>
+                    <?=$booking_data['user']['address']?><br>
+                    <?=$booking_data['user']['cityName'] . ", " .  $booking_data['user']['stateName'] . ", Pin - " . $booking_data['user']['pincode']?><br>
+                    <abbr title="Phone">P:</abbr> <?=$booking_data['user']['phone']?>
+                </address>
+                
+            </div>
+            <div class="col-md-12">
+            	<table class="table table-responsive">
+                    <tbody>
+                        <tr>
+                            <td colspan="3" class="text-right">Booking type &nbsp;&nbsp;: </td>
+                            <td class="text-right">
+                            	<?=strtoupper($booking_data['booking_type'])?>
+                            </td>
+                        </tr>
+                    
+                    
+                        <tr>
+                            <th>Room </th>                
+                            <th>Allocate Room</th>
+                            <th class="text-right">Rate/night</th>
+                            <th class="text-right">Cost</th>
+                        </tr>
+                        
+                        <?php
+                        	foreach($booking_data['room'] as $categoy_key => $category)
+                        	{
+                    		?>
+                    		<tr>
+                    			<td><?="{$category['categoryname']} X {$category['room_count']}"?>
+                    			<td>
+                    				<?=join(',',$category['room_no'])?>
+                    			</td>
+                    			<td class="text-right"><?=$category['rate']?></td>
+                    			<td class="text-right"><?=$category['cost']?></td>
+                    		</tr>
+                    		<?php
+                        	}
+                        ?>
+                        
+                        <tr>
+                            <td colspan="3" class="text-right">Room cost&nbsp;&nbsp;:</td>
+                            <td id="total_room_price" class="text-right">
+                            	<?=$booking_data['all_room_price']?>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" class="text-right">
+                                Coupon
+                            </td>
+                            
+                            <td  class="text-right">
+                                <?=$booking_data['coupon_discount_amount']?>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td colspan="3" class="text-right">
+                                GST &nbsp;&nbsp;:
+                            </td>
+                            <td class="text-right">
+                                <span id="gst_charge"><?=$this->sma->formatMoney($booking_data['gst_price'])?></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan='3' class="text-right">
+                               Extra charges &nbsp;&nbsp;:
+                            </td>
+                            
+                            <td class="text-right">
+                                <?=$this->sma->formatMoney($booking_data['gst_price'])?>
+                            </td>
+                        </tr>
+                        
+                        
+                        <tr>
+                            <td colspan="3" class="text-right">
+                                Bill amount &nbsp;&nbsp;:
+                               
+                            </td>
+                            <td id="bill_amount_td" class="text-right"><?=$booking_data['bill_amount']?></td>
+                            
+                        </tr>
+                        <tr>
+                            <td colspan="3" class="text-right">
+                                Security deposit &nbsp;&nbsp;:
+                            </td>
+                            <td class="text-right">
+                                
+                                <?=$this->sma->formatMoney($booking_data['sd'])?>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td colspan="3" class="text-right">
+                                Additional discount &nbsp;&nbsp;:
+                            </td>
+                            <td class="text-right">
+                                <?=$this->sma->formatMoney($booking_data['additional_discount'])?>
+                                
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td colspan="3" class="text-right">Net Payable Amount &nbsp;&nbsp;:</td>
+                            <td class="text-right">
+                                <?=$this->sma->formatMoney($booking_data['gross_amount'])?>
+                                
+                            </td>
+                        </tr>
+
+                        
+                        <tr>
+                            <td colspan="3" class="text-right">Payment mode &nbsp;&nbsp; :</td>
+                            <td class="text-right">
+                                <?=strtoupper($booking_data['payment_mode'])?>
+                            </td>
+                        </tr>
+                        <?php
+                        	if(!$goForApproval)
+                        	{
+                        	?>
+                        	<tr id="link_email_tr">
+	                            <td colspan="3" class="text-right">Email address &nbsp;&nbsp; :</td>
+	                            <td>
+	                                <div class="form-group">
+	                                    <input type="email" name="link_email" class="form-control" value="<?=$booking_data['user']['email']?>">
+	                                </div>
+	                            </td>
+	                        </tr>
+                        	<?php
+                        	}
+                        ?>
+                        
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-md-12 clearfix">
+            	<?php
+            		if($goForApproval)
+            		{
+        			?>
+    				<button class="pull-right btn btn-warning" type="submit" formaction="<?=base_url('admin/booking/approval')?>">Send for approval</button>
+        			<?php
+            		}else
+            		{
+        			?>
+
+        			<button class="pull-right btn btn-success" type="submit">Send Payment Link</button>
+        			<?php
+            		}
+            	?>
+            	<button class="pull-left btn btn-secondary" type="button">Back</button>
+            </div>
+		</div>
 	</div>
 </div>
+<?php
+	echo form_close();
+?>

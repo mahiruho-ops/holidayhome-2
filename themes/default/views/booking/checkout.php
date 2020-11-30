@@ -95,6 +95,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                 <th>Room </th>                
                                 <th>Allocate Room</th>
                                 <th class="text-right">Rate/night</th>
+                                <th class="text-right">Gst(%)</th>
                                 <th class="text-right">Cost</th>
                             </tr>
                         
@@ -112,13 +113,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                 {
                                     continue;
                                 }
-                                // if($room_dtl_value->price>0 && $room_dtl_value->price<=1000){
-                                //     $gst='';
-                                // }elseif ($room_dtl_value->price>1000 && $room_dtl_value->price<=7500) {
-                                //     $gst=12;
-                                // }elseif ($room_dtl_value->price>7500) {
-                                //     $gst=18;
-                                // }
+                               
                                 $gstObject = $this->sma->taxAsPerRate($taxes,$room_dtl_value->price);
                                 //var_dump($gstObject);
                                 $gst = $gstObject->tax_percentage;
@@ -141,7 +136,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                             foreach ($room_dtl_value->room as $room_key => $room_value) {
                                                 $not_select_room[$room_value->room_id]=$room_value->room_id;
                                         ?>
-                                            <option value="<?=$room_value->room_id?>" data-ismanagement='<?=$room_value->status=="Blocked"?"true":"false"?>'>
+                                            <option value="<?=$room_value->room_id?>_<?=$room_value->room_no?>_<?=$room_value->status=='Blocked'?'true':'false'?>" data-ismanagement='<?=$room_value->status=="Blocked"?"true":"false"?>'>
                                                 <?=$room_value->room_no?>
                                                 <?=$room_value->status=="Blocked"?"(M)":""?>        
                                             </option>
@@ -149,10 +144,14 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                             }
                                         ?>
                                     </select>
+
                                 </td>
                                 <td class="text-right">
                                     <input type="hidden" name="room[<?=$room_dtl_key?>][not_select_room]" value="<?=implode($not_select_room,',')?>">
                                     <input type="hidden" name="room[<?=$room_dtl_key?>][rate]" value="<?=$room_dtl_value->price?>"><?=$this->sma->formatMoney($room_dtl_value->price)?>
+                                </td>
+                                <td class="text-right">
+                                    <?=$this->sma->formatMoney($total_gst) . ' (' . $gst . '%)'?>
                                 </td>
                                 <td class="text-right">
                                     <input type="hidden" name="room[<?=$room_dtl_key?>][cost]" value="<?=$room_dtl_value->total_room_price?>"><?=$this->sma->formatMoney($room_dtl_value->total_room_price* ($diff->days==0?1:$diff->days))?>
@@ -322,7 +321,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                 </div>
                             </td>
                         </tr>
-                    </tbod>
+                    </tbody>
                     </table>
                     
                 </div>
