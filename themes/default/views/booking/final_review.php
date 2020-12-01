@@ -25,6 +25,7 @@
 	{
 		$goForApproval = true;
 	}
+	echo form_hidden('management_room',$is_management);
 	//var_dump($booking_data,$booking_data['room'],$is_management,$goForApproval);
 ?>
 
@@ -205,7 +206,7 @@
             		if($goForApproval)
             		{
         			?>
-    				<button class="pull-right btn btn-warning" type="submit" formaction="<?=base_url('admin/booking/approval')?>">Send for approval</button>
+    				<button class="pull-right btn btn-warning" type="submit" formaction="<?=base_url('Booking_Controller/generate_approval_request')?>">Send for approval</button>
         			<?php
             		}else
             		{

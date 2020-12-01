@@ -44,6 +44,14 @@
             			<?= $this->sma->qrcode('link', urlencode(site_url(AUTHOR_URL."booking/checkin?id=".$id)), 2); ?>
 						<?php
 							}
+							elseif ($booking->status == 'Waiting for approval') {
+							?>
+								<h3>Waiting for approval</h3>
+								<p><strong>Booking type: </strong><?=strtoupper($booking->booking_type)?></p>
+								<p><strong>Management room: </strong><?=$booking->management_room ? "Yes" : "No"?></p>
+								<p><strong>Payment mode: </strong><?=$booking->payment_mode == 'bank' ? 'Online' : 'Cash' ?></p>
+							<?php
+							}
 							else
 							{
 							?>
@@ -177,6 +185,9 @@
 				</tbody>
 			</table>
 		</div>
+		<?php
+			if(count($sel_checkin_details)>0){
+		?>
 		<div><h3>CheckIn List</h3></div>
 		<div class="table-responsive">
 			<table class="table table-bordered">
@@ -192,7 +203,7 @@
 				</thead>
 				<tbody>
 					<?php
-						if(count($sel_checkin_details)>0){
+						
 							foreach ($sel_checkin_details as $sel_checkin_details_key => $sel_checkin_details_value) {
 					?>
 							<tr>
@@ -205,17 +216,14 @@
 							</tr>
 					<?php
 							}
-						}else{
 					?>
-						<tr>
-							<td colspan=6>No Data Found....</td>
-						</tr>
-					<?php
-						}
-					?>
+					
 				</tbody>
 			</table>
 		</div>
+		<?php
+			}
+		?>
 		<div><h3>Extra Expenses List</h3></div>
 		<div class="table-responsive">
 			<table class="table table-bordered">
@@ -274,28 +282,37 @@
 			<a href="<?=AUTHOR_URL."booking/invoice?id=".$id?>" class="btn btn-primary">View Invoice</a>
 		<?php
 			}else{
-				if($booking->status!='Canceled'){
+				if($booking->status!='Canceled' && $booking->status !='Rejected'){
 					if($booking->status=='Booked' || $booking->status=="Hold"){
 		?>
 						<a href="<?=AUTHOR_URL."booking/cancel?id=".$id?>" class="btn btn-danger" data-toggle="modal" data-target="#myModal">Cancel Booking</a>
 						<a href="<?=AUTHOR_URL."booking/checkin?id=".$id?>" class="btn btn-primary">CheckIn</a>
+						<?php
+						if($booking->gross_amount != $total_paid_amount){
+		?>
+						<a href="<?=AUTHOR_URL."booking/pay?id=".$id.'&gross_amount='.$this->helper->encrypt_sha1($booking->gross_amount,true).'&paid_amount='.$this->helper->encrypt_sha1($total_paid_amount,true)?>" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Clear Dues</a>
 		<?php
-					}else{
+					}
+		
+					}elseif ($booking->status == 'Waiting for approval') {
+		?>
+						<a href="<?=AUTHOR_URL."booking/reject?id=".$id?>" class="btn btn-danger" data-toggle="modal" data-target="#myModal">Reject Booking</a>
+						<a href="<?=AUTHOR_URL."booking/approve?id=".$id?>" class="btn btn-primary">Approve</a>
+		<?php
+					}
+					else{
 		?>
 						<a href="<?=AUTHOR_URL."booking/extraCharge?id=".$id."&order_id=".$booking->order_id?>" class="btn btn-primary">Extra Exp</a>
 						<a href="<?=AUTHOR_URL."booking/checkout?id=".$id.'&checkout_date='.strtotime(date("Y-m-d H:i:s"))?>" class="btn btn-primary">CheckOut</a>
 		<?php
 					}
-					if($booking->gross_amount != $total_paid_amount){
-		?>
-						<a href="<?=AUTHOR_URL."booking/pay?id=".$id.'&gross_amount='.$this->helper->encrypt_sha1($booking->gross_amount,true).'&paid_amount='.$this->helper->encrypt_sha1($total_paid_amount,true)?>" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Clear Dues</a>
-		<?php
-					}
+					
 				}
+
 			}
 		}else{
 		?>
-			<a href="<?=AUTHOR_URL."booking/incomplete?id=".$id."&order_id=".$booking->order_id?>" class="btn btn-primary">Try Again</a>
+			<a href="<?=AUTHOR_URL."booking/incomplete?id=".$id."&order_id=".$booking->order_id?>" class="btn btn-primary">Proceed to payment</a>
 		<?php
 		}
 		?>

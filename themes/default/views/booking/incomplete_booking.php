@@ -111,17 +111,18 @@
 							<td colspan="3" style="text-align: right !important;">Additional Discount</td>
 							<td class="text-right"><?=$booking->discount_amount?></td>
 						</tr>
-						<tr>
+						<tr class="hide">
 							<td colspan="3" style="text-align: right !important;">Gross Amount</td>
 							<td class="text-right"><?=$booking->gross_amount?></td>
 						</tr>
                         <tr>
-							<td colspan="3" style="text-align: right !important;">Pay Amount</td>
+							<td colspan="3" style="text-align: right !important;">Payable Amount</td>
 							<td class="text-right">
-                                <input type="text" name="pay_amount" id="pay_amount" class="form-control text-right" value="<?=$booking->gross_amount?>" autocomplete="off">
+                                <input type="hidden" name="pay_amount" id="pay_amount" class="form-control text-right" value="<?=$booking->gross_amount?>" autocomplete="off">
+                                <span><?=$booking->gross_amount?></span>
                             </td>
 						</tr>
-                        <tr>
+                        <tr class="hide">
 							<td colspan="3" style="text-align: right !important;">Due Amount</td>
 							<td class="text-right">
                                 <input type="text" name="due_amount" id="due_amount" value="0.00" class="form-control text-right" readonly>
@@ -129,17 +130,22 @@
 						</tr>
                         <tr>
                             <td colspan="3" style="text-align: right !important;">Payment Mode &nbsp;&nbsp; :</td>
-                            <td>
-                                <select name="payment_mode" id="payment_mode" class="form-control" required>
+                            <td class="text-right">
+                            	<input type="hidden" name="payment_mode" value="<?=$booking->payment_mode?>">
+                            	<span>
+                            		<?=$booking->payment_mode=='bank'?'Send Payment Link' : 'Cash'?>
+                            	</span>
+                                <!-- <select name="payment_mode" id="payment_mode" class="form-control" required>
                                     <option value="">Select Payment Mode</option>
                                     <option value="pay_through_link">Send Payment Link</option>
                                     <option value="cash">Cash</option>
                                     <option value="razorpay">RazorPay</option>
                                     <option value="paytm">PayTm</option>
-                                </select>
+                                </select> -->
                             </td>
                         </tr>
-                        <tr class="hide" id="link_email_tr">
+                        <?php if($booking->payment_mode=='bank'){?>
+                        <tr id="link_email_tr">
                             <td colspan="3" class="text-right">Email address &nbsp;&nbsp; :</td>
                             <td>
                                 <div class="form-group">
@@ -148,12 +154,13 @@
                             </td>
                         </tr>
 					<?php
+							}
 						}
 					?>
 				</tbody>
 			</table>
             <div class="col-lg-12 clearfix">
-                <button type="submit" class="btn btn-primary pull-right">Pay Now</button>
+                <button type="submit" class="btn btn-primary pull-right">Proceed</button>
             </div>
 		</div>
 	</div>

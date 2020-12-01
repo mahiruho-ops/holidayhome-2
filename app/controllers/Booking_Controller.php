@@ -257,6 +257,100 @@ class Booking_Controller extends MY_Controller
 			}
 		}
 	}
+	public function generate_approval_request()
+	{
+		//var_dump($this->input->post('room'));die();
+		if ( ! $this->loggedIn) {
+            redirect('admin/login');
+		}
+		if($this->input->post("hotel_id") && $this->input->post("checkin_date") && $this->input->post("checkout_date"))
+		{
+				$user_data = $this->input->post("user");
+				$booking = array(
+					'hotel_id' 				=> $this->input->post('hotel_id') , 
+					'from_date' 			=> $this->input->post("checkin_date") ,
+					'to_date' 				=> $this->input->post("checkout_date") ,
+					'total_room_amount' 	=> $this->input->post('all_room_price'),
+					'tax_amount' 			=> $this->input->post('gst_price'),
+					'additional_tax' 		=> $this->input->post('total_tax_charge'),
+					'total_amount' 			=> $this->input->post('bill_amount'),
+					'coupon_id' 			=> $this->input->post('coupon'),
+					'coupon_discount' 		=> $this->input->post('coupon_discount_amount'),
+					'discount_amount' 		=> $this->input->post('additional_discount'),
+					'gross_amount' 			=> $this->input->post('gross_amount'),
+					'pay_amount' 			=> $this->input->post('pay_amount'),
+					'create_date' 			=> date("Y-m-d H:i:s"),
+					'update_date' 			=> date("Y-m-d H:i:s"),
+					'payment_mode' 			=> $this->input->post('payment_mode'),
+					'sd' 					=> $this->input->post('sd'),
+					'status'				=> 'Waiting for approval',
+					'booking_type'			=> $this->input->post('booking_type'),
+					'payment_mode'			=> $this->input->post('payment_mode'),
+					'management_room'		=> $this->input->post('management_room'),
+					'by_management'			=> $this->input->post('user')['is_management'],
+				);
+			foreach ($this->input->post('room') as $booking_key => $booking_value) {
+				$exp_not_select_room = explode(',',$booking_value['not_select_room']);
+				if($booking_value['room_ids']){
+					foreach ($booking_value['room_ids'] as $key => $value) {
+						$booking_room_data[] = array(
+							'from_date' => $this->input->post("checkin_date") , 
+							'to_date' => $this->input->post("checkout_date") , 
+							'hotel_id' => $this->input->post("hotel_id") , 
+							'room_id' => $value , 
+							'room_type' => $booking_key , 
+							'rate' => $booking_value['rate'] , 
+							'canceled' => 0,
+							'create_date' => date("Y-m-d H:i:s"),
+							'update_date' => date("Y-m-d H:i:s")
+						);
+					}
+				}else{
+					for ($i=0; $i < $booking_value['room_count'] ; $i++) { 
+						$booking_room_data[] = array(
+							'from_date' => $this->input->post("checkin_date") , 
+							'to_date' => $this->input->post("checkout_date") , 
+							'hotel_id' => $this->input->post("hotel_id") , 
+							'room_id' => $exp_not_select_room[$i] , 
+							'room_type' => $booking_key , 
+							'rate' => $booking_value['rate'] , 
+							'canceled' => 0,
+							'create_date' => date("Y-m-d H:i:s"),
+							'update_date' => date("Y-m-d H:i:s")
+						);
+					}
+				}
+			}
+			$hotel = $this->Booking_Model->hotel_summary($this->input->post('hotel_id'), $this->input->post('checkin_date'), $this->input->post('checkout_date'));
+			$available_rooms = array();
+			$i=0;
+			foreach ($hotel['room_types'] as $hotel_key => $hotel_value) {
+				foreach ($hotel_value['available_rooms'] as $available_rooms_key => $available_rooms_value) {
+					$available_rooms[$i]=$available_rooms_value['id'];
+					$i++;
+				}
+			}
+			$booking_rooms = array_column($booking_room_data,'room_id');
+			$match = array_intersect($available_rooms, $booking_rooms);
+			//var_dump($user_data,$booking,$booking_room_data); die();
+			if (!array_diff($booking_rooms,$match)) 
+			{
+				$result = $this->Booking_Model->add_booking($user_data,$booking,$booking_room_data);
+				if($result != 0)
+				{
+					redirect(AUTHOR_URL.'booking/view?id=' . $this->helper->encrypt_sha1($result)); 
+				}
+				else
+				{
+					$this->session->set_flashdata('error','Something went wrong...!');
+					redirect(AUTHOR_URL.'booking/search'); 	
+				}
+			}else{
+				$this->session->set_flashdata('error','Room is not Available !');
+				redirect(AUTHOR_URL.'booking/search'); 
+			}
+		}
+	}
 	public function booking_extra_feature($booking_id){
 		$booking_id = $this->input->get_post('id');
 		$order_id = $this->input->get('order_id');
@@ -326,7 +420,7 @@ class Booking_Controller extends MY_Controller
         }
 		echo json_encode($arr_res);
 	}
-	public function booking_detail($id){
+	public function booking_detail(){
 		$id = $this->input->get_post('id');
 		$this->data['booking']=$this->Booking_Model->get_booking_detail($this->helper->decrypt_sha1($id));
 		$booking_detail = $this->data['booking'];
@@ -345,6 +439,24 @@ class Booking_Controller extends MY_Controller
 		
 		$this->page_construct('booking/booking_detail', $meta, $this->data);
 
+	}
+
+	public function approve(){
+		if($this->Admin)
+		{
+			$id = $this->helper->decrypt_sha1($this->input->get('id'));
+			$this->Booking_Model->updateBookingStatus($id,'Incomplete');
+			redirect($_SERVER['HTTP_REFERER']);
+		}
+	}
+	public function reject()
+	{
+		if($this->Admin)
+		{
+			$id = $this->helper->decrypt_sha1($this->input->get('id'));
+			$this->Booking_Model->updateBookingStatus($id,'Rejected');
+			redirect($_SERVER['HTTP_REFERER']);
+		}	
 	}
 	public function index(){
 		if ( ! $this->loggedIn) {
@@ -594,7 +706,7 @@ class Booking_Controller extends MY_Controller
 					redirect(AUTHOR_URL.'booking/view?id='.urlencode($this->input->post('booking_id')),true);
 				}
 			}
-			elseif($this->input->post('payment_mode')=="pay_through_link")
+			elseif($this->input->post('payment_mode')=="bank")
 				{
 
 					$url = base_url("pay/{$order_id}");
@@ -604,7 +716,9 @@ class Booking_Controller extends MY_Controller
 						$this->session->set_flashdata("error","Email not sent");
 						//show_error($this->email->print_debugger());
 					}
-
+					else{
+						$this->session->set_flashdata("message","Payment link sent successfully");
+					}
 					//send email
 
 					

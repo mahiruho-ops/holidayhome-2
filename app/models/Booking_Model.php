@@ -404,6 +404,31 @@ class Booking_Model extends CI_Model
         }
         return true;
     }
+
+    public function add_booking($userdata,$booking,$booking_room_data){
+        if($userdata['user_id']!=0){
+            $user_id = $userdata['user_id'];
+        }else{
+            unset($userdata['user_id']);
+            $user_result = $this->add_user($userdata);
+            if($user_result['error']==0 && isset($user_result['user_id'])){
+                $user_id = $user_result['user_id'];
+            }
+        }
+        
+        if($user_id!=''){
+            $booking_id_data = $this->_booking($booking,$user_id);
+            if($booking_id_data['booking_id']!='' && $booking_id_data['booking_id'] > 0){
+                if($this->_booking_room($booking_id_data['booking_id'],$booking_room_data)){
+                    return $booking_id_data['booking_id'];
+                }
+            }
+        }
+        return 0;
+    }
+
+
+    
     public function _booking($bookingdata,$user_id){
         $client_id = $this->get_hotel_details($bookingdata['hotel_id'],1);
         $bookingdata['from_date']=$bookingdata['from_date']." ".$client_id->checkin_time;
@@ -414,16 +439,19 @@ class Booking_Model extends CI_Model
         $bookingdata['user_id'] = $user_id;
         $bookingdata['order_id'] = $this->random_strings(5).strtotime(date('Y-m-d H:i:s'));
         //$bookingdata['gross_amount'] = $bookingdata['gross_amount'];
-        if($bookingdata['payment_mode']=="cash"){
-            if($bookingdata['pay_amount']!=$bookingdata['gross_amount']){
-                $bookingdata['status'] ="Hold";
+        if(empty($bookingdata['status']))
+        {
+            if($bookingdata['payment_mode']=="cash"){
+                if($bookingdata['pay_amount']!=$bookingdata['gross_amount']){
+                    $bookingdata['status'] ="Hold";
+                }else{
+                    $bookingdata['status'] ="Booked";
+                }
             }else{
-                $bookingdata['status'] ="Booked";
+                $bookingdata['status'] = "Incomplete";
             }
-        }else{
-            $bookingdata['status'] = "Incomplete";
         }
-        unset($bookingdata['payment_mode']);
+        //unset($bookingdata['payment_mode']);
         unset($bookingdata['pay_amount']);
         $this->db->insert('booking',$bookingdata);
         $booking_id = $this->db->insert_id();
