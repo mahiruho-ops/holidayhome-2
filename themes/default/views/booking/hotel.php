@@ -18,19 +18,23 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
 </div>
 <?=form_close()?>
 <?php
-    echo form_open('Booking_Controller/checkout', 'id="hotel-form" data-toggle = "validator" method="GET"');
-    echo form_hidden('hotel_id',$hotel_id);
-    echo form_hidden('checkin',$checkInDate);
-    echo form_hidden('checkout',$checkOutDate);
-    echo form_hidden('searchString',$_GET['searchString']);
-    echo form_hidden('daterange',$_GET['daterange']);
+	if(count($hotel['room_types']) > 0)
+    {
+	    echo form_open('Booking_Controller/checkout', 'id="hotel-form" data-toggle = "validator" method="GET"');
+	    echo form_hidden('hotel_id',$hotel_id);
+	    echo form_hidden('checkin',$checkInDate);
+	    echo form_hidden('checkout',$checkOutDate);
+	    echo form_hidden('searchString',$_GET['searchString']);
+	    echo form_hidden('daterange',$_GET['daterange']);
+	}
 ?>
 
 <div class="form-group">
-    <label for="user_id" class="sr-only">User</label>
+    <label for="user_id" class="sr-only">Customer</label>
     <div class="input-group">
-        <div class="input-group-addon">User</div>
-        <select name="user[user_id]" id="user_id" class="form-control" data-placeholder="Select User" autofocus required>
+        <div class="input-group-addon">Customer</div>
+        <input type="text" name="user[user_id]" id="user_id" value="0" class="form-control" placeholder="Select a customer">
+        <!-- <select name="user[user_id]" id="user_id" class="form-control" data-placeholder="Select User" autofocus required>
             <option value="">Select User or Create a new one</option>
             <option value="0">New</option>
             <?php
@@ -40,7 +44,13 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
             <?php
                 }
             ?>
-        </select>
+        </select> -->
+        <div class="input-group-btn">
+	      <button class="btn btn-default" type="button" id="show_new_user">
+	        <i class="glyphicon glyphicon-plus"></i>
+	      </button>
+	    </div>
+        
     </div>
 </div>
     
@@ -48,7 +58,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
 <div class="panel panel-success" id="external_user" style="display:none;">
     <div class="panel-heading">
         <h4 class="panel-title">
-            New External User
+            New External Customer
         </h4>
     </div>
     <div class="panel-body">
@@ -57,7 +67,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                 <div class="form-group">
                     <?php echo lang('first_name', 'first_name'); ?>
                     <div class="controls">
-                        <?php echo form_input('user[first_name]', '', 'class="form-control" id="first_name" required="required" disabled'); ?>
+                        <?php echo form_input('user[first_name]', '', 'class="form-control" id="first_name" required="required" disabled autocomplete="false"'); ?>
                     </div>
                 </div>
             </div>
@@ -118,6 +128,24 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                     <label for="pinCode">Pin Code</label>
                     <div class="controls">
                         <input type="text" class="form-control" id="pinCode" name="user[pincode]" pattern="[0-9]{6}|[0-9]{3}\s[0-9]{3}" disabled value="<?=(isset($_POST['pincode'])?$_POST['pincode']:"")?>" data-bv-regexp-message="Please enter a valid pin code"/>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+            	<div class="form-group">
+                    <label for="pfno">PF Account No</label>
+                    <div class="controls">
+                        <input type="text" class="form-control" id="pfno" name="user[pfno]"/>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+            	<div class="form-group">
+                    <label for="share_account_no">Share Account No</label>
+                    <div class="controls">
+                        <input type="text" class="form-control" id="share_account_no" name="user[share_account_no]"/>
                         
                     </div>
                 </div>
@@ -321,7 +349,12 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
 ?>
 </div>
 
-<?=form_close()?>
+<?php
+	if(count($hotel['room_types']) > 0)
+    {
+		echo form_close();
+	}
+?>
 
             
 
@@ -339,12 +372,28 @@ $(document).ready(function(){
         var id = parseInt($(this).val());
         if(id===0)
         {
-            $("#external_user").slideDown().find("input,select,textarea").prop('disabled',false);
-            $("#first_name").focus();
+            $("#external_user").addClass("in").find("input,select,textarea").prop('disabled',false);
+            $("#external_user").slideDown(function(){
+            	$("#first_name").focus();
+            });
         }        
         else{
-            $("#external_user").slideUp().find("input,select,textarea").prop('disabled',true);
+            $("#external_user").slideUp().removeClass("in").find("input,select,textarea").prop('disabled',true);
         }
+    });
+    $("#show_new_user").click(function(){
+    	if($('#external_user').hasClass('in'))
+    	{
+    		 $("#first_name").focus();
+    	}
+    	else
+    	{
+    		$("#external_user").addClass("in").find("input,select,textarea").prop('disabled',false);
+    		$("#external_user").slideDown(function(){
+            	$("#first_name").focus();
+    		});
+
+    	}
     });
 });
 </script>

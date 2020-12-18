@@ -65,6 +65,38 @@ class Site extends CI_Model
         }
         return FALSE;
     }
+    public function searchUser($term,$limit = 10) {
+        
+        $this->db->select("users.*,users.id as user_id,users.state as stateName,users.city as cityName,groups.name as groupName,concat({$this->db->dbprefix("users")}.first_name,' ',{$this->db->dbprefix("users")}.last_name) as fullName")
+        ->join('groups','groups.id=users.group_id','left');
+        
+        $this->db->like('first_name',$term, 'after')
+        ->or_like('last_name',$term,'after')
+        ->or_like('phone',$term)
+        ->or_where('share_account_no',$term)
+        ->or_where('pf_no',$term)
+        ->or_where('email',$term)
+        ->limit($limit)
+        ->from('users');
+
+        $q = $this->db->get();
+        //var_dump($q->result());die();
+        $result = array();
+        foreach ($q->result() as $row) {
+            $text = $row->fullName;
+            $text = ($row->is_management ? "(M) ": "") . $text;
+            $text .= (!empty($row->phone) ? ", (P)$row->phone" : "");
+            $text .= (!empty($row->pf_no) ? ", (PF)$row->pf_no" : "");
+            $text .= (!empty($row->share_account_no) ? ", (SA)$row->share_account_no" : "");
+            $result[] = array(
+                'id' => $row->id,
+                'text' => $text
+            );
+        }
+
+       
+        return $result;
+    }
      public function getUserall($id = NULL) {
         
         $this->db->select("users.id as id , first_name, last_name, email,phone,concat(" . $this->db->dbprefix('groups') . ".description,if(".$this->db->dbprefix('users').".id=".ROOT_ADMIN_ID.",' | Site Admin','')) as name, active,company")

@@ -388,26 +388,48 @@ $(document).ready(function() {
     $('select, .select').select2({minimumResultsForSearch: 7});
     $('#customer, #rcustomer').select2({
        minimumInputLength: 1,
-       ajax: {
-        url: site.base_url+"customers/suggestions",
-        dataType: 'json',
-        quietMillis: 15,
-        data: function (term, page) {
-            return {
-                term: term,
-                limit: 10
-            };
-        },
-        results: function (data, page) {
-            if(data.results != null) {
-                return { results: data.results };
-            } else {
-                return { results: [{id: '', text: 'No Match Found'}]};
+        ajax: {
+            url: site.base_url+"customers/suggestions",
+            dataType: 'json',
+            quietMillis: 15,
+            data: function (term, page) {
+                return {
+                    term: term,
+                    limit: 10
+                };
+            },
+            results: function (data, page) {
+                if(data.results != null) {
+                    return { results: data.results };
+                } else {
+                    return { results: [{id: '', text: 'No Match Found'}]};
+                }
             }
         }
-    }
-    
-});
+    });
+
+    $('#user_id').select2({
+       minimumInputLength: 1,
+        ajax: {
+            url: site.base_url+"ajax/user_suggestion",
+            dataType: 'json',
+            quietMillis: 15,
+            data: function (term, page) {
+                return {
+                    term: term,
+                    limit: 10
+                };
+            },
+            results: function (data, page) {
+                console.log(data);
+                if(data.length != 0) {
+                    return { results: data };
+                } else {
+                    return { results: [{id: 0, text: 'No Match Found (Add new customer)'}]};
+                }
+            }
+        }
+    });
   
     $('.input-tip').tooltip({placement: 'top', html: true, trigger: 'hover focus', container: 'body',
         title: function() {

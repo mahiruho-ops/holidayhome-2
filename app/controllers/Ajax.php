@@ -847,7 +847,16 @@ class Ajax extends CI_Controller
         }
     }
 //  End Client Offer Condition  //
-
+//User
+    public function user_suggestion()
+    {
+        $term = $this->input->get('term');
+        $limit = $this->input->get('limit');
+        
+        $users = $this->Site->searchUser($term,$limit);
+        echo json_encode($users);
+    }
+//End User
 // State and City - Common //
 
     public function get_states($value = "id"){

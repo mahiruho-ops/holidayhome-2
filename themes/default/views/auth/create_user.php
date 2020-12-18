@@ -76,9 +76,6 @@
                                 
                             </div>
                         </div>
-                    </div>
-
-                    <div class="col-md-5 col-md-offset-1">
                         <div class="form-group">
                             <label for="dob">Date of Birth</label>
                             <div class="controls">
@@ -86,10 +83,21 @@
                                 
                             </div>
                         </div>
+                    </div>
+
+                    <div class="col-md-5 col-md-offset-1">
+                        
                         <div class="form-group">
                             <label for="pfno">PF Account No</label>
                             <div class="controls">
                                 <input type="text" class="form-control" id="pfno" name="pfno" value="<?=set_value('pfno')?>" />
+                                
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="share_account_no">Share Account No</label>
+                            <div class="controls">
+                                <input type="text" class="form-control" id="share_account_no" name="share_account_no" value="<?=set_value('share_account_no')?>" />
                                 
                             </div>
                         </div>

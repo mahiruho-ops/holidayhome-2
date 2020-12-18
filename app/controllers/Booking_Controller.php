@@ -102,7 +102,7 @@ class Booking_Controller extends MY_Controller
 		$this->data['checkout_date'] = $this->input->get("checkout");
 		$this->data['taxes'] = $this->site->getValidTaxes($this->Client_id);
 		$user = $this->input->get('user');
-		$this->data['user_dtl'] = ($this->input->get('user')['user_id']==0?(object)$this->input->get('user'):$this->site->getUser($this->input->get('user')['user_id']));
+		$this->data['user_dtl'] = (empty($user['user_id'])?(object)$this->input->get('user'):$this->site->getUser($this->input->get('user')['user_id']));
 		$this->data['room_dtl'] = $this->Booking_Model->get_room_details_by_get_data($this->input->get('roomTypes'));
 		$this->data['tax']=$this->Booking_Model->select_tax();
 		$this->data['loggedInUser'] = $this->site->getUser();
@@ -338,7 +338,7 @@ class Booking_Controller extends MY_Controller
 				$result = $this->Booking_Model->add_booking($user_data,$booking,$booking_room_data);
 				if($result != 0)
 				{
-					redirect(AUTHOR_URL.'booking/view?id=' . $this->helper->encrypt_sha1($result)); 
+					redirect(AUTHOR_URL.'booking/view?id=' . $this->helper->encrypt_sha1($result,true)); 
 				}
 				else
 				{

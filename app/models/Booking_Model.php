@@ -359,7 +359,7 @@ class Booking_Model extends CI_Model
         }
     }
     public function booking($userdata,$booking,$booking_room_data){
-        if($userdata['user_id']!=0){
+        if(!empty($userdata['user_id'])){
             $user_id = $userdata['user_id'];
         }else{
             unset($userdata['user_id']);
