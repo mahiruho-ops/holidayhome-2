@@ -1288,6 +1288,14 @@ public function fb_login(){
         }
 
     }
+
+    public function toggleBookingFacility()
+    {
+        // echo json_encode(false);
+        // return;
+        $id = $this->input->get('bookingFacilityId');
+        echo json_encode($this->Booking_Model->toggle_booking_facility($id));
+    }
     
 }
 ?>

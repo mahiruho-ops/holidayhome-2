@@ -127,7 +127,8 @@ echo form_hidden("checkout_date",$checkout_date);
 								$total = $room_amount+$room_gst;
 								$total_room_gst += $room_gst;
 								$total_room_amount +=$room_amount;
-								$total_amount +=$total;
+								$total_amount = $booking->gross_amount;
+								//$total_amount
 								$total_saving = $booking->coupon_discount+$booking->discount_amount;
 					?>
 								<tr>
@@ -167,6 +168,12 @@ echo form_hidden("checkout_date",$checkout_date);
 									<td align='right'><?=$booking->coupon_discount?></td>
 								</tr>
 								<tr>
+									<td colspan="5" align='right'>Security Deposit</td>
+									<td></td>
+									<td></td>
+									<td align='right'><?=$booking->sd?></td>
+								</tr>
+								<tr>
 									<td colspan="5" align='right'>Other Discount/Round Off</td>
 									<td></td>
 									<td></td>
@@ -179,10 +186,10 @@ echo form_hidden("checkout_date",$checkout_date);
 									<td align='right'><?=number_format($total_saving,2)?></td>
 								</tr>
 								<tr>
-									<td colspan="5" align='right'>Total Room Cost(A - B) = C</td>
+									<td colspan="5" align='right'>Gross Amount(A - B) = C</td>
 									<td></td>
 									<td></td>
-									<td align='right'><?=number_format(($total_amount-$total_saving),2)?></td>
+									<td align='right'><?=number_format(($booking->gross_amount),2)?></td>
 								</tr>
 					<?php
 						}

@@ -102,6 +102,7 @@ class Booking_Controller extends MY_Controller
 		$this->data['checkout_date'] = $this->input->get("checkout");
 		$this->data['taxes'] = $this->site->getValidTaxes($this->Client_id);
 		$user = $this->input->get('user');
+		//var_dump($user);die();
 		$this->data['user_dtl'] = (empty($user['user_id'])?(object)$this->input->get('user'):$this->site->getUser($this->input->get('user')['user_id']));
 		$this->data['room_dtl'] = $this->Booking_Model->get_room_details_by_get_data($this->input->get('roomTypes'));
 		$this->data['tax']=$this->Booking_Model->select_tax();
@@ -142,25 +143,26 @@ class Booking_Controller extends MY_Controller
 		}
 		if($this->input->post("hotel_id") && $this->input->post("checkin_date") && $this->input->post("checkout_date"))
 		{
-				$user_data = $this->input->post("user");
-				$booking = array(
-					'hotel_id' 				=> $this->input->post('hotel_id') , 
-					'from_date' 			=> $this->input->post("checkin_date") ,
-					'to_date' 				=> $this->input->post("checkout_date") ,
-					'total_room_amount' 	=> $this->input->post('all_room_price'),
-					'tax_amount' 			=> $this->input->post('gst_price'),
-					'additional_tax' 		=> $this->input->post('total_tax_charge'),
-					'total_amount' 			=> $this->input->post('bill_amount'),
-					'coupon_id' 			=> $this->input->post('coupon'),
-					'coupon_discount' 		=> $this->input->post('coupon_discount_amount'),
-					'discount_amount' 		=> $this->input->post('additional_discount'),
-					'gross_amount' 			=> $this->input->post('gross_amount'),
-					'pay_amount' 			=> $this->input->post('pay_amount'),
-					'create_date' 			=> date("Y-m-d H:i:s"),
-					'update_date' 			=> date("Y-m-d H:i:s"),
-					'payment_mode' 			=> $this->input->post('payment_mode'),
-					'sd' 					=> $this->input->post('sd')
-				);
+			$user_data = $this->input->post("user");
+			$booking = array(
+				'hotel_id' 				=> $this->input->post('hotel_id') , 
+				'from_date' 			=> $this->input->post("checkin_date") ,
+				'to_date' 				=> $this->input->post("checkout_date") ,
+				'total_room_amount' 	=> $this->input->post('all_room_price'),
+				'tax_amount' 			=> $this->input->post('gst_price'),
+				'additional_tax' 		=> $this->input->post('total_tax_charge'),
+				'total_amount' 			=> $this->input->post('bill_amount'),
+				'coupon_id' 			=> $this->input->post('coupon'),
+				'coupon_discount' 		=> $this->input->post('coupon_discount_amount'),
+				'discount_amount' 		=> $this->input->post('additional_discount'),
+				'gross_amount' 			=> $this->input->post('gross_amount'),
+				'pay_amount' 			=> $this->input->post('pay_amount'),
+				'create_date' 			=> date("Y-m-d H:i:s"),
+				'update_date' 			=> date("Y-m-d H:i:s"),
+				'payment_mode' 			=> $this->input->post('payment_mode'),
+				'sd' 					=> $this->input->post('sd')
+			);
+			$room_count = count($this->input->post('room'));
 			foreach ($this->input->post('room') as $booking_key => $booking_value) {
 				$exp_not_select_room = explode(',',$booking_value['not_select_room']);
 				if($booking_value['room_ids']){
@@ -174,7 +176,10 @@ class Booking_Controller extends MY_Controller
 							'rate' => $booking_value['rate'] , 
 							'canceled' => 0,
 							'create_date' => date("Y-m-d H:i:s"),
-							'update_date' => date("Y-m-d H:i:s")
+							'update_date' => date("Y-m-d H:i:s"),
+							'caution_money'=> $booking_value['caution_money'],
+							'gst_value'=> $booking_value['gst_value'],
+							'gst_rate'=> $booking_value['gst_rate']
 						);
 					}
 				}else{
@@ -188,7 +193,10 @@ class Booking_Controller extends MY_Controller
 							'rate' => $booking_value['rate'] , 
 							'canceled' => 0,
 							'create_date' => date("Y-m-d H:i:s"),
-							'update_date' => date("Y-m-d H:i:s")
+							'update_date' => date("Y-m-d H:i:s"),
+							'caution_money'=> $booking_value['caution_money'],
+							'gst_value'=> $booking_value['gst_value'],
+							'gst_rate'=> $booking_value['gst_rate']
 						);
 					}
 				}
@@ -265,30 +273,31 @@ class Booking_Controller extends MY_Controller
 		}
 		if($this->input->post("hotel_id") && $this->input->post("checkin_date") && $this->input->post("checkout_date"))
 		{
-				$user_data = $this->input->post("user");
-				$booking = array(
-					'hotel_id' 				=> $this->input->post('hotel_id') , 
-					'from_date' 			=> $this->input->post("checkin_date") ,
-					'to_date' 				=> $this->input->post("checkout_date") ,
-					'total_room_amount' 	=> $this->input->post('all_room_price'),
-					'tax_amount' 			=> $this->input->post('gst_price'),
-					'additional_tax' 		=> $this->input->post('total_tax_charge'),
-					'total_amount' 			=> $this->input->post('bill_amount'),
-					'coupon_id' 			=> $this->input->post('coupon'),
-					'coupon_discount' 		=> $this->input->post('coupon_discount_amount'),
-					'discount_amount' 		=> $this->input->post('additional_discount'),
-					'gross_amount' 			=> $this->input->post('gross_amount'),
-					'pay_amount' 			=> $this->input->post('pay_amount'),
-					'create_date' 			=> date("Y-m-d H:i:s"),
-					'update_date' 			=> date("Y-m-d H:i:s"),
-					'payment_mode' 			=> $this->input->post('payment_mode'),
-					'sd' 					=> $this->input->post('sd'),
-					'status'				=> 'Waiting for approval',
-					'booking_type'			=> $this->input->post('booking_type'),
-					'payment_mode'			=> $this->input->post('payment_mode'),
-					'management_room'		=> $this->input->post('management_room'),
-					'by_management'			=> $this->input->post('user')['is_management'],
-				);
+			$user_data = $this->input->post("user");
+			$booking = array(
+				'hotel_id' 				=> $this->input->post('hotel_id') , 
+				'from_date' 			=> $this->input->post("checkin_date") ,
+				'to_date' 				=> $this->input->post("checkout_date") ,
+				'total_room_amount' 	=> $this->input->post('all_room_price'),
+				'tax_amount' 			=> $this->input->post('gst_price'),
+				'additional_tax' 		=> $this->input->post('total_tax_charge'),
+				'total_amount' 			=> $this->input->post('bill_amount'),
+				'coupon_id' 			=> $this->input->post('coupon'),
+				'coupon_discount' 		=> $this->input->post('coupon_discount_amount'),
+				'discount_amount' 		=> $this->input->post('additional_discount'),
+				'gross_amount' 			=> $this->input->post('gross_amount'),
+				'pay_amount' 			=> $this->input->post('pay_amount'),
+				'create_date' 			=> date("Y-m-d H:i:s"),
+				'update_date' 			=> date("Y-m-d H:i:s"),
+				'payment_mode' 			=> $this->input->post('payment_mode'),
+				'sd' 					=> $this->input->post('sd'),
+				'status'				=> 'Waiting for approval',
+				'booking_type'			=> $this->input->post('booking_type'),
+				'payment_mode'			=> $this->input->post('payment_mode'),
+				'management_room'		=> $this->input->post('management_room'),
+				'by_management'			=> $this->input->post('user')['is_management'],
+			);
+			$room_count = count($this->input->post('room'));
 			foreach ($this->input->post('room') as $booking_key => $booking_value) {
 				$exp_not_select_room = explode(',',$booking_value['not_select_room']);
 				if($booking_value['room_ids']){
@@ -302,7 +311,10 @@ class Booking_Controller extends MY_Controller
 							'rate' => $booking_value['rate'] , 
 							'canceled' => 0,
 							'create_date' => date("Y-m-d H:i:s"),
-							'update_date' => date("Y-m-d H:i:s")
+							'update_date' => date("Y-m-d H:i:s"),
+							'caution_money'=> $booking_value['caution_money'],
+							'gst_value'=> $booking_value['gst_value'],
+							'gst_rate'=> $booking_value['gst_rate']
 						);
 					}
 				}else{
@@ -316,7 +328,10 @@ class Booking_Controller extends MY_Controller
 							'rate' => $booking_value['rate'] , 
 							'canceled' => 0,
 							'create_date' => date("Y-m-d H:i:s"),
-							'update_date' => date("Y-m-d H:i:s")
+							'update_date' => date("Y-m-d H:i:s"),
+							'caution_money'=> $booking_value['caution_money'],
+							'gst_value'=> $booking_value['gst_value'],
+							'gst_rate'=> $booking_value['gst_rate']
 						);
 					}
 				}
@@ -422,17 +437,19 @@ class Booking_Controller extends MY_Controller
 	}
 	public function booking_detail(){
 		$id = $this->input->get_post('id');
-		$this->data['booking']=$this->Booking_Model->get_booking_detail($this->helper->decrypt_sha1($id));
+		$decrypted_id = $this->helper->decrypt_sha1($id);
+		$this->data['booking']=$this->Booking_Model->get_booking_detail($decrypted_id);
 		$booking_detail = $this->data['booking'];
-		$this->data['success_room_detail']=$this->Booking_Model->getBookedRoomByBookingId($this->helper->decrypt_sha1($id));
-		$this->data['canceled_room_detail']=$this->Booking_Model->getCanceledRoomByBookingId($this->helper->decrypt_sha1($id));
-		$this->data['success_payment_detail']=$this->Payment_Model->getSuccessfullPaymentDetail($this->helper->decrypt_sha1($id));
-		$this->data['failed_payment_detail']=$this->Payment_Model->getFailedPaymentDetail($this->helper->decrypt_sha1($id));
+		$this->data['success_room_detail']=$this->Booking_Model->getBookedRoomByBookingId($decrypted_id);
+		$this->data['canceled_room_detail']=$this->Booking_Model->getCanceledRoomByBookingId($decrypted_id);
+		$this->data['success_payment_detail']=$this->Payment_Model->getSuccessfullPaymentDetail($decrypted_id);
+		$this->data['failed_payment_detail']=$this->Payment_Model->getFailedPaymentDetail($decrypted_id);
 		$this->data['booked_for']=$this->site->getUser($booking_detail->user_id);
 		$this->data['hotel']=$this->Booking_Model->get_hotel_details($booking_detail->hotel_id,1);
 		$this->data['hotel_images']=$this->Booking_Model->hotel_images($booking_detail->hotel_id);
-		$this->data['sel_checkin_details'] = $this->Booking_Model->select_booking_checkin_detail_by_id($this->helper->decrypt_sha1($id));
-		$this->data['sel_extea_exp'] = $this->Booking_Model->select_extra_exp_detail_by_id($this->helper->decrypt_sha1($id));
+		$this->data['sel_checkin_details'] = $this->Booking_Model->select_booking_checkin_detail_by_id($decrypted_id);
+		$this->data['sel_extea_exp'] = $this->Booking_Model->select_extra_exp_detail_by_id($decrypted_id);
+		$this->data['facilities'] = $this->Booking_Model->get_booking_facility($decrypted_id);
 		$this->data['id'] = urlencode($id);
 		$bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/booking/list'), 'page' => lang('Bookings')),array('link'=>'#','page'=>$booking_detail->order_id));
 		$meta = array('page_title' => "Booking #$booking_detail->order_id", 'bc' => $bc);

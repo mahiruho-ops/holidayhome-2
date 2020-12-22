@@ -33,6 +33,18 @@ class Booking_Model extends CI_Model
         return $q->result_array();
     }
 
+    public function get_booking_facility($booking_id)
+    {
+        $this->db->select('booking_room_facility.*, facility.name, facility.price,category.name as categoryName,room.room_no')
+        ->from('booking_room_facility')
+        ->join('category','category.id=booking_room_facility.room_type_id')
+        ->join('room','room.id=booking_room_facility.room_id')
+        ->join('facility','facility.id=booking_room_facility.facility_id')
+        ->where('booking_room_facility.booking_id',$booking_id);
+        $q = $this->db->get();
+        return $q->result();   
+    }
+
     public function search_hotel($state, $city, $CheckIn, $CheckOut,$client_id=0,$filter=null){
         $date1 = date_create(date("Y-m-d", strtotime($CheckIn)));
         $date2 = date_create(date("Y-m-d"));
@@ -464,6 +476,8 @@ class Booking_Model extends CI_Model
     }
     public function _booking_room($booking_id,$bookingroomdata){
         $client_id = $this->get_hotel_details($bookingroomdata[0]['hotel_id'],1);
+        $booking_room = array();
+        $facility_data = array();
         foreach ($bookingroomdata as $bookingroomdata_key => $bookingroomdata_value) {
             $booking_room[] = array(
                 'booking_id'    => $booking_id,
@@ -477,11 +491,28 @@ class Booking_Model extends CI_Model
                 'create_date'   => $bookingroomdata_value['create_date'] ,
                 'create_by'     => $this->session->userdata('user_id') ,
                 'update_date'   => $bookingroomdata_value['update_date'] ,
-                'update_by'     => $this->session->userdata('user_id') ,
+                'update_by'     => $this->session->userdata('user_id'),
+                'caution_money'=> $bookingroomdata_value['caution_money'],
+                'gst_value'=> $bookingroomdata_value['gst_value'],
+                'gst_rate'=> $bookingroomdata_value['gst_rate'],
                 'client_id'     => $client_id->client_id , 
             );
+            $faclities = $this->get_facility_byCat($bookingroomdata_value['room_type']);
+            //var_dump($faclities);die();
+            foreach ($faclities as $facility) {
+                $facility_data[] = array(
+                    'booking_id' => $booking_id,
+                    'facility_id'=> $facility['facility_id'],
+                    'room_id'    => $bookingroomdata_value['room_id'],
+                    'room_type_id'=> $bookingroomdata_value['room_type'],
+                    'rate' => $facility['price'],
+                    'create_date'=>date('Y-m-d')
+                );
+            }
+
         }
         $this->db->insert_batch('booking_room',$booking_room);
+        $this->db->insert_batch('booking_room_facility',$facility_data);
         return true;
     }
     public function get_client_detail($id){
@@ -743,5 +774,16 @@ class Booking_Model extends CI_Model
     public function update_extra_expances($data,$id,$booking_id){
         $this->db->update('booking_extra_expances',$data,array('id'=>$id,'booking_id'=>$booking_id));
         return true;
+    }
+
+    public function toggle_booking_facility($id)
+    {
+        $this->db->set('damaged_status','!damaged_status',false)->where('id',$id);
+       if($this->db->update('booking_room_facility'))
+        {
+            //echo $this->db->last_query();
+            return true;
+        }
+        return false;
     }
 }

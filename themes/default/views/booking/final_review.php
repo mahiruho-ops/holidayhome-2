@@ -74,7 +74,7 @@
             	<table class="table table-responsive">
                     <tbody>
                         <tr>
-                            <td colspan="3" class="text-right">Booking type &nbsp;&nbsp;: </td>
+                            <td colspan="4" class="text-right">Booking type &nbsp;&nbsp;: </td>
                             <td class="text-right">
                             	<?=strtoupper($booking_data['booking_type'])?>
                             </td>
@@ -82,9 +82,10 @@
                     
                     
                         <tr>
-                            <th>Room </th>                
-                            <th>Allocate Room</th>
+                            <th>Room Category</th>                
+                            <th>Room No</th>
                             <th class="text-right">Rate/night</th>
+                            <th class="text-right">GST(%)</th>
                             <th class="text-right">Cost</th>
                         </tr>
                         
@@ -97,7 +98,8 @@
                     			<td>
                     				<?=join(',',$category['room_no'])?>
                     			</td>
-                    			<td class="text-right"><?=$category['rate']?></td>
+                    			<td class="text-right"><?=$this->sma->formatMoney($category['rate'])?></td>
+                                <td class="text-right"><?="{$this->sma->formatMoney($category['gst_value'])}({$category['gst_rate']}%)"?></td>
                     			<td class="text-right"><?=$category['cost']?></td>
                     		</tr>
                     		<?php
@@ -105,23 +107,23 @@
                         ?>
                         
                         <tr>
-                            <td colspan="3" class="text-right">Room cost&nbsp;&nbsp;:</td>
+                            <td colspan="4" class="text-right">Room cost&nbsp;&nbsp;:</td>
                             <td id="total_room_price" class="text-right">
-                            	<?=$booking_data['all_room_price']?>
+                            	<?=$this->sma->formatMoney($booking_data['all_room_price'])?>
                             </td>
                         </tr>
                         <tr>
-                            <td colspan="3" class="text-right">
+                            <td colspan="4" class="text-right">
                                 Coupon
                             </td>
                             
                             <td  class="text-right">
-                                <?=$booking_data['coupon_discount_amount']?>
+                                <?=$this->sma->formatMoney($booking_data['coupon_discount_amount'])?>
                             </td>
                         </tr>
                         
                         <tr>
-                            <td colspan="3" class="text-right">
+                            <td colspan="4" class="text-right">
                                 GST &nbsp;&nbsp;:
                             </td>
                             <td class="text-right">
@@ -129,26 +131,26 @@
                             </td>
                         </tr>
                         <tr>
-                            <td colspan='3' class="text-right">
+                            <td colspan="4" class="text-right">
                                Extra charges &nbsp;&nbsp;:
                             </td>
                             
                             <td class="text-right">
-                                <?=$this->sma->formatMoney($booking_data['gst_price'])?>
+                                <?=$this->sma->formatMoney($booking_data['total_tax_charge'])?>
                             </td>
                         </tr>
                         
                         
                         <tr>
-                            <td colspan="3" class="text-right">
+                            <td colspan="4" class="text-right">
                                 Bill amount &nbsp;&nbsp;:
                                
                             </td>
-                            <td id="bill_amount_td" class="text-right"><?=$booking_data['bill_amount']?></td>
+                            <td id="bill_amount_td" class="text-right"><?=$this->sma->formatMoney($booking_data['bill_amount'])?></td>
                             
                         </tr>
                         <tr>
-                            <td colspan="3" class="text-right">
+                            <td colspan="4" class="text-right">
                                 Security deposit &nbsp;&nbsp;:
                             </td>
                             <td class="text-right">
@@ -158,7 +160,7 @@
                         </tr>
 
                         <tr>
-                            <td colspan="3" class="text-right">
+                            <td colspan="4" class="text-right">
                                 Additional discount &nbsp;&nbsp;:
                             </td>
                             <td class="text-right">
@@ -168,7 +170,7 @@
                         </tr>
                         
                         <tr>
-                            <td colspan="3" class="text-right">Net Payable Amount &nbsp;&nbsp;:</td>
+                            <td colspan="4" class="text-right">Net Payable Amount &nbsp;&nbsp;:</td>
                             <td class="text-right">
                                 <?=$this->sma->formatMoney($booking_data['gross_amount'])?>
                                 
@@ -177,7 +179,7 @@
 
                         
                         <tr>
-                            <td colspan="3" class="text-right">Payment mode &nbsp;&nbsp; :</td>
+                            <td colspan="4" class="text-right">Payment mode &nbsp;&nbsp; :</td>
                             <td class="text-right">
                                 <?=strtoupper($booking_data['payment_mode'])?>
                             </td>
@@ -187,7 +189,7 @@
                         	{
                         	?>
                         	<tr id="link_email_tr">
-	                            <td colspan="3" class="text-right">Email address &nbsp;&nbsp; :</td>
+	                            <td colspan="4" class="text-right">Email address &nbsp;&nbsp; :</td>
 	                            <td>
 	                                <div class="form-group">
 	                                    <input type="email" name="link_email" class="form-control" value="<?=$booking_data['user']['email']?>">

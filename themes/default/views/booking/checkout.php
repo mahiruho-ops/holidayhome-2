@@ -1,6 +1,6 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "validator"');
-// var_dump($taxes);
+//var_dump($user_dtl);
 ?>
 <div class="panel panel-success">
 <div class="panel-heading">
@@ -83,7 +83,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                     <table class="table table-responsive">
                         <tbody>
                             <tr>
-                                <td colspan="3" class="text-right">Booking type &nbsp;&nbsp;: </td>
+                                <td colspan="4" class="text-right">Booking type &nbsp;&nbsp;: </td>
                                 <td class="text-right">
                                     <label><input type="radio" name="booking_type" value="general" id="generalCheck" checked=""> General</label>
                                     <label><input type="radio" name="booking_type" value="inspection" id="inspectionCheck"> Inspection</label>
@@ -108,6 +108,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                             $total=0;
                             $total_gst = 0;
                             $total_gst_price =0;
+                            $total_room_count = 0;
                             foreach ($room_dtl as $room_dtl_key => $room_dtl_value) {
                                 if($room_dtl_value->roomCount == 0)
                                 {
@@ -120,12 +121,16 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                 $total = ($room_dtl_value->total_room_price * ($diff->days==0?1:$diff->days));
                                 $total_gst = $total * ($gst/100);
                                 $total_gst_price +=$total_gst;
-                                $total_room_price+=($room_dtl_value->total_room_price * ($diff->days==0?1:$diff->days));
+                                $room_cost = ($room_dtl_value->total_room_price * ($diff->days==0?1:$diff->days));
+                                $room_cost_with_gst = $room_cost + $total_gst;
+                                $total_room_price+=$room_cost;
+                                $total_room_count++;
                         ?>
                             <tr>
                                 <td>
                                     <input type="hidden" name="room[<?=$room_dtl_key?>][category_id]" value="<?=$room_dtl_value->category_id?>">
                                     <input type="hidden" name="room[<?=$room_dtl_key?>][categoryname]" value="<?=$room_dtl_value->categoryname?>">
+                                    <input type="hidden" name="room[<?=$room_dtl_key?>][caution_money]" value="<?=$hotel_detail['caution_money']?>">
                                     <input type="hidden" id="room_count_<?=$room_dtl_key?>" name="room[<?=$room_dtl_key?>][room_count]" value="<?=$room_dtl_value->roomCount?>">
                                     <?=$room_dtl_value->categoryname?> x <?=$room_dtl_value->roomCount?> <b>Room(s)</b> For <?=($diff->days==0?1:$diff->days)?> Night(s)
                                 </td>
@@ -151,10 +156,12 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                     <input type="hidden" name="room[<?=$room_dtl_key?>][rate]" value="<?=$room_dtl_value->price?>"><?=$this->sma->formatMoney($room_dtl_value->price)?>
                                 </td>
                                 <td class="text-right">
+                                    <input type="hidden" name="room[<?=$room_dtl_key?>][gst_value]" value="<?=$total_gst?>">
+                                    <input type="hidden" name="room[<?=$room_dtl_key?>][gst_rate]" value="<?=$gst?>">
                                     <?=$this->sma->formatMoney($total_gst) . ' (' . $gst . '%)'?>
                                 </td>
                                 <td class="text-right">
-                                    <input type="hidden" name="room[<?=$room_dtl_key?>][cost]" value="<?=$room_dtl_value->total_room_price?>"><?=$this->sma->formatMoney($room_dtl_value->total_room_price* ($diff->days==0?1:$diff->days))?>
+                                    <input type="hidden" name="room[<?=$room_dtl_key?>][cost]" value="<?=$room_cost?>"><?=$this->sma->formatMoney($room_cost)?>
                                 </td>
                             </tr>
                         <?php
@@ -164,6 +171,16 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                             <td colspan="4" style="text-align: right !important;">Room cost&nbsp;&nbsp;:</td>
                             <td id="total_room_price" class="text-right">
                                 <input type="hidden" name="all_room_price" id="all_room_price" value="<?=$total_room_price?>"><?=$this->sma->formatMoney($total_room_price)?>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="4" style="text-align: right !important;">
+                                GST &nbsp;&nbsp;:
+                            </td>
+                            <td class="text-right">
+                                <span id="gst_charge"><?=$this->sma->formatMoney($total_gst_price)?></span>
+                                
+                                <input type="hidden" name="gst_price" value="<?=$total_gst_price?>" id="gst_price">
                             </td>
                         </tr>
                         <tr>
@@ -181,26 +198,17 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                             <td  class="text-right">
                                 <span id="coupon_discount_amount_td">0.00</span>
 
-                                <input type="hidden" name="coupon_discount_amount" id="coupon_discount_amount" value="0.00">
+                                <input type="hidden" name="coupon_discount_amount" id="coupon_discount_amount" value="0">
                             </td>
                         </tr>
                         <tr>
                             <td colspan="4" style="text-align: right !important;">
-                                Taxable amount &nbsp;&nbsp;:
+                                Subtotal amount &nbsp;&nbsp;:
                             </td>
                             <td id="total_amount_td" class="text-right">0.00</td>
                             
                         </tr>
-                        <tr>
-                            <td colspan="4" style="text-align: right !important;">
-                                GST &nbsp;&nbsp;:
-                            </td>
-                            <td class="text-right">
-                                <span id="gst_charge"><?=$this->sma->formatMoney($total_gst_price)?></span>
-                                
-                                <input type="hidden" name="gst_price" value="<?=$total_gst_price?>" id="gst_price">
-                            </td>
-                        </tr>
+                        
                         <?php
                             $total_tax_charge = '';
                             foreach ($tax as $tax_key => $tax_value) {
@@ -240,11 +248,11 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                         </tr>
                         <tr>
                             <td colspan="4" style="text-align: right !important;">
-                                Security deposit &nbsp;&nbsp;:
+                                Security deposit(<?=$total_room_count?> room(s)) &nbsp;&nbsp;:
                             </td>
                             <td class="text-right">
-                                <input type="hidden" name="sd"  id="sd" min="0" class="form-control text-right" value="<?=$this->sma->formatDecimal($hotel_detail['caution_money'],2)?>" readonly>
-                                <?=$this->sma->formatMoney($hotel_detail['caution_money'])?>
+                                <input type="hidden" name="sd"  id="sd" min="0" class="form-control text-right" value="<?=$this->sma->formatDecimal($hotel_detail['caution_money'] * $total_room_count,2)?>" readonly>
+                                <?=$this->sma->formatMoney($hotel_detail['caution_money'] * $total_room_count)?>
                             </td>
                         </tr>
 
@@ -382,7 +390,7 @@ $(document).ready(function(){
             }
         }
     });
-    $("#total_amount_td").html(currencyFormat((parseFloat($("#all_room_price").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2)));
+    $("#total_amount_td").html(currencyFormat((parseFloat($("#all_room_price").val()) + parseFloat($("#gst_price").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2)));
     $("#total_amount").val((parseFloat($("#all_room_price").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
     $.fn.myFunction();
     $.fn.net_amount_calculation();

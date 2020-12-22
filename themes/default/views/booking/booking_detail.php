@@ -275,7 +275,34 @@
 				</tbody>
 			</table>
 		</div>
+		<?php if($booking->status=='CheckIn' || $booking->status=="CheckOut"){?>
+		<div><h3>Facilities</h3></div>
+		<div class="table-resposive">
+			<table class="table table-bordered">
+				<thead>
+					<tr>
+						<th>Item</th>
+						<th>Room No (type)</th>
+						<th width="10%" class="text-center">Damaged?</th>
+					</tr>	
+				</thead>
+				<tbody>
+					<?php
+						foreach ($facilities as $facility) {
+						?>
+						<tr>
+							<td><?=$facility->name?></td>
+							<td><?=$facility->room_no?> (<?=$facility->categoryName?>)</td>
+							<td width="10%" class="text-center"><input type='checkbox' value='<?=$facility->id?>' class="damage_facility" <?= ($facility->damaged_status?'checked':'')?> <?=($booking->status=="CheckOut"?'disabled':'')?>/></td>
+						</tr>
+						<?php
+						}
+					?>
+				</tbody>
+			</table>
+		</div>
 		<?php
+		}
 		if($booking->status!="Incomplete"){
 			if($booking->status=="CheckOut"){
 		?>
@@ -323,3 +350,22 @@
 	margin-top: 2% !important;
 }
 </style>
+
+<script type="text/javascript">
+	$(document).ready(function(){
+		
+		$('.damage_facility').on('ifToggled', function(e){
+			var ele = $(this);
+		  	var damaged = ele.is(':checked');
+		  	$.get('<?=base_url("Ajax/toggleBookingFacility")?>',{bookingFacilityId:ele.val(),isDamaged:damaged},function(data,status){
+		  		if(status == 'success' && data)
+		  		{
+		  			toastr.success("Facility damaged status updated successfully.");
+			  	}else{
+			  		toastr.error('Something went wrong!!!');
+			  		ele.prop('checked',!damaged).iCheck('update');
+			  	}
+            },'json');
+		});
+	});
+</script>
