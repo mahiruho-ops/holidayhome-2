@@ -21,7 +21,7 @@ class Ajax extends CI_Controller
 //  Start Facility  //
     public function get_facility($pdf = NULL, $xls = NULL){
         if ($pdf || $xls) {
-            $this->db->select('id,name,price')
+            $this->db->select('*')
             ->from('facility')
             ->where('client_id',$this->Client_id);
             if($this->input->get('sel_val')!='')
@@ -43,21 +43,29 @@ class Ajax extends CI_Controller
                     );
                     $this->excel->getDefaultStyle()->applyFromArray($styleArray);
                 }
-                $this->excel->getActiveSheet()->getStyle("A1:B1")->getFont()->setBold( true );
+                $this->excel->getActiveSheet()->getStyle("A1:D1")->getFont()->setBold( true );
                 $this->excel->getActiveSheet()->SetCellValue('A1', lang('Facility Name'));
-                $this->excel->getActiveSheet()->SetCellValue('B1', lang('Price'));
+                $this->excel->getActiveSheet()->SetCellValue('B1', lang('Type'));
+                $this->excel->getActiveSheet()->SetCellValue('C1', lang('Description'));
+                $this->excel->getActiveSheet()->SetCellValue('D1', lang('Price'));
                 $row = 2;
                     foreach ($data as $data_row) {
                         $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->name);
-                        $this->excel->getActiveSheet()->SetCellValue('B' . $row, $data_row->price);
+                        $this->excel->getActiveSheet()->SetCellValue('B' . $row, $data_row->type);
+                        $this->excel->getActiveSheet()->SetCellValue('C' . $row, $data_row->description);
+                        $this->excel->getActiveSheet()->SetCellValue('D' . $row, $data_row->price);
                         $row++;
                     }
                 if ($pdf) {
                     $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(70);
                     $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(70);
+                    $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(70);
+                    $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(70);
                 }else{
                     $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(20);
                     $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(20);
+                    $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(20);
+                    $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(70);
                 }
                 
                 $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
@@ -107,8 +115,7 @@ class Ajax extends CI_Controller
                 <li>' . $delete_link . '</li>
             </ul>
             </div></div>';
-           $this->datatables->select('id,name,quantity,price')
-            ->from('facility')
+           $this->datatables->select('id,name,type,description,price')->from('facility')
             ->where('client_id',$this->Client_id);
             $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)");
             // $this->datatables->add_column("Actions", $action, "encrypt_sha1(booking.id)");

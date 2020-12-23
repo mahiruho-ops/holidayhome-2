@@ -22,8 +22,25 @@
                 </div>
                 <div class="col-sm-4">
                   <div class="form-group">
-                    <label for="facility_price">Price</label>
-                    <input type="text" name="facility_price" id="facility_price" class="form-control text-right" value="<?=set_value('facility_price',"00.00")?>" required>
+                    <label for="facility_price">Unit Rate</label>
+                    <input type="text" name="facility_price" id="facility_price" class="form-control text-left" value="<?=set_value('facility_price',"00.00")?>" required>
+                  </div>
+                </div> 
+                <div class="col-sm-4">
+                  <div class="form-group">
+                    <label for="facility_type">Facitlity Type</label>
+                        <select name="facility_type" id="facility_type" class="form-control" placeholder="Select Type" required>
+                            <option value="0">Select Type</option>
+                            <option value="Service" >Service</option>
+                            <option value="Durable" >Durable</option>
+                            <option value="Consumable" >Consumable</option>
+                        </select>
+                  </div>
+                </div>
+                <div class="col-sm-4">
+                  <div class="form-group">
+                    <label for="facility_description">Facility Description </label>
+                    <input type="text" name="facility_description" id="facility_description" class="form-control text-right" value="<?=set_value('facility_description')?>" >
                   </div>
                 </div> 
                 <div class="col-lg-12">

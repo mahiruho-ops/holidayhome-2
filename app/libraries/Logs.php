@@ -2,10 +2,8 @@
 
 /*
  *  ============================================================================== 
- *  Author  : Mian Saleem
- *  Email   : info@rococo.tech 
- *  For     : Business Management
- *  Web     : http://rococo.tech
+ *  Author	: Mahiruho Consulting Services Pvt. Ltd.
+ *  Email	: <contact@mahiruho class="com"></contact@mahiruho> 
  *  ============================================================================== 
  */
 

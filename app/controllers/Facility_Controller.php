@@ -19,8 +19,8 @@ class Facility_Controller extends MY_Controller
             redirect('login');
         }
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' =>'#', 'page' => "Inventories"));
-        $meta = array('page_title' => 'Inventories', 'bc' => $bc);
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' =>'#', 'page' => "Facilites"));
+        $meta = array('page_title' => 'Facilities', 'bc' => $bc);
         $this->page_construct('facility/list_facility', $meta, $this->data);
     }
     public function create_facility(){
@@ -29,11 +29,16 @@ class Facility_Controller extends MY_Controller
         }
         $this->form_validation->set_rules('facility_name', lang("Facility Name"), 'required|is_unique[mcs_facility.name]');
         $this->form_validation->set_rules('facility_price', lang("Facility Price"), 'required');
+        $this->form_validation->set_rules('facility_type', lang("Facility Type"), 'required[mcs_facility.type]');
+        $this->form_validation->set_rules('facility_description', lang("Facility Description"), 'required[mcs_facility.description]' );
+        
         if($this->form_validation->run() === true)
         { 
             $data = array(
                 'name'          => $this->input->post('facility_name') , 
                 'price'         => $this->input->post('facility_price') ,
+                'type'          => $this->input->post('facility_type') , 
+                'description'   => $this->input->post('facility_description') ,
                 'client_id'     => $this->Client_id, 
                 'create_date'   => date('Y-m-d H:i:s'), 
                 'create_by'     => $this->session->userdata('user_id'),
@@ -56,13 +61,23 @@ class Facility_Controller extends MY_Controller
     }
     public function modify_facility(){
         $id = $this->input->get_post('id');
-        $this->form_validation->set_rules('facility_name', lang("Facility Name"), 'required|is_unique[mcs_facility.name]');
+        $this->data['sel_facility'] = $this->Facility_Model->select_facility_by_id($id);
+
+        if($this->data['sel_facility']->name != $this->input->post('facility_name'))
+        {
+            $this->form_validation->set_rules('facility_name', lang("Facility Name"), 'required|is_unique[mcs_facility.name]');
+        }
         $this->form_validation->set_rules('facility_price', lang("Facility Price"), 'required');
+        $this->form_validation->set_rules('facility_type', lang("Facility Type"), 'required[mcs_facility.type]');
+        $this->form_validation->set_rules('facility_description', lang("Facility Description"), 'required[mcs_facility.description]' );
+        
         if($this->form_validation->run() === true)
         { 
             $data = array(
                 'name'          => $this->input->post('facility_name') , 
                 'price'         => $this->input->post('facility_price') ,
+                'type'          => $this->input->post('facility_type') , 
+                'description'   => $this->input->post('facility_description') ,
                 'update_date'   => date('Y-m-d H:i:s'),
                 'update_by'     => $this->session->userdata('user_id'),
             );
@@ -76,8 +91,7 @@ class Facility_Controller extends MY_Controller
         {
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
             $this->data['id'] = $id;
-            $this->data['sel_facility'] = $this->Facility_Model->select_facility_by_id($id);
-            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => AUTHOR_URL.'facility', 'page' => "Inventories"),array('link'=>'#','page'=>$this->data['sel_facility']->name));
+            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => AUTHOR_URL.'facility', 'page' => "Facilities"),array('link'=>'#','page'=>$this->data['sel_facility']->name));
             $meta = array('page_title' => $this->data['sel_facility']->name, 'bc' => $bc);
             $this->page_construct('facility/update_facility', $meta, $this->data);
         }

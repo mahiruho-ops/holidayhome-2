@@ -1,10 +1,8 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 /* 
  *  ============================================================================== 
- *  Author	: Mian Saleem
- *  Email	: info@rococo.tech 
- *  For		: PHPExcel
- *  Web		: https://mpdf1.com
+ *  Author	: Mahiruho Consulting Services Pvt. Ltd.
+ *  Email	: <contact@mahiruho class="com"></contact@mahiruho> 
  *  License	: GPL
  *		: http://www.opensource.org/licenses/gpl-license.php
  *  ============================================================================== 

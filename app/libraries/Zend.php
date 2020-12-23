@@ -2,8 +2,8 @@
 
 /*
  *  ============================================================================== 
- *  Author	: Mian Saleem
- *  Email	: info@rococo.tech 
+ * Author	: Mahiruho Consulting Services Pvt. Ltd.
+ *  Email	: <contact@mahiruho class="com"></contact@mahiruho> 
  *  For		: Zend Library (Barcode)
  *  Web		: http://zend.com
  *  License	: New BSD License
