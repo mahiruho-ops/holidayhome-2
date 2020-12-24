@@ -2,10 +2,8 @@
 
 /*
  *  ==============================================================================
- *  Author    : Salah salah
- *  Email    : salah@rococo.tech
- *  For        : Business Management System
- *  Web        : http://rococo.tech
+ *  Author	: Mahiruho Consulting Services Pvt. Ltd.
+ *  Email	: <contact@mahiruho class="com"></contact@mahiruho> 
  *  ==============================================================================
  */
 

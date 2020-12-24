@@ -1,12 +1,8 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 /* 
  *  ============================================================================== 
- *  Author	: Mian Saleem
- *  Email	: info@rococo.tech 
- *  For		: PHPExcel
- *  Web		: https://github.com/PHPOffice/PHPExcels
- *  License	: LGPL (GNU LESSER GENERAL PUBLIC LICENSE)
- *		: https://github.com/PHPOffice/PHPExcel/blob/master/license.md
+ *  Author	: Mahiruho Consulting Services Pvt. Ltd.
+ *  Email	: <contact@mahiruho class="com"></contact@mahiruho> 
  *  ============================================================================== 
  */
 require_once APPPATH . "/third_party/PHPExcel/PHPExcel.php";

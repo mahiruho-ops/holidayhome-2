@@ -2,8 +2,8 @@
 
 /*
  *  ============================================================================== 
- *  Author	: Mian Saleem
- *  Email	: info@rococo.tech 
+ *  Author	: Mahiruho Consulting Services Pvt. Ltd.
+ *  Email	: <contact@mahiruho class="com"></contact@mahiruho> 
  *  For		: PHP QR Code
  *  Web		: http://phpqrcode.sourceforge.net
  *  License	: open source (LGPL)

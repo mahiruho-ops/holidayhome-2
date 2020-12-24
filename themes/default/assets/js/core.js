@@ -1017,7 +1017,7 @@ function formatNumber(x, d) {
     }
     return accounting.formatNumber(x, d, site.settings.thousands_sep == 0 ? ' ' : site.settings.thousands_sep, site.settings.decimals_sep);
 }
-function formatMoney(x, symbol) {
+function formatMoney(x, symbol='₹') {
     if(!symbol) { symbol = ""; }
     if(site.settings.sac == 1) {
         return (site.settings.display_symbol == 1 ? site.settings.symbol : '') +
