@@ -42,9 +42,16 @@
             <div class="col-sm-12">
                 <div class="panel panel-default">
                     <div class="panel-heading">
-                        <h4 class="panel-title">CheckIn Detail</h4>
-                        <div class="col-sm-4" style="float: right;">
-                            <input type="text" name="checkin_date" class="datetime form-control" id="checkin_date" placeholder="CheckIn Date" autocomplete="off" required>
+                        <h4 class="panel-title">Check-in Detail</h4>
+                    
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-row">
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <input type="text" name="checkin_date" class="datetime form-control" id="checkin_date" placeholder="Check-in Date" autocomplete="off" required>
+                                </div>
+                            </div>    
                         </div>
                     </div>
                     <table class="table table-responsive">
@@ -74,7 +81,7 @@
                 </div>
             </div>
             <div class="col-lg-12 clearfix">
-                <button type="submit" class="btn btn-primary pull-right">Check In</button>
+                <button type="submit" class="btn btn-primary ">Check In</button>
             </div>
         </div>
     </div>

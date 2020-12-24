@@ -100,7 +100,7 @@
                     			</td>
                     			<td class="text-right"><?=$this->sma->formatMoney($category['rate'])?></td>
                                 <td class="text-right"><?="{$this->sma->formatMoney($category['gst_value'])}({$category['gst_rate']}%)"?></td>
-                    			<td class="text-right"><?=$category['cost']?></td>
+                    			<td class="text-right"><?=$this->sma->formatMoney($category['cost'])?></td>
                     		</tr>
                     		<?php
                         	}

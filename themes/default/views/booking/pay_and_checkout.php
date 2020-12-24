@@ -1,9 +1,9 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
-echo form_open(AUTHOR_URL.'booking/checkout_date', 'id="search-form" data-toggle = "validator"');
-echo form_hidden('id',$id);
-echo form_hidden("checkout_date",$checkout_date);
+// echo form_open(AUTHOR_URL.'booking/checkout_date', 'id="search-form" data-toggle = "validator"');
+// echo form_hidden('id',$id);
+// echo form_hidden("checkout_date",$checkout_date);
 ?>
-<div class="panel panel-success">
+<!-- <div class="panel panel-success">
 <div class="panel-heading">
     <h4 class="panel-title">
         <a data-toggle="collapse" href="#searchPanel">CheckOut Date (<?=$this->sma->hrld($checkout_date)?>)</a>
@@ -11,11 +11,11 @@ echo form_hidden("checkout_date",$checkout_date);
 </div>
 <div class="panel-body panel-collapse collapse" id="searchPanel">
     <?php
-        $this->load->view($this->theme . 'checkout');
+        //$this->load->view($this->theme . 'checkout');
     ?>
 </div>
-</div>
-<?=form_close()?>
+</div> -->
+<?php //form_close()?>
 <?php
 	echo form_open(AUTHOR_URL."booking/checkout", 'id="action-form" data-toggle = "validator"');
     echo form_hidden('id',$id);
@@ -127,7 +127,7 @@ echo form_hidden("checkout_date",$checkout_date);
 								$total = $room_amount+$room_gst;
 								$total_room_gst += $room_gst;
 								$total_room_amount +=$room_amount;
-								$total_amount = $booking->gross_amount;
+								$total_amount += $total;
 								//$total_amount
 								$total_saving = $booking->coupon_discount+$booking->discount_amount;
 					?>
@@ -160,12 +160,9 @@ echo form_hidden("checkout_date",$checkout_date);
 									<td align='right'><?=number_format($total_room_amount,2)?></td>
 									<td align='right'><?=number_format($total_room_gst,2)?></td>
 									<td align='right'><?=number_format($total_amount,2)?></td>
-								</tr>
-								<tr>
-									<td colspan="5" align='right'>Coupon Discount</td>
-									<td></td>
-									<td></td>
-									<td align='right'><?=$booking->coupon_discount?></td>
+									<?php
+										$total_amount += $booking->sd;
+									?>
 								</tr>
 								<tr>
 									<td colspan="5" align='right'>Security Deposit</td>
@@ -173,6 +170,13 @@ echo form_hidden("checkout_date",$checkout_date);
 									<td></td>
 									<td align='right'><?=$booking->sd?></td>
 								</tr>
+								<tr>
+									<td colspan="5" align='right'>Coupon Discount</td>
+									<td></td>
+									<td></td>
+									<td align='right'><?=$booking->coupon_discount?></td>
+								</tr>
+								
 								<tr>
 									<td colspan="5" align='right'>Other Discount/Round Off</td>
 									<td></td>
@@ -194,127 +198,17 @@ echo form_hidden("checkout_date",$checkout_date);
 					<?php
 						}
 					?>
-					<tr>
-						<th colspan="8" class='text-center'>Expanses</th>
-					</tr>
-					<tr>
-						<th>Date</th>
-						<th>Description</th>
-						<th>Room No</th>
-						<th>Quantity</th>
-						<th>Rate</th>
-						<th>Amount</th>
-						<th>Gst</th>
-						<th>Total</th>
-					</tr>
-					<?php
-						$total_exp_amount=0;
-						$total_exp_gst = 0;
-						$total_exp_total = 0;
-						if(count($sel_extea_exp)>0){
-							foreach ($sel_extea_exp as $sel_extea_exp_key => $sel_extea_exp_value) {
-								$amount = $sel_extea_exp_value->quantity*$sel_extea_exp_value->rate;
-								$gst_amount = $amount *($sel_extea_exp_value->gst/100);
-								$total = $amount + $gst_amount;
-								$total_exp_amount +=$amount; 
-								$total_exp_gst +=$gst_amount;
-								$total_exp_total +=$total;
-					?>
-								<tr>
-									<td><?=date('D, d M Y',strtotime($sel_extea_exp_value->order_date))?></td>
-									<td><?=$sel_extea_exp_value->description?></td>
-									<td class='text-right'><?=$sel_extea_exp_value->room_no?></td>
-									<td class='text-right'><?=number_format($sel_extea_exp_value->quantity,2)?></td>
-									<td class='text-right'><?=number_format($sel_extea_exp_value->rate,2)?></td>
-									<td class='text-right'><?=number_format($amount,2)?></td>
-									<td class='text-right'><?=number_format($gst_amount,2).'('.$sel_extea_exp_value->gst.'%)'?></td>
-									<td class='text-right'><?=number_format($total,2)?></td>
-								</tr>
-					<?php
-							}
-					?>
-								<tr>
-									<td colspan="5" align='right'>Total Expanses</td>
-									<td class='text-right'><?=number_format($total_exp_amount,2)?></td>
-									<td class='text-right'><?=number_format($total_exp_gst,2)?></td>
-									<td class='text-right'><?=number_format($total_exp_total,2)?></td>
-								</tr>
-
-					<?php
-						}else{
-					?>
-						<tr>
-							<td colspan=8>No Data Found....</td>
-						</tr>
-					<?php
-						}
-						$grand_amount = $total_room_amount+$total_exp_amount ;
-						$grand_gst = $total_room_gst+$total_exp_gst ;
-						$grand_total_amount = ($total_amount-$total_saving)+$total_exp_total ;
-					?>
-					<tr>
-						<td colspan="5" align='right'>Grand Total(C + D) = E</td>
-						<td class='text-right'><?=number_format($grand_amount,2)?></td>
-						<td class='text-right'><?=number_format($grand_gst,2)?></td>
-						<td class='text-right'><?=number_format($grand_total_amount,2)?></td>
-					</tr>
-					<tr>
-						<th class='text-center' colspan='8'>Payments</th>
-					</tr>
-					<tr>
-						<th>Date</th>
-						<th class="text-center" colspan='7'>Mode</th>
-					</tr>
-					<?php
-						$total_paid_amount=0;
-						if(count($success_payment_detail) > 0){
-							foreach($success_payment_detail as $success_payment_detail_key=>$success_payment_detail_value){
-								$total_paid_amount +=$success_payment_detail_value->amount;
-					?>
-								<tr>
-									<td><?=date('D, d M Y',strtotime($success_payment_detail_value->create_date))?></td>
-									<td class="text-center" colspan='6'><?=$success_payment_detail_value->payment_mode?></td>
-									<td class="text-right"><?=number_format($success_payment_detail_value->amount,2)?></td>
-								</tr>
-					<?php
-							}
-						}else{
-					?>
-						<tr>
-							<td colspan="8">No Data Found</td>
-						</tr>
-					<?php
-						}
-					?>
-					<tr>
-						<td colspan="5" class="text-right">Total Paid = F</td>
-						<td></td>
-						<td></td>
-						<td class="text-right"><?=number_format($total_paid_amount,2)?></td>
-					</tr>
-					<tr>
-						<td class="text-right" colspan=5>Due(E - F)</td>
-						<td></td>
-						<td></td>
-						<td class="text-right">
-							<?=number_format(($grand_total_amount-$total_paid_amount),2)?>
-							<input type="hidden" name="due_amount" id="due_amount" value="<?=number_format(($grand_total_amount-$total_paid_amount),2)?>">
-						</td>
-					</tr>
-					<tr>
-						<td class="text-right" colspan='5'>Paying Now</td>
-						<td></td>
-						<td></td>
-						<td>
-							<input type="text" name="pay_amount" id="pay_amount" class="form-control text-right" autocomplete="off" placeholder="Enter Pay Amount" value="<?=number_format(($grand_total_amount-$total_paid_amount),2)?>">
-							<input type="hidden" name="payment_mode" value="cash">
-						</td>
-					</tr>
+					
+					
+					
+					
+					
+					
 				</tbody>
 			</table>
 		</div>
-			<button type="submit" name="pay" value="submit" class="btn btn-primary">Pay & CheckOut</button>
-			<a href="<?=AUTHOR_URL."booking/pay?id=".urlencode($id).'&gross_amount='.$this->helper->encrypt_sha1($grand_total_amount,true).'&paid_amount='.$this->helper->encrypt_sha1($total_paid_amount,true)?>" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Pay Only</a>
+			<button type="submit" name="pay" value="submit" class="btn btn-primary">CheckOut</button>
+			<!-- <a href="<?=AUTHOR_URL."booking/pay?id=".urlencode($id).'&gross_amount='.$this->helper->encrypt_sha1($grand_total_amount,true).'&paid_amount='.$this->helper->encrypt_sha1($total_paid_amount,true)?>" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Pay Only</a> -->
 	</div>
 </div>
 <?= form_close() ?>

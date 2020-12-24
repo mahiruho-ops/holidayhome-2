@@ -64,7 +64,7 @@
                 
             </div>
 		</div>
-		<div class="table-responsive">
+		<div class="table-responsive mt-2">
 			<table class="table table-bordered">
 				<thead>
 					<tr>
@@ -130,8 +130,8 @@
 				</tbody>
 			</table>
 		</div>
-		<div><h3>Payment List</h3></div>
-		<div class="table-responsive">
+		<div class="hide"><h3>Payment List</h3></div>
+		<div class="table-responsive hide">
 			<table class="table table-bordered">
 				<thead>
 					<tr>
@@ -224,6 +224,10 @@
 		<?php
 			}
 		?>
+		<?php
+			if(count($sel_extea_exp)>0){
+				foreach ($sel_extea_exp as $sel_extea_exp_key => $sel_extea_exp_value) {
+		?>
 		<div><h3>Extra Expenses List</h3></div>
 		<div class="table-responsive">
 			<table class="table table-bordered">
@@ -240,10 +244,7 @@
 					</tr>
 				</thead>
 				<tbody>
-					<?php
-						if(count($sel_extea_exp)>0){
-							foreach ($sel_extea_exp as $sel_extea_exp_key => $sel_extea_exp_value) {
-					?>
+					
 							<tr>
 								<td><?=date("D, d M Y, h:i A",strtotime($sel_extea_exp_value->order_date))?></td>
 								<td class="text-right"><?=$sel_extea_exp_value->room_no?></td>
@@ -264,17 +265,14 @@
 							</tr>
 					<?php
 							}
-						}else{
-					?>
-						<tr>
-							<td colspan=8>No Data Found....</td>
-						</tr>
-					<?php
-						}
+						
 					?>
 				</tbody>
 			</table>
 		</div>
+		<?php
+		}
+		?>
 		<?php if($booking->status=='CheckIn' || $booking->status=="CheckOut"){?>
 		<div><h3>Facilities</h3></div>
 		<div class="table-resposive">
@@ -329,8 +327,9 @@
 					}
 					else{
 		?>
-						<a href="<?=AUTHOR_URL."booking/extraCharge?id=".$id."&order_id=".$booking->order_id?>" class="btn btn-primary">Extra Exp</a>
-						<a href="<?=AUTHOR_URL."booking/checkout?id=".$id.'&checkout_date='.strtotime(date("Y-m-d H:i:s"))?>" class="btn btn-primary">CheckOut</a>
+						<!-- <a href="<?=AUTHOR_URL."booking/extraCharge?id=".$id."&order_id=".$booking->order_id?>" class="btn btn-primary">Extra Exp</a> -->
+						<!-- <a href="<?=AUTHOR_URL."booking/checkout?id=".$id.'&checkout_date='.strtotime(date("Y-m-d H:i:s"))?>" class="btn btn-primary">CheckOut</a> -->
+						<a href="<?=AUTHOR_URL."booking/checkout?id=".$id.'&checkout_date='.strtotime($booking->to_date)?>" class="btn btn-primary">CheckOut</a>
 		<?php
 					}
 					

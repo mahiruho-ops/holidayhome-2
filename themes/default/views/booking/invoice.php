@@ -1,5 +1,15 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 ?>
+<style type="text/css">
+	@media print{
+		.hotel-image{display: none;}
+		.printbutton{display: none;}
+		.table-responsive .table td:first-child, .table-responsive .table th:first-child{
+			display: table-cell;
+		}
+	}
+</style>
+
 <div class="box">
 	<div class="box-header">
 		<h2 class="blue">
@@ -9,8 +19,8 @@
 	<div class="box-content">
 		<div class="row">
 			<div class="col-md-6">
-                <div class="row">
-                    <div class="col-md-2">
+                <div class="row ">
+                    <div class="col-md-2 hotel-image">
                         <img class="img-thumbnail" src = "<?=base_url('assets/uploads/hotel_image/').$hotel_images[0]['image']?>"/>
                     </div>
                     <div class="col-md-10">
@@ -20,8 +30,10 @@
                             <?=$hotel->cityName . ", " .  $hotel->stateName . ", Pin - " . $hotel->pin_code?><br>
                             <abbr title="Phone">P:</abbr> <?=$hotel->contact?>
                         </address>
-                        CheckIn Date = <?=date("D, d M Y, h:i A",strtotime($room_detail[0]->checkin_time))?><br>
-                        CheckOut Date = <?=date("D, d M Y, h:i A",strtotime($room_detail[0]->checkout_time))?>
+                        <div class="no-print">
+                        CheckIn Date = <?=date("D, d M Y, h:i A",strtotime($booking->from_date))?><br>
+                        CheckOut Date = <?=date("D, d M Y, h:i A",strtotime($booking->to_date))?>
+                    </div>
                     </div>
                 </div>
             </div>
@@ -142,6 +154,15 @@
 									<td align='right'><?=number_format($total_room_amount,2)?></td>
 									<td align='right'><?=number_format($total_room_gst,2)?></td>
 									<td align='right'><?=number_format($total_amount,2)?></td>
+									<?php
+										$total_amount += $booking->sd;
+									?>
+								</tr>
+								<tr>
+									<td colspan="5" align='right'>Security Deposit</td>
+									<td></td>
+									<td></td>
+									<td align='right'><?=$booking->sd?></td>
 								</tr>
 								<tr>
 									<td colspan="5" align='right'>Coupon Discount</td>
@@ -162,7 +183,7 @@
 									<td align='right'><?=number_format($total_saving,2)?></td>
 								</tr>
 								<tr>
-									<td colspan="5" align='right'>Total Room Cost</td>
+									<td colspan="5" align='right'>Net Amount</td>
 									<td></td>
 									<td></td>
 									<td align='right'><?=number_format(($total_amount-$total_saving),2)?></td>
@@ -170,74 +191,14 @@
 					<?php
 						}
 					?>
-					<tr>
-						<th colspan="8" class='text-center'>Expanses</th>
-					</tr>
-					<tr>
-						<th>Date</th>
-						<th>Description</th>
-						<th>Room No</th>
-						<th>Quantity</th>
-						<th>Rate</th>
-						<th>Amount</th>
-						<th>Gst</th>
-						<th>Total</th>
-					</tr>
-					<?php
-						$total_exp_amount=0;
-						$total_exp_gst = 0;
-						$total_exp_total = 0;
-						if(count($sel_extea_exp)>0){
-							foreach ($sel_extea_exp as $sel_extea_exp_key => $sel_extea_exp_value) {
-								$amount = $sel_extea_exp_value->quantity*$sel_extea_exp_value->rate;
-								$gst_amount = $amount *($sel_extea_exp_value->gst/100);
-								$total = $amount + $gst_amount;
-								$total_exp_amount +=$amount; 
-								$total_exp_gst +=$gst_amount;
-								$total_exp_total +=$total;
-					?>
-								<tr>
-									<td><?=date('D, d M Y H:i:s',strtotime($sel_extea_exp_value->order_date))?></td>
-									<td><?=$sel_extea_exp_value->description?></td>
-									<td class='text-right'><?=$sel_extea_exp_value->room_no?></td>
-									<td class='text-right'><?=number_format($sel_extea_exp_value->quantity,2)?></td>
-									<td class='text-right'><?=number_format($sel_extea_exp_value->rate,2)?></td>
-									<td class='text-right'><?=number_format($amount,2)?></td>
-									<td class='text-right'><?=number_format($gst_amount,2).'('.$sel_extea_exp_value->gst.'%)'?></td>
-									<td class='text-right'><?=number_format($total,2)?></td>
-								</tr>
-					<?php
-							}
-					?>
-								<tr>
-									<td colspan="5" align='right'>Total Expanses</td>
-									<td class='text-right'><?=number_format($total_exp_amount,2)?></td>
-									<td class='text-right'><?=number_format($total_exp_gst,2)?></td>
-									<td class='text-right'><?=number_format($total_exp_total,2)?></td>
-								</tr>
-
-					<?php
-						}else{
-					?>
-						<tr>
-							<td colspan=8>No Data Found....</td>
-						</tr>
-					<?php
-						}
-						$grand_amount = $total_room_amount+$total_exp_amount ;
-						$grand_gst = $total_room_gst+$total_exp_gst ;
-						$grand_total_amount = ($total_amount-$total_saving)+$total_exp_total ;
-					?>
-					<tr>
-						<td colspan="5" align='right'>Grand Total</td>
-						<td class='text-right'><?=number_format($grand_amount,2)?></td>
-						<td class='text-right'><?=number_format($grand_gst,2)?></td>
-						<td class='text-right'><?=number_format($grand_total_amount,2)?></td>
-					</tr>
+					
+					
 				</tbody>
 			</table>
 		</div>
-        <button type="button" class="btn btn-primary" id="print_invoice">Print Invoice</button>
+		<div class="printbutton">
+        	<button type="button" class="btn btn-primary" id="print_invoice">Print Invoice</button>
+        </div>
 	</div>
 </div>
 <style type="text/css">

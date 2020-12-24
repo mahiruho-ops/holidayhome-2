@@ -366,6 +366,7 @@ class Site extends CI_Model
         if($this->session->userdata('group_id')==1)
         {
             $this->db->select()
+            ->where('active',1)
             ->from('menu');
             $menu = $this->db->get();
             foreach ($menu->result() as $key => $menu_val) {
