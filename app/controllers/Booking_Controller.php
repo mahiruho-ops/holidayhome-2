@@ -89,6 +89,15 @@ class Booking_Controller extends MY_Controller
 			$this->session->set_flashdata('error','Hotel Booking Incompleted, Id is'.$booking_id.' !');
 			redirect(AUTHOR_URL.'booking/view?id='.$this->helper->encrypt_sha1($booking_id,true));
 		}
+		// $this->form_validation->set_rules('user[]',"Customer",'required',array('required'=>'You must select a customer.'));
+		// $this->form_validation->set_rules('roomTypes','Room type','required',array('required'=>'You must select atleast a room'));
+		// var_dump($this->input->get('roomTypes'),max(array_column($this->input->get('roomTypes'),'roomCount')),$this->input->post('roomTypes'),$this->form_validation->run(),validation_errors());die();
+
+		if(empty($this->input->get('roomTypes')) || max(array_column($this->input->get('roomTypes'),'roomCount')) <= 0)
+		{
+			$this->session->set_flashdata('error','You must select atleast one room');
+			redirect($_SERVER['HTTP_REFERER']);
+		}
 		$_POST['daterange'] = $_GET['daterange'];
 		$_POST['searchString'] = $_GET['searchString'];
 		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
@@ -441,14 +450,14 @@ class Booking_Controller extends MY_Controller
 		$this->data['booking']=$this->Booking_Model->get_booking_detail($decrypted_id);
 		$booking_detail = $this->data['booking'];
 		$this->data['success_room_detail']=$this->Booking_Model->getBookedRoomByBookingId($decrypted_id);
-		$this->data['canceled_room_detail']=$this->Booking_Model->getCanceledRoomByBookingId($decrypted_id);
-		$this->data['success_payment_detail']=$this->Payment_Model->getSuccessfullPaymentDetail($decrypted_id);
-		$this->data['failed_payment_detail']=$this->Payment_Model->getFailedPaymentDetail($decrypted_id);
+		//$this->data['canceled_room_detail']=$this->Booking_Model->getCanceledRoomByBookingId($decrypted_id);
+		//$this->data['success_payment_detail']=$this->Payment_Model->getSuccessfullPaymentDetail($decrypted_id);
+		//$this->data['failed_payment_detail']=$this->Payment_Model->getFailedPaymentDetail($decrypted_id);
 		$this->data['booked_for']=$this->site->getUser($booking_detail->user_id);
 		$this->data['hotel']=$this->Booking_Model->get_hotel_details($booking_detail->hotel_id,1);
 		$this->data['hotel_images']=$this->Booking_Model->hotel_images($booking_detail->hotel_id);
 		$this->data['sel_checkin_details'] = $this->Booking_Model->select_booking_checkin_detail_by_id($decrypted_id);
-		$this->data['sel_extea_exp'] = $this->Booking_Model->select_extra_exp_detail_by_id($decrypted_id);
+		//$this->data['sel_extea_exp'] = $this->Booking_Model->select_extra_exp_detail_by_id($decrypted_id);
 		$this->data['facilities'] = $this->Booking_Model->get_booking_facility($decrypted_id);
 		$this->data['id'] = urlencode($id);
 		$bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/booking/list'), 'page' => lang('Bookings')),array('link'=>'#','page'=>$booking_detail->order_id));
@@ -456,6 +465,56 @@ class Booking_Controller extends MY_Controller
 		
 		$this->page_construct('booking/booking_detail', $meta, $this->data);
 
+	}
+
+	public function caution_money_adjustment()
+	{
+		$id = $this->input->get_post('id');
+		$decrypted_id = $this->helper->decrypt_sha1($id);
+		$this->data['booking']=$this->Booking_Model->get_booking_detail($decrypted_id);
+		$booking_detail = $this->data['booking'];
+		$this->data['caution_money_data'] = $this->Booking_Model->get_caution_money_data($decrypted_id);
+
+
+
+		$this->form_validation->set_rules('refund_to','Refund To','required');
+		if($this->form_validation->run()===true)
+		{
+			$data = array(
+				'booking_id'		=>	$decrypted_id,
+				'deposited_amount'	=>	$booking_detail->sd,
+				'refunded_amount'	=>	$this->input->post('refunded_amount'),
+				'refunded_to'			=>	$this->input->post('refund_to'),
+				'created_by'			=> $this->session->userdata('user_id') ,
+				'created_on'		=> date('Y-m-d H:i:s')
+			);
+		}
+		if($this->form_validation->run()===true && $this->Booking_Model->adjust_caution_money($data))
+		{
+			$this->session->set_flashdata('message','Caution money adjustment done successfully!');
+			redirect(AUTHOR_URL."booking/sd-adjustment?id=".urlencode($id));
+		}
+		else
+		{
+			$this->data['success_room_detail']=$this->Booking_Model->getBookedRoomByBookingId($decrypted_id);
+			$this->data['rooms']=$this->Booking_Model->getBookingRooms($decrypted_id);
+			$this->data['success_payment_detail']=$this->Payment_Model->getSuccessfullPaymentDetail($decrypted_id);
+			//$this->data['failed_payment_detail']=$this->Payment_Model->getFailedPaymentDetail($decrypted_id);
+			$this->data['booked_for']=$this->site->getUser($booking_detail->user_id);
+			$this->data['hotel']=$this->Booking_Model->get_hotel_details($booking_detail->hotel_id,1);
+			$this->data['hotel_images']=$this->Booking_Model->hotel_images($booking_detail->hotel_id);
+			$this->data['sel_checkin_details'] = $this->Booking_Model->select_booking_checkin_detail_by_id($decrypted_id);
+			//$this->data['sel_extea_exp'] = $this->Booking_Model->select_extra_exp_detail_by_id($decrypted_id);
+			$facilities = $this->Booking_Model->get_booking_facility($decrypted_id,1,1);
+			$this->data['damage_facility'] = array_column($facilities, 'damaged_status','room_no');
+			//var_dump($damage_facility,$this->data['rooms']);die();
+			//var_dump($facilities,array_column($facilities, 'damaged_status','room_no'));die();
+			$this->data['id'] = $id;
+			$bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/booking/list'), 'page' => lang('Bookings')),array('link'=>'#','page'=>$booking_detail->order_id));
+			$meta = array('page_title' => "Booking #$booking_detail->order_id", 'bc' => $bc);
+			
+			$this->page_construct('booking/caution_money_adjustment', $meta, $this->data);		
+		}
 	}
 
 	public function approve(){

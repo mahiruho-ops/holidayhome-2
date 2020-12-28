@@ -106,8 +106,14 @@ class Hotel_Controller extends MY_Controller
         $this->form_validation->set_rules('addrs', lang("Address"), 'required');
         $this->form_validation->set_rules('contact', lang('Contact'),'numeric|max_length[10]');
         $this->form_validation->set_rules('booking_before_day',lang("Booking Before Day"),'required|numeric');
+        $this->form_validation->set_rules('hotel_category[]', "Hotel category", 'required',array('required' => 'You must select atleast one category.'));
+        //var_dump($this->form_validation->run(),validation_errors(), $this->input->post('hotel_category'));die();
         if($this->form_validation->run() === true)
         { 
+            if(empty($this->input->post('hotel_category')))
+            {
+
+            }
             $data = array(
                 'hotel_name'        => $this->input->post('hotel_name') , 
                 'addrs'             => $this->input->post('addrs') ,
@@ -196,9 +202,9 @@ class Hotel_Controller extends MY_Controller
             $categories = $this->input->post('hotel_category');
             $amenities = $this->input->post('amenity_description');
         }
-        if($this->form_validation->run() === true && $this->Hotel_Model->insert_hotel($data,$data_image,$categories,$amenities))
+        if($this->form_validation->run() === true && !empty($this->input->post('hotel_category')) && $this->Hotel_Model->insert_hotel($data,$data_image,$categories,$amenities))
         {
-            $this->session->set_flashdata("message","Hotel Inserted Successfully ");
+            $this->session->set_flashdata("message","Hotel added successfully ");
             redirect(AUTHOR_URL."hotel");
         }
         else

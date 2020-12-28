@@ -305,6 +305,7 @@
 			if($booking->status=="CheckOut"){
 		?>
 			<a href="<?=AUTHOR_URL."booking/invoice?id=".$id?>" class="btn btn-primary">View Invoice</a>
+			<a href="<?=AUTHOR_URL."booking/sd-adjustment?id=".$id?>" class="btn btn-primary">SD Adjustment</a>
 		<?php
 			}else{
 				if($booking->status!='Canceled' && $booking->status !='Rejected'){

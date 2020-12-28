@@ -33,7 +33,7 @@ class Booking_Model extends CI_Model
         return $q->result_array();
     }
 
-    public function get_booking_facility($booking_id)
+    public function get_booking_facility($booking_id,$damaged_only=0,$return_array=0)
     {
         $this->db->select('booking_room_facility.*, facility.name, facility.price,category.name as categoryName,room.room_no')
         ->from('booking_room_facility')
@@ -41,7 +41,15 @@ class Booking_Model extends CI_Model
         ->join('room','room.id=booking_room_facility.room_id')
         ->join('facility','facility.id=booking_room_facility.facility_id')
         ->where('booking_room_facility.booking_id',$booking_id);
+        if($damaged_only)
+        {
+            $this->db->where('booking_room_facility.damaged_status',1);
+        }
         $q = $this->db->get();
+        if($return_array)
+        {
+            return $q->result_array();
+        }
         return $q->result();   
     }
 
@@ -632,6 +640,19 @@ class Booking_Model extends CI_Model
         $q=$this->db->get();
         return $q->result();
     }
+    public function getBookingRooms($booking_id)
+    {
+        $this->db->select('booking_room.*,category.name,room.room_no')
+        ->from('booking_room')
+        ->join('category','category.id=booking_room.room_type','left')
+        ->join('room','room.id=booking_room.room_id','left')
+        ->where('booking_id',$booking_id)
+        ->where('canceled',0);
+        
+        $q=$this->db->get();
+        //echo $this->db->last_query();die();
+        return $q->result();   
+    }
     public function getCanceledRoomByBookingId($booking_id){
         $this->db->select('*')
         ->from('booking_room')
@@ -779,11 +800,26 @@ class Booking_Model extends CI_Model
     public function toggle_booking_facility($id)
     {
         $this->db->set('damaged_status','!damaged_status',false)->where('id',$id);
-       if($this->db->update('booking_room_facility'))
+        if($this->db->update('booking_room_facility'))
         {
             //echo $this->db->last_query();
             return true;
         }
         return false;
+    }
+
+    public function adjust_caution_money($data)
+    {
+        if($this->db->insert('caution_money',$data))
+        {
+            return true;
+        }
+        return false;
+    }
+
+    public function get_caution_money_data($id)
+    {
+        $q = $this->db->get_where('caution_money',array('booking_id'=>$id));
+        return $q->row();
     }
 }
