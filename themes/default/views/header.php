@@ -20,6 +20,7 @@
     <link rel="stylesheet" type="text/css" href="<?= $assets ?>styles/daterangepicker.css?" />
     <script src="https://kit.fontawesome.com/ac7edd64de.js" crossorigin="anonymous"></script>
     <script type="text/javascript" src="<?= $assets ?>js/jquery-2.0.3.min.js"></script>
+    <!-- <script src="https://code.jquery.com/jquery-3.5.1.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script> -->
     <script type="text/javascript" src="<?= $assets ?>js/jquery-migrate-1.2.1.min.js"></script>
     <script type="text/javascript" src="<?= $assets ?>js/moment.min.js"></script>
     <script type="text/javascript" src="<?= $assets ?>js/daterangepicker.min.js"></script>  
@@ -52,6 +53,7 @@
     </div>
 </noscript>
 <div id="loading"></div>
+<div id="transparent-loading" style="display: none;"></div>
 <div id="app_wrapper">
     <header id="header" class="navbar">
         <div class="container">
@@ -209,6 +211,7 @@
                 </div>
                 <div class="row">
                     <div class="col-lg-12 hi">
+                        <?php //var_dump(date_create('0000-00-00'),date_diff(date_create('0000-00-00'), date_create('now'))->days,$this->Settings->password_update_days);?>
                         <?php if ($message || $this->session->flashdata('message')) { ?>
                             <div class="alert alert-success">
                                 <button data-dismiss="alert" class="close" type="button">×</button>

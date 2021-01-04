@@ -40,7 +40,7 @@ if ($hotel_id) {
                 $.ajax({'dataType': 'json', 'type': 'POST', 'url': sSource, 'data': aoData, 'success': fnCallback});
             },
             "aoColumns": [{"bSortable": false,
-                "mRender": checkbox}, null, null,null,null,null,null,{"mRender": currencyFormat,"bSearchable":false},{"mRender": currencyFormat,"bSearchable":false},{"mRender": currencyFormat,"bSearchable":false},{"bSortable":false}],
+                "mRender": checkbox}, null, null,null,null,null,null,{"mRender": currencyFormat,"bSearchable":false},{"mRender": currencyFormat,"bVisible":false},{"mRender": currencyFormat,"bVisible":false},{"bSortable":false}],
             'fnRowCallback': function (nRow, aData, iDisplayIndex) {
                 nRow.className = 'booking-dtl';
                 $(nRow).attr('data-booking_id',aData[7]);
@@ -55,8 +55,8 @@ if ($hotel_id) {
                 }
                 var nCells = nRow.getElementsByTagName('th');
                 nCells[7].innerHTML = currencyFormat(booking);
-                nCells[8].innerHTML = currencyFormat(paid);
-                nCells[9].innerHTML = currencyFormat(due);
+                // nCells[8].innerHTML = currencyFormat(paid);
+                // nCells[9].innerHTML = currencyFormat(due);
             }
         }).fnSetFilteringDelay().dtFilter([
             {column_number: 1, filter_default_label: "[DD-MM-YYYY]", filter_type: "text", data: []},

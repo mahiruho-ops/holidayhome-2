@@ -311,14 +311,39 @@
 				if($booking->status!='Canceled' && $booking->status !='Rejected'){
 					if($booking->status=='Booked' || $booking->status=="Hold"){
 		?>
-						<a href="<?=AUTHOR_URL."booking/cancel?id=".$id?>" class="btn btn-danger" data-toggle="modal" data-target="#myModal">Cancel Booking</a>
-						<a href="<?=AUTHOR_URL."booking/checkin?id=".$id?>" class="btn btn-primary">CheckIn</a>
+						<a href="#" class="btn btn-danger" data-toggle="modal" data-target="#cancel-modal">Cancel Booking</a>
+						<a href="<?=AUTHOR_URL."booking/checkin?id=".$id?>" class="btn btn-primary">Check-in</a>
+
+						<div class="modal" id="cancel-modal">
+							<div class="modal-dialog">
+							    <div class="modal-content">
+							        <div class="modal-header">
+							            <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><i class="fa fa-2x">&times;</i>
+							            </button>
+							            <h4 class="modal-title" id="myModalLabel">Cancel booking</h4>
+							        </div>
+							        <?php
+							            
+							            echo form_open('Booking_Controller/cancel_booking'); 
+							            echo form_hidden('id',$id);
+							        ?>
+							        <div class="modal-body">
+							        	<p><strong>Are you sure, you want to cancel this booking?</strong></p>
+							        </div>
+							        <div class="modal-footer">
+							            <?php echo form_submit('submit', 'Yes', 'class="btn btn-danger"'); ?>
+							            <button type="button" class="btn btn-default" data-dismiss="modal" aria-hidden="true">No</button>
+							        </div>
+							    </div>
+							    <?php echo form_close(); ?>
+							</div>
+						</div>
 						<?php
-						if($booking->gross_amount != $total_paid_amount){
+						//if($booking->gross_amount != $total_paid_amount){
 		?>
-						<a href="<?=AUTHOR_URL."booking/pay?id=".$id.'&gross_amount='.$this->helper->encrypt_sha1($booking->gross_amount,true).'&paid_amount='.$this->helper->encrypt_sha1($total_paid_amount,true)?>" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Clear Dues</a>
+						<!-- <a href="<?=AUTHOR_URL."booking/pay?id=".$id.'&gross_amount='.$this->helper->encrypt_sha1($booking->gross_amount,true).'&paid_amount='.$this->helper->encrypt_sha1($total_paid_amount,true)?>" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Clear Dues</a> -->
 		<?php
-					}
+						//}
 		
 					}elseif ($booking->status == 'Waiting for approval') {
 		?>

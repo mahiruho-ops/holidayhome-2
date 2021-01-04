@@ -602,6 +602,33 @@ class Booking_Controller extends MY_Controller
 	}
 	public function booking_checkin(){
 		$id = $this->input->get_post('id');
+		$booking_id = $this->helper->decrypt_sha1($id);
+		$this->form_validation->set_rules('checkin_date',"CheckIn Date",'required');
+		$this->form_validation->set_rules('checkin[]',"Contact detail",'required',array('required'=>"Please enter contact detail."));
+		//var_dump($this->form_validation->run(),$this->input->post());die();
+		if($this->form_validation->run()===true)
+		{
+			$checkin_date = $this->sma->cidf($this->input->post('checkin_date'));
+			foreach ($this->input->post('checkin') as $key => $value) {
+				$data[$key] = array(
+					'htoel_id' => $this->input->post('hotel_id'),
+					'booking_id' => $booking_id , 
+					'checkin_date' => $checkin_date , 
+					'name' => $value['name'], 
+					'age' => $value['age'] , 
+					'contact' => $value['contact'], 
+					'id_type' => $value['id_type'], 
+					'id_no' => $value['id_no'], 
+					'create_date' => date('Y-m-d') , 
+					'create_by' => $this->session->userdata('user_id'),
+				);
+			}
+			//var_dump($data);die();
+			$this->Booking_Model->insert_checkin_details($checkin_date,$booking_id,$data);
+			$this->session->set_flashdata('message','Checked in Successfully!');
+			redirect(AUTHOR_URL.'booking/view?id='.urlencode($id));
+			
+		}
 		$this->data['id'] = $id;
 		$this->data['sel_person'] = $this->Booking_Model->get_total_person_of_booking_rooms($this->helper->decrypt_sha1($id));
 		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
@@ -612,7 +639,7 @@ class Booking_Controller extends MY_Controller
 	public function get_checkin(){
 		$id = $this->input->get_post('id');
 		$this->form_validation->set_rules('checkin_date',"CheckIn Date",'required');
-		//var_dump($this->input->post());die();
+		var_dump($this->input->post());die();
 		if($this->form_validation->run()===true)
 		{
 			$checkin_date = $this->sma->cidf($this->input->post('checkin_date'));

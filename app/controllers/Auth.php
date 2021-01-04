@@ -188,6 +188,7 @@ class Auth extends MY_Controller
             'id' => 'user_id',
             'type' => 'hidden',
             'value' => $user->id,
+            'class'=>'form-control'
         );
         $this->data['groupPermissions'] = $this->site->allGroupPermission();
         $this->data['id'] = $id;
@@ -219,6 +220,7 @@ class Auth extends MY_Controller
 
     function login($m = NULL)
     {
+        //var_dump(date_diff(date_create($this->session->userdata('password_update_date')), date_create('now'))->m);die();
         if ($this->loggedIn) {
             $this->session->set_flashdata('error', $this->session->flashdata('error'));
             redirect('admin/welcome');
@@ -242,18 +244,25 @@ class Auth extends MY_Controller
                     }
                 }
 
-                if ($this->ion_auth->in_group('agency')) {
+                if ($this->ion_auth->in_group('member')) {
                     redirect('auth/logout/1');
                 }
                 $this->session->set_flashdata('message', $this->ion_auth->messages());
-                if($this->session->userdata('group_id')=='5' || $this->session->userdata('group_id')=='3'){
+                // if($this->session->userdata('group_id')=='5' || $this->session->userdata('group_id')=='3'){
                     
-                    $referrer = $this->session->userdata('requested_front_page') ? $this->session->userdata('requested_front_page') : '';
+                //     $referrer = $this->session->userdata('requested_front_page') ? $this->session->userdata('requested_front_page') : '';
+                // }
+                // else{
+                //     $referrer = $this->session->userdata('requested_page') ? $this->session->userdata('requested_page') : 'admin/welcome';
+                // }
+                $referrer = $this->session->userdata('requested_page') ? $this->session->userdata('requested_page') : 'admin/welcome';
+                if(date_diff(date_create($this->session->userdata('password_update_date')), date_create('now'))->days >=$this->Settings->password_update_days)
+                {
+                    //$referrer = 'admin/change_password';
+                    $referrer = 'auth/profile/' . $this->session->userdata('user_id') . '/#cpassword';
+                    $this->session->set_flashdata('warning','Your password is more than 1 month old now, please change your password!');
                 }
-                else{
-                    $referrer = $this->session->userdata('requested_page') ? $this->session->userdata('requested_page') : 'admin/welcome';
-                }
-                
+
                  //var_dump($referrer,$this->session->userdata);die();
                 redirect($referrer);
             } else {

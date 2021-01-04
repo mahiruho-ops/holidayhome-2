@@ -20,7 +20,7 @@
     <div class="col-sm-10">
         <ul id="myTab" class="nav nav-tabs">
             <li class=""><a href="#edit" class="tab-grey"><?= lang('edit') ?></a></li>
-            <?php if($id==$this->session->userdata('user_id') && !$this->Admin){ ?>
+            <?php if($id==$this->session->userdata('user_id') ){ ?>
                 <li class=""><a href="#cpassword" class="tab-grey"><?= lang('change_password') ?></a></li>
             <?php } ?>
             <li class=""><a href="#avatar" class="tab-grey"><?= lang('avatar') ?></a></li>
@@ -226,7 +226,7 @@
                 <!-- box -->
             </div>
             <!-- edit tab -->
-            <?php if($id==$this->session->userdata('user_id') && !$this->Admin){ ?>
+            <?php if($id==$this->session->userdata('user_id') ){ ?>
             <div id="cpassword" class="tab-pane fade">
                 <div class="box">
                     <div class="box-header">

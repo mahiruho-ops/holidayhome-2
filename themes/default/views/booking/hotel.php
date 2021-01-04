@@ -30,10 +30,10 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
 ?>
 
 <div class="form-group">
-    <label for="user_id" class="sr-only">Customer</label>
+    <label for="customer_id" class="sr-only">Customer</label>
     <div class="input-group">
         <div class="input-group-addon">Customer</div>
-        <input type="text" name="user[user_id]" id="user_id" value="" class="form-control" placeholder="Select a customer" required="">
+        <input type="text" name="user[user_id]" id="customer_id" value="" class="form-control" placeholder="Select a customer" required="">
         <!-- <select name="user[user_id]" id="user_id" class="form-control" data-placeholder="Select User" autofocus required>
             <option value="">Select User or Create a new one</option>
             <option value="0">New</option>
@@ -368,7 +368,7 @@ $(document).ready(function(){
         autoclose: 1,
         minView: 2
     });
-    $("#user_id").change(function(){
+    $("#customer_id").change(function(){
         var id = parseInt($(this).val());
         if(id===0)
         {

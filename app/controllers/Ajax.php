@@ -1028,10 +1028,10 @@ class Ajax extends CI_Controller
         $user_id=empty($data->user_id) ? 0 : $data->user_id;
         $hotel_id=$data->hotel_id;
         $amount=$data->amount;
-        var_dump($data,$user_id,$amount);die();
+        //var_dump($data,$user_id,$amount);die();
         if($user_id==0){
             $new_user=1;
-            $user_dtl['group_id']=5;
+            $user_dtl['group_id']=2;
             $user_dtl['department_id']=0;
             $user_dtl=(object)$user_dtl;
         }

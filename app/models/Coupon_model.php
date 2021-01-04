@@ -122,33 +122,34 @@ class Coupon_model extends CI_Model
         //var_dump($user_dtl,isset($user_dtl->id));die();
         $where_condition = '(group_id = "'.$user_dtl->group_id.'" OR group_id="0")';
 
-        $this->db->select("coupon.*,group_id,dept_id")->from('coupon')
+        $this->db->select("coupon.*,group_id")->from('coupon')
         ->join('groupdepartmentcoupon','groupdepartmentcoupon.coupon_id=coupon.couponId and groupdepartmentcoupon.client_id=coupon.client_id' ,'left');
         if(isset($user_dtl->id))
         {
             $this->db->join('usercoupon','usercoupon.coupon_id=coupon.couponId and usercoupon.user_id=' . $user_dtl->id,'left')
-            ->join('booking','booking.coupon_id=coupon.couponId and booking.user_id='. $user_dtl->id,'left')
-            ->select("usercoupon.user_id,count({$this->db->dbprefix('booking')}.coupon_id) as uses")
-            ->group_by('booking.coupon_id');
+            //->join('booking','booking.coupon_id=coupon.couponId and booking.user_id='. $user_dtl->id,'left')
+            //->select("usercoupon.user_id,count({$this->db->dbprefix('booking')}.coupon_id) as uses")
+            ->select("(select count({$this->db->dbprefix('booking')}.id) from {$this->db->dbprefix('booking')} where {$this->db->dbprefix('booking')}.coupon_id={$this->db->dbprefix('coupon')}.couponId and {$this->db->dbprefix('booking')}.user_id={$user_dtl->id}) as uses");
+            // ->group_by('booking.coupon_id');
         }
         else
         {
-            $this->db->select('0 as user_id,0 as uses');
+            $this->db->select('0 as uses');
         }
         $this->db->where('visibleToUser',1)
         ->where('effectiveDate<=',date("Y-m-d H:i:s"))
         ->where('expiryDate>=',date("Y-m-d H:i:s"))
         ->where('minimumBillingAmount<=',$amount)
         ->where('coupon.client_id',$client_id)
-        ->where("(group_id = $user_dtl->group_id or group_id is null)")
-        ->where('(dept_id = '.$user_dtl->department_id.' or dept_id=0 or dept_id is null)');
+        ->where("(group_id = $user_dtl->group_id or group_id is null)");
+        //->where('(dept_id = '.$user_dtl->department_id.' or dept_id=0 or dept_id is null)');
         
         if(!$new_user)
         {
             $this->db->where('forNewUser!=',1);
         }
         $coupons = $this->db->get()->result();
-        //var_dump($this->db->last_query());die();
+        //echo($this->db->last_query());die();
         $result = array();
         if($coupons && count($coupons) >0)
         {

@@ -154,6 +154,16 @@ h6 {
     width: 100%;
     z-index: 999999;
 }
+
+#transparent-loading{
+    background: url(../images/ajax-loader.gif) no-repeat scroll 50% 10% #1b1a1a38;
+    height: 100%;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 999999;
+}
 .noMarginLeft {
     margin-left: 0px !important;
 }
@@ -371,7 +381,7 @@ label.checkbox {
     border: none; text-align: center;
 }
 .has-feedback .form-control {
-    padding-right: 0px;
+    /*padding-right: 0px;*/
 }
 .form-control-feedback {
     top: 8px !important;

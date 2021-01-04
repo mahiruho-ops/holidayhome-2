@@ -98,6 +98,8 @@ $route['admin/logout'] = 'auth/logout';
 $route['logout/(:any)'] = 'auth/logout/$1';
 $route['register'] = 'auth/register';
 $route['forgot_password'] = 'auth/forgot_password';
+$route['admin/change_password'] = 'auth/change_password';
+
 
 
 // ===================  Start my projects

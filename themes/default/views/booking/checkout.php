@@ -204,6 +204,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                         <tr>
                             <td colspan="4" style="text-align: right !important;">
                                 Subtotal amount &nbsp;&nbsp;:
+                                <input type="hidden" id="total_amount_with_gst_coupon" value="<?=$total_room_price + $total_gst_price?>">
                             </td>
                             <td id="total_amount_td" class="text-right">0.00</td>
                             
@@ -429,8 +430,9 @@ $.fn.myFunction = function() {
     var array_data={};
     array_data['user_id'] = <?=$user_dtl->user_id?>;
     array_data['hotel_id']= <?=$hotel_id?>;
-    array_data['amount']= $("#total_amount").val();
+    array_data['amount']= $("#all_room_price").val();
     var jsonString = JSON.stringify(array_data);
+    $("#transparent-loading").fadeIn("slow");
     $.ajax({
         method:"POST",
         url:"<?=base_url('Ajax/check_coupon_for_user')?>",
@@ -438,12 +440,22 @@ $.fn.myFunction = function() {
         cache: false,
         success:function(res){
             $("#coupon").html(res);
+            var options = $('#coupon').find('option');
+            if(options.length > 1)
+            {
+                $("#coupon").val(options[1].value).trigger('change');
+            }
+            else
+            {
+                $("#transparent-loading").fadeOut("slow");
+            }
         }
     });
 }
 $.fn.coupon_charge_calculate = function(){
     var coupon_id = $("#coupon").val();
     if(coupon_id!=''){
+        $("#transparent-loading").fadeIn("slow");
         $.ajax({
             method:"POST",
             url:"<?=base_url('Ajax/check_coupon_by_id')?>",
@@ -463,29 +475,34 @@ $.fn.coupon_charge_calculate = function(){
                         $("#coupon_discount_amount_td").html(currencyFormat(parseFloat(res.maximumDiscount).toFixed(2)));
                     }
                 }
-                $("#total_amount_td").html(currencyFormat((parseFloat($("#all_room_price").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2)));
-                $("#total_amount").val((parseFloat($("#all_room_price").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
+                var total_amount_with_gst_coupon = parseFloat($("#all_room_price").val()) + parseFloat($('#gst_price').val())- parseFloat($("#coupon_discount_amount").val());
+                $("#total_amount_with_gst_coupon").val(total_amount_with_gst_coupon);
+                $("#total_amount_td").html(currencyFormat(total_amount_with_gst_coupon));
+                //$("#total_amount").val((parseFloat($("#all_room_price").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
                 $.fn.net_amount_calculation();
+                $("#transparent-loading").fadeOut("slow");
             }
         });
     }
     else{
-
+        var total_amount_with_gst_coupon = parseFloat($("#all_room_price").val()) + parseFloat($('#gst_price').val());
         $("#coupon_discount_amount").val("0.00");
         $("#coupon_discount_amount_td").html("0.00");
-        $("#total_amount_td").html((parseFloat($("#all_room_price").val()) - parseFloat($("#coupon_discount_amount").val())).toFixed(2));
+        $("#total_amount_with_gst_coupon").val(total_amount_with_gst_coupon);
+        $("#total_amount_td").html(currencyFormat(total_amount_with_gst_coupon));
+        $.fn.net_amount_calculation();
     }
 }
 
 $.fn.net_amount_calculation = function(){
-    var total_amount = parseFloat($("#all_room_price").val());
-    var gst = parseFloat($("#gst_price").val());
+    var total_amount = parseFloat($("#total_amount_with_gst_coupon").val());
+    //var gst = parseFloat($("#gst_price").val());
     var service_charge = parseFloat($("#total_tax_charge").val());
     var sd = $("#sd").val();
     sd = sd == "" || isNaN(sd) ? 0 : parseFloat(sd);
     // var additional_discount = $("#additional_discount").val();
     var additional_discount;
-    var bill_amount_td =parseFloat((total_amount + gst + service_charge).toFixed(2)); 
+    var bill_amount_td =parseFloat((total_amount + service_charge).toFixed(2)); 
     $("#bill_amount").val(bill_amount_td);
     $("#bill_amount_td").html(currencyFormat(bill_amount_td));
     var gross_amount = parseFloat((bill_amount_td + sd).toFixed(2));

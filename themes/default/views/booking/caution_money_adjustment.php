@@ -174,6 +174,15 @@
 							<?php
 							}
 						}
+						else
+						{
+						?>
+						<tr>
+							<td class="text-right">Deduction</td>
+							<td class="text-right"><?=$this->sma->formatMoney(0)?></td>
+						</tr>
+						<?php
+						}
 					?>
 					<tr>
 						<td class="text-right"><strong>Refundable amount</strong></td>
