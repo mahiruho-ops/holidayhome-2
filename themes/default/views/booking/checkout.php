@@ -467,7 +467,7 @@ $.fn.coupon_charge_calculate = function(){
                     $("#coupon_discount_amount_td").html(currencyFormat(parseFloat(res.discountValue).toFixed(2)));
                 }else{
                     var discount_val = (parseFloat($("#all_room_price").val()) * (parseFloat(res.discountValue) / 100)).toFixed(2);
-                    if(parseFloat(res.maximumDiscount) >= parseFloat(discount_val)){
+                    if(res.maximumDiscount==0 || parseFloat(res.maximumDiscount) >= parseFloat(discount_val)){
                         $("#coupon_discount_amount").val(parseFloat(discount_val).toFixed(2));
                         $("#coupon_discount_amount_td").html(currencyFormat(parseFloat(discount_val).toFixed(2)));
                     }else{

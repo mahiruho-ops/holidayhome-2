@@ -1050,7 +1050,7 @@ class Ajax extends CI_Controller
             }else{
                 $discount_type = $value->discountValue."%";
             }
-            echo'<option value="'.$value->couponId.'">'.$value->couponCode.' ('.$discount_type.', Max Discount - '.$value->maximumDiscount.')</option>';
+            echo'<option value="'.$value->couponId.'">'.$value->couponCode.' ('.$discount_type.', Max Discount - '.($value->maximumDiscount==0?"Unlimited":$value->maximumDiscount).')</option>';
         }
     }
     public function check_coupon_by_id(){
