@@ -206,13 +206,16 @@ class MY_Controller extends CI_Controller
     {
         if(!empty($dob))
         {
-            $timeInput = strtotime($dob);
+            $dob_dt = date_create_from_format($this->dateFormats['php_sdate'],$dob);
+            $years = date_diff($dob_dt,date_create('now'))->y;
+            //var_dump($this->dateFormats['php_sdate'],$dob,$dob_dt,date_create('now'),$years);die();
+            //$timeInput = strtotime($dob);
 
             //$dob_date = getdate($timeInput);
-            $years = round((time()-$timeInput)/(3600*24*365.25));
+            //$years = round((time()-$timeInput)/(3600*24*365.25));
             if($years >= 18)
             {
-                return date('Y-m-d',$timeInput);
+                return date_format($dob_dt,'Y-m-d');
             }
             else
             {

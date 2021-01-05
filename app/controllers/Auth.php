@@ -581,7 +581,8 @@ class Auth extends MY_Controller
         $this->form_validation->set_rules('group', lang("group"), 'trim|required');
         $this->form_validation->set_rules('pincode', 'pincode', 'numeric|exact_length[6]');
         $this->form_validation->set_rules('d_o_b', 'Date of Birth', 'callback_dob_check');
-        if ($this->form_validation->run() == true) {
+        $validation_check = $this->form_validation->run();
+        if ($validation_check) {
 
             $username = strtolower($this->input->post('username'));
             $email = strtolower($this->input->post('email'));
@@ -610,7 +611,7 @@ class Auth extends MY_Controller
             $active = $this->input->post('status');
             //var_dump($hotels);die();
         }
-        if ($this->form_validation->run() == true && $this->ion_auth->register($username, $password, $email, $additional_data, $active, $notify,$hotels)) {
+        if ($validation_check && $this->ion_auth->register($username, $password, $email, $additional_data, $active, $notify,$hotels)) {
 
             $this->session->set_flashdata('message', $this->ion_auth->messages());
             redirect("auth/users");
