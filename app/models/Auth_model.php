@@ -426,6 +426,7 @@ class Auth_model extends CI_Model
             $data = array(
                 'password' => $hashed_new_password,
                 'remember_code' => NULL,
+                'password_update_date'=>date("Y-m-d")
             );
 
             $this->trigger_events('extra_where');
