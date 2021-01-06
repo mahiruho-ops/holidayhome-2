@@ -21,15 +21,15 @@ class Profile extends MY_Controller
     }
     function logout()
     {
-        // if ( ! $this->loggedIn) {
-        //     redirect('login');
+        if ( ! $this->loggedIn) {
+            redirect('login');
+        }
+        // if($this->session->userdata('group_id')=='5' || $this->session->userdata('group_id')=='3'){
+        //     $redirect=site_url();
         // }
-        if($this->session->userdata('group_id')=='5' || $this->session->userdata('group_id')=='3'){
-            $redirect=site_url();
-        }
-        else{
-            $redirect='admin/login/';
-        }
+        // else{
+        //     $redirect='admin/login/';
+        // }
         $logout = $this->ion_auth->logout();
         $this->session->set_flashdata('message', $this->ion_auth->messages());
 

@@ -706,6 +706,7 @@ class Sma
 
     public function logoutEmployeeExternal()
     {
+        return true;
         if($this->loggedIn)
         {
             if($this->session->userdata('group_id')==3 || $this->session->userdata('group_id')==5)

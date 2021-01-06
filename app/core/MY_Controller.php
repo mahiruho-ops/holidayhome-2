@@ -69,11 +69,20 @@ class MY_Controller extends CI_Controller
             $this->Owner = $this->Admin;
             $this->Client_id = $this->helper->decrypt_sha1($this->session->userdata('client_id'));
             
-            if (!$this->Admin) {
-                $gp = $this->check_permission();
-                // $this->GP = $gp[0];
-                // $this->data['GP'] = $gp[0];
+            if($this->Admin || $this->m == 'welcome' || ($this->m=='auth' && $this->v == 'logout'))
+            {
+
             }
+            else
+            {
+                $gp = $this->check_permission();
+            }
+
+            // if (!$this->Admin && $this->m != 'welcome') {
+            //     $gp = $this->check_permission();
+            //     // $this->GP = $gp[0];
+            //     // $this->data['GP'] = $gp[0];
+            // }
             
             
             $this->load->language('calendar');
@@ -122,11 +131,11 @@ class MY_Controller extends CI_Controller
     {
         if ($this->session->userdata('user_id') != '') {
             $user_type = $this->session->userdata('group_id');
-            
-            if($user_type==3 || $user_type==5)
-            {
-                redirect(base_url('logout'));
-            }
+            //var_dump($this->ion_auth->in_group('member'));die();
+            // if($this->ion_auth->in_group('member'))
+            // {
+            //     redirect(base_url('admin/logout'));
+            // }
            
             if ($this->Owner || $this->Admin) {
             } else {
@@ -139,15 +148,18 @@ class MY_Controller extends CI_Controller
                         return true;
                     } else {
                         $this->session->set_flashdata('warning', lang('access_denied'));
-                        return redirect($_SERVER['HTTP_REFERER']);
+                        // return redirect($_SERVER['HTTP_REFERER']);
+                        return redirect('welcome');
                     }
                 } else {
-                    return redirect($_SERVER['HTTP_REFERER']);
+                    return redirect('welcome');
+                    // return redirect($_SERVER['HTTP_REFERER']);
                 }
             }
-        } else {
-            redirect(base_url('admin/login'));
         }
+        //  else {
+        //     redirect(base_url('admin/login'));
+        // }
     }
     public function check_menu_url($url_val, $user_id)
     {

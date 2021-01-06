@@ -15,7 +15,7 @@ class Auth extends MY_Controller
         $this->form_validation->set_error_delimiters($this->config->item('error_start_delimiter', 'ion_auth'), $this->config->item('error_end_delimiter', 'ion_auth'));
         $this->load->model('auth_model');
         $this->load->library('ion_auth');
-        $this->sma->logoutEmployeeExternal();
+        //$this->sma->logoutEmployeeExternal();
     }
 
     function index()
@@ -230,7 +230,7 @@ class Auth extends MY_Controller
         if ($this->Settings->captcha) {
             $this->form_validation->set_rules('captcha', lang('captcha'), 'required|callback_captcha_check');
         }
-
+        //var_dump($this->form_validation->run(),$_POST,$_SESSION);die();
         if ($this->form_validation->run() == true) {
 
             $remember = (bool)$this->input->post('remember');
@@ -243,9 +243,9 @@ class Auth extends MY_Controller
                         redirect('admin/logout');
                     }
                 }
-
+                //var_dump($this->ion_auth->in_group('member'));die();
                 if ($this->ion_auth->in_group('member')) {
-                    redirect('auth/logout/1');
+                    redirect('auth/logout');
                 }
                 $this->session->set_flashdata('message', $this->ion_auth->messages());
                 // if($this->session->userdata('group_id')=='5' || $this->session->userdata('group_id')=='3'){
@@ -353,12 +353,16 @@ class Auth extends MY_Controller
 
     function logout($m = NULL)
     {
-        if($this->session->userdata('group_id')=='5' || $this->session->userdata('group_id')=='3'){
-            $redirect=site_url();
-        }
-        else{
+//        var_dump(is_set($_POST) && !empty($_POST));die();
+        if(isset($_POST) && !empty($_POST))
+            $_POST = [];
+        // if($this->session->userdata('group_id')=='5' || $this->session->userdata('group_id')=='3'){
+        //     $redirect=site_url();
+        // }
+        // else{
             $redirect='admin/login/';
-        }
+        // }
+        //var_dump($redirect);die();
         $logout = $this->ion_auth->logout();
         $this->session->set_flashdata('message', $this->ion_auth->messages());
 
@@ -653,8 +657,8 @@ class Auth extends MY_Controller
         }
         $this->form_validation->set_rules('pincode', 'pincode', 'numeric|exact_length[6]');
         $this->form_validation->set_rules('d_o_b', 'Date of Birth', 'callback_dob_check');
-        
-        if ($this->form_validation->run() === TRUE) {
+        $validation_check = $this->form_validation->run();
+        if ($validation_check === TRUE) {
            
             if ($this->Admin) {
                 $data = array(
@@ -703,7 +707,7 @@ class Auth extends MY_Controller
 
         }
 
-        if ($this->form_validation->run() === TRUE && $this->ion_auth->update($user->id, $data)) {
+        if ($validation_check === TRUE && $this->ion_auth->update($user->id, $data)) {
             $this->session->set_flashdata('message', lang('user_updated'));
             // redirect("auth/profile/" . $id);
             redirect('admin/users');
