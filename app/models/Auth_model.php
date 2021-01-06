@@ -1752,6 +1752,7 @@ class Auth_model extends CI_Model
 
     public function check_menu_url_id($url,$user_id)
     {
+        //var_dump($url);die();
         $get_url = $url;
         $exp_url = explode("/", $get_url);
         if($get_url){
@@ -1777,8 +1778,8 @@ class Auth_model extends CI_Model
     {
         if(!empty($menu) && !empty($submenu))
         {
-            $user_group = $this->Site->getUserGroup($user_id);
-            $this->dn->where('menu_id',$menu)
+            $user_group = $this->site->getUserGroup($user_id);
+            $this->db->where('menu_id',$menu)
             ->where('submenu_id',$submenu)
             ->where('group_id',$user_group->id);
             $row = $this->db->count_all_results('group_permission');

@@ -1,5 +1,5 @@
 <?php
-	echo form_open('Booking_Controller/checkout_payment');
+	echo form_open('admin/booking/startpayment');
 	$is_management = false;
 	foreach ($booking_data['room'] as $room_category_id => &$room_category) {
 		if(count($room_category['room_id']) > 0)
@@ -208,7 +208,7 @@
             		if($goForApproval)
             		{
         			?>
-    				<button class="pull-right btn btn-warning" type="submit" formaction="<?=base_url('Booking_Controller/generate_approval_request')?>">Send for approval</button>
+    				<button class="pull-right btn btn-warning" type="submit" formaction="<?=base_url('admin/booking/generate_approval_request')?>">Send for approval</button>
         			<?php
             		}else
             		{

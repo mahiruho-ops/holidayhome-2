@@ -18,7 +18,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
 </div>
 <?=form_close()?>
 <?php
-    echo form_open("Booking_Controller/final_review", 'id="action-form" data-toggle = "validator"');
+    echo form_open("admin/booking/finalstep", 'id="action-form" data-toggle = "validator"');
     echo form_hidden("hotel_id",$hotel_id);
     echo form_hidden("checkin_date",$checkin_date);
     echo form_hidden("checkout_date",$checkout_date);

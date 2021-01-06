@@ -20,7 +20,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
 <?php
 	if(count($hotel['room_types']) > 0)
     {
-	    echo form_open('Booking_Controller/checkout', 'id="hotel-form" data-toggle = "validator" method="GET"');
+	    echo form_open('admin/booking/step1', 'id="hotel-form" data-toggle = "validator" method="GET"');
 	    echo form_hidden('hotel_id',$hotel_id);
 	    echo form_hidden('checkin',$checkInDate);
 	    echo form_hidden('checkout',$checkOutDate);

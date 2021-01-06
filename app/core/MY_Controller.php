@@ -142,8 +142,9 @@ class MY_Controller extends CI_Controller
                 $user_id = $this->session->userdata('user_id');
                 $url = uri_string();
                 if (!empty($url)) {
+                    //var_dump($url);die();
                    // $this->load->model("Auth_model");
-                    $row = $this->Auth_model->check_menu_url_id($url_val, $user_id);
+                    $row = $this->Auth_model->check_menu_url_id($url, $user_id);
                     if ($row > 0) {
                         return true;
                     } else {
