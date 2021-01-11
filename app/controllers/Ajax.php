@@ -859,7 +859,7 @@ class Ajax extends CI_Controller
     {
         $term = $this->input->get('term');
         $limit = $this->input->get('limit');
-        
+        //var_dump($term,$limit);die();
         $users = $this->Site->searchUser($term,$limit);
         echo json_encode($users);
     }

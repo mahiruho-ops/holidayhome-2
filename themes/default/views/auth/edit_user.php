@@ -1,7 +1,7 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
 <div class="box">
     <div class="box-header">
-        <h2 class="blue"><i class="fa-fw fa fa-users"></i><?= lang('edit_user_heading'); ?></h2>
+        <h2 class="blue"><i class="fa-fw fa fa-users"></i><?= lang('edit_user_heading'); ?>hi</h2>
     </div>
     <div class="box-content">
         <div class="row">

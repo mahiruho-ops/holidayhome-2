@@ -1,7 +1,16 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 ?>
     <?php
-    echo form_open_multipart('', 'id="action-form" data-toggle = "validator"');
+    if(!empty($_POST))
+    {
+        $other_charges_applicable = (isset($_POST['other_charges']) ? true : false);    
+    }
+    else
+    {
+
+        $other_charges_applicable = (isset($_POST['other_charges']) ? true : (count($get_hotel->other_charges) > 0 ? true : false));
+    }
+    echo form_open_multipart('', 'id="hotel-form" data-toggle = "validator"');
     echo form_hidden('id',$id);
     echo form_hidden("img");
     echo form_hidden('img_id');
@@ -285,17 +294,17 @@
                             </td>
                             <td>
                                 <div class="form-group">
-                                    <input type="text" id="category_adult<?=$category->id?>"name="hotel_category[<?=$category->id?>][adult_capacity]" value="<?=set_value('hotel_category[' . $category->id . ']')?set_value('hotel_category[' . $category->id . ']'):$category->adult_capacity?>" class="form-control roomType text-right" required <?=$disabled?>>
+                                    <input type="text" id="category_adult<?=$category->id?>"name="hotel_category[<?=$category->id?>][adult_capacity]" value="<?=set_value('hotel_category[' . $category->id . '][adult_capacity]',$category->adult_capacity)?>" class="form-control roomType text-right" required <?=$disabled?>>
                                 </div>
                             </td>
                             <td>
                                 <div class="form-group">
-                                    <input type="text" id="category_child<?=$category->id?>" name="hotel_category[<?=$category->id?>][child_capacity]" value="<?=set_value('hotel_category[' . $category->id . ']')?set_value('hotel_category[' . $category->id . ']'):$category->child_capacity?>" class="form-control roomType text-right" required <?=$disabled?>>
+                                    <input type="text" id="category_child<?=$category->id?>" name="hotel_category[<?=$category->id?>][child_capacity]" value="<?=set_value("hotel_category[$category->id][child_capacity]",$category->child_capacity)?>" class="form-control roomType text-right" required <?=$disabled?>>
                                 </div>
                             </td>
                             <td>
                                 <div class="form-group">
-                                    <input type="text" id="category_price<?=$category->id?>"name="hotel_category[<?=$category->id?>][price]" value="<?=set_value('hotel_category[' . $category->id . ']')?set_value('hotel_category[' . $category->id . ']'):$category->categoryPrice?>" class="form-control roomType text-right" required <?=$disabled?>>
+                                    <input type="text" id="category_price<?=$category->id?>"name="hotel_category[<?=$category->id?>][price]" value="<?=set_value("hotel_category[$category->id][price]",$category->categoryPrice)?>" class="form-control roomType text-right" required <?=$disabled?>>
                                 </div>
                             </td>
                         </tr>
@@ -344,7 +353,7 @@
                                     <?=$amenity->amenity_name?></label></td>
                             <td><input type="text" id="amenity<?=$amenity->id?>"
                                     name="amenity_description[<?=$amenity->id?>]"
-                                    value="<?=set_value('amenity_description[' . $amenity->id . ']')?set_value('amenity_description[' . $amenity->id . ']'):$amenity->amenityDescription?>"
+                                    value="<?=set_value('amenity_description[' . $amenity->id . ']',$amenity->amenityDescription)?>"
                                     class="form-control" <?=$disabled?>/></td>
                         </tr>
                         <?php
@@ -361,17 +370,176 @@
                     </tbody>
                 </table>
             </div>
+            <div class="col-sm-12">
+                <div class="checkbox">
+                    <label><input type="checkbox" name="other_charges_applicable" value="1" <?=set_checkbox('other_charges_applicable','1',$other_charges_applicable)?> id="other_charges_checkbox" /> Addition Tax and Charges applicable</label>
+                </div>
+            </div>
+            <div class="col-sm-12" style="max-height:258px;overflow:auto">
+                <table class="table table-bordered  table-condensed" id="other_charges_table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Value</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php
+                            $other_charges = isset($_POST['other_charges']) ? $_POST['other_charges'] : $get_hotel->other_charges;
+                            // var_dump($other_charges);
+                            if(count($other_charges) > 0)
+                            {
+                                $i = 0;
+                                foreach ($other_charges as $other_charge) 
+                                {
+                                ?>
+                                <tr>
+                                    <td>
+                                        <div class="form-group">
+                                            <input type="text" list="other_charges_list" name="other_charges[<?=$i?>][name]" id="other_charges_<?=$i?>_name" class="form-control" value="<?=$other_charge['name']?>"  required <?=($other_charges_applicable ? '' : 'disabled')?>>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="form-group">
+                                            <select name="other_charges[<?=$i?>][type]" id="other_charges_<?=$i?>_type" class="form-control" required <?=($other_charges_applicable ? '' : 'disabled')?> >
+                                                <option value="">Select type</option>
+                                                <option value="flat" <?=$other_charge['type']=='flat' ? 'selected' : ''?>>Flat</option>
+                                                <option value="percent" <?=$other_charge['type']=='percent' ? 'selected' : ''?>>Percent</option>
+                                            </select>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="form-group">
+                                            <input type="text" name="other_charges[<?=$i?>][value]" id="other_charges_<?=$i?>_value" value="<?=$other_charge['value']?>" class="form-control" required min="0" <?=($other_charges_applicable ? '' : 'disabled')?> >
+                                        </div>
+                                    </td>
+                                    <?php
+                                        if($i == 0)
+                                        {
+                                        ?>
+                                        <td width="15px" class="text-center">
+                                            <button type="button" class="btn btn-default add-row" <?=($other_charges_applicable ? '' : 'disabled')?> ><i class="fa fa-plus"></i></button>
+                                        </td>
+                                        <?php
+                                        }
+                                        else
+                                        {
+                                        ?>
+                                        <td width="15px" class="text-center">
+                                            <button type="button" class="btn btn-default remove-row" <?=($other_charges_applicable ? '' : 'disabled')?> ><i class="fa fa-minus"></i></button>
+                                        </td>
+                                        <?php
+                                        }
+                                    ?>
+                                    
+                                </tr>
+                                <?php
+                                $i++;
+                                }
+                            }
+                            else
+                            {
+                            ?>
+                                <tr>
+                                    <td>
+                                        <div class="form-group">
+                                            <input type="text" list="other_charges_list" name="other_charges[0][name]" id="other_charges_0_name" class="form-control" required disabled>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="form-group">
+                                            <select name="other_charges[0][type]" id="other_charges_0_type" class="form-control" required disabled>
+                                                <option value="">Select type</option>
+                                                <option value="flat">Flat</option>
+                                                <option value="percent">Percent</option>
+                                            </select>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="form-group">
+                                            <input type="text" name="other_charges[0][value]" id="other_charges_0_value" class="form-control" required min="0" disabled>
+                                        </div>
+                                    </td>
+                                    <td width="15px" class="text-center">
+                                        <button type="button" class="btn btn-default add-row" disabled><i class="fa fa-plus"></i></button>
+                                    </td>
+                                </tr>
+                            <?php
+                            }
+                        ?>
+                    </tbody>
+                </table>
+            </div>
             <div class="col-lg-12">
                 <button type="submit" class="btn btn-primary mt-5">Submit</button>
             </div>
         </div>
     </div>
 </div>
+
 <?= form_close() ?>
-
+<table id="dummy_other_charges_table" class="hide">
+    <tr>
+        <td>
+            <div class="form-group">
+                <input type="text" list="other_charges_list" name="other_charges[#i#][name]" id="other_charges_#i#_name" class="form-control" required>
+            </div>
+        </td>
+        <td>
+            <div class="form-group">
+                <select name="other_charges[#i#][type]" id="other_charges_#i#_type" class="skip form-control" required>
+                    <option value="">Select type</option>
+                    <option value="flat">Flat</option>
+                    <option value="percent">Percent</option>
+                </select>
+            </div>
+        </td>
+        <td>
+            <div class="form-group">
+                <input type="text" name="other_charges[#i#][value]" id="other_charges_#i#_value" class="form-control" required min="0">
+            </div>
+        </td>
+        <td width="15px" class="text-center">
+            <button type="button" class="btn btn-default remove-row"><i class="fa fa-minus"></i></button>
+        </td>
+    </tr>
+</table>
+<datalist id="other_charges_list">
+  <option value="Convenience Fee">
+  <option value="Service Charge">
+</datalist>
 <script>
-
+var other_charges_count = <?=count($other_charges)?>;
 $(document).ready(function(){
+    $(".add-row").click(function(){
+        var tr = $("#dummy_other_charges_table tbody").html();
+        tr = tr.replace(/#i#/g,other_charges_count + 1);
+        tr = $(tr);
+        tr.find('select').select2();
+        $("#other_charges_table tbody").append(tr);
+        other_charges_count ++;
+        $.each(tr.find('input[name], select[name]'),function(){
+            $('#hotel-form').bootstrapValidator('addField', $(this))
+        });
+    });
+    $('#other_charges_table').on('click','.remove-row',function(){
+        var tr = $(this).closest('tr');
+        $.each(tr.find('input[name], select[name]'),function(){
+            $('#hotel-form').bootstrapValidator('removeField', $(this))
+        });
+        tr.remove();
+    });
+
+    $("#other_charges_checkbox").on('ifToggled',function(){
+        $.each($("#other_charges_table").find('input[name], select[name]'), function(){
+            $('#hotel-form').bootstrapValidator('updateStatus',$(this),'NOT_VALIDATED');
+        });
+        $("#other_charges_table").find('input,select,button').prop('disabled',!$(this).is(':checked'));
+    });
+
+
     $('.time').datetimepicker({
         format: 'hh:ii' ,
         fontAwesome: true, 

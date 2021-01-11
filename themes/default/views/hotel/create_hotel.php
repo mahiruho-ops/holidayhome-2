@@ -1,7 +1,7 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 ?>
 <?php
-    echo form_open_multipart('', 'id="action-form" data-toggle = "validator"');
+    echo form_open_multipart('', 'id="hotel-form" data-toggle = "validator"');
 ?>
 
 <style type="text/css">
@@ -345,6 +345,53 @@
                     </tbody>
                 </table>
             </div>
+            <div class="col-sm-12">
+                <h4>Additional Tax and Charges</h4>
+                <hr class="seperator" />
+            </div>
+            <div class="col-sm-12">
+                <div class="checkbox">
+                    <label><input type="checkbox" name="other_charges_applicable" value="1" id="other_charges_checkbox" /> Addition Tax and Charges applicable</label>
+                </div>
+            </div>
+            <div class="col-sm-12" style="max-height:258px;overflow:auto">
+                <table class="table table-bordered  table-condensed" id="other_charges_table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Value</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="form-group">
+                                    <input type="text" list="other_charges_list" name="other_charges[0][name]" id="other_charges_0_name" class="form-control" required disabled>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="form-group">
+                                    <select name="other_charges[0][type]" id="other_charges_0_type" class="form-control" required disabled>
+                                        <option value="">Select type</option>
+                                        <option value="flat">Flat</option>
+                                        <option value="percent">Percent</option>
+                                    </select>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="form-group">
+                                    <input type="text" name="other_charges[0][value]" id="other_charges_0_value" class="form-control" required min="0" disabled>
+                                </div>
+                            </td>
+                            <td width="15px" class="text-center">
+                                <button type="button" class="btn btn-default add-row" disabled><i class="fa fa-plus"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
             <div class="col-lg-12">
                 <button type="submit" class="btn btn-primary">Submit</button>
                 <button type="reset" class="btn btn-info reset">Reset</button>
@@ -354,11 +401,69 @@
     </div>
 </div>
 <?= form_close() ?>
-
+<table id="dummy_other_charges_table" class="hide">
+    <tr>
+        <td>
+            <div class="form-group">
+                <input type="text" list="other_charges_list" name="other_charges[#i#][name]" id="other_charges_#i#_name" class="form-control" required>
+            </div>
+        </td>
+        <td>
+            <div class="form-group">
+                <select name="other_charges[#i#][type]" id="other_charges_#i#_type" class="skip form-control" required>
+                    <option value="">Select type</option>
+                    <option value="flat">Flat</option>
+                    <option value="percent">Percent</option>
+                </select>
+            </div>
+        </td>
+        <td>
+            <div class="form-group">
+                <input type="text" name="other_charges[#i#][value]" id="other_charges_#i#_value" class="form-control" required min="0">
+            </div>
+        </td>
+        <td width="15px" class="text-center">
+            <button type="button" class="btn btn-default remove-row"><i class="fa fa-minus"></i></button>
+        </td>
+    </tr>
+</table>
+<datalist id="other_charges_list">
+  <option value="Convenience Fee">
+  <option value="Service Charge">
+</datalist>
 <!-- <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
 <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script> -->
 <script>
+    var other_charges_count = 0;
 $(document).ready(function() {
+
+    $(".add-row").click(function(){
+        var tr = $("#dummy_other_charges_table tbody").html();
+        tr = tr.replace(/#i#/g,other_charges_count + 1);
+        tr = $(tr);
+        tr.find('select').select2();
+        $("#other_charges_table tbody").append(tr);
+        other_charges_count ++;
+        $.each(tr.find('input[name], select[name]'),function(){
+            $('#hotel-form').bootstrapValidator('addField', $(this))
+        });
+    });
+    $('#other_charges_table').on('click','.remove-row',function(){
+        var tr = $(this).closest('tr');
+        $.each(tr.find('input[name], select[name]'),function(){
+            $('#hotel-form').bootstrapValidator('removeField', $(this))
+        });
+        tr.remove();
+    });
+
+    $("#other_charges_checkbox").on('ifToggled',function(){
+        $.each($("#other_charges_table").find('input[name], select[name]'), function(){
+            $('#hotel-form').bootstrapValidator('updateStatus',$(this),'NOT_VALIDATED');
+        });
+        $("#other_charges_table").find('input,select,button').prop('disabled',!$(this).is(':checked'));
+    });
+
+
     $('.time').datetimepicker({
         format: 'hh:ii' ,
         fontAwesome: true, 

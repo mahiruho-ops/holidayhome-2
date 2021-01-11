@@ -2,6 +2,23 @@
 
 echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "validator"');
 ?>
+<!-- <style type="text/css">
+    .input-group{
+        display: flex;
+    align-items: center;
+    }
+    .input-group-addon{
+            width: auto;
+    padding: 6px 8px;
+    }
+    .select2-selection.select2-selection--single{
+        border-radius: 0;
+    }
+    .input-group-btn button{
+        padding: 3px 8px;
+        border-radius: 0px 3px 3px 0px !important;
+    }
+</style> -->
 <div class="panel panel-success">
     <div class="panel-heading">
         <h4 class="panel-title">
@@ -33,7 +50,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
     <label for="customer_id" class="sr-only">Customer</label>
     <div class="input-group">
         <div class="input-group-addon">Customer</div>
-        <input type="text" name="user[user_id]" id="customer_id" value="" class="form-control" placeholder="Select a customer" required="">
+        <input type="text" name="user[user_id]" id="customer_id" value="" class="form-control" data-placeholder="Select customer" required="">
         <!-- <select name="user[user_id]" id="user_id" class="form-control" data-placeholder="Select User" autofocus required>
             <option value="">Select User or Create a new one</option>
             <option value="0">New</option>

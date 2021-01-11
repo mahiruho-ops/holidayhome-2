@@ -3,7 +3,7 @@
 <div class="box">
 	<div class="box-header">
 		<h2 class="blue">
-			<?="{$this->sma->hrsd($booking->from_date)} to {$this->sma->hrsd($booking->to_date)} | <strong>$booked_for->fullName</strong> | $hotel->hotel_name | $booking->status"?>
+			<?="{$this->sma->hrsd($booking->from_date)} to {$this->sma->hrsd($booking->to_date)} | <strong>$booked_for->fullName</strong> | $hotel->hotel_name | $booking->status | ". ucfirst($booking->booking_type)?>
 		</h2>
 	</div>
 	<div class="box-content">
@@ -26,14 +26,15 @@
             <div class="col-md-6">
             	<div class="row">
             		<div class="col-sm-6">
-            			<h3 class="header">
+            			<?php $this->load->view($this->theme . 'customer',array('user_dtl'=>$booked_for))?>
+            			<!-- <h3 class="header">
 		                    Booking For : <?="$booked_for->first_name $booked_for->last_name"?>
 		                </h3>
 		                <address>
 		                    <?=$booked_for->address?><br>
 		                    <?=$booked_for->cityName . ", " .  $booked_for->stateName . ", Pin - " . $booked_for->pincode?><br>
 		                    <abbr title="Phone">P:</abbr> <?=$booked_for->phone?>
-		                </address>
+		                </address> -->
             		</div>
             		<div class="col-sm-6">
             			<?php
@@ -109,16 +110,16 @@
 							<td class="text-right"><?=$booking->additional_tax?></td>
 						</tr>
 						<tr>
+							<td colspan="3" style="text-align: right !important;">Caution Money</td>
+							<td class="text-right"><?=$booking->sd?></td>
+						</tr>
+						<tr>
 							<td colspan="3" style="text-align: right !important;">Coupon Discount</td>
 							<td class="text-right"><?=$booking->coupon_discount?></td>
 						</tr>
 						<tr>
 							<td colspan="3" style="text-align: right !important;">Additional Discount</td>
 							<td class="text-right"><?=$booking->discount_amount?></td>
-						</tr>
-						<tr>
-							<td colspan="3" style="text-align: right !important;">SD</td>
-							<td class="text-right"><?=$booking->sd?></td>
 						</tr>
 						<tr>
 							<td colspan="3" style="text-align: right !important;">Gross Amount</td>
@@ -302,9 +303,12 @@
 		<?php
 		}
 		if($booking->status!="Incomplete"){
+			?>
+			<a href="<?=AUTHOR_URL."booking/invoice?id=".$id?>" class="btn btn-primary">View Invoice</a>
+			<?php
 			if($booking->status=="CheckOut"){
 		?>
-			<a href="<?=AUTHOR_URL."booking/invoice?id=".$id?>" class="btn btn-primary">View Invoice</a>
+			
 			<a href="<?=AUTHOR_URL."booking/sd-adjustment?id=".$id?>" class="btn btn-primary">SD Adjustment</a>
 		<?php
 			}else{
@@ -346,11 +350,13 @@
 						//}
 		
 					}elseif ($booking->status == 'Waiting for approval') {
-		?>
+						if($this->Admin){
+		?>	
 						<a href="<?=AUTHOR_URL."booking/reject?id=".$id?>" class="btn btn-danger" data-toggle="modal" data-target="#myModal">Reject Booking</a>
 						<a href="<?=AUTHOR_URL."booking/approve?id=".$id?>" class="btn btn-primary">Approve</a>
 		<?php
 					}
+				}
 					else{
 		?>
 						<!-- <a href="<?=AUTHOR_URL."booking/extraCharge?id=".$id."&order_id=".$booking->order_id?>" class="btn btn-primary">Extra Exp</a> -->

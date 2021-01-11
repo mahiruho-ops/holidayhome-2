@@ -142,7 +142,7 @@ class Auth extends MY_Controller
             $this->session->set_flashdata('warning', "User does not exist.");
             redirect('admin/users');
         }
-        $groups = $this->site->getGroups(1);;
+        $groups = $this->site->getGroups();;
         $user->d_o_b = $user->d_o_b == "0000-00-00"?"" : $this->sma->hrsd($user->d_o_b);
         $this->data['csrf'] = $this->_get_csrf_nonce();
         $this->data['user'] = $user;
@@ -580,7 +580,8 @@ class Auth extends MY_Controller
 
         $this->data['title'] = "Create User";
         $this->form_validation->set_rules('username', lang("username"), 'trim|is_unique[users.username]');
-        $this->form_validation->set_rules('email', lang("email"), 'trim|is_unique[users.email]');
+        // $this->form_validation->set_rules('email', lang("email"), 'trim|is_unique[users.email]');
+        $this->form_validation->set_rules('email', lang("email"), 'trim');
         $this->form_validation->set_rules('status', lang("status"), 'trim|required');
         $this->form_validation->set_rules('group', lang("group"), 'trim|required');
         $this->form_validation->set_rules('pincode', 'pincode', 'numeric|exact_length[6]');
@@ -613,6 +614,7 @@ class Auth extends MY_Controller
             );
             
             $active = $this->input->post('status');
+            $hotels = $this->input->post('hotel_id')?$this->input->post('hotel_id'):array();
             //var_dump($hotels);die();
         }
         if ($validation_check && $this->ion_auth->register($username, $password, $email, $additional_data, $active, $notify,$hotels)) {
@@ -652,15 +654,21 @@ class Auth extends MY_Controller
         if ($user->username != $this->input->post('username')) {
             $this->form_validation->set_rules('username', lang("username"), 'trim|is_unique[users.username]');
         }
-        if ($user->email != $this->input->post('email')) {
-            $this->form_validation->set_rules('email', lang("email"), 'trim|is_unique[users.email]');
-        }
+        $this->form_validation->set_rules('email', lang("email"), 'trim');
         $this->form_validation->set_rules('pincode', 'pincode', 'numeric|exact_length[6]');
         $this->form_validation->set_rules('d_o_b', 'Date of Birth', 'callback_dob_check');
+
+        if ($this->Admin && $this->session->userdata('user_id') != $id) {
+            if ($this->input->post('password')) {
+                $this->form_validation->set_rules('password', lang('edit_user_validation_password_label'), 'required|min_length[8]|max_length[25]|matches[password_confirm]');
+                $this->form_validation->set_rules('password_confirm', lang('edit_user_validation_password_confirm_label'), 'required');
+                
+            }
+        }
         $validation_check = $this->form_validation->run();
         if ($validation_check === TRUE) {
            
-            if ($this->Admin) {
+            if ($this->Admin && $this->session->userdata('user_id') != $id) {
                 $data = array(
                     'first_name' => $this->input->post('first_name'),
                     'last_name' => $this->input->post('last_name'),
@@ -669,7 +677,7 @@ class Auth extends MY_Controller
                     'email'=>strtolower($this->input->post('email')),
                     'gender' => $this->input->post('gender'),
                     'group_id' => $this->input->post('group') ? $this->input->post('group') : '2',
-                	'department_id' => empty($this->input->post('department_id'))?0:$this->input->post('department_id'),
+                	//'department_id' => empty($this->input->post('department_id'))?0:$this->input->post('department_id'),
                     'city'=>$this->input->post('city'),
                     'state'=>$this->input->post('state'),
                     'pincode'=>$this->input->post('pincode'),
@@ -697,10 +705,8 @@ class Auth extends MY_Controller
                     'd_o_b'=>$this->input->post('d_o_b'),
                 );
             }
-            if ($this->Admin) {
+            if ($this->Admin && $this->session->userdata('user_id') != $id) {
                 if ($this->input->post('password')) {
-                    $this->form_validation->set_rules('password', lang('edit_user_validation_password_label'), 'required|min_length[8]|max_length[25]|matches[password_confirm]');
-                    $this->form_validation->set_rules('password_confirm', lang('edit_user_validation_password_confirm_label'), 'required');
                     $data['password'] = $this->input->post('password');
                 }
             }

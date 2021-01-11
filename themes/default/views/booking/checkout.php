@@ -59,7 +59,8 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                 </div>
             </div>
             <div class="col-md-6">
-                <h3 class="header">
+                <?php $this->load->view($this->theme . 'customer',array('user_dtl'=>$user_dtl))?>
+               <!--  <h3 class="header">
                     Booking For : <?="$user_dtl->first_name $user_dtl->last_name"?><?php
                     if($user_dtl->is_management){
                     ?>
@@ -72,7 +73,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                     <?=$user_dtl->address?><br>
                     <?=$user_dtl->cityName . ", " .  $user_dtl->stateName . ", Pin - " . $user_dtl->pincode?><br>
                     <abbr title="Phone">P:</abbr> <?=$user_dtl->phone?>
-                </address>
+                </address> -->
                 
             </div>
             <div class="col-sm-12">
@@ -135,7 +136,8 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                     <?=$room_dtl_value->categoryname?> x <?=$room_dtl_value->roomCount?> <b>Room(s)</b> For <?=($diff->days==0?1:$diff->days)?> Night(s)
                                 </td>
                                 <td>
-                                    <select class="form-control room" name="room[<?=$room_dtl_key?>][room_id][]" id="room_<?=$room_dtl_key?>" multiple>
+                                    <div class="form-group">
+                                    <select class="form-control room" data-maximum-selection-length="<?=$room_dtl_value->roomCount?>" name="room[<?=$room_dtl_key?>][room_id][]" id="room_<?=$room_dtl_key?>" multiple required>
                                         <?php
                                             $not_select_room = array();
                                             foreach ($room_dtl_value->room as $room_key => $room_value) {
@@ -149,7 +151,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                             }
                                         ?>
                                     </select>
-
+</div>
                                 </td>
                                 <td class="text-right">
                                     <input type="hidden" name="room[<?=$room_dtl_key?>][not_select_room]" value="<?=implode($not_select_room,',')?>">
@@ -249,7 +251,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                         </tr>
                         <tr>
                             <td colspan="4" style="text-align: right !important;">
-                                Security deposit(<?=$total_room_count?> room(s)) &nbsp;&nbsp;:
+                                Caution Money(<?=$total_room_count?> room(s)) &nbsp;&nbsp;:
                             </td>
                             <td class="text-right">
                                 <input type="hidden" name="sd"  id="sd" min="0" class="form-control text-right" value="<?=$this->sma->formatDecimal($hotel_detail['caution_money'] * $total_room_count,2)?>" readonly>
@@ -306,14 +308,8 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                     <select name="payment_mode" id="payment_mode" class="form-control" required>
                                         <option value="">Select Payment Mode</option>
                                         <!-- <option value="pay_through_link">Send Payment Link</option> -->
-                                        <?php
-                                            if($loggedInUser->allow_cash)
-                                            {
-                                            ?>
-                                                <option value="cash">Cash</option>
-                                            <?php
-                                            }
-                                        ?>
+                                       
+                                        <option value="cash" <?=($loggedInUser->allow_cash ? '' : 'disabled');?>>Cash</option>
                                         <!-- <option value="razorpay">RazorPay</option>
                                         <option value="paytm">PayTm</option> -->
                                         <option value="bank">Online</option>
@@ -512,7 +508,7 @@ $.fn.net_amount_calculation = function(){
     if($("#inspectionCheck").is(':checked'))
     {
         additional_discount = gross_amount;
-        $("#payment_mode").prop('disabled',true).closest('.form-group').hide();
+        $("#payment_mode").val('cash').prop('disabled',true).closest('.form-group').hide();
         $("#paymentNotApplicable").addClass('show').removeClass('hide');
     }
     else

@@ -79,7 +79,7 @@
                         <div class="form-group">
                             <label for="dob">Date of Birth</label>
                             <div class="controls">
-                                <input type="text" class="form-control date" id="dob" name="d_o_b" autocomplete="off" value="<?=set_value('d_o_b')?>" />
+                                <input type="text" class="form-control date" id="dob" name="d_o_b" autocomplete="off" value="<?=set_value('d_o_b')?>" readonly/>
                                 
                             </div>
                         </div>

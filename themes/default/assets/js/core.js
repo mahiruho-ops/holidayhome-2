@@ -385,7 +385,7 @@ $(document).ready(function() {
     $('body').on('change','.select2State',function(){
         populateCity($(this).val());
     });
-    $('select, .select').select2({minimumResultsForSearch: 7});
+    $('select:not(.skip), .select').select2({minimumResultsForSearch: 7});
     $('#customer, #rcustomer').select2({
        minimumInputLength: 1,
         ajax: {

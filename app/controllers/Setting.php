@@ -179,7 +179,7 @@ class Setting extends MY_Controller
             redirect($_SERVER["HTTP_REFERER"]);
         }
 
-        $this->data['groups'] = $this->site->getGroups(1);
+        $this->data['groups'] = $this->site->getGroups();
         $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => '#', 'page' => "Groups"));
         $meta = array('page_title' => "Groups", 'bc' => $bc);
         $this->page_construct('setting/groups', $meta, $this->data);
@@ -191,8 +191,18 @@ class Setting extends MY_Controller
             $this->session->set_flashdata('warning', lang('access_denied'));
             redirect(isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : 'welcome');
         }
+        $group = $this->Auth_model->group($id)->row();
+        if($group->inbuilt)
+        {
+            $this->session->set_flashdata('error','You can not modify an inbult group');
+            redirect('admin/groups');
+        }
         $this->form_validation->set_rules('id', lang("Group id"), 'required');
-        $this->form_validation->set_rules('groupName', "Group name", 'required');
+        if($group->name != $this->input->post('groupName'))
+        {
+            $this->form_validation->set_rules('groupName', lang("Group Name"), 'required|is_unique[groups.name]');
+        }
+
         if($this->form_validation->run() === true)
         { 
             $data = $this->input->post();
@@ -204,7 +214,7 @@ class Setting extends MY_Controller
         }
         else
         {
-          $this->data['group'] = $this->Auth_model->group($id)->row();
+          $this->data['group'] = $group;
           $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
           $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => base_url('admin/groups'), 'page' => 'Groups'), array('link' => '#', 'page' => $this->data['group']->name));
           $meta = array('page_title' => 'Group Permission', 'bc' => $bc);
@@ -224,7 +234,7 @@ class Setting extends MY_Controller
             $this->session->set_flashdata('warning', lang('access_denied'));
             redirect(isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : 'welcome');
         }
-        $this->form_validation->set_rules('groupName', lang("Group Name"), 'required');
+        $this->form_validation->set_rules('groupName', lang("Group Name"), 'required|is_unique[groups.name]');
         if($this->form_validation->run() === true)
         { 
             $data = $this->input->post();

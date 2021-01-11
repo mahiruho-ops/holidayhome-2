@@ -114,7 +114,7 @@ class Booking_Controller extends MY_Controller
 		//var_dump($user);die();
 		$this->data['user_dtl'] = (empty($user['user_id'])?(object)$this->input->get('user'):$this->site->getUser($this->input->get('user')['user_id']));
 		$this->data['room_dtl'] = $this->Booking_Model->get_room_details_by_get_data($this->input->get('roomTypes'));
-		$this->data['tax']=$this->Booking_Model->select_tax();
+		$this->data['tax']=$this->Booking_Model->select_tax($hotel_id);
 		$this->data['loggedInUser'] = $this->site->getUser();
         $this->page_construct('booking/checkout', $meta, $this->data);
 	}
@@ -302,7 +302,7 @@ class Booking_Controller extends MY_Controller
 				'sd' 					=> $this->input->post('sd'),
 				'status'				=> 'Waiting for approval',
 				'booking_type'			=> $this->input->post('booking_type'),
-				'payment_mode'			=> $this->input->post('payment_mode'),
+				'payment_mode'			=> empty($_POST['payment_mode']) ? 'cash' : 'bank',
 				'management_room'		=> $this->input->post('management_room'),
 				'by_management'			=> $this->input->post('user')['is_management'],
 			);
@@ -521,7 +521,8 @@ class Booking_Controller extends MY_Controller
 		if($this->Admin)
 		{
 			$id = $this->helper->decrypt_sha1($this->input->get('id'));
-			$this->Booking_Model->updateBookingStatus($id,'Incomplete');
+			$booking = $this->Booking_Model->get_booking_detail($decrypted_id);
+			$this->Booking_Model->updateBookingStatus($id,($booking->booking_type=='general'?'Incomplete':"Booked"));
 			redirect($_SERVER['HTTP_REFERER']);
 		}
 	}

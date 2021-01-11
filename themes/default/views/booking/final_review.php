@@ -54,7 +54,8 @@
                 </div>
             </div>
             <div class="col-md-6">
-                <h3 class="header">
+                <?php $this->load->view($this->theme . 'customer',array('user_dtl'=>(object)$booking_data['user']))?>
+                <!-- <h3 class="header">
                     Booking For : <?="{$booking_data['user']['first_name']} {$booking_data['user']['last_name']}"?><?php
                     if($booking_data['user']['is_management']){
                     ?>
@@ -67,7 +68,7 @@
                     <?=$booking_data['user']['address']?><br>
                     <?=$booking_data['user']['cityName'] . ", " .  $booking_data['user']['stateName'] . ", Pin - " . $booking_data['user']['pincode']?><br>
                     <abbr title="Phone">P:</abbr> <?=$booking_data['user']['phone']?>
-                </address>
+                </address> -->
                 
             </div>
             <div class="col-md-12">
@@ -151,7 +152,7 @@
                         </tr>
                         <tr>
                             <td colspan="4" class="text-right">
-                                Security deposit &nbsp;&nbsp;:
+                                Caution Money &nbsp;&nbsp;:
                             </td>
                             <td class="text-right">
                                 
@@ -181,7 +182,7 @@
                         <tr>
                             <td colspan="4" class="text-right">Payment mode &nbsp;&nbsp; :</td>
                             <td class="text-right">
-                                <?=strtoupper($booking_data['payment_mode'])?>
+                                <?=strtoupper($booking_data['payment_mode'] ? $booking_data['payment_mode'] : 'Cash')?>
                             </td>
                         </tr>
                         <?php

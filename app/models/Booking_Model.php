@@ -350,9 +350,10 @@ class Booking_Model extends CI_Model
         //var_dump($data);
         return $data;
     }
-    public function select_tax(){
-        $query = $this->db->get('other_charges')->result();
-        return $query;
+    public function select_tax($hotel_id = 0){
+        $this->db->where('hotel_id',$hotel_id);
+        $query = $this->db->get('other_charges');
+        return $query->result();
     }
     public function get_all_expenses($like){
         $this->db->select('*')
@@ -459,6 +460,7 @@ class Booking_Model extends CI_Model
         $bookingdata['user_id'] = $user_id;
         $bookingdata['order_id'] = $this->random_strings(5).strtotime(date('Y-m-d H:i:s'));
         //$bookingdata['gross_amount'] = $bookingdata['gross_amount'];
+        //var_dump($bookingdata,empty($bookingdata['status']));die();
         if(empty($bookingdata['status']))
         {
             if($bookingdata['payment_mode']=="cash"){

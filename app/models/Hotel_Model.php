@@ -34,7 +34,7 @@ class Hotel_Model extends CI_Model
     public function selecty_bed(){
         return $this->db->get_where("bed",array("client_id"=>$this->Client_id))->result();
     }
-    public function insert_hotel($data,$data_image,$categories,$amenities){
+    public function insert_hotel($data,$data_image,$categories,$amenities,$other_charges=array()){
         $this->db->insert('hotel_master',$data);
         $id = $this->db->insert_id();
         if(isset($id)){
@@ -43,9 +43,30 @@ class Hotel_Model extends CI_Model
             }
             $this->insert_hotel_category($id,$categories);
             $this->insert_hotel_ammenities($id,$amenities);
+            $this->insert_hotel_other_charges($id,$other_charges);
             return true;
         }
         return true;
+    }
+    public function insert_hotel_other_charges($hotel_id,$other_charges)
+    {
+        if(count($other_charges) > 0)
+        {
+            foreach ($other_charges as $other_charge) {
+                $data[] = array(
+                    'hotel_id' => $hotel_id,
+                    'name'      => $other_charge['name'],
+                    'type'      => $other_charge['type'],
+                    'value'     => $other_charge['value'],
+                    'create_date'=>date('Y-m-d H:i:s'),
+                    'create_by'         => $this->session->userdata('user_id') ,
+                    'update_date'       => date('Y-m-d H:i:s'), 
+                    'update_by'         => $this->session->userdata('user_id') ,
+                    'client_id'         => $this->Client_id,
+                );
+            }
+            $this->db->insert_batch('other_charges', $data);
+        }
     }
     public function insert_hotel_category($hotel_id,$categories)
     {
@@ -99,7 +120,7 @@ class Hotel_Model extends CI_Model
         $this->db->insert_batch('hotel_image', $data);
         return true;
     }
-    public function update_hotel($data,$data_image,$remove_image,$remove_image_id,$id,$categories,$amenities){
+    public function update_hotel($data,$data_image,$remove_image,$remove_image_id,$id,$categories,$amenities,$other_charges=array()){
         $this->db->update('hotel_master',$data,array('id'=>$this->helper->decrypt_sha1($id),'client_id'=>$this->Client_id));
         $affected_rows = $this->db->affected_rows();
         if($affected_rows>=1 && $affected_rows!=''){
@@ -111,9 +132,33 @@ class Hotel_Model extends CI_Model
             }
             $this->update_hotel_category($id,$categories);
             $this->update_hotel_ammenities($id,$amenities);
+            $this->update_hotel_other_charges($this->helper->decrypt_sha1($id),$other_charges);
             return true;
         }
     }
+
+    public function update_hotel_other_charges($hotel_id,$other_charges)
+    {
+        $this->db->delete('other_charges',array('hotel_id'=>$hotel_id));
+        if(count($other_charges) > 0)
+        {
+            foreach ($other_charges as $other_charge) {
+                $data[] = array(
+                    'hotel_id' => $hotel_id,
+                    'name'      => $other_charge['name'],
+                    'type'      => $other_charge['type'],
+                    'value'     => $other_charge['value'],
+                    'create_date'=>date('Y-m-d H:i:s'),
+                    'create_by'         => $this->session->userdata('user_id') ,
+                    'update_date'       => date('Y-m-d H:i:s'), 
+                    'update_by'         => $this->session->userdata('user_id') ,
+                    'client_id'         => $this->Client_id,
+                );
+            }
+            $this->db->insert_batch('other_charges', $data);
+        }
+    }
+
     public function update_hotel_category($hotel_id,$categories)
     {
         if(count($categories) > 0)
@@ -177,6 +222,10 @@ class Hotel_Model extends CI_Model
     public function select_hotel_by_id($id){
         //var_dump($id); die();
         return $this->db->get_where('hotel_master',array('id'=>$this->helper->decrypt_sha1($id)))->row();
+    }
+    public function get_other_charges($hotel_id)
+    {
+        return $this->db->get_where('other_charges',array('hotel_id'=>$hotel_id))->result_array();
     }
     public function delete_hotel($id){
         $row = $this->check_hotel_booked($id);

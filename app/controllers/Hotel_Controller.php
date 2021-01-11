@@ -99,7 +99,7 @@ class Hotel_Controller extends MY_Controller
         $this->page_construct('hotel/list_hotel', $meta, $this->data);
     }
     public function create_hotel(){
-
+        //var_dump($this->input->post());die();
         $categories = $this->input->post('hotel_category');
         $this->form_validation->set_rules('hotel_name', lang("Hotel Name"), 'required');
         $this->form_validation->set_rules('description', "Short description", 'required|max_length[400]');
@@ -201,8 +201,13 @@ class Hotel_Controller extends MY_Controller
             }
             $categories = $this->input->post('hotel_category');
             $amenities = $this->input->post('amenity_description');
+            $other_charges = array();
+            if($this->input->post('other_charges_applicable') == 1)
+            {
+                $other_charges = $this->input->post('other_charges');
+            }
         }
-        if($this->form_validation->run() === true && !empty($this->input->post('hotel_category')) && $this->Hotel_Model->insert_hotel($data,$data_image,$categories,$amenities))
+        if($this->form_validation->run() === true && !empty($this->input->post('hotel_category')) && $this->Hotel_Model->insert_hotel($data,$data_image,$categories,$amenities,$other_charges))
         {
             $this->session->set_flashdata("message","Hotel added successfully ");
             redirect(AUTHOR_URL."hotel");
@@ -311,8 +316,13 @@ class Hotel_Controller extends MY_Controller
             $remove_image_id = $this->input->post('img_id');
             $categories = $this->input->post('hotel_category');
             $amenities = $this->input->post('amenity_description');
+            $other_charges = array();
+            if($this->input->post('other_charges_applicable') == 1)
+            {
+                $other_charges = $this->input->post('other_charges');
+            }
         }
-        if($this->form_validation->run() === true && $this->Hotel_Model->update_hotel($data,$data_image,$remove_image,$remove_image_id,$id,$categories,$amenities))
+        if($this->form_validation->run() === true && $this->Hotel_Model->update_hotel($data,$data_image,$remove_image,$remove_image_id,$id,$categories,$amenities,$other_charges))
         {
             $this->session->set_flashdata("message","Hotel Updated Successfully ");
             redirect(AUTHOR_URL."hotel");
@@ -322,6 +332,7 @@ class Hotel_Controller extends MY_Controller
             $this->data['id'] = urlencode($id);
             //var_dump($id);die();
             $this->data['get_hotel'] = $this->Hotel_Model->select_hotel_by_id($id);
+            $this->data['get_hotel']->other_charges = $this->Hotel_Model->get_other_charges($this->helper->decrypt_sha1($id));
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
             $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => base_url('admin/hotel'), 'page' => 'Hotels'),array('link'=>'#','page'=>$this->data['get_hotel']->hotel_name));
             $meta = array('page_title' => lang('Update Hotel'), 'bc' => $bc);

@@ -104,15 +104,15 @@
                                             <div class="form-group">
                                                 <label for="dob">Date of Birth</label>
                                                 <div class="controls">
-                                                    <input type="text" class="form-control date" id="dob" name="d_o_b" value="<?=(isset($_POST['d_o_b'])?$_POST['d_o_b']:$user->d_o_b)?>" />
+                                                    <input type="text" class="form-control date" id="dob" name="d_o_b" value="<?=(isset($_POST['d_o_b'])?$_POST['d_o_b']:$user->d_o_b)?>" readonly/>
                                                     
                                                 </div>
                                             </div>
                                             
                                         </div>
+                                        <?php if($id!=$this->session->userdata('user_id') && $this->Admin){?>
                                         <div class="col-md-6 col-md-offset-1">
                                             
-                                            <?php if($this->Admin){?>
                                             <div class="form-group">
                                                 <label for="pfno">PF Account No</label>
                                                 <div class="controls">
@@ -187,15 +187,15 @@
                                                     echo form_dropdown('hotel_id[]', $hm, $hotel_id, 'id="hotel_id" required="required" class="form-control select" style="width:100%;" multiple');
                                                 ?>
                                             </div>
-                                            <?php }?>
                                             
                                             
-                                            <?php if($id!=$this->session->userdata('user_id') || $this->Admin){ ?>
-                                            <div class="row">
+                                            
+                                            <?php // if($id!=$this->session->userdata('user_id') && $this->Admin){ ?>
+                                                <div class="row">
                                                 <div class="panel panel-warning">
                                                     <div class="panel-heading"><?= lang('if_you_need_to_rest_password_for_user') ?></div>
                                                     <div class="panel-body" style="padding: 5px;">
-                                                        <div class="col-md-12">
+                                                        <div class="col-sm-12">      
                                                             <div class="form-group">
                                                                 <?php echo lang('password', 'password'); ?>
                                                                 <?php echo form_input($password,'','autocomplete="new-password"'); ?>
@@ -208,12 +208,14 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <?php } ?>
-                                            <?php echo form_hidden('id', $id); ?>
-                                            <?php echo form_hidden($csrf); ?>
+                                            <?php ///} ?>
+                                            
                                         </div>
+                                        <?php }?>
                                     </div>
                                 </div>
+                                <?php echo form_hidden('id', $id); ?>
+                                <?php echo form_hidden($csrf); ?>
                                 <p><?php echo form_submit('update', lang('update'), 'class="btn btn-primary"'); ?></p>
                                 <?php echo form_close(); ?>
                             </div>

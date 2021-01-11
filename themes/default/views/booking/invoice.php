@@ -38,14 +38,15 @@
                 </div>
             </div>
             <div class="col-md-6">
-                <h3 class="header">
+            	<?php $this->load->view($this->theme . 'customer',array('user_dtl'=>$booked_for))?>
+               <!--  <h3 class="header">
                     Booking For : <?="$booked_for->first_name $booked_for->last_name"?>
                 </h3>
                 <address>
                     <?=$booked_for->address?><br>
                     <?=$booked_for->cityName . ", " .  $booked_for->stateName . ", Pin - " . $booked_for->pincode?><br>
                     <abbr title="Phone">P:</abbr> <?=$booked_for->phone?>
-                </address>
+                </address> -->
             </div>
 		</div>
 		<div class="table-responsive">
@@ -159,7 +160,7 @@
 									?>
 								</tr>
 								<tr>
-									<td colspan="5" align='right'>Security Deposit</td>
+									<td colspan="5" align='right'>Caution Money</td>
 									<td></td>
 									<td></td>
 									<td align='right'><?=$booking->sd?></td>
