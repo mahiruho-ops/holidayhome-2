@@ -151,7 +151,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                             }
                                         ?>
                                     </select>
-</div>
+                        </div>
                                 </td>
                                 <td class="text-right">
                                     <input type="hidden" name="room[<?=$room_dtl_key?>][not_select_room]" value="<?=implode($not_select_room,',')?>">
@@ -329,6 +329,44 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                     </tbody>
                     </table>
                     
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h4 class="panel-title">KYC Detail</h4>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-group">
+                            <div class="form-row">
+                                <div class="col-sm-12">
+                                    <label for="kyc_name">Full name</label>
+                                    <input type="text" name="kyc[name]" id="kyc_name" class="form-control" required="">
+                                </div>
+                                <div class="col-sm-12">
+                                    <label for="kyc_address">Address</label>
+                                    <textarea class="form-control skip" rows="4" name="kyc[address]" id="kyc_address" required=""></textarea>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label for="kyc_contact">Mobile No</label>
+                                    <input type="text" name="kyc[contact]" id="kyc_contact" class="form-control" required="">
+                                </div>
+                                <div class="col-sm-6">
+                                    <label for="kyc_document_type">Document type</label>
+                                    <select class="form-control" name="kyc[document_type]" id="kyc_document_type" required="">
+                                        <option>Aadhar Card</option>
+                                        <option>Driving License</option>
+                                        <option>PAN Card</option>
+                                        <option>Voter ID Card</option>
+                                    </select>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label for="kyc_document_no">Document number</label>
+                                    <input type="text" name="kyc[document_no]" class="form-control" id="kyc_document_no" required="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="col-lg-12 clearfix">

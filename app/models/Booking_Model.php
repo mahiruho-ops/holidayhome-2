@@ -387,7 +387,7 @@ class Booking_Model extends CI_Model
             }
         }
     }
-    public function booking($userdata,$booking,$booking_room_data){
+    public function booking($userdata,$booking,$booking_room_data,$kyc=array()){
         if(!empty($userdata['user_id'])){
             $user_id = $userdata['user_id'];
         }else{
@@ -401,6 +401,11 @@ class Booking_Model extends CI_Model
             $booking_id_data = $this->_booking($booking,$user_id);
             if($booking_id_data['booking_id']!='' && $booking_id_data['booking_id'] > 0){
                 if($this->_booking_room($booking_id_data['booking_id'],$booking_room_data)){
+                    //insert kyc detail
+                    if(!empty($kyc)){
+                        $kyc['booking_id'] = $booking_id_data['booking_id'];
+                        $this->db->insert('booking_kyc',$kyc);
+                    }
                     if($booking['payment_mode']=="cash"){
                         $payment = array(
                             'booking_id' => $booking_id_data['booking_id'] , 
@@ -449,6 +454,11 @@ class Booking_Model extends CI_Model
             $booking_id_data = $this->_booking($booking,$user_id);
             if($booking_id_data['booking_id']!='' && $booking_id_data['booking_id'] > 0){
                 if($this->_booking_room($booking_id_data['booking_id'],$booking_room_data)){
+                    //insert kyc detail
+                    if(!empty($kyc)){
+                        $kyc['booking_id'] = $booking_id_data['booking_id'];
+                        $this->db->insert('booking_kyc',$kyc);
+                    }
                     return $booking_id_data['booking_id'];
                 }
             }
@@ -830,6 +840,12 @@ class Booking_Model extends CI_Model
     public function get_caution_money_data($id)
     {
         $q = $this->db->get_where('caution_money',array('booking_id'=>$id));
+        return $q->row();
+    }
+
+    public function get_kyc_detail($booking_id)
+    {
+        $q = $this->db->get_where('booking_kyc',array('booking_id'=>$booking_id));
         return $q->row();
     }
 }

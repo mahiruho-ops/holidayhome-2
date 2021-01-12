@@ -172,6 +172,7 @@ class Booking_Controller extends MY_Controller
 				'payment_mode' 			=> $this->input->post('payment_mode'),
 				'sd' 					=> $this->input->post('sd')
 			);
+			$kyc = $this->input->post('kyc');
 			$room_count = count($this->input->post('room'));
 			foreach ($this->input->post('room') as $booking_key => $booking_value) {
 				$exp_not_select_room = explode(',',$booking_value['not_select_room']);
@@ -225,7 +226,7 @@ class Booking_Controller extends MY_Controller
 			//var_dump($user_data,$booking,$booking_room_data); die();
 			if (!array_diff($booking_rooms,$match)) 
 			{
-				$result = $this->Booking_Model->booking($user_data,$booking,$booking_room_data);
+				$result = $this->Booking_Model->booking($user_data,$booking,$booking_room_data,$kyc);
 				if($this->input->post('payment_mode')=="cash"){
 					if($result['error']==0 && $result['booking_id']!='' && $result['booking_id'] >0){
 						$this->session->set_flashdata('message','Hotel Booked Successfully, Id is'.$result['booking_id'].' !');
@@ -307,6 +308,7 @@ class Booking_Controller extends MY_Controller
 				'management_room'		=> $this->input->post('management_room'),
 				'by_management'			=> $this->input->post('user')['is_management'],
 			);
+			$kyc = $this->input->post('kyc');
 			$room_count = count($this->input->post('room'));
 			foreach ($this->input->post('room') as $booking_key => $booking_value) {
 				$exp_not_select_room = explode(',',$booking_value['not_select_room']);
@@ -360,7 +362,7 @@ class Booking_Controller extends MY_Controller
 			//var_dump($user_data,$booking,$booking_room_data); die();
 			if (!array_diff($booking_rooms,$match)) 
 			{
-				$result = $this->Booking_Model->add_booking($user_data,$booking,$booking_room_data);
+				$result = $this->Booking_Model->add_booking($user_data,$booking,$booking_room_data,$kyc);
 				if($result != 0)
 				{
 					redirect(AUTHOR_URL.'booking/view?id=' . $this->helper->encrypt_sha1($result,true)); 
@@ -460,6 +462,7 @@ class Booking_Controller extends MY_Controller
 		$this->data['sel_checkin_details'] = $this->Booking_Model->select_booking_checkin_detail_by_id($decrypted_id);
 		//$this->data['sel_extea_exp'] = $this->Booking_Model->select_extra_exp_detail_by_id($decrypted_id);
 		$this->data['facilities'] = $this->Booking_Model->get_booking_facility($decrypted_id);
+		$this->data['kyc'] = $this->Booking_Model->get_kyc_detail($decrypted_id);
 		$this->data['id'] = urlencode($id);
 		$bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/booking/list'), 'page' => lang('Bookings')),array('link'=>'#','page'=>$booking_detail->order_id));
 		$meta = array('page_title' => "Booking #$booking_detail->order_id", 'bc' => $bc);
