@@ -80,7 +80,7 @@
                             <img alt="" src="<?= $this->session->userdata('avatar') ? site_url() . 'assets/uploads/avatars/thumbs/' . $this->session->userdata('avatar') : base_url('assets/images/' . $this->session->userdata('gender') . '.png'); ?>" class="mini_avatar img-rounded"/>
 
                             <div class="user">
-                                <span><?= lang('welcome') ?> <?= $this->session->userdata('username'); ?><br><small>(<?=($this->Admin ? 'Admin' : '')?>)</small></span>
+                                <span><?= lang('welcome') ?> <?= $this->session->userdata('username'); ?><br><small>(<?=($this->Admin ? 'Admin' : $this->GroupName)?>)</small></span>
                             </div>
                         </a>
                         <ul class="dropdown-menu pull-right">

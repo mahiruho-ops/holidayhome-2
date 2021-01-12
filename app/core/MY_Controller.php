@@ -65,11 +65,12 @@ class MY_Controller extends CI_Controller
         if ($this->loggedIn) {
             
             $this->Admin = $this->sma->in_group('superadmin') ? true : null;
+            $this->GroupName = $this->sma->group_name();
             $this->data['Admin'] = $this->Admin;
             $this->Owner = $this->Admin;
             $this->Client_id = $this->helper->decrypt_sha1($this->session->userdata('client_id'));
             
-            if($this->Admin || $this->m == 'welcome' || ($this->m=='auth' && $this->v == 'logout'))
+            if($this->Admin || $this->m == 'welcome' || ($this->m=='auth' && ($this->v == 'logout' || $this->v == 'profile')))
             {
 
             }
