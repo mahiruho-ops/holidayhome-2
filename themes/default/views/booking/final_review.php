@@ -18,7 +18,7 @@
 			}
 		}
 	}
-	//var_dump($booking_data['room']);
+	//var_dump($booking_data);
 	echo form_hidden($booking_data,true);
 	$goForApproval = false;
 	if($is_management || $booking_data['booking_type'] == 'inspection' || $booking_data['payment_mode'] == 'cash')
@@ -203,6 +203,25 @@
                         
                     </tbody>
                 </table>
+            </div>
+            <div class="col-sm-12">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h4 class="panel-title">
+                            KYC Detail
+                        </h4>
+                    </div>
+                    <div class="panel-body">
+                        <h3 class="header">
+                            <?=$booking_data['kyc']['name']?>
+                        </h3>
+                        <p><strong><?=$booking_data['kyc']['document_type']?>: </strong><?=$booking_data['kyc']['document_no']?></p>
+                        <address>
+                            <?=$booking_data['kyc']['address']?><br>
+                            <abbr title="Phone">P:</abbr> <?=$booking_data['kyc']['contact']?>
+                        </address>
+                    </div>
+                </div>
             </div>
             <div class="col-md-12 clearfix">
             	<?php
