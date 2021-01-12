@@ -363,6 +363,22 @@ class Site extends CI_Model
     }
     function get_menu_dlt() 
     {
+        $this->db->select()
+        ->where('active',1)
+        ->from('menu');
+        $menu = $this->db->get();
+        foreach ($menu->result() as $key => $menu_val) {
+            $data[]=$menu_val;
+            $this->db->select()
+            ->from('submenu')
+            ->where('menu_id',$menu_val->id)
+            ->where("status","Not_Action")
+            ->where("active",1)
+            ->order_by('menu_order','asc');
+            $sub_menu = $this->db->get();
+            $menu_val->child =$sub_menu->result();
+        }
+        return $data;
         if($this->session->userdata('group_id')==1)
         {
             $this->db->select()

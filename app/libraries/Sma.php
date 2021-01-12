@@ -559,6 +559,16 @@ class Sma
         return false;
     }
 
+    public function group_name()
+    {
+        if ( ! $this->logged_in()) {
+            return false;
+        }
+        $id || $id = $this->session->userdata('user_id');
+        $group = $this->site->getUserGroup($id);
+        return $group->name;
+    }
+
     public function log_payment($msg, $val = null)
     {
         $this->load->library('logs');
