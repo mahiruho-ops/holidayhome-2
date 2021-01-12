@@ -351,9 +351,17 @@ class Booking_Model extends CI_Model
         return $data;
     }
     public function select_tax($hotel_id = 0){
+        //var_dump($hotel_id);die();
         $this->db->where('hotel_id',$hotel_id);
+        //->or_where('hotel_id',0);
         $query = $this->db->get('other_charges');
-        return $query->result();
+        $result = $query->result();
+        if(count($result) == 0)
+        {
+            $q = $this->db->get_where('other_charges',array('hotel_id'=>0));
+            return $q->result();
+        }
+        return $result;
     }
     public function get_all_expenses($like){
         $this->db->select('*')
