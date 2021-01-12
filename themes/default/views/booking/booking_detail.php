@@ -131,24 +131,30 @@
 				</tbody>
 			</table>
 		</div>
-		
-        <div class="panel panel-default">
-            <div class="panel-heading">
-                <h4 class="panel-title">
-                    KYC Detail
-                </h4>
-            </div>
-            <div class="panel-body">
-                <h3 class="header">
-                    <?=$kyc->name?>
-                </h3>
-                <p><strong><?=$kyc->document_type?>: </strong><?=$kyc->document_no?></p>
-                <address>
-                    <?=$kyc->address?><br>
-                    <abbr title="Phone">P:</abbr> <?=$kyc->contact?>
-                </address>
-            </div>
-        </div>
+		<?php
+		if(!empty($kyc))
+		{
+		?>
+	        <div class="panel panel-default">
+	            <div class="panel-heading">
+	                <h4 class="panel-title">
+	                    KYC Detail
+	                </h4>
+	            </div>
+	            <div class="panel-body">
+	                <h3 class="header">
+	                    <?=$kyc->name?>
+	                </h3>
+	                <p><strong><?=$kyc->document_type?>: </strong><?=$kyc->document_no?></p>
+	                <address>
+	                    <?=$kyc->address?><br>
+	                    <abbr title="Phone">P:</abbr> <?=$kyc->contact?>
+	                </address>
+	            </div>
+	        </div>
+		<?php
+		}
+		?>
             
 		<div class="hide"><h3>Payment List</h3></div>
 		<div class="table-responsive hide">
