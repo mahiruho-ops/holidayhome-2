@@ -462,10 +462,24 @@ $(document).ajaxStart(function(){
 });
 
 $(document).ready(function() {
+    if(!!$('[data-gcheck]').length)
+    {
+        $.each($('[data-gcheck]'),function(){
+            var targetEle = $($(this).data('gcheck')).filter('[name]');    
+            targetEle.prop('disabled',!$(this).is(':checked')).iCheck('update');
+        });
+    }
     $('input[type="checkbox"][data-gcheck]').on('ifToggled',function(){
         var ele = $(this);
-        var targetEle = $(ele.data('gcheck'));
-        targetEle.prop('disabled',!ele.is(':checked'));
+        var targetEle = $(ele.data('gcheck')).filter('[name]');
+        
+        var form = targetEle.closest('form');
+        if(form){
+            $.each(targetEle.filter('[data-bv-field]'), function(){
+                form.bootstrapValidator('updateStatus',$(this),'NOT_VALIDATED');
+            });
+        }
+        targetEle.prop('disabled',!ele.is(':checked')).iCheck('update');
         $(targetEle[0]).focus();
     });
     $('input[type="checkbox"],[type="radio"]').not('.skip').iCheck({
@@ -606,13 +620,13 @@ $(document).ready(function() {
     });
     //feedbackIcons:{valid: 'fa fa-check',invalid: 'fa fa-times',validating: 'fa fa-refresh'},
     $('form[data-toggle="validator"]').bootstrapValidator({ feedbackIcons:{valid: 'fa fa-check',invalid: 'fa fa-times',validating: 'fa fa-refresh'}, excluded: [':disabled'] });
-    fields = $('.form-control');
+    fields = $('.form-control[name]');
     $.each(fields, function() {
         var id = $(this).attr('id');
         var iname = $(this).attr('name');
         var iid = '#'+id;
         if (!!$(this).attr('data-bv-notempty') || !!$(this).attr('required')) {
-            $("label[for='" + id + "']").append(' *');
+            $("label[for='" + id + "']:not(.conditional-required)").append(' *');
             $(document).on('change', iid, function(){
                 $('form[data-toggle="validator"]').bootstrapValidator('revalidateField', iname);
             });

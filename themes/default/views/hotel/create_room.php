@@ -28,10 +28,10 @@
                     <div class="form-group">
                         <label for="status">Status</label>
                         <select name="status" id="status" class="form-control" required>
-                            <option value="0">Select Status</option>
-                            <option value="Available" <?=set_value("status")=="Available"?"selected":""?>>Available</option>
-                            <option value="Hold" <?=set_value("status")=="Hold"?"selected":""?>>Under maintainance</option>
-                            <option value="Blocked" <?=set_value("status")=="Blocked"?"selected":""?>>Management</option>
+                            <option value="">Select Status</option>
+                            <option value="Available" <?=set_select("status","Available")?>>Available</option>
+                            <option value="Hold" <?=set_select("status","Hold")?>>Under maintainance</option>
+                            <option value="Blocked" <?=set_select("status","Blocked")?>>Management</option>
                         </select>
                     </div>
                 </div>
@@ -56,7 +56,7 @@
                                 ?>
                                 <tr>
                                     <td>
-                                        <input type="checkbox" class="reset_val" name="category[]" value="<?=$value->cat_id?>"> 
+                                        <input type="checkbox" class="reset_val" name="category[<?=$value->cat_id?>][selected]" value="1" <?=set_checkbox("category[$value->cat_id][selected]",1)?> data-gcheck="#category_<?=$value->cat_id?>_priority"> 
                                     </td>
                                     <th>
                                         <?=$value->name?>
@@ -71,7 +71,8 @@
                                         <?=$value->child_capacity?>
                                     </td>
                                     <td>
-                                        <input type="text" name='parity[]' class="form-control text-right">
+
+                                        <div class="form-group"><input type="number" name='category[<?=$value->cat_id?>][priority]' class="form-control text-right" required id="category_<?=$value->cat_id?>_priority" min="1" step="1" value='<?=set_value("category[$value->cat_id][priority]")?>'></div>
                                     </td>
                                 </tr>
                                 <?php

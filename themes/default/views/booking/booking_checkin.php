@@ -1,9 +1,11 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 ?>
 <?php
-    echo form_open("", 'id="action-form" data-toggle = "validator"');
+    echo form_open("", 'id="action-form" data-toggle = "validator" enctype="multipart/form-data"');
     echo form_hidden('id',$id);
     echo form_hidden("hotel_id",$sel_person->hotel_id);
+    if(isset($kyc_data) && !empty($kyc_data))
+        echo form_hidden($kyc_data);
 ?>
 <div class="box">
     <div class="box-header">
@@ -41,43 +43,90 @@
                 <div class="panel panel-default">
                     <div class="panel-heading">
                         <h4 class="panel-title">Check in Detail</h4>
-                    
                     </div>
                     <div class="panel-body">
-                        <div class="form-row">
+
+                        
+                        
+                        <div class="row">
                             <div class="col-sm-4">
                                 <div class="form-group">
                                     <input type="text" name="checkin_date" class="form-control" id="checkin_date" placeholder="Check-in Date" autocomplete="off" value="<?=set_value('checkin_date')?>" required>
                                 </div>
-                            </div>    
+                            </div>
                         </div>
+                    
+                        <?php
+                            for($i=0;$i<$sel_person->total_person; $i++) {
+                        ?>
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <label><input type="checkbox" name="checkin_check_<?=$i?>" value='1' class="guest-check" data-gcheck=".checkin-details<?=$i?>" data-target="#checkin-body<?=$i?>" <?=set_checkbox("checkin_check_$i",1,$i==0?true:false)?>> Guest <?=$i+1?></label>
+                            </div>
+                            <div class="panel-body collapse" id="checkin-body<?=$i?>">
+                                <div class="row">  
+                                    <div class="col-sm-12">
+                                        <div class="radio">
+                                            <label><input type="radio" name="primary_contact" class="checkin-details<?=$i?>" value="<?=$i?>" <?=set_radio('primary_contact',$i,$i==0?true:false)?>> Primary</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label for="checkin-name<?=$i?>">Name</label>
+                                            <input type="text" name="checkin[<?=$i?>][name]" value='<?=set_value("checkin[$i][name]")?>' id="checkin-name<?=$i?>" class="checkin-details<?=$i?> form-control" disabled placeholder="Name" autocomplete="off" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label for="checkin-image<?=$i?>" class="conditional-required">Guest Photo</label>
+                                            <input type="file" name="checkin[<?=$i?>][image]" id="checkin-image<?=$i?>" class="checkin-details<?=$i?> form-control custom-file-upload" accept="image/*">
+                                        </div>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label for="checkin-age<?=$i?>">Age</label>
+                                            <input type="text" name="checkin[<?=$i?>][age]" value='<?=set_value("checkin[$i][age]")?>' id="checkin-age<?=$i?>" class="checkin-details<?=$i?> form-control" disabled placeholder="Age" autocomplete="off" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label for="checkin-contact<?=$i?>">Contact</label>
+                                            <input type="text" name="checkin[<?=$i?>][contact]" value='<?=set_value("checkin[$i][contact]")?>' id="checkin-contact<?=$i?>" class="checkin-details<?=$i?> form-control" disabled placeholder="Contact" autocomplete="off" required>
+                                        </div>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label for="checkin-idtype<?=$i?>">ID Type</label>
+                                             <select class="checkin-details<?=$i?> form-control" name="checkin[<?=$i?>][id_type]" id="checkin-idtype<?=$i?>" disabled required="">
+                                                <option <?=set_select("checkin[$i][id_type]",'Aadhar Card')?>>Aadhar Card</option>
+                                                <option <?=set_select("checkin[$i][id_type]",'Driving License')?>>Driving License</option>
+                                                <option <?=set_select("checkin[$i][id_type]",'PAN Card')?>>PAN Card</option>
+                                                <option <?=set_select("checkin[$i][id_type]",'Voter ID Card')?>>Voter ID Card</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label for="checkin-id<?=$i?>">ID Number</label>
+                                            <input type="text" name="checkin[<?=$i?>][id_no]" value='<?=set_value("checkin[$i][id_no]")?>' id="checkin-id<?=$i?>" class="checkin-details<?=$i?> form-control" disabled placeholder="ID Number" autocomplete="off" required>
+                                        </div>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label for="checkin-documentimage<?=$i?>" class="conditional-required">Document Image</label>
+                                            <input type="file" name="checkin[<?=$i?>][documentimage]" id="checkin-documentimage<?=$i?>" class="checkin-details<?=$i?> form-control custom-file-upload" accept="image/*">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <?php
+                            }
+                        ?>
                     </div>
-                    <table class="table table-responsive">
-                        <tr>
-                            <thead>
-                                <th></th>
-                                <th>Name</th>                
-                                <th>Age</th>
-                                <th>Contact</th>
-                                <th>ID Type</th>
-                                <th>ID No</th>
-                            </thead>
-                            <?php
-                                for ($i=0;$i<$sel_person->total_person; $i++) {
-                            ?>
-                                <tr>
-                                    <td width="45px"><input type="checkbox" data-gcheck=".checkin-details<?=$i?>"></td>
-                                    <td><div class="form-group"><input type="text" name="checkin[<?=$i?>][name]" id="checkin-name<?=$i?>" class="checkin-details<?=$i?> form-control" disabled placeholder="Enter Person Name" autocomplete="off" required></div></td>
-                                    <td><div class="form-group"><input type="text" name="checkin[<?=$i?>][age]" id="checkin-age<?=$i?>" class="checkin-details<?=$i?> form-control text-right" disabled placeholder="Enter Person Age" autocomplete="off" required></div></td>
-                                    <td><div class="form-group"><input type="text" name="checkin[<?=$i?>][contact]" id="checkin-contact<?=$i?>" class="checkin-details<?=$i?> form-control text-right" disabled placeholder="Enter Person Contact" autocomplete="off" required></div></td>
-                                    <td><div class="form-group"><input type="text" name="checkin[<?=$i?>][id_type]" id="checkin-idtype<?=$i?>" class="checkin-details<?=$i?> form-control" disabled placeholder="Enter Person ID Type" autocomplete="off" required></div></td>
-                                    <td><div class="form-group"><input type="text" name="checkin[<?=$i?>][id_no]" id="checkin-id<?=$i?>" class="checkin-details<?=$i?> form-control" disabled placeholder="Enter Person ID Number" autocomplete="off" required></div></td>
-                                </tr>
-                            <?php
-                                }
-                            ?>
-                        </tr>
-                    </table>
                 </div>
             </div>
             <div class="col-lg-12 clearfix">
@@ -122,5 +171,53 @@ $(document).ready(function(){
     //         }
     //     });
     // });
+
+    $('[name=primary_contact]').on('ifChecked',function(){
+        // console.log($(this));
+        // var ele = $(this).closest('.panel-body').find('input[type=file]');
+        // ele.prop('required',true);
+        // $.each(ele,function(){
+        //     $(this.form).bootstrapValidator('addField',$(this));
+        //     $('label[for='+this.id+']').addClass('conditional-required');
+        // });
+        toggleRequireAttribute($(this));
+    });
+    $('[name=primary_contact]').on('ifUnchecked',function(){
+        // console.log($(this));
+        // var ele = $(this).closest('.panel-body').find('input[type=file]');
+        // ele.prop('required',false);
+        // $.each(ele,function(){
+        //     $(this.form).bootstrapValidator('removeField',$(this));
+        //     $('label[for='+this.id+']').removeClass('conditional-required');
+        // });
+        toggleRequireAttribute($(this));
+    });
+    $(".guest-check").on('ifToggled',function(){
+        $($(this).data('target')).collapse('toggle');
+    });
+
+    $.each($(".guest-check"),function(){
+        if($(this).is(':checked'))
+            $($(this).data('target')).collapse('show');
+        else
+            $($(this).data('target')).collapse('hide');
+    });
+
+    toggleRequireAttribute($('[name=primary_contact]:checked'));
+
+
 });
+function toggleRequireAttribute(el)
+{
+    var ele = el.closest('.panel-body').find('input[type=file]');
+    var required = el.is(':checked');
+    ele.prop('required',required);
+    $.each(ele,function(){
+        if(!required)
+            $(this.form).bootstrapValidator('updateStatus',$(this),'NOT_VALIDATED');
+        
+        $(this.form).bootstrapValidator(required?'addField':'removeField',$(this));
+        $('label[for='+this.id+']').toggleClass('in');
+    });
+}
 </script>
