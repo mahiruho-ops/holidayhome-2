@@ -16,24 +16,23 @@
                 <div class="col-sm-4">
                     <div class="form-group">
                         <label for="room_no">Room No</label>
-                        <input type="text" name="room_no" id="room_no" class="form-control text-right" placeholder="Enter Room No" value="<?=$get_room->room_no?>" required>
+                        <input type="text" name="room_no" id="room_no" class="form-control text-right" placeholder="Enter Room No" value="<?=set_value('room_no',$get_room->room_no)?>" required>
                     </div>
                 </div>
                 <div class="col-sm-4">
                     <div class="form-group">
                         <label for="floor_no">Floor No</label>
-                        <input type="text" name="floor_no" id="floor_no" class="form-control text-right" placeholder="Enter Floor No" value="<?=$get_room->floor_no?>" required>
+                        <input type="text" name="floor_no" id="floor_no" class="form-control text-right" placeholder="Enter Floor No" value="<?=set_value('floor_no',$get_room->floor_no)?>" required>
                     </div>
                 </div>
                 <div class="col-sm-4">
                     <div class="form-group">
                         <label for="status">Status</label>
                         <select name="status" id="status" class="form-control" required>
-                            <option value="0">Select Status</option>
-                            <option value="Available" <?=$get_room->status=="Available"?"selected":""?>>Available</option>
-                            <!-- <option value="Booking" <?=$get_room->status=="Booking"?"selected":""?>>Booking</option> -->
-                            <option value="Hold" <?=$get_room->status=="Hold"?"selected":""?>>Under maintainance</option>
-                            <option value="Blocked" <?=$get_room->status=="Blocked"?"selected":""?>>Managemnet</option>
+                            <option value="">Select Status</option>
+                            <option value="Available" <?=set_select('status','Available',$get_room->status=="Available")?>>Available</option>
+                            <option value="Hold" <?=set_select('status','Hold',$get_room->status=="Hold")?>>Under maintainance</option>
+                            <option value="Blocked" <?=set_select('status','Blocked',$get_room->status=="Blocked")?>>Managemnet</option>
                         </select>
                     </div>
                 </div>
@@ -58,12 +57,14 @@
                                         $checked = "";
                                         $disabled = "disabled";
                                         $priority="";
+                                        $default = false;
                                         foreach ($room_cat as $k => $val) {
                                             if($value->cat_id==$val->room_type)
                                             {
                                                 $checked = "checked";
                                                 $disabled="";
                                                 $priority = $val->parity;
+                                                $default = true;
                                                 break;
                                             }
                                         }
@@ -71,7 +72,7 @@
 
                                 <tr>
                                     <td>
-                                        <input type="checkbox" name="category[]" value="<?=$value->cat_id?>" data-gcheck="#room_cat_<?=$value->cat_id?>" <?=$checked?>> 
+                                        <input type="checkbox" name="category[<?=$value->cat_id?>][selected]" value="1" data-gcheck="#room_cat_<?=$value->cat_id?>" <?=set_checkbox("category[$value->cat_id][selected]",1,$default)?>> 
                                     </td>
                                     <th>
                                         <?=$value->name?>
@@ -86,7 +87,7 @@
                                         <?=$value->child_capacity?>
                                     </td>
                                     <td>
-                                        <input type="text" name='parity[]' class="form-control text-right" id="room_cat_<?=$value->cat_id?>" value="<?=$priority?>" <?=$disabled?>>
+                                        <input type="text" name='category[<?=$value->cat_id?>][priority]' class="form-control text-right" id="room_cat_<?=$value->cat_id?>" value="<?=set_value("category[$value->cat_id][priority]",$priority)?>"/>
                                     </td>
                                 </tr>
                                 <?php

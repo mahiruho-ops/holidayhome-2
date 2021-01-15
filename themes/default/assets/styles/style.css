@@ -2798,4 +2798,8 @@ h2.panel_header{
         font-size: large;
         font-weight:bold;
     }
+    .conditional-required.in:after {
+        content:" *";
+        /*color: red;*/
+    }
 /* Gaurav End */

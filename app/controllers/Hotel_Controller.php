@@ -359,15 +359,16 @@ class Hotel_Controller extends MY_Controller
     }
     public function create_room(){
         $id = $this->input->get_post('id');
+        $decrypted_id = $this->helper->decrypt_sha1($id);
+        //var_dump($this->input->post());die();
         $this->form_validation->set_rules('room_no', lang("Room No"), 'required');
         $this->form_validation->set_rules('floor_no', lang("Floor No"), 'required');
         $this->form_validation->set_rules('status', lang("Status"), 'required');
-        $this->form_validation->set_rules('parity[]', lang("Priority"), 'required');
-        $this->form_validation->set_rules('category[]', lang('Category Name'), 'required');
+        $this->form_validation->set_rules('category[]', lang('Category Name'), 'required',array('required'=>"A room must belong to at least one category."));
         if($this->form_validation->run() === true)
         { 
             $data = array(
-                'hotel_id'        => $this->helper->decrypt_sha1($id) , 
+                'hotel_id'        => $decrypted_id , 
                 'room_no'         => $this->input->post('room_no') ,
                 'floor_no'        => $this->input->post('floor_no') ,
                 'client_id'       => $this->Client_id ,
@@ -377,20 +378,21 @@ class Hotel_Controller extends MY_Controller
                 'update_by'       => $this->session->userdata('user_id') ,
                 'status'          => $this->input->post('status') ,
             );
+            $category = $this->input->post('category');
         }
-        if($this->form_validation->run() === true && $this->Hotel_Model->insert_room($data,$id))
+        if($this->form_validation->run() === true && $this->Hotel_Model->insert_room($decrypted_id,$data,$category))
         {
-            $this->session->set_flashdata("message","Room Inserted Successfully ");
+            $this->session->set_flashdata("message","Room added Successfully ");
             redirect(AUTHOR_URL."hotel/list-room/?id=".urlencode($id));
         }
         else
         {
-            $hotel = $this->Booking_Model->get_hotel_details($this->helper->decrypt_sha1($id),1);
+            $hotel = $this->Booking_Model->get_hotel_details($decrypted_id,1);
             $this->data['hotel'] = $hotel;
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
             $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => base_url('admin/hotel'), 'page' => 'Hotels'),array('link'=>base_url('admin/hotel/view-hotel?id='. $id),'page'=>$hotel->hotel_name),array('link'=>base_url('admin/hotel/list-room?id=' . $id),'page'=>'Rooms'),array('link'=>'#','page'=>"New Room"));
             $meta = array('page_title' => 'New Room', 'bc' => $bc);
-            $this->data['id'] = urlencode($id);
+            $this->data['id'] = $id;
             $this->data['get_category'] = $this->Category_Model->select_category();
             $this->data['get_hotelcategory'] = $this->Category_Model->select_hotel_category($id);
             $this->data['get_bed'] = $this->Hotel_Model->selecty_bed();
@@ -410,33 +412,33 @@ class Hotel_Controller extends MY_Controller
     public function modify_room(){
         $id = $this->input->get_post('id');
         $hotel_id = $this->input->get_post('hotel_id');
+        $decrypted_id = $this->helper->decrypt_sha1($id);
+        $decrypted_hotel_id = $this->helper->decrypt_sha1($hotel_id);
         $this->form_validation->set_rules('room_no', lang("Room No"), 'required');
         $this->form_validation->set_rules('floor_no', lang("Floor No"), 'required');
         $this->form_validation->set_rules('status', lang("Status"), 'required');
-        $this->form_validation->set_rules('parity[]', lang("Priority"), 'required');
-        $this->form_validation->set_rules('category[]', lang('Category Name'), 'required');
+        $this->form_validation->set_rules('category[]', lang('Category Name'), 'required',array('required'=>"A room must belong to at least one category."));
         if($this->form_validation->run() === true)
         { 
             $data = array(
-                'hotel_id'        => $this->helper->decrypt_sha1($hotel_id) , 
+                'hotel_id'        => $decrypted_hotel_id , 
                 'room_no'         => $this->input->post('room_no') ,
                 'floor_no'        => $this->input->post('floor_no') ,
                 'client_id'       => $this->Client_id ,
-                'create_by'       => $this->session->userdata('user_id') ,
-                'create_date'     => date('Y-m-d H:i:s'), 
                 'update_date'     => date('Y-m-d H:i:s'), 
                 'update_by'       => $this->session->userdata('user_id') ,
                 'status'          => $this->input->post('status') ,
             );
+            $category = $this->input->post('category');
         }
-        if($this->form_validation->run() === true && $this->Hotel_Model->edit_room($data,$id,$hotel_id))
+        if($this->form_validation->run() === true && $this->Hotel_Model->edit_room($decrypted_id,$decrypted_hotel_id,$data,$category))
         {
             $this->session->set_flashdata("message","Room Updated Successfully ");
             redirect(AUTHOR_URL."hotel/list-room?id=".urlencode($hotel_id));
         }
         else
         {
-            $hotel = $this->Booking_Model->get_hotel_details($this->helper->decrypt_sha1($hotel_id),1);
+            $hotel = $this->Booking_Model->get_hotel_details($decrypted_hotel_id,1);
             $this->data['get_room'] = $this->Hotel_Model->select_room_by_id($id);
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
             

@@ -352,7 +352,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                     <input type="text" name="kyc[contact]" id="kyc_contact" class="form-control" required="">
                                 </div>
                                 <div class="col-sm-6">
-                                    <label for="kyc_document_type">Document type</label>
+                                    <label for="kyc_document_type">ID type</label>
                                     <select class="form-control" name="kyc[document_type]" id="kyc_document_type" required="">
                                         <option>Aadhar Card</option>
                                         <option>Driving License</option>
@@ -361,7 +361,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                     </select>
                                 </div>
                                 <div class="col-sm-6">
-                                    <label for="kyc_document_no">Document number</label>
+                                    <label for="kyc_document_no">ID number</label>
                                     <input type="text" name="kyc[document_no]" class="form-control" id="kyc_document_no" required="">
                                 </div>
                             </div>

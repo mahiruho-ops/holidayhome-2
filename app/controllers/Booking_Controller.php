@@ -606,15 +606,61 @@ class Booking_Controller extends MY_Controller
 		}
 	}
 	public function booking_checkin(){
+		//var_dump($this->input->post(),$_FILES['checkin']);die();
 		$id = $this->input->get_post('id');
 		$booking_id = $this->helper->decrypt_sha1($id);
+		$this->form_validation->set_message('matches', '{field} must match with KYC detail entered at the time of booking.');
 		$this->form_validation->set_rules('checkin_date',"CheckIn Date",'required');
-		$this->form_validation->set_rules('checkin[]',"Contact detail",'required',array('required'=>"Please enter contact detail."));
-		//var_dump($this->form_validation->run(),$this->input->post());die();
+		$this->form_validation->set_rules('checkin[]',"Contact detail",'required',array('required'=>"You must enter detail for at least one guest."));
+		if(!empty($this->input->post('checkin')))
+			$this->form_validation->set_rules('primary_contact',"Primary Contact",'required',array('required'=>"You must select one guest as primary contact"));
+		$primary_contact = $this->input->post('primary_contact');
+		if($primary_contact != null)
+		{
+			if(!empty($_POST['kyc_name']))
+			{
+				$this->form_validation->set_rules('kyc_name','KYC Name','required');
+
+				$this->form_validation->set_rules("checkin[$primary_contact][name]",'Primary contact\'s name','required|matches[kyc_name]');
+			}
+			else
+			{
+				$this->form_validation->set_rules("checkin[$primary_contact][name]",'Primary contact\'s name','required');	
+			}
+			if(!empty($_POST['kyc_document_type']))
+			{
+				$this->form_validation->set_rules('kyc_document_type','KYC Document type','required');
+				$this->form_validation->set_rules("checkin[$primary_contact][id_type]",'Primary contact\'s Document Type','required|matches[kyc_document_type]');
+			}
+			else
+			{
+				$this->form_validation->set_rules("checkin[$primary_contact][id_type]",'Primary contact\'s Document Type','required');	
+			}
+			if(!empty($_POST['kyc_document_no']))
+			{
+				$this->form_validation->set_rules('kyc_document_no','KYC Document no','required');
+				$this->form_validation->set_rules("checkin[$primary_contact][id_no]",'Primary contact\'s ID no','required|matches[kyc_document_no]');
+			}else
+			{
+				$this->form_validation->set_rules("checkin[$primary_contact][id_no]",'Primary contact\'s ID no','required');
+			}
+			
+			if(empty($_FILES['checkin']['name'][$primary_contact]['image']))
+			{
+				$this->form_validation->set_rules("checkin[$primary_contact][image]",'Primary Contact','required',array('required'=>'A passport size photo copy of Primary contact is required'));
+			}
+			if(empty($_FILES['checkin']['name'][$primary_contact]['documentimage']))
+			{
+				$this->form_validation->set_rules("checkin[$primary_contact][documentimage]",'Primary Contact','required',array('required'=>'Primary contact\'s document scan copy is required'));
+			}
+		}
+		
 		if($this->form_validation->run()===true)
 		{
+		//var_dump($this->form_validation->run(),$this->input->post(),validation_errors(),$_FILES['checkin']);
 			$checkin_date = $this->sma->cidf($this->input->post('checkin_date'));
 			foreach ($this->input->post('checkin') as $key => $value) {
+				
 				$data[$key] = array(
 					'htoel_id' => $this->input->post('hotel_id'),
 					'booking_id' => $booking_id , 
@@ -628,15 +674,66 @@ class Booking_Controller extends MY_Controller
 					'create_by' => $this->session->userdata('user_id'),
 				);
 			}
+			$data_image = array();
+            $i=0;
+            //  Start Multiple Image Upload  //
+            foreach ($_FILES['checkin']['name'] as $key => $value) {
+            	//var_dump($key,$value);die();
+            	foreach ($value as $inputName => $fileName) {
+	                if(!empty($fileName)){
+	                    $_FILES['file']['name']       = $fileName;
+	                    $_FILES['file']['type']       = $_FILES['checkin']['type'][$key][$inputName];
+	                    $_FILES['file']['tmp_name']   = $_FILES['checkin']['tmp_name'][$key][$inputName];
+	                    $_FILES['file']['error']      = $_FILES['checkin']['error'][$key][$inputName];
+	                    $_FILES['file']['size']       = $_FILES['checkin']['size'][$key][$inputName];
+
+	                    // File upload configuration
+	                    $config['upload_path'] = 'assets/uploads/kyc_image/';
+	                    $config['allowed_types'] = 'jpg|jpeg|png|gif';
+	                    $config['overwrite'] = FALSE;
+	                    $config['remove_spaces'] = TRUE;
+	                    $config['encrypt_name'] = true;
+	                    // $type_name = explode("/",$_FILES['pro_image']['type'][$key]);
+	                    // $image_name = rand(0,99999).date('YmdHis').".".$type_name[1];
+	                    // $config['file_name'] = $image_name;
+
+	                    // Load and initialize upload library
+	                    $this->load->library('upload', $config);
+	                    $this->upload->initialize($config);
+
+	                    // Upload file to server
+	                    if (!$this->upload->do_upload('file')) {
+	                        $error = array('error' => $this->upload->display_errors());
+	                        $this->session->set_flashdata("error","Something went wrong ! File Type error in Image !!");
+	                    } else {
+
+	                        $data[$key][$inputName] = $this->upload->data('file_name');
+	                    }
+	                }
+            	}
+            }
+			
+			
 			//var_dump($data);die();
 			$this->Booking_Model->insert_checkin_details($checkin_date,$booking_id,$data);
 			$this->session->set_flashdata('message','Checked in Successfully!');
 			redirect(AUTHOR_URL.'booking/view?id='.urlencode($id));
 			
+			
 		}
 		$this->data['id'] = $id;
+		$kyc = $this->Booking_Model->get_kyc_detail($booking_id);
+		if(!empty($kyc))
+		{
+			$this->data['kyc_data'] = array(
+				'kyc_name'	=> $kyc->name,
+				'kyc_document_type' => $kyc->document_type,
+				'kyc_document_no' =>$kyc->document_no
+			);
+		}
 		$this->data['sel_person'] = $this->Booking_Model->get_total_person_of_booking_rooms($this->helper->decrypt_sha1($id));
 		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+		//var_dump($this->data['error'],validation_errors());die();
 		$bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/list'), 'page' => lang('Booking')),array('link' => site_url('admin/booking/view?id='.urlencode($id)), 'page' => $this->data['sel_person']->order_id),array('link' =>"#", 'page' => lang('Hotel CheckIn')));
 		$meta = array('page_title' => 'Hotel CheckIn', 'bc' => $bc);
 		$this->page_construct('booking/booking_checkin', $meta, $this->data);
