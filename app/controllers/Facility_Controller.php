@@ -27,10 +27,10 @@ class Facility_Controller extends MY_Controller
         if ( ! $this->loggedIn) {
             redirect('login');
         }
-        $this->form_validation->set_rules('facility_name', lang("Facility Name"), 'required|is_unique[mcs_facility.name]');
-        $this->form_validation->set_rules('facility_price', lang("Facility Price"), 'required');
-        $this->form_validation->set_rules('facility_type', lang("Facility Type"), 'required[mcs_facility.type]');
-        $this->form_validation->set_rules('facility_description', lang("Facility Description"), 'required[mcs_facility.description]' );
+        $this->form_validation->set_rules('facility_name', lang("Facility Name"), 'required|is_unique[facility.name]');
+        //$this->form_validation->set_rules('facility_price', lang("Facility Price"), 'required');
+        $this->form_validation->set_rules('facility_type', lang("Facility Type"), 'required');
+        //$this->form_validation->set_rules('facility_description', lang("Facility Description"), 'required' );
         
         if($this->form_validation->run() === true)
         { 
@@ -65,11 +65,11 @@ class Facility_Controller extends MY_Controller
 
         if($this->data['sel_facility']->name != $this->input->post('facility_name'))
         {
-            $this->form_validation->set_rules('facility_name', lang("Facility Name"), 'required|is_unique[mcs_facility.name]');
+            $this->form_validation->set_rules('facility_name', lang("Facility Name"), 'required|is_unique[facility.name]');
         }
-        $this->form_validation->set_rules('facility_price', lang("Facility Price"), 'required');
-        $this->form_validation->set_rules('facility_type', lang("Facility Type"), 'required[mcs_facility.type]');
-        $this->form_validation->set_rules('facility_description', lang("Facility Description"), 'required[mcs_facility.description]' );
+        //$this->form_validation->set_rules('facility_price', lang("Facility Price"), 'required');
+        $this->form_validation->set_rules('facility_type', lang("Facility Type"), 'required');
+        //$this->form_validation->set_rules('facility_description', lang("Facility Description"), 'required' );
         
         if($this->form_validation->run() === true)
         { 
