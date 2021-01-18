@@ -478,6 +478,8 @@ $.fn.myFunction = function() {
             if(options.length > 1)
             {
                 $("#coupon").val(options[1].value).trigger('change');
+                if(options.length == 2)
+                    $("#coupon").select2({disabled:'readonly'})
             }
             else
             {
