@@ -37,7 +37,8 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
 <?php
 	if(count($hotel['room_types']) > 0)
     {
-	    echo form_open('admin/booking/step1', 'id="hotel-form" data-toggle = "validator" method="GET"');
+	    //echo form_open('admin/booking/step1', 'id="hotel-form" data-toggle = "validator" method="GET"');
+        echo form_open('admin/booking/hotel?'.$_SERVER['QUERY_STRING'], 'id="hotel-form"');
 	    echo form_hidden('hotel_id',$hotel_id);
 	    echo form_hidden('checkin',$checkInDate);
 	    echo form_hidden('checkout',$checkOutDate);
@@ -45,141 +46,130 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
 	    echo form_hidden('daterange',$_GET['daterange']);
 	}
 ?>
-
-<div class="form-group">
-    <label for="customer_id" class="sr-only">Customer</label>
-    <div class="input-group">
-        <div class="input-group-addon">Customer</div>
-        <input type="text" name="user[user_id]" id="customer_id" value="" class="form-control" data-placeholder="Select customer" required="">
-        <!-- <select name="user[user_id]" id="user_id" class="form-control" data-placeholder="Select User" autofocus required>
-            <option value="">Select User or Create a new one</option>
-            <option value="0">New</option>
-            <?php
-                foreach ($get_users as $key => $value) {
-            ?>
-                <option value="<?=$value->id?>"><?=$value->first_name?> <?=$value->last_name?> <?=$value->is_management?"(M)":""?></option>
-            <?php
-                }
-            ?>
-        </select> -->
-        <div class="input-group-btn">
-	      <button class="btn btn-default" type="button" id="show_new_user">
-	        <i class="glyphicon glyphicon-plus"></i>
-	      </button>
-	    </div>
-        
-    </div>
-</div>
-    
-
-<div class="panel panel-success" id="external_user" style="display:none;">
-    <div class="panel-heading">
-        <h4 class="panel-title">
-            New External Customer
-        </h4>
-    </div>
-    <div class="panel-body">
-        <div class="row">
-            <div class="col-md-4">
-                <div class="form-group">
-                    <?php echo lang('first_name', 'first_name'); ?>
-                    <div class="controls">
-                        <?php echo form_input('user[first_name]', '', 'class="form-control" id="first_name" required="required" disabled autocomplete="false"'); ?>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="form-group">
-                    <?php echo lang('last_name', 'last_name'); ?>
-                    <div class="controls">
-                        <?php echo form_input('user[last_name]', '', 'class="form-control" id="last_name" required="required" disabled'); ?>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">    
-                <div class="form-group">
-                    <?php echo lang('phone', 'phone'); ?>
-                    <div class="controls">
-                        <?php echo form_input('user[phone]', '', 'class="form-control" id="phone" required disabled'); ?>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="form-group">
-                    <?php echo lang('email', 'email'); ?>
-                    <div class="controls">
-                        <input type="email" id="email" name="user[email]" class="form-control"  disabled>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="form-group">
-                    <?= lang('gender', 'gender'); ?>
-                    <?php
-                    $ge[''] = array('male' => lang('male'), 'female' => lang('female'));
-                    echo form_dropdown('user[gender]', $ge, (isset($_POST['gender']) ? $_POST['gender'] : ''), 'class="tip form-control" id="gender" disabled data-placeholder="' . lang("select") . ' ' . lang("gender") . '"');
-                    ?>
-                </div>
-            </div>
+    <div class="panel panel-default">
+        <div class="panel-heading">    
             
-            <div class="col-md-4">
-                <div class="form-group">
-                    <label for="select2State">State</label>
-                    <div class="controls">
-                        <input type="text" class="form-control select2State" data-value="text" id="select2State" name="user[state]" value="<?=(isset($_POST['state'])?$_POST['state']:"")?>" disabled/>
-                        
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="form-group">
-                    <label for="select2City">City</label>
-                    <div class="controls">
-                        <input type="text" class="form-control select2City" data-value="text" name="user[city]" id="select2City" value="<?=(isset($_POST['city'])?$_POST['city']:"")?>" disabled/>
-                        
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="form-group">
-                    <label for="pinCode">Pin Code</label>
-                    <div class="controls">
-                        <input type="text" class="form-control" id="pinCode" name="user[pincode]" pattern="[0-9]{6}|[0-9]{3}\s[0-9]{3}" disabled value="<?=(isset($_POST['pincode'])?$_POST['pincode']:"")?>" data-bv-regexp-message="Please enter a valid pin code"/>
-                        
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-            	<div class="form-group">
-                    <label for="pfno">PF Account No</label>
-                    <div class="controls">
-                        <input type="text" class="form-control" id="pfno" name="user[pfno]"/>
-                        
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-            	<div class="form-group">
-                    <label for="share_account_no">Share Account No</label>
-                    <div class="controls">
-                        <input type="text" class="form-control" id="share_account_no" name="user[share_account_no]"/>
-                        
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-12">
-                <div class="form-group">
-                
-                    <label for="address">Address</label>
-                    <div class="controls">
-                        <?php echo form_input('user[address]', '', 'class="form-control" id="address" disabled'); ?>
-                    </div>
-                </div>
-            </div>
-           
+                <label><input type="radio" name="customer_type" class="existing-customer" value="existing" <?=set_radio('customer_type','existing',true)?>> Existing Customer</label>
+            
+        </div>
+        <div class="panel-body">
+            <div class="form-group">
+            
+                <input type="text" name="user[user_id]" id="customer_id" value="" class="form-control" data-placeholder="Select customer" value="<?=set_value('user[user_id]')?>">
+            </div>        
         </div>
     </div>
-</div>
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            
+                <label><input type="radio" name="customer_type" class="new-customer" value="new" <?=set_radio('customer_type','new')?>> New Customer</label>
+            
+        </div>
+        <div class="panel-body" id="new-customer">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <?php echo lang('first_name', 'first_name','class="conditional-required in"'); ?>
+                        <div class="controls">
+                            <?php echo form_input('user[first_name]', set_value('user[first_name]'), 'class="form-control" id="first_name" autocomplete="false"'); ?>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <?php echo lang('last_name', 'last_name','class="conditional-required in"'); ?>
+                        <div class="controls">
+                            <?php echo form_input('user[last_name]', set_value('user[last_name]'), 'class="form-control" id="last_name"'); ?>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">    
+                    <div class="form-group">
+                        <?php echo lang('phone', 'phone','class="conditional-required in"'); ?>
+                        <div class="controls">
+                            <?php echo form_input('user[phone]', set_value('user[phone]'), 'class="form-control" id="phone"'); ?>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <?php echo lang('email', 'email'); ?>
+                        <div class="controls">
+                            <input type="email" value="<?=set_value('user[email]')?>" id="email" name="user[email]" class="form-control">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <?= lang('gender', 'gender','class="conditional-required in"'); ?>
+                        <?php
+                        $ge = array(''=>'Select gender','male' => lang('male'), 'female' => lang('female'));
+                        echo form_dropdown('user[gender]', $ge, set_value('user[gender]'), 'class="tip form-control" id="gender" data-placeholder="Select gender"');
+                        ?>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="select2State" class="conditional-required in">State</label>
+                        <div class="controls">
+                            <input type="text" class="form-control select2State" data-value="text" id="select2State" name="user[state]" autocomplete="false" value="<?=set_value('user[state]')?>"/>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="select2City" class="conditional-required in">City</label>
+                        <div class="controls">
+                            <input type="text" class="form-control select2City" data-value="text" name="user[city]" id="select2City" value="<?=set_value('user[city]')?>" autocomplete="false"/>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="pinCode" class="conditional-required in">Pin Code</label>
+                        <div class="controls">
+                            <input type="text" class="form-control" id="pinCode" name="user[pincode]" pattern="[0-9]{6}|[0-9]{3}\s[0-9]{3}" value="<?=set_value('user[pincode]')?>" data-bv-regexp-message="Please enter a valid pin code"/>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="pfno">PF Account No</label>
+                        <div class="controls">
+                            <input type="text" class="form-control" id="pfno" name="user[pfno]" value="<?=set_value('user[pfno]')?>"/>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="share_account_no">Share Account No</label>
+                        <div class="controls">
+                            <input type="text" class="form-control" id="share_account_no" name="user[share_account_no]" value="<?=set_value('user[share_account_no]')?>"/>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="form-group">
+                    
+                        <label for="address" class="conditional-required in">Address</label>
+                        <div class="controls">
+                            <?php echo form_input('user[address]', set_value('user[address]'), 'class="form-control" id="address"'); ?>
+                        </div>
+                    </div>
+                </div>
+               
+            </div>
+        </div>
+    </div>
+
+    
+
 
 
 <div class="box">
@@ -397,6 +387,7 @@ $(document).ready(function(){
         else{
             $("#external_user").slideUp().removeClass("in").find("input,select,textarea").prop('disabled',true);
         }
+       // $("#search-form").bootstrapValidator('revalidateField',$(this));
     });
     $("#show_new_user").click(function(){
     	if($('#external_user').hasClass('in'))
@@ -412,5 +403,20 @@ $(document).ready(function(){
 
     	}
     });
+    $("[name=customer_type]").on('ifToggled',function(){
+        if($("[name=customer_type].new-customer").is(':checked'))
+        {
+            $("#new-customer").collapse('show');
+        }
+        if($("[name=customer_type].existing-customer").is(':checked'))
+        {
+            $("#new-customer").collapse('hide');
+        }
+    });
+    $("#new-customer").on('show.bs.collapse',function(){
+        $(this).find('input,select').prop('disabled',false);
+    }).on('hide.bs.collapse',function(){
+        $(this).find('input,select').prop('disabled',true);
+    }).collapse($("[name=customer_type].new-customer").is(':checked') ? 'show':'hide');
 });
 </script>

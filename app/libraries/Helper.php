@@ -105,13 +105,18 @@ class Helper
 		}
 	}
 
-	public function buildGetQuery($data)
+
+
+	public function buildGetQuery($data,$encrypt=true)
 	{
 		//var_dump($data);die();
 		if(is_array($data) && count($data)> 0)
 		{
 			$result = array();
-			$result = $this->encrypt_sha1($data);
+			if($encrypt)
+				$result = $this->encrypt_sha1($data);
+			else
+				$result = $data;
 			return http_build_query($result);
 		}
 		return "";

@@ -54,35 +54,71 @@ class Booking_Controller extends MY_Controller
         $this->data['state']=$this->Hotel_Model->getStatedata();
         $this->page_construct('booking/booking', $meta, $this->data);
 	}
+
+	public function validate_room_type($roomTypes)
+	{
+		// var_dump($roomTypes);
+		// die();
+		return true;
+	}
 	
 	public function hotel()
 	{
 		if ( ! $this->loggedIn) {
             redirect('admin/login');
 		}
-		$this->helper->decrypt_get();
-		$this->helper->getToPost();
-		$this->data['checkInDate'] = $_GET['checkin'];
-		$this->data['checkOutDate'] = $_GET['checkout'];
-		$this->data['hotel_id'] = $this->helper->encrypt_sha1($_GET['hotel_id']);
-		$this->data['hotel'] = $this->Booking_Model->hotel_summary($_GET['hotel_id'], $_GET['checkin'], $_GET['checkout'],0,true);
-		//hotel_detail
-
-		if(isset($this->data['hotel']['error']) && $this->data['hotel']['error']=='advance_booking_error'){
-			$this->session->set_flashdata('error',"Only <strong>{$this->data['hotel']['advance_booking_day']} days</strong> of advance booking is allowed for <strong>{$this->data['hotel']['hotel_detail']['hotel_name']}</strong>");
-			redirect($_SERVER['HTTP_REFERER']);
+		$this->form_validation->set_rules('customer_type','Customer Type','required',array('required'=>'You must select type of customer.'));
+		if(!empty($_POST['customer_type']))
+		{
+			if($this->input->post('customer_type')=='existing')
+			{
+				$this->form_validation->set_rules('user[user_id]',"Customer",'required',array('required'=>'Please select a customer.'));
+			}
+			elseif ($this->input->post('customer_type')=='new') {
+				$this->form_validation->set_rules('user[first_name]','First name','required');
+				$this->form_validation->set_rules('user[last_name]','Last name','required');
+				$this->form_validation->set_rules('user[phone]','Phone','required');
+				$this->form_validation->set_rules('user[gender]','Gender','required');
+				$this->form_validation->set_rules('user[state]','State','required');
+				$this->form_validation->set_rules('user[city]','City','required');
+				$this->form_validation->set_rules('user[pincode]','Pincode','required');
+				$this->form_validation->set_rules('user[address]','Address','required');
+			}
 		}
+		$this->form_validation->set_rules('roomTypes','Room type','callback_validate_room_type');
+		if($this->form_validation->run() === true)
+		{
+			$data = $this->helper->buildGetQuery($this->input->post(),0);
+			//var_dump($this->input->post(),$data);die();
+			redirect('admin/booking/step1?'.$data);
+		}
+		else{
+			//var_dump($_SERVER,$this->input->get());die();
+			$this->helper->decrypt_get();
+			$this->helper->getToPost();
+			$this->data['checkInDate'] = $_GET['checkin'];
+			$this->data['checkOutDate'] = $_GET['checkout'];
+			$this->data['hotel_id'] = $this->helper->encrypt_sha1($_GET['hotel_id']);
+			$this->data['hotel'] = $this->Booking_Model->hotel_summary($_GET['hotel_id'], $_GET['checkin'], $_GET['checkout'],0,true);
+			//hotel_detail
 
-		$this->data['get_users']=$this->Booking_Model->get_user();
-        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/details'), 'page' => lang('Hotel Details')));
-		$meta = array('page_title' => 'Hotel Details', 'bc' => $bc);
-        $this->page_construct('booking/hotel', $meta, $this->data);
+			if(isset($this->data['hotel']['error']) && $this->data['hotel']['error']=='advance_booking_error'){
+				$this->session->set_flashdata('error',"Only <strong>{$this->data['hotel']['advance_booking_day']} days</strong> of advance booking is allowed for <strong>{$this->data['hotel']['hotel_detail']['hotel_name']}</strong>");
+				redirect($_SERVER['HTTP_REFERER']);
+			}
+
+			$this->data['get_users']=$this->Booking_Model->get_user();
+	        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+	        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/details'), 'page' => lang('Hotel Details')));
+			$meta = array('page_title' => 'Hotel Details', 'bc' => $bc);
+	        $this->page_construct('booking/hotel', $meta, $this->data);
+		}
 	}
 	public function checkout(){
 		if ( ! $this->loggedIn) {
             redirect('admin/login');
 		}
+		//var_dump($this->input->get());die();
 		if($this->session->userdata('failed_booking')){
 			$booking_id = $this->session->userdata('failed_booking');
 			$this->session->unset_userdata(array('failed_booking'));
