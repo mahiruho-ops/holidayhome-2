@@ -72,6 +72,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                         <?php echo lang('first_name', 'first_name','class="conditional-required in"'); ?>
                         <div class="controls">
                             <?php echo form_input('user[first_name]', set_value('user[first_name]'), 'class="form-control" id="first_name" autocomplete="false"'); ?>
+                            <?php //echo form_error('user[first_name]'); ?>
                         </div>
                     </div>
                 </div>
@@ -80,6 +81,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                         <?php echo lang('last_name', 'last_name','class="conditional-required in"'); ?>
                         <div class="controls">
                             <?php echo form_input('user[last_name]', set_value('user[last_name]'), 'class="form-control" id="last_name"'); ?>
+                            <?php //echo form_error('user[last_name]','class="text-danger"'); ?>
                         </div>
                     </div>
                 </div>
@@ -88,6 +90,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                         <?php echo lang('phone', 'phone','class="conditional-required in"'); ?>
                         <div class="controls">
                             <?php echo form_input('user[phone]', set_value('user[phone]'), 'class="form-control" id="phone"'); ?>
+                            <?php //echo form_error('user[phone]'); ?>
                         </div>
                     </div>
                 </div>
@@ -96,6 +99,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                         <?php echo lang('email', 'email'); ?>
                         <div class="controls">
                             <input type="email" value="<?=set_value('user[email]')?>" id="email" name="user[email]" class="form-control">
+                            <?php //echo form_error('user[email]'); ?>
                         </div>
                     </div>
                 </div>
@@ -106,6 +110,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                         $ge = array(''=>'Select gender','male' => lang('male'), 'female' => lang('female'));
                         echo form_dropdown('user[gender]', $ge, set_value('user[gender]'), 'class="tip form-control" id="gender" data-placeholder="Select gender"');
                         ?>
+                        <?php //echo form_error('user[gender]'); ?>
                     </div>
                 </div>
                 
@@ -114,7 +119,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                         <label for="select2State" class="conditional-required in">State</label>
                         <div class="controls">
                             <input type="text" class="form-control select2State" data-value="text" id="select2State" name="user[state]" autocomplete="false" value="<?=set_value('user[state]')?>"/>
-                            
+                            <?php //echo form_error('user[state]'); ?>
                         </div>
                     </div>
                 </div>
@@ -123,7 +128,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                         <label for="select2City" class="conditional-required in">City</label>
                         <div class="controls">
                             <input type="text" class="form-control select2City" data-value="text" name="user[city]" id="select2City" value="<?=set_value('user[city]')?>" autocomplete="false"/>
-                            
+                            <?php //echo form_error('user[city]'); ?>
                         </div>
                     </div>
                 </div>
@@ -132,7 +137,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                         <label for="pinCode" class="conditional-required in">Pin Code</label>
                         <div class="controls">
                             <input type="text" class="form-control" id="pinCode" name="user[pincode]" pattern="[0-9]{6}|[0-9]{3}\s[0-9]{3}" value="<?=set_value('user[pincode]')?>" data-bv-regexp-message="Please enter a valid pin code"/>
-                            
+                            <?php //echo form_error('user[pincode]'); ?>
                         </div>
                     </div>
                 </div>
@@ -160,6 +165,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                         <label for="address" class="conditional-required in">Address</label>
                         <div class="controls">
                             <?php echo form_input('user[address]', set_value('user[address]'), 'class="form-control" id="address"'); ?>
+                            <?php //echo form_error('user[address]'); ?>
                         </div>
                     </div>
                 </div>
@@ -330,7 +336,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                             <div class="form-inline">
                                 <div class="form-group">
                                     <label>No. of Room : </label>
-                                    <input type="number" class="form-control input-sm" min="0" max="<?=count($roomType['available_rooms'])?>" name="roomTypes[<?=$roomTypeKey?>][roomCount]" value="0">
+                                    <input type="number" class="form-control input-sm" min="0" max="<?=count($roomType['available_rooms'])?>" name="roomTypes[<?=$roomTypeKey?>][roomCount]" value="<?=set_value("roomTypes[$roomTypeKey][roomCount]",0)?>">
                                 </div>
                             </div>
                         </div>

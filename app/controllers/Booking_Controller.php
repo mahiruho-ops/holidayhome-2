@@ -57,9 +57,10 @@ class Booking_Controller extends MY_Controller
 
 	public function validate_room_type($roomTypes)
 	{
-		// var_dump($roomTypes);
+		 // var_dump($roomTypes);
 		// die();
-		return true;
+		$this->form_validation->set_message('validate_room_type','You must select atleast one room');
+		return false;
 	}
 	
 	public function hotel()
@@ -78,6 +79,7 @@ class Booking_Controller extends MY_Controller
 				$this->form_validation->set_rules('user[first_name]','First name','required');
 				$this->form_validation->set_rules('user[last_name]','Last name','required');
 				$this->form_validation->set_rules('user[phone]','Phone','required');
+				$this->form_validation->set_rules('user[email]','Email','valid_email');
 				$this->form_validation->set_rules('user[gender]','Gender','required');
 				$this->form_validation->set_rules('user[state]','State','required');
 				$this->form_validation->set_rules('user[city]','City','required');
@@ -85,7 +87,13 @@ class Booking_Controller extends MY_Controller
 				$this->form_validation->set_rules('user[address]','Address','required');
 			}
 		}
-		$this->form_validation->set_rules('roomTypes','Room type','callback_validate_room_type');
+
+		if(empty($this->input->post('roomTypes')) || max(array_column($this->input->post('roomTypes'),'roomCount')) <= 0)
+		{
+			
+			$this->form_validation->set_rules('roomTypes','Room Type','callback_validate_room_type');
+			
+		}
 		if($this->form_validation->run() === true)
 		{
 			$data = $this->helper->buildGetQuery($this->input->post(),0);
@@ -146,13 +154,22 @@ class Booking_Controller extends MY_Controller
 		$this->data['checkin_date'] = $this->input->get("checkin");
 		$this->data['checkout_date'] = $this->input->get("checkout");
 		$this->data['taxes'] = $this->site->getValidTaxes($this->Client_id);
-		$user = $this->input->get('user');
+		$user;
+		if($this->input->get('customer_type') == 'existing')
+			$user = $this->site->getUser($this->input->get('user')['user_id']);
+		else if ($this->input->get('customer_type') == 'new') {
+			$user = (object)$this->input->get('user');
+			$user->user_id = 0;
+		}
+		//$user = $this->input->get('user');
 		//var_dump($user);die();
-		$this->data['user_dtl'] = (empty($user['user_id'])?(object)$this->input->get('user'):$this->site->getUser($this->input->get('user')['user_id']));
+		$this->data['user_dtl'] = $user;
+		// $this->data['user_dtl'] = (empty($user['user_id'])?(object)$this->input->get('user'):$this->site->getUser($this->input->get('user')['user_id']));
 		$this->data['room_dtl'] = $this->Booking_Model->get_room_details_by_get_data($this->input->get('roomTypes'));
 		$this->data['tax']=$this->Booking_Model->select_tax($hotel_id);
 		//var_dump($this->data['tax']);die();
 		$this->data['loggedInUser'] = $this->site->getUser();
+		//var_dump($this->data);die();
         $this->page_construct('booking/checkout', $meta, $this->data);
 	}
 	public function final_review()

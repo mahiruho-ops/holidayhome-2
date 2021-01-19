@@ -170,13 +170,13 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                             }
                         ?>
                         <tr>
-                            <td colspan="4" style="text-align: right !important;">Room cost&nbsp;&nbsp;:</td>
+                            <td colspan="4" class="text-right">Room cost&nbsp;&nbsp;:</td>
                             <td id="total_room_price" class="text-right">
                                 <input type="hidden" name="all_room_price" id="all_room_price" value="<?=$total_room_price?>"><?=$this->sma->formatMoney($total_room_price)?>
                             </td>
                         </tr>
                         <tr>
-                            <td colspan="4" style="text-align: right !important;">
+                            <td colspan="4" class="text-right">
                                 GST &nbsp;&nbsp;:
                             </td>
                             <td class="text-right">
@@ -186,10 +186,10 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                             </td>
                         </tr>
                         <tr>
-                            <td colspan="3" style="text-align: right !important;">
+                            <td colspan="3" class="text-right">
                                 Coupon
                             </td>
-                            <td style="text-align: right !important;">
+                            <td class="text-right">
                                 <div class="form-group col-sm-11">
                                     <select name="coupon" id="coupon" class="form-control coupon_select">
                                         <option value="">Select Coupon</option>
@@ -204,7 +204,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                             </td>
                         </tr>
                         <tr>
-                            <td colspan="4" style="text-align: right !important;">
+                            <td colspan="4" class="text-right">
                                 Subtotal amount &nbsp;&nbsp;:
                                 <input type="hidden" id="total_amount_with_gst_coupon" value="<?=$total_room_price + $total_gst_price?>">
                             </td>
@@ -223,10 +223,10 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                 $total_tax_charge +=$tax_charge;
                         ?>
                             <tr>
-                                <td colspan='3' style="text-align: right !important;">
+                                <td colspan='3' class="text-right">
                                     <?=$tax_value->name?>
                                 </td>
-                                <td style="text-align: right !important;">
+                                <td class="text-right">
                                     <div class="col-sm-11">
                                         <input type="hidden" name="tax_charge_id[]" value="<?=$tax_value->id?>">
                                         <input type="text" id="tax_charge_<?=$tax_key?>" name="tax_charge[]" class="form-control tax_charge text-right" value="<?=$tax_value->value.($tax_value->type=="percent"?"%":"")?>">
@@ -242,7 +242,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                         ?>
                         <input type="hidden" name="total_tax_charge" id="total_tax_charge" value="<?=$total_tax_charge?>">
                         <tr>
-                            <td colspan="4" style="text-align: right !important;">
+                            <td colspan="4" class="text-right">
                                 Bill amount &nbsp;&nbsp;:
                                 <input type="hidden" name="bill_amount" id="bill_amount" value="0.00">
                             </td>
@@ -250,7 +250,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                             
                         </tr>
                         <tr>
-                            <td colspan="4" style="text-align: right !important;">
+                            <td colspan="4" class="text-right">
                                 Caution Money(<?=$total_room_count?> room(s)) &nbsp;&nbsp;:
                             </td>
                             <td class="text-right">
@@ -260,17 +260,17 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                         </tr>
 
                         <tr>
-                            <td colspan="4" style="text-align: right !important;">
+                            <td colspan="4" class="text-right">
                                 Subtotal amount &nbsp;&nbsp;:
                             </td>
                             <td id="gross_amount_td" class="text-right"></td>
                             
                         </tr>
                         <tr>
-                            <td colspan="4" style="text-align: right !important;">
+                            <td colspan="4" class="text-right">
                                 Additional discount &nbsp;&nbsp;:
                             </td>
-                            <td>
+                            <td class="text-right">
                                 <input type="hidden" name="additional_discount" min="0" id="additional_discount" class="form-control text-right" value="">
                                 <span id="additional_discount_currency">0.00</span>
                             </td>
@@ -302,7 +302,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                             </td>
                         </tr>
                         <tr>
-                            <td colspan="4" style="text-align: right !important;">Payment mode &nbsp;&nbsp; :</td>
+                            <td colspan="4" class="text-right">Payment mode &nbsp;&nbsp; :</td>
                             <td class="text-right">
                                 <div class="form-group">
                                     <select name="payment_mode" id="payment_mode" class="form-control" required>
