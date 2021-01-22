@@ -195,6 +195,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                         <option value="">Select Coupon</option>
                                     </select>
                                 </div>
+                                <input type="hidden" name="coupon" id="hidden-coupon" disabled="">
                                  &nbsp;&nbsp;:
                             </td>
                             <td  class="text-right">
@@ -309,7 +310,8 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                         <option value="">Select Payment Mode</option>
                                         <!-- <option value="pay_through_link">Send Payment Link</option> -->
                                        
-                                        <option value="cash" <?=($loggedInUser->allow_cash ? '' : 'disabled');?>>Cash</option>
+                                        <!-- <option value="cash" <?=($loggedInUser->allow_cash ? '' : 'disabled');?>>Cash</option> -->
+                                        <option value="cash">Cash</option>
                                         <!-- <option value="razorpay">RazorPay</option>
                                         <option value="paytm">PayTm</option> -->
                                         <option value="bank">Online</option>
@@ -478,9 +480,12 @@ $.fn.myFunction = function() {
             if(options.length > 1)
             {
                 $("#coupon").val(options[1].value).trigger('change');
-                if(options.length == 2)
-                    $("#coupon").select2({disabled:'readonly'})
+                if(options.length == 2){
+                    $("#hidden-coupon").val(options[1].value).prop('disabled',false);
+                    $("#coupon").prop('disabled',true);
+                }
             }
+
             else
             {
                 $("#transparent-loading").fadeOut("slow");

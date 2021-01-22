@@ -176,6 +176,7 @@ $route['admin/booking/update_extraCharge'] = "Booking_Controller/update_booking_
 $route['admin/booking/incomplete'] = "Booking_Controller/incomplete_booking";
 $route['admin/booking/approve'] = "Booking_Controller/approve";
 $route['admin/booking/reject'] = "Booking_Controller/reject";
+$route['admin/booking/booking-receipt'] = "Booking_Controller/booking_receipt";
 // End Hotel Booking //
 
 // Start Coupon //
