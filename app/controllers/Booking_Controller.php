@@ -115,7 +115,7 @@ class Booking_Controller extends MY_Controller
 				redirect($_SERVER['HTTP_REFERER']);
 			}
 
-			$this->data['get_users']=$this->Booking_Model->get_user();
+			//$this->data['get_users']=$this->Booking_Model->get_user();
 	        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
 	        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => site_url('admin/booking/details'), 'page' => lang('Hotel Details')));
 			$meta = array('page_title' => 'Hotel Details', 'bc' => $bc);

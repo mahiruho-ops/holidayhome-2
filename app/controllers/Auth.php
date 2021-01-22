@@ -74,7 +74,7 @@ class Auth extends MY_Controller
         </div></div>';
         // $action = anchor('admin/users/profile/$1','<i class="fa fa-edit"></i>');
         $this->datatables
-            ->select("{$this->db->dbprefix('users')}.id as id, concat({$this->db->dbprefix('users')}.first_name,' ', {$this->db->dbprefix('users')}.last_name) as full_name, email,phone,{$this->db->dbprefix('groups')}.description as name, active,is_management")
+            ->select("{$this->db->dbprefix('users')}.id as id, concat({$this->db->dbprefix('users')}.first_name,' ', ifnull({$this->db->dbprefix('users')}.last_name,'')) as full_name, email,phone,{$this->db->dbprefix('groups')}.description as name, active,is_management")
             ->from("users")
             ->join('groups', 'users.group_id=groups.id', 'left')
             

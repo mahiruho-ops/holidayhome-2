@@ -67,7 +67,7 @@ class Site extends CI_Model
     }
     public function searchUser($term,$limit = 10) {
         
-        $this->db->select("users.*,users.id as user_id,users.state as stateName,users.city as cityName,groups.name as groupName,concat({$this->db->dbprefix("users")}.first_name,' ',{$this->db->dbprefix("users")}.last_name) as fullName")
+        $this->db->select("users.*,users.id as user_id,users.state as stateName,users.city as cityName,groups.name as groupName,concat({$this->db->dbprefix("users")}.first_name,' ',ifnull({$this->db->dbprefix("users")}.last_name,'')) as fullName")
         ->join('groups','groups.id=users.group_id','left');
         
         $this->db->like('first_name',$term, 'after')
