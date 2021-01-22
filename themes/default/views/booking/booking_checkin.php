@@ -19,25 +19,19 @@
                         <img class="img-thumbnail" src = "<?=base_url('assets/uploads/hotel_image/').$sel_person->image['image']?>"/>
                     </div>
                     <div class="col-md-10">
-                        <h3 class="header"><?=$sel_person->hotel_name?></h3>
+                        <h3 class="header"><?=$hotel->hotel_name?></h3>
                         <address>
-                            <?=$sel_person->addrs?><br>
-                            <?=$sel_person->city . ", " .  $sel_person->state . ", Pin - " . $sel_person->pin_code?><br>
-                            <abbr title="Phone">P:</abbr> <?=$sel_person->contact?>
+                            <?=$hotel->addrs?><br>
+                            <?=$hotel->cityName . ", " .  $hotel->stateName . ", Pin - " . $hotel->pin_code?><br>
+                            <abbr title="Phone">P:</abbr> <?=$hotel->contact?>
                         </address>
-                       
+                        
                     </div>
                 </div>
             </div>
             <div class="col-md-6">
-                <h3 class="header">
-                    Booking For : <?="$sel_person->first_name $sel_person->last_name"?>
-                </h3>
-                <address>
-                    <?=$sel_person->address?><br>
-                    <?=$sel_person->DistrictName . ", " .  $sel_person->StateName . ", Pin - " . $sel_person->pincode?><br>
-                    <abbr title="Phone">P:</abbr> <?=$sel_person->phone?>
-                </address>
+                <?php $this->load->view($this->theme . 'customer',array('user_dtl'=>$booked_for))?>
+                
             </div>
             <div class="col-sm-12">
                 <div class="panel panel-default">
@@ -45,9 +39,6 @@
                         <h4 class="panel-title">Check in Detail</h4>
                     </div>
                     <div class="panel-body">
-
-                        
-                        
                         <div class="row">
                             <div class="col-sm-4">
                                 <div class="form-group">

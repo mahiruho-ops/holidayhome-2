@@ -649,7 +649,7 @@ class Booking_Model extends CI_Model
         $q=$this->db->get();
         return $q->row();
     }
-    public function getBookedRoomByBookingId($booking_id){
+    public function getBookedRoomByBookingId($booking_id,$return_array=false){
         $this->db->select('*,count(room_type) as n_o_r,GROUP_CONCAT(room_no) AS room_nos')
         ->from('booking_room')
         ->join('category','category.id=booking_room.room_type','left')
@@ -658,6 +658,10 @@ class Booking_Model extends CI_Model
         //->where('canceled',0)
         ->group_by('room_type');
         $q=$this->db->get();
+        if($return_array)
+        {
+            return $q->result_array();
+        }
         return $q->result();
     }
     public function getBookingRooms($booking_id)

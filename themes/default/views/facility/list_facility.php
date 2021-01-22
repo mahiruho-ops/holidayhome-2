@@ -19,7 +19,7 @@
             "aoColumns": [{
                 "bSortable": false,
                 "mRender": checkbox
-            },null,null, null,null,{"bSortable":false}],
+            },null,null, null,{"bVisible":false},{"bSortable":false}],
             // 'fnRowCallback': function (nRow, aData, iDisplayIndex) {
             //     $(nRow).find('td:eq(1)').addClass('text-right');                
             // },

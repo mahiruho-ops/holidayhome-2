@@ -190,4 +190,9 @@ class Welcome extends MY_Controller
             $this->sma->send_json($pr);
     }
 
+    public function booking_receipt()
+    {
+        $this->load->view($this->theme . 'booking_receipt');
+    }
+
 }

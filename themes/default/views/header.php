@@ -41,8 +41,7 @@
     <?php } ?>
    
    <meta name="google-site-verification" content="ivyXnniRqce37NQ-jcS9Vmht1JDmJpwxLC7c4CI0wxI" />
-                                                                                                                                                                                                                                                                                                                                                                                                                                         </script></head>
-        </head>
+</head>
 <body>
 <noscript>
     <div class="global-site-notice noscript">

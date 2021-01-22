@@ -330,6 +330,7 @@
 		if($booking->status!="Incomplete"){
 			?>
 			<a href="<?=AUTHOR_URL."booking/invoice?id=".$id?>" class="btn btn-primary">View Invoice</a>
+			<a href="<?=AUTHOR_URL."booking/booking-receipt?id=".$id?>" class="btn btn-primary" target="_blank">Booking Receipt</a>
 			<?php
 			if($booking->status=="CheckOut"){
 		?>
