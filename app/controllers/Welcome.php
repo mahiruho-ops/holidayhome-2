@@ -195,4 +195,32 @@ class Welcome extends MY_Controller
         $this->load->view($this->theme . 'booking_receipt');
     }
 
+    public function import_csv()
+    {
+        $myfile = fopen("Final data for SSWF - SHDTLDATA.csv", "r") or die("Unable to open file!");
+        // Output one line until end-of-file
+        $data=array();
+        while(!feof($myfile)) {
+
+          $line = fgets($myfile);
+          $line_array = explode(',', $line);
+          $data = array(
+            'share_account_no'=>$line_array[0],
+            'first_name'=>$line_array[1],
+            'pf_no'=>$line_array[2],
+            'is_shareholder'=>$line_array[3]=="YES"?1:0,
+            'is_management'=>$line_array[4]=="YES"?1:0,
+            'group_id'=>2,
+            'active'=>1,
+            'client_id'=>1,
+            'created_on'=>time(),
+          );
+          //var_dump($data);die();
+          $this->db->insert('users',$data);
+        }
+        fclose($myfile);
+        //$this->db->insert_batch('users',$data);
+        echo 'done';
+    }
+
 }
