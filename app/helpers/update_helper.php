@@ -25,7 +25,7 @@ if(! function_exists('save_remote_file')) {
     }
 }
 if(! function_exists('numberTowords')) {
-	function numberTowords(float $number) {
+	function numberTowords($number) {
     /*$hyphen      = '-';
     $conjunction = ' and ';
     $separator   = ', ';

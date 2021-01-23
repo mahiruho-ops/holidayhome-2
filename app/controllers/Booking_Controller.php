@@ -1063,4 +1063,35 @@ class Booking_Controller extends MY_Controller
 
 		$this->load->view($this->theme . 'booking_receipt',$data);
 	}
+
+	public function money_receipt()
+	{
+		$id = $this->input->get_post('id');
+		$decrypted_id = $this->helper->decrypt_sha1($id);
+		$booking = $this->Booking_Model->get_booking_detail($decrypted_id);
+		$rooms=$this->Booking_Model->getBookedRoomByBookingId($decrypted_id,1);
+		$booked_for=$this->site->getUser($booking->user_id);
+		$hotel=$this->Booking_Model->get_hotel_details($booking->hotel_id,1);
+		$kyc = $this->Booking_Model->get_kyc_detail($decrypted_id);
+		$data = array(
+			'customer_name' 	=> $kyc->name,
+			'room_no' 			=> implode(',', array_column($rooms, 'room_no')),//
+			'from_date'			=> $this->sma->hrsd($booking->from_date),//
+			'to_date'			=> $this->sma->hrsd($booking->to_date),//
+			'hotel_name'		=> $hotel->hotel_name,//
+			'hotel_city'		=> $hotel->cityName,//
+			'checkin_time'		=> $hotel->checkin_time,
+			'checkout_time'		=> $hotel->checkout_time,
+			'user_name'			=> $booked_for->fullName,//
+			'pfno'				=> empty($booked_for->pfno)?'NA':$booked_for->pfno,
+			'share_account_no'	=> empty($booked_for->share_account_no)?'NA':$booked_for->share_account_no,
+			'address'			=> "$booked_for->address, $booked_for->city, $booked_for->state, Pin - $booked_for->pincode",
+			'booking_date'		=> date('d-m-Y', strtotime($booking->create_date)),//,
+			'amount'			=> $this->sma->formatMoney($booking->gross_amount),//
+			'mode'				=> strtoupper($booking->payment_mode),//
+			'amount_in_words'	=> strtoupper(numberTowords((float)$booking->gross_amount))
+		);
+
+		$this->load->view($this->theme . 'money_receipt',$data);
+	}
 }
