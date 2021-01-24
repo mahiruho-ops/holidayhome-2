@@ -50,20 +50,20 @@
                     'updatedOn' =>  date('Y-m-d H:i:s'), 
                     'description' => $this->input->post('description'), 
                     'client_id' => $this->Client_id, 
-                    'repetition_day' => empty($this->input->post('repetition_day'))?'0':$this->input->post('repetition_day') ,
+                    'repetition_day' => empty($this->input->post('repetition_day'))?'0':$this->input->post('repetition_day'),
                 );
                 $users = array();
                 $groups = array();
-                if($this->input->post('userOrGroup') == 'user')
-                {
-                    $users = $this->input->post('users');
-                }
-                if($this->input->post('userOrGroup') == 'group')
-                {
+                // if($this->input->post('userOrGroup') == 'user')
+                // {
+                //     $users = $this->input->post('users');
+                // }
+                // if($this->input->post('userOrGroup') == 'group')
+                // {
+                // }
                     $groups = $this->input->post('groups');
-                }
             }
-            if($this->form_validation->run() == true && (count($users) > 0 || count($groups) > 0 ) && $this->Coupon_model->insert_coupon($data,$users,$groups))
+            if($this->form_validation->run() == true &&  count($groups) > 0  && $this->Coupon_model->insert_coupon($data,$groups))
             {
                 $this->session->set_flashdata('message', "Coupon Inserted Successfully ! ");
                 redirect(AUTHOR_URL.'coupon/list');
@@ -73,21 +73,21 @@
                 $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
                 $this->data['message'] = $this->session->flashdata('message');
                 $groups = $this->site->getGroups();
-                $group_array = array();
-                foreach($groups as $group)
-                {
-                    $group_array[$group->id] = $group->description;
-                }
-                $group_array[-1] = "Shareholder";
-                $this->data['groups'] = $group_array;
-                
                 $this->data['allGroups'] = $groups;
-                $users = $this->site->getUsers();
-                $user_array = array();
-                foreach ($users as $user_key => $user_value) {
-                    $user_array[$user_value->user_id] = $user_value->first_name." ".$user_value->last_name." ( ".$user_value->group_name." )";
-                }
-                $this->data['users'] = $user_array;
+                // $group_array = array();
+                // foreach($groups as $group)
+                // {
+                //     $group_array[$group->id] = $group->description;
+                // }
+                // $group_array[-1] = "Shareholder";
+                // $this->data['groups'] = $group_array;
+                
+                // $users = $this->site->getUsers();
+                // $user_array = array();
+                // foreach ($users as $user_key => $user_value) {
+                //     $user_array[$user_value->user_id] = $user_value->first_name." ".$user_value->last_name." ( ".$user_value->group_name." )";
+                // }
+                // $this->data['users'] = $user_array;
                 $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => AUTHOR_URL.'coupon/list', 'page' => lang('Coupons')), array('link' => '#', 'page' => lang('Create_Coupon')));
                 $meta = array('page_title' => lang('Coupons'), 'bc' => $bc);
                 $this->page_construct('coupon/create', $meta, $this->data);
@@ -119,7 +119,8 @@
                     'discountValue' => $this->input->post('discountValue') , 
                     'maximumDiscount' => $this->input->post('maximumDiscount') , 
                     'minimumBillingAmount' => $this->input->post('minimumBillingAmount') , 
-                    'visibleToUser' => empty($this->input->post('visible_to_user'))?'0':$this->input->post('visible_to_user'), 
+                    // 'visibleToUser' => empty($this->input->post('visible_to_user'))?'0':$this->input->post('visible_to_user'), 
+                    'visibleToUser' => 1, 
                     'allowedPerUser' => $this->input->post('allowed_per_user') , 
                     'forNewUser' => empty($this->input->post('for_new_user'))?'0':$this->input->post('for_new_user') , 
                     'updatedBy' => $this->session->userdata('user_id') , 
@@ -130,16 +131,16 @@
                 );
                 $users = array();
                 $groups = array();
-                if($this->input->post('userOrGroup') == 'user')
-                {
-                    $users = $this->input->post('users');
-                }
-                if($this->input->post('userOrGroup') == 'group')
-                {
+                // if($this->input->post('userOrGroup') == 'user')
+                // {
+                //     $users = $this->input->post('users');
+                // }
+                // if($this->input->post('userOrGroup') == 'group')
+                // {
+                // }
                     $groups = $this->input->post('groups');
-                }
             }
-            if($this->form_validation->run() == true && (count($users) > 0 || count($groups) > 0 ) && $this->Coupon_model->update_coupon($data,$id,$users,$groups))
+            if($this->form_validation->run() == true && count($groups) > 0 && $this->Coupon_model->update_coupon($data,$id,$groups))
             {
                 $this->session->set_flashdata('message', "Coupon Updated Successfully ! ");
                 redirect(AUTHOR_URL.'coupon/list');
@@ -149,20 +150,20 @@
                 $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
                 $this->data['message'] = $this->session->flashdata('message');
                 $groups = $this->site->getGroups();
-                $group_array = array();
-                foreach($groups as $group)
-                {
-                    $group_array[$group->id] = $group->description;   
-                }
-                $this->data['groups'] = $group_array;
-                
                 $this->data['allGroups'] = $groups;
-                $users = $this->site->getUsers();
-                $user_array = array();
-                foreach ($users as $user_key => $user_value) {
-                    $user_array[$user_value->user_id] = $user_value->first_name." ".$user_value->last_name." ( ".$user_value->group_name." )";
-                }
-                $this->data['users'] = $user_array;              
+                // $group_array = array();
+                // foreach($groups as $group)
+                // {
+                //     $group_array[$group->id] = $group->description;   
+                // }
+                // $this->data['groups'] = $group_array;
+                
+                //$users = $this->site->getUsers();
+                // $user_array = array();
+                // foreach ($users as $user_key => $user_value) {
+                //     $user_array[$user_value->user_id] = $user_value->first_name." ".$user_value->last_name." ( ".$user_value->group_name." )";
+                // }
+                // $this->data['users'] = $user_array;              
                 $this->data['coupon_dtl'] = $this->Coupon_model->get_coupon_detail($id);
                 $this->data['coupon_groups'] = $this->Coupon_model->get_coupon_group($id);
                 // var_dump($this->data['coupon_groups']);die();

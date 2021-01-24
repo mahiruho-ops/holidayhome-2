@@ -5,19 +5,19 @@ class Coupon_model extends CI_Model
     public function __construct() {
         parent::__construct();
     }
-    public function insert_coupon($data,$users,$groups){
+    public function insert_coupon($data,$groups){
         $this->db->insert('coupon',$data);
         $id=$this->db->insert_id(); 
-        if(!empty($users)){
-            foreach ($users as $user_key => $user_value) {
-                $user_info = array(
-                    'coupon_id' => $id , 
-                    'user_id' => $user_value, 
-                    'client_id' => $this->Client_id , 
-                );
-                $this->db->insert('usercoupon',$user_info);
-            }
-        }
+        // if(!empty($users)){
+        //     foreach ($users as $user_key => $user_value) {
+        //         $user_info = array(
+        //             'coupon_id' => $id , 
+        //             'user_id' => $user_value, 
+        //             'client_id' => $this->Client_id , 
+        //         );
+        //         $this->db->insert('usercoupon',$user_info);
+        //     }
+        // }
         if(!empty($groups)){
             foreach($groups as $group_id => $value){
                 $info=array(
@@ -72,22 +72,22 @@ class Coupon_model extends CI_Model
         $q=$this->db->get();
         return $q->result();
     }
-    public function update_coupon($data,$id,$users,$groups){
+    public function update_coupon($data,$id,$groups){
         //var_dump($data,$id,$users,$groups);die();
         if($this->db->update('coupon',$data,array('couponId' => $this->helper->decrypt_sha1($id)))){
             $this->db->delete('groupdepartmentcoupon',array('coupon_id' => $this->helper->decrypt_sha1($id)));
-            $this->db->delete('usercoupon',array('coupon_id' => $this->helper->decrypt_sha1($id)));
+            //$this->db->delete('usercoupon',array('coupon_id' => $this->helper->decrypt_sha1($id)));
 
-            if(!empty($users)){
-                foreach ($users as $user_key => $user_value) {
-                    $user_info = array(
-                        'coupon_id' => $this->helper->decrypt_sha1($id) , 
-                        'user_id' => $user_value, 
-                        'client_id' => $this->Client_id , 
-                    );
-                    $this->db->insert('usercoupon',$user_info);
-                }
-            }
+            // if(!empty($users)){
+            //     foreach ($users as $user_key => $user_value) {
+            //         $user_info = array(
+            //             'coupon_id' => $this->helper->decrypt_sha1($id) , 
+            //             'user_id' => $user_value, 
+            //             'client_id' => $this->Client_id , 
+            //         );
+            //         $this->db->insert('usercoupon',$user_info);
+            //     }
+            // }
             if(!empty($groups)){
                 foreach($groups as $group_id => $value){
                     $info=array(
