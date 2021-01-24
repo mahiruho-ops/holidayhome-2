@@ -43,7 +43,7 @@ echo form_hidden('id', $id);
                 <h4>Users or Groups</h4>
                 <hr class="seperator">
             </div>
-            <div class="col-sm-9">
+            <!-- <div class="col-sm-9">
                 <div class="form-group">
                     <label>Coupon for</label>
                     <?php
@@ -61,15 +61,15 @@ echo form_hidden('id', $id);
                     <label class="radio-inline"><input type="radio" name="userOrGroup" value="group" <?=$groupChecked?>> Groups</label>
                     <label class="radio-inline"><input type="radio" name="userOrGroup" value="user" <?=$userChecked?>> Users</label>
                 </div>
-            </div>
-            <div class="col-sm-3">
+            </div> -->
+            <!-- <div class="col-sm-3">
                 <div class="form-group">
                     <label for="visible_to_user">Visible To User</label>
                         <input type="checkbox" name="visible_to_user" id="visible_to_user" value="1" <?php echo $this->input->post('visible_to_user')==1?'checked':($coupon_dtl->visibleToUser=='1'?'checked':''); ?>>
                     <div class="checkbox">
                     </div>
                 </div>
-            </div>
+            </div> -->
             <div class="col-sm-12">
                 <div class="table-responsive">
                     <table class="table table-bordered" id="groupTable">
@@ -122,11 +122,20 @@ echo form_hidden('id', $id);
                                 </td>
                                 
                             </tr>
+                            <tr>
+                                <td>
+                                    <label>
+                                        <input type="checkbox" value="Employee" name="groups[-2][name]"  <?=(array_search('-2', array_column($coupon_groups, 'group_id'))!== false ? 'checked':'')?>/>
+                                        Employee
+                                    </label>
+                                </td>
+                                
+                            </tr>
                         </tbody>
                     </table>
                 </div>
             </div>
-            <div class="col-sm-12">
+            <!-- <div class="col-sm-12">
                 <div class="form-group">
                     <label for="users">Users</label>
                     <?php
@@ -137,7 +146,7 @@ echo form_hidden('id', $id);
                     ?>
                     <?= form_multiselect("users[]",$users,set_value('users',$c_user),'id="users" class="form-control" placeholder="Select Users" required');?>
                 </div>
-            </div>
+            </div> -->
             <div class="col-sm-12">
                 <h4>Discount Condition &amp; Amount</h4>
                 <hr class="seperator">
@@ -218,8 +227,8 @@ $(window).load(function() {
     }
 });
     $(document).ready(function(){
-        var active = $("input[type=radio][name=userOrGroup]:checked").val();
-        toggleUserGroup(active);
+        // var active = $("input[type=radio][name=userOrGroup]:checked").val();
+        // toggleUserGroup(active);
         $('.datetime').datetimepicker({
             startDate: new Date(),
             format: site.dateFormats.js_ldate, 
@@ -248,13 +257,13 @@ $(window).load(function() {
         $('form[data-toggle="validator"]').bootstrapValidator('revalidateField', "coupon_id");
     });
 
-    $(function(){
-        toggleUserGroup("<?=$userGroupValue?>");
-        $("input[type=radio][name=userOrGroup]").on('ifChecked',function(){
-            var active = $("input[type=radio][name=userOrGroup]:checked").val();
-            toggleUserGroup(active);
-        });
-    });
+    // $(function(){
+    //     toggleUserGroup("<?=$userGroupValue?>");
+    //     $("input[type=radio][name=userOrGroup]").on('ifChecked',function(){
+    //         var active = $("input[type=radio][name=userOrGroup]:checked").val();
+    //         toggleUserGroup(active);
+    //     });
+    // });
     
     function toggleUserGroup(active)
     {

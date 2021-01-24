@@ -39,7 +39,7 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
                     <input type="text" name="expiryDate" id="expiryDate" class="form-control datetime" value="<?=set_value('expiryDate')?>" required autocomplete="off">
                 </div>
             </div>
-            <div class="col-sm-12">
+            <!-- <div class="col-sm-12">
                 <h4>Users or Groups</h4>
                 <hr class="seperator">
             </div>
@@ -63,7 +63,7 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
                     <label class="radio-inline"><input type="radio" name="userOrGroup" value="group" <?=$groupChecked?>> Groups</label>
                     <label class="radio-inline"><input type="radio" name="userOrGroup" value="user" <?=$userChecked?>> Users</label>
                 </div>
-            </div>
+            </div> -->
             <!-- <div class="col-sm-3">
                 <div class="form-group">
                     <label for="visible_to_user">Visible To User</label>
@@ -116,16 +116,26 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
                                 </td>
                                 
                             </tr>
+                            <tr>
+                                <td>
+                                    <label>
+                                        <input type="checkbox" value="Employee" name="groups[-2][name]"  <?=isset($_POST['groups'][-2]) ? 'checked':''?>/>
+                                        Employee
+                                    </label>
+                                </td>
+                                
+                            </tr>
                         </tbody>
                     </table>
                 </div>
             </div>
-            <div class="col-sm-12">
+           <!--  <div class="col-sm-12">
                 <div class="form-group">
                     <label for="users">Users</label>
-                    <?= form_multiselect("users[]",$users,set_value('users',''),'id="users" class="form-control" placeholder="Select Users" required');?>
+                    <?= form_multiselect("users[]",$users,set_value('users',''),'id="customer_id" class="form-control" placeholder="Select Users" required');?>
+                   
                 </div>
-            </div>
+            </div> -->
 
             <div class="col-sm-3">
                 <div class="form-group">
@@ -222,6 +232,11 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
             startView: 2, 
             forceParse: 0
         });
+        // toggleUserGroup("<?=$userGroupValue?>");
+        // $("input[type=radio][name=userOrGroup]").on('ifChecked',function(){
+        //     var active = $("input[type=radio][name=userOrGroup]:checked").val();
+        //     toggleUserGroup(active);
+        // });
     });
     function makeid(length) {
         var result           = '';
@@ -238,13 +253,13 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
         $('form[data-toggle="validator"]').bootstrapValidator('revalidateField', "coupon_id");
     });
 
-    $(function(){
-        toggleUserGroup("<?=$userGroupValue?>");
-        $("input[type=radio][name=userOrGroup]").on('ifChecked',function(){
-            var active = $("input[type=radio][name=userOrGroup]:checked").val();
-            toggleUserGroup(active);
-        });
-    });
+    // $(function(){
+    //     toggleUserGroup("<?=$userGroupValue?>");
+    //     $("input[type=radio][name=userOrGroup]").on('ifChecked',function(){
+    //         var active = $("input[type=radio][name=userOrGroup]:checked").val();
+    //         toggleUserGroup(active);
+    //     });
+    // });
     
     function toggleUserGroup(active)
     {
@@ -257,11 +272,11 @@ echo form_open(AUTHOR_URL.'coupon/create', 'id="action-form" data-toggle = "vali
                 targetEle.prop('disabled',!ele.is(':checked'));
                 $(targetEle[0]).focus();
             });
-            $('#users').prop('disabled',true);
+            $('#customer_id').prop('disabled',true).select2("enable",false);
         }
         else if(active =='user')
         {
-            $('#users').prop('disabled',false).focus();
+            $('#customer_id').prop('disabled',false).select2("enable",true).focus();
             $("#groupTable input[type=checkbox]").iCheck('disable');
             $("#groupTable input[type=hidden], #groupTable select").prop('disabled',true);
 

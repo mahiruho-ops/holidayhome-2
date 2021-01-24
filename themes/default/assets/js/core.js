@@ -410,6 +410,7 @@ $(document).ready(function() {
 
     $('#customer_id').select2({
        minimumInputLength: 1,
+       multiple:true,
         ajax: {
             url: site.base_url+"ajax/user_suggestion",
             dataType: 'json',
