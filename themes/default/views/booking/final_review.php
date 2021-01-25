@@ -55,20 +55,7 @@
             </div>
             <div class="col-md-6">
                 <?php $this->load->view($this->theme . 'customer',array('user_dtl'=>(object)$booking_data['user']))?>
-                <!-- <h3 class="header">
-                    Booking For : <?="{$booking_data['user']['first_name']} {$booking_data['user']['last_name']}"?><?php
-                    if($booking_data['user']['is_management']){
-                    ?>
-                        (Management)
-                    <?php
-                    }
-                    ?>
-                </h3>
-                <address>
-                    <?=$booking_data['user']['address']?><br>
-                    <?=$booking_data['user']['cityName'] . ", " .  $booking_data['user']['stateName'] . ", Pin - " . $booking_data['user']['pincode']?><br>
-                    <abbr title="Phone">P:</abbr> <?=$booking_data['user']['phone']?>
-                </address> -->
+                
                 
             </div>
             <div class="col-md-12">
@@ -209,7 +196,7 @@
                     </tbody>
                 </table>
             </div>
-            <div class="col-sm-12">
+            <div class="col-sm-6">
                 <div class="panel panel-default">
                     <div class="panel-heading">
                         <h4 class="panel-title">
@@ -228,7 +215,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-sm-12">
+            <div class="col-sm-6">
                 <div class="panel panel-default">
                     <div class="panel-heading">
                         <h4 class="panel-title">
