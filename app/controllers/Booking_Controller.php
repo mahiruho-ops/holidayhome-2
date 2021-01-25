@@ -223,7 +223,10 @@ class Booking_Controller extends MY_Controller
 				'create_date' 			=> date("Y-m-d H:i:s"),
 				'update_date' 			=> date("Y-m-d H:i:s"),
 				'payment_mode' 			=> $this->input->post('payment_mode'),
-				'sd' 					=> $this->input->post('sd')
+				'sd' 					=> $this->input->post('sd'),
+				'emergency_contact'		=> $this->input->post('emergency_contact'),
+				'emergency_contact_no'	=> $this->input->post('emergency_contact_no'),
+				'sms_mobile'			=> $this->input->post('sms_mobile'),
 			);
 			$kyc = $this->input->post('kyc');
 			$room_count = count($this->input->post('room'));
@@ -360,6 +363,9 @@ class Booking_Controller extends MY_Controller
 				'payment_mode'			=> empty($_POST['payment_mode']) ? 'cash' : 'bank',
 				'management_room'		=> $this->input->post('management_room'),
 				'by_management'			=> $this->input->post('user')['is_management'],
+				'emergency_contact'		=> $this->input->post('emergency_contact'),
+				'emergency_contact_no'	=> $this->input->post('emergency_contact_no'),
+				'sms_mobile'			=> $this->input->post('sms_mobile'),
 			);
 			$kyc = $this->input->post('kyc');
 			$room_count = count($this->input->post('room'));
