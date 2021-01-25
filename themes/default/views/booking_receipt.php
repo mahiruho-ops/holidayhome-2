@@ -403,9 +403,9 @@
       <p class="c0"><span class="c1">Name : </span><strong class="c3"><?=$user_name?>; </strong><span class="c1">P.I. :</span><strong class="c3">&nbsp;<?=$pfno?></strong><span class="c1">; Share Folio No : </span><strong class="c3"><?=$share_account_no?>; &nbsp;</strong><span class="c1">L.F.No: </span><span class="c3">______________________</span></p>
       <p class="c0"><span class="c1">Address : <strong><?=$address?></strong></span></p>
       <p class="c0 c9"><span class="c1"></span></p>
-      <p class="c0"><span class="c1">Mobile No : </span></p>
-      <p class="c0"><span class="c1">Contact Person&rsquo;s Name : </span></p>
-      <p class="c0"><span class="c1">Contact person&rsquo;s Number : &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></p>
+      <p class="c0"><span class="c1">Mobile No : </span><strong><?=$sms_mobile?></strong></p>
+      <p class="c0"><span class="c1">Contact Person&rsquo;s Name : </span><strong><?=$emergency_contact?></strong></p>
+      <p class="c0"><span class="c1">Contact person&rsquo;s Number : </span><strong><?=$emergency_contact_no?></strong></p>
 
 
       <p style="border-bottom:2px dotted; margin-bottom: 10px"></p>
@@ -437,9 +437,9 @@
       <p class="c0"><span class="c1">Name : </span><strong class="c3"><?=$user_name?>; </strong><span class="c1">P.I. :</span><strong class="c3">&nbsp;<?=$pfno?></strong><span class="c1">; Share Folio No : </span><strong class="c3"><?=$share_account_no?>; &nbsp;</strong><span class="c1">L.F.No: </span><span class="c3">______________________</span></p>
       <p class="c0"><span class="c1">Address : <strong><?=$address?></strong></span></p>
       <p class="c0 c9"><span class="c1"></span></p>
-      <p class="c0"><span class="c1">Mobile No : </span></p>
-      <p class="c0"><span class="c1">Contact Person&rsquo;s Name : </span></p>
-      <p class="c0"><span class="c1">Contact person&rsquo;s Number : &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></p>
+      <p class="c0"><span class="c1">Mobile No : </span><strong><?=$sms_mobile?></strong></p>
+      <p class="c0"><span class="c1">Contact Person&rsquo;s Name : </span><strong><?=$emergency_contact?></strong></p>
+      <p class="c0"><span class="c1">Contact person&rsquo;s Number : </span><strong><?=$emergency_contact_no?></strong></p>
      
       <div class="print-button">
             <button onclick="window.print();">Print</button>

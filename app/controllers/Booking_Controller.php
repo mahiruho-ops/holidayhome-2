@@ -1064,7 +1064,10 @@ class Booking_Controller extends MY_Controller
 			'pfno'				=> empty($booked_for->pfno)?'NA':$booked_for->pfno,
 			'share_account_no'	=> empty($booked_for->share_account_no)?'NA':$booked_for->share_account_no,
 			'address'			=> "$booked_for->address, $booked_for->city, $booked_for->state, Pin - $booked_for->pincode",
-			'booking_date'		=> date('d-m-Y', strtotime($booking->create_date))
+			'booking_date'		=> date('d-m-Y', strtotime($booking->create_date)),
+			'sms_mobile'		=> $booking->sms_mobile,
+			'emergency_contact'	=> $booking->emergency_contact,
+			'emergency_contact_no'=>$booking->emergency_contact_no
 		);
 
 		$this->load->view($this->theme . 'booking_receipt',$data);

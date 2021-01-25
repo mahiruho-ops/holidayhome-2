@@ -27,6 +27,7 @@
             	<div class="row">
             		<div class="col-sm-6">
             			<?php $this->load->view($this->theme . 'customer',array('user_dtl'=>$booked_for))?>
+
             			<!-- <h3 class="header">
 		                    Booking For : <?="$booked_for->first_name $booked_for->last_name"?>
 		                </h3>
@@ -65,6 +66,10 @@
                 
             </div>
 		</div>
+		<h4>Emergency Contact</h4>
+		<hr class="seperator">
+            			<p><strong>Name: </strong><?=$booking->emergency_contact?></p>
+            			<p><strong>Mobile: </strong><?=$booking->emergency_contact_no?></p>
 		<div class="table-responsive mt-2">
 			<table class="table table-bordered">
 				<thead>
