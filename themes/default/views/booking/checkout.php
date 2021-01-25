@@ -320,6 +320,14 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                 <span class="hide" id="paymentNotApplicable">Not Applicable</span>
                             </td>
                         </tr>
+                        <tr>
+                            <td colspan="4" class="text-right">Mobile number &nbsp;&nbsp; :</td>
+                            <td>
+                                <div class="form-group">
+                                    <input type="text" name="sms_mobile" class="form-control" value="" maxlength="10">
+                                </div>
+                            </td>
+                        </tr>
                         <tr class="hide" id="link_email_tr">
                             <td colspan="4" class="text-right">Email address &nbsp;&nbsp; :</td>
                             <td>
@@ -336,7 +344,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
             <div class="col-sm-12">
                 <div class="panel panel-default">
                     <div class="panel-heading">
-                        <h4 class="panel-title">KYC Detail</h4>
+                        <h4 class="panel-title">Guest Detail</h4>
                     </div>
                     <div class="panel-body">
                         <div class="form-group">
@@ -365,6 +373,28 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                 <div class="col-sm-6">
                                     <label for="kyc_document_no">ID number</label>
                                     <input type="text" name="kyc[document_no]" class="form-control" id="kyc_document_no" required="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h4 class="panel-title">Emergency Contact</h4>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-group">
+                            <div class="form-row">
+                                <div class="col-sm-12">
+                                    <label for="emergency_contact">Full name</label>
+                                    <input type="text" name="emergency_contact" id="emergency_contact" class="form-control" required="">
+                                </div>
+                                
+                                <div class="col-sm-6">
+                                    <label for="emergency_contact_no">Mobile No</label>
+                                    <input type="text" name="emergency_contact_no" id="emergency_contact_no" class="form-control" required="">
                                 </div>
                             </div>
                         </div>

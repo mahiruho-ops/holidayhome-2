@@ -185,16 +185,21 @@
                                 <?=strtoupper($booking_data['payment_mode'] ? $booking_data['payment_mode'] : 'Cash')?>
                             </td>
                         </tr>
+                        <tr>
+                            <td colspan="4" class="text-right">Mobile number &nbsp;&nbsp; :</td>
+                            <td class="text-right">
+                                <?=$booking_data['sms_mobile']?>
+                            </td>
+                        </tr>
                         <?php
                         	if(!$goForApproval)
                         	{
                         	?>
                         	<tr id="link_email_tr">
 	                            <td colspan="4" class="text-right">Email address &nbsp;&nbsp; :</td>
-	                            <td>
-	                                <div class="form-group">
-	                                    <input type="email" name="link_email" class="form-control" value="<?=$booking_data['user']['email']?>">
-	                                </div>
+	                            <td class="text-right">
+                                    <?=$booking_data['user']['email']?>
+	                                
 	                            </td>
 	                        </tr>
                         	<?php
@@ -208,7 +213,7 @@
                 <div class="panel panel-default">
                     <div class="panel-heading">
                         <h4 class="panel-title">
-                            KYC Detail
+                            Guest Detail
                         </h4>
                     </div>
                     <div class="panel-body">
@@ -219,6 +224,25 @@
                         <address>
                             <?=$booking_data['kyc']['address']?><br>
                             <abbr title="Phone">P:</abbr> <?=$booking_data['kyc']['contact']?>
+                        </address>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h4 class="panel-title">
+                            Emergency Contact
+                        </h4>
+                    </div>
+                    <div class="panel-body">
+                        <h3 class="header">
+                            <?=$booking_data['emergency_contact']?>
+                        </h3>
+                        
+                        <address>
+                            
+                            <abbr title="Phone">P:</abbr> <?=$booking_data['emergency_contact_no']?>
                         </address>
                     </div>
                 </div>
