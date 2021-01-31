@@ -362,12 +362,21 @@ class Ajax extends CI_Controller
                 $q=$this->db->get();
                 $hotel_id=$q->row()->hotel_id;
             }
-            $this->db->select('booking.id,DATE_FORMAT(mcs_booking.create_date,"%d-%m-%Y %h:%i %p") as create_date,DATE_FORMAT(mcs_booking.from_date,"%d-%m-%Y %h:%i %p") as from_date,DATE_FORMAT(mcs_booking.to_date,"%d-%m-%Y %h:%i %p") as to_date, concat(hotel_name ,"," ,StateName, "," ,DistrictName) as address,concat(first_name," ",last_name,", ",phone ) as user_dtl, booking.status ')
+            $this->db->select("booking.id,hotel_name,concat(DistrictName,', ',StateName) as location,order_id,concat({$this->db->dbprefix('users')}.first_name,' ',{$this->db->dbprefix('users')}.last_name) as customer,booking_kyc.contact,DATE_FORMAT({$this->db->dbprefix('booking')}.create_date,'%d-%m-%Y %h:%i %p') as create_date,DATE_FORMAT({$this->db->dbprefix('booking')}.from_date,'%d-%m-%Y %h:%i %p') as from_date,DATE_FORMAT({$this->db->dbprefix('booking')}.to_date,'%d-%m-%Y %h:%i %p') as to_date,GROUP_CONCAT(distinct({$this->db->dbprefix('room')}.room_no)) as rooms,booking_type,total_room_amount,sd,tax_amount,additional_tax,discount_amount,gross_amount,payment_mode,booking.status,min({$this->db->dbprefix('booking_room')}.checkin_time) as checkin_date, max({$this->db->dbprefix('booking_room')}.checkout_time) as checkout_date,caution_money.refunded_amount,if({$this->db->dbprefix('caution_money')}.id is null,'unsettled','setteled') as refund_status,group_concat(distinct(facility_room.room_no)) as damage_in,concat(booking_clerk.first_name,' ',booking_clerk.last_name) as booking_clerk,concat(hotel_clerk.first_name,' ',hotel_clerk.last_name) as hotel_clerk")
             ->from("booking")
             ->join('hotel_master','booking.hotel_id=hotel_master.id','left')
             ->join('state','hotel_master.state=state.StCode','left')
             ->join('city','city.DistCode=hotel_master.city','left')
             ->join('users','users.id=booking.user_id','left')
+            ->join('booking_kyc','booking.id=booking_kyc.booking_id','left')
+            ->join('booking_room','booking.id=booking_room.booking_id and booking_room.canceled=0')
+            ->join('room','room.id=booking_room.room_id and booking_room.booking_id=booking.id')
+            ->join('caution_money','booking.id=caution_money.booking_id','left')
+            ->join('booking_room_facility','booking.id=booking_room_facility.booking_id','left')
+            ->join('room as facility_room','facility_room.id=booking_room_facility.room_id','left')
+            ->join('users as booking_clerk','booking_clerk.id=booking.create_by')
+            ->join('users as hotel_clerk','hotel_clerk.id=booking.update_by')
+            ->group_by('booking.id')
             ->where('booking.client_id',$this->Client_id)
             ->where('booking.from_date between "'.$this->input->get('first_date').'" and "'.$this->input->get('last_date').'"');
             if($this->input->get('hotel_id')){
@@ -385,8 +394,9 @@ class Ajax extends CI_Controller
                 $arr=explode(',',$this->input->get('sel_val'));
                 $this->db->where_in('booking.id',$arr);
             }
-            $data = $this->db->get()->result();
-            if(!empty($data)){
+            $result = $this->db->get()->result();
+            //var_dump($this->db->last_query(),$data);
+            if(!empty($result)){
                 $this->excel->setActiveSheetIndex(0);
                 $this->excel->getActiveSheet()->setTitle(lang('Hotel List'));
                 if ($pdf) {
@@ -399,33 +409,97 @@ class Ajax extends CI_Controller
                     );
                     $this->excel->getDefaultStyle()->applyFromArray($styleArray);
                 }
-                $this->excel->getActiveSheet()->getStyle("A1:F1")->getFont()->setBold( true );
-                $this->excel->getActiveSheet()->SetCellValue('A1', lang('Hotel Name'));
-                $this->excel->getActiveSheet()->SetCellValue('B1', lang('Checkin Date'));
-                $this->excel->getActiveSheet()->SetCellValue('C1', lang('Checkout Date'));
-                $this->excel->getActiveSheet()->SetCellValue('D1', lang('User Name'));
-                $this->excel->getActiveSheet()->SetCellValue('E1', lang('Contact'));
-                $this->excel->getActiveSheet()->SetCellValue('F1', lang('Booking Status'));
-                $row = 2;
-                foreach ($data as $data_row) {
-                    $address=explode(',',$data_row->address);
-                    $user_dtl = explode(',',$data_row->user_dtl);
-                    $this->excel->getActiveSheet()->SetCellValue('A' . $row, $address[0]);
-                    $this->excel->getActiveSheet()->SetCellValue('B' . $row, date('D, d M, Y, h:i A',strtotime($data_row->from_date)));
-                    $this->excel->getActiveSheet()->SetCellValue('C' . $row, date('D, d M, Y, h:i A',strtotime($data_row->to_date)));
-                    $this->excel->getActiveSheet()->SetCellValue('D' . $row, $user_dtl[0]);
-                    $this->excel->getActiveSheet()->SetCellValue('E' . $row, $user_dtl[1]);
-                    $this->excel->getActiveSheet()->SetCellValue('F' . $row, $data_row->status);
+                $row = 1;
+                $this->excel->getActiveSheet()->getStyle("A$row:Z$row")->getFont()->setBold( true );
+                $this->excel->getActiveSheet()->SetCellValue("F$row","Booking Report for {$this->input->get('first_date')} to {$this->input->get('last_date')}");
+                $row++;
+                $this->excel->getActiveSheet()->getStyle("A$row:Z$row")->getFont()->setBold( true );
+                $this->excel->getActiveSheet()->SetCellValue('A' . $row, lang('Sl No.'));
+                $this->excel->getActiveSheet()->SetCellValue('B' . $row, lang('Holiday Home'));
+                $this->excel->getActiveSheet()->SetCellValue('C' . $row, lang('Location'));
+                $this->excel->getActiveSheet()->SetCellValue('D' . $row, lang('Booking id'));
+                $this->excel->getActiveSheet()->SetCellValue('E' . $row, lang('Customer Name'));
+                $this->excel->getActiveSheet()->SetCellValue('F' . $row, lang('Primary Guest\'s Contact Number'));
+
+                $this->excel->getActiveSheet()->SetCellValue('G' . $row, lang('Booking Date'));
+                $this->excel->getActiveSheet()->SetCellValue('H' . $row, 'Booked from');
+                $this->excel->getActiveSheet()->SetCellValue('I' . $row, 'Booked upto');
+                $this->excel->getActiveSheet()->SetCellValue('J' . $row, 'Rooms');
+                $this->excel->getActiveSheet()->SetCellValue('K' . $row, 'Booking type');
+                $this->excel->getActiveSheet()->SetCellValue('L' . $row, 'Booking amount');
+                $this->excel->getActiveSheet()->SetCellValue('M' . $row, 'Caution money amount');
+                $this->excel->getActiveSheet()->SetCellValue('N' . $row, 'GST amount');
+                $this->excel->getActiveSheet()->SetCellValue('O' . $row, 'Service Charges');
+                $this->excel->getActiveSheet()->SetCellValue('P' . $row, 'Discount');
+                $this->excel->getActiveSheet()->SetCellValue('Q' . $row, 'Total bill amount');
+                $this->excel->getActiveSheet()->SetCellValue('R' . $row, 'Payment mode');
+                $this->excel->getActiveSheet()->SetCellValue('S' . $row, 'Booking status');
+                $this->excel->getActiveSheet()->SetCellValue('T' . $row, 'Check in date');
+                $this->excel->getActiveSheet()->SetCellValue('U' . $row, 'Check out date');
+                $this->excel->getActiveSheet()->SetCellValue('V' . $row, 'Refunded Caution money');
+                $this->excel->getActiveSheet()->SetCellValue('W' . $row, 'Caution money refund status');
+                $this->excel->getActiveSheet()->SetCellValue('X' . $row, 'Damage status');
+                $this->excel->getActiveSheet()->SetCellValue('Y' . $row, 'Booking clerk');
+                $this->excel->getActiveSheet()->SetCellValue('Z' . $row, 'Hotel clerk');
+                $row++;
+                $total_room_amount = 0;
+                $total_sd = 0;
+                $total_tax = 0;
+                $total_additional = 0;
+                $total_discount = 0;
+                $total_gross = 0;
+                foreach ($result as $data) {
+                    $this->excel->getActiveSheet()->SetCellValue('A' . $row, $row-2);
+                    $this->excel->getActiveSheet()->SetCellValue('B' . $row, $data->hotel_name);
+                    $this->excel->getActiveSheet()->SetCellValue('C' . $row, $data->location);
+                    $this->excel->getActiveSheet()->SetCellValue('D' . $row, $data->order_id);
+                    $this->excel->getActiveSheet()->SetCellValue('E' . $row, $data->customer);
+                    $this->excel->getActiveSheet()->SetCellValue('F' . $row, $data->contact);
+
+                    $this->excel->getActiveSheet()->SetCellValue('G' . $row, $data->create_date);
+                    $this->excel->getActiveSheet()->SetCellValue('H' . $row, $data->from_date);
+                    $this->excel->getActiveSheet()->SetCellValue('I' . $row, $data->to_date);
+                    $this->excel->getActiveSheet()->SetCellValue('J' . $row, $data->rooms);
+                    $this->excel->getActiveSheet()->SetCellValue('K' . $row, $data->booking_type);
+                    $this->excel->getActiveSheet()->SetCellValue('L' . $row, $data->total_room_amount);
+                    $this->excel->getActiveSheet()->SetCellValue('M' . $row, $data->sd);
+                    $this->excel->getActiveSheet()->SetCellValue('N' . $row, $data->tax_amount);
+                    $this->excel->getActiveSheet()->SetCellValue('O' . $row, $data->additional_tax);
+                    $this->excel->getActiveSheet()->SetCellValue('P' . $row, $data->discount_amount);
+                    $this->excel->getActiveSheet()->SetCellValue('Q' . $row, $data->gross_amount);
+                    $this->excel->getActiveSheet()->SetCellValue('R' . $row, $data->payment_mode);
+                    $this->excel->getActiveSheet()->SetCellValue('S' . $row, $data->status);
+                    $this->excel->getActiveSheet()->SetCellValue('T' . $row, $data->checkin_date);
+                    $this->excel->getActiveSheet()->SetCellValue('U' . $row, $data->checkout_date);
+                    $this->excel->getActiveSheet()->SetCellValue('V' . $row, $data->refunded_amount);
+                    $this->excel->getActiveSheet()->SetCellValue('W' . $row, $data->refund_status);
+                    $this->excel->getActiveSheet()->SetCellValue('X' . $row, $data->damage_in);
+                    $this->excel->getActiveSheet()->SetCellValue('Y' . $row, $data->booking_clerk);
+                    $this->excel->getActiveSheet()->SetCellValue('Z' . $row, $data->hotel_clerk);
+                    $total_room_amount += $data->total_room_amount;
+                    $total_sd += $data->sd;
+                    $total_tax += $data->tax_amount;
+                    $total_additional += $data->additional_tax;
+                    $total_discount += $data->discount_amount;
+                    $total_gross += $data->gross_amount;
                     $row++;
                 }
-                $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(30);
-                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(35);
-                $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(35);
-                $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(30);
+                $this->excel->getActiveSheet()->SetCellValue('K' . $row, 'Total');
+                $this->excel->getActiveSheet()->SetCellValue('L' . $row, $total_room_amount);
+                $this->excel->getActiveSheet()->SetCellValue('M' . $row, $total_sd);
+                $this->excel->getActiveSheet()->SetCellValue('N' . $row, $total_tax);
+                $this->excel->getActiveSheet()->SetCellValue('O' . $row, $total_additional);
+                $this->excel->getActiveSheet()->SetCellValue('P' . $row, $total_discount);
+                $this->excel->getActiveSheet()->SetCellValue('Q' . $row, $total_gross);
+
+                $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(10);
+                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(20);
+                $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(20);
+                $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(20);
                 $this->excel->getActiveSheet()->getColumnDimension('E')->setWidth(20);
                 $this->excel->getActiveSheet()->getColumnDimension('F')->setWidth(20);
                 $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
-                $filename = 'Hotel_Booking_Details_' . date('Y_m_d_H_i_s');
+                $filename = 'Hotel_Booking_' . date('Y_m_d_H_i_s');
                 if ($pdf) {
                     error_reporting(E_STRICT);
                     $this->excel->getDefaultStyle()->applyFromArray($styleArray);
