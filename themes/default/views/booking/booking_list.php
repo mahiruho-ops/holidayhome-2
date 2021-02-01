@@ -39,32 +39,42 @@ if ($hotel_id) {
                 });
                 $.ajax({'dataType': 'json', 'type': 'POST', 'url': sSource, 'data': aoData, 'success': fnCallback});
             },
-            "aoColumns": [{"bSortable": false,
-                "mRender": checkbox}, null, null,null,null,null,null,{"mRender": currencyFormat,"bSearchable":false},{"mRender": currencyFormat,"bVisible":false},{"mRender": currencyFormat,"bVisible":false},{"bSortable":false}],
+            "aoColumns": [{"bSortable": false,"mRender": checkbox}, null, null,null,null,null,null,null,null,{"mRender": currencyFormat},{"mRender": currencyFormat},{"mRender": currencyFormat},{"mRender": currencyFormat},{"mRender": currencyFormat},null,null,null,{"bSortable":false}],
             'fnRowCallback': function (nRow, aData, iDisplayIndex) {
                 nRow.className = 'booking-dtl';
                 $(nRow).attr('data-booking_id',aData[7]);
                 return nRow;
             },
             "fnFooterCallback": function (nRow, aaData, iStart, iEnd, aiDisplay) {
-                var booking=0,paid = 0,due=0;
+                var booking=0,sd = 0,gst=0, discount=0,gross=0;
                 for (var i = 0; i < aaData.length; i++) {
-                    booking += parseFloat(aaData[aiDisplay[i]][7]);
-                    paid += parseFloat(aaData[aiDisplay[i]][8]);
-                    due += parseFloat(aaData[aiDisplay[i]][9]);
+                    booking += parseFloat(aaData[aiDisplay[i]][9]);
+                    sd += parseFloat(aaData[aiDisplay[i]][10]);
+                    gst += parseFloat(aaData[aiDisplay[i]][11]);
+                    discount += parseFloat(aaData[aiDisplay[i]][12]);
+                    gross += parseFloat(aaData[aiDisplay[i]][13]);
                 }
                 var nCells = nRow.getElementsByTagName('th');
-                nCells[7].innerHTML = currencyFormat(booking);
+                nCells[9].innerHTML = currencyFormat(booking);
+                nCells[10].innerHTML = currencyFormat(sd);
+                nCells[11].innerHTML = currencyFormat(gst);
+                nCells[12].innerHTML = currencyFormat(discount);
+                nCells[13].innerHTML = currencyFormat(gross);
                 // nCells[8].innerHTML = currencyFormat(paid);
                 // nCells[9].innerHTML = currencyFormat(due);
             }
         }).fnSetFilteringDelay().dtFilter([
-            {column_number: 1, filter_default_label: "[DD-MM-YYYY]", filter_type: "text", data: []},
-            {column_number: 2, filter_default_label: "[DD-MM-YYYY]", filter_type: "text", data: []},
-            {column_number: 3, filter_default_label: "[DD-MM-YYYY]", filter_type: "text", data: []},
-            {column_number: 4, filter_default_label: "[Hotel Detail]", filter_type: "text", data: []},
-            {column_number: 5, filter_default_label: "[User Detail]", filter_type: "text", data: []},
-            {column_number: 6, filter_default_label: "Status", filter_type: "select", data: ['Booked','Hold','Canceled','CheckIn','CheckOut','Incomplete']},
+            {column_number: 1, filter_default_label: "[Hotel Name]", filter_type: "text", data: []},
+            {column_number: 2, filter_default_label: "[City or State]", filter_type: "text", data: []},
+            {column_number: 3, filter_default_label: "[Booking Id]", filter_type: "text", data: []},
+            {column_number: 4, filter_default_label: "[Customer Name]", filter_type: "text", data: []},
+            {column_number: 5, filter_default_label: "[DD-MM-YYYY]", filter_type: "text", data: []},
+            {column_number: 6, filter_default_label: "[DD-MM-YYYY]", filter_type: "text", data: []},
+            {column_number: 7, filter_default_label: "[DD-MM-YYYY]", filter_type: "text", data: []},
+            {column_number: 8, filter_default_label: "[Room no]", filter_type: "text", data: []},
+            {column_number: 14, filter_default_label: "[Payment mode]", filter_type: "text", data: ['BANK','CASH']},
+            {column_number: 15, filter_default_label: "Status", filter_type: "select", data: ['Booked','Hold','Canceled','CheckIn','CheckOut','Incomplete']},
+            {column_number: 16, filter_default_label: "[Caution Money Refund]", filter_type: "text", data: ['SETTELED','UNSETTELED']},
         ], "footer");
     });
 </script>
@@ -77,25 +87,39 @@ if ($hotel_id) {
                 <th style="min-width:30px; width: 30px; text-align: center;">
                     <input class="checkbox checkth" type="checkbox" name="check"/>
                 </th>
-                <th class="col-xs-2">Booking Date</th>
-                <th class="col-xs-2">Check-In Date</th>
-                <th class="col-xs-2">Check-Out Date</th>
-                <th class="col-xs-2">Hotel Detail</th>
-                <th class="col-xs-2">User Detail</th>
-                <th class="col-xs-2">Status</th>
-                <th class="col-xs-2">Booking amount</th>
-                <th class="col-xs-2">Collected amount</th>
-                <th class="col-xs-2">Due</th>
+                <th>Holiday Home</th>
+                <th>Location</th>
+                <th>Booking ID</th>
+                <th>Customer</th>
+                <th>Booking Date</th>
+                <th>Booked From</th>
+                <th>Booked Upto</th>
+                <th>Rooms</th>
+                <th>Booking Amount</th>
+                <th class="">Caution Money Amount</th>
+                <th class="">GST Amount</th>
+                <th>Discount Amount</th>
+                <th>Total bill amount</th>
+                <th>Payment Mode</th>
+                <th>Booking status</th>
+                <th>Caution money refund status</th>
                 <th style="width:80px;" class="col-xs-2"><?php echo lang('actions'); ?></th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td colspan="11" class="dataTables_empty"><?= lang('loading_data_from_server') ?></td>
+                <td colspan="18" class="dataTables_empty"><?= lang('loading_data_from_server') ?></td>
             </tr>
             </tbody>
             <tfoot class="dtFilter">
             <tr class="active">
+                <th></th>
+                <th></th>
+                <th></th>
+                <th></th>
+                <th></th>
+                <th></th>
+                <th></th>
                 <th></th>
                 <th></th>
                 <th></th>
