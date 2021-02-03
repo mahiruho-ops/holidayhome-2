@@ -11,10 +11,10 @@
 ?>
 <div class="form-horizontal">
     <div class="form-group">
-        <div class="col-sm-6">
+        <div class="col-sm-6 col-lg-4">
             <input type="text" class="form-control locationAutoComplete" autofocus onclick="$(this).select();" placeholder="Search by location, or hotel" name="searchString" value="<?=set_value("searchString")?>"/>
         </div>
-        <div class="col-sm-4">
+        <div class="col-sm-4 col-lg-3">
             <input type="text" class="form-control daterange" name="daterange" value="<?=set_value('daterange')?>" id="daterange"/>
         </div>
         <div class="col-sm-2">

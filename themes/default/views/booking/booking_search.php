@@ -21,7 +21,7 @@
     <div class="box-content">
         <div class="row">
             <?=form_open('')?>
-            <div class="col-sm-4">
+            <div class="col-sm-4 col-lg-3">
                 <div class="form-group">
                     <label for="">Date Range</label>
                     <input type="text" class="form-control dateRange" name="daterange" value="<?=set_value('daterange',date('D, 01 M, Y').' - '.date('D, t M, Y'))?>" id="daterange"/>
@@ -31,7 +31,7 @@
                     ?>
                 </div>
             </div>
-            <div class="col-sm-4">
+            <div class="col-sm-4 col-lg-3">
                 <div class="form-group">
                     <label for="">Hotel</label>
                     <select name="hotel" id="hotel" class="form-control">
@@ -46,7 +46,7 @@
                     </select>
                 </div>
             </div>
-            <div class="col-sm-4">
+            <div class="col-sm-4 col-lg-2">
                 <button type="submit" class="btn btn-primary" style="margin-top:30px;">Submit</button>
             </div>
             <?=form_close()?>
