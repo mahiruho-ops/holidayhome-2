@@ -20,6 +20,8 @@ if ($hotel_id) {
             "iDisplayLength": <?= $Settings->rows_per_page ?>,
             'bProcessing': true,'bServerSide': true,
             'sAjaxSource': '<?= site_url('Ajax/get_booking_details/?v=1' . $v) ?>',
+            //"autoWidth": false,
+            "width":"90%",
             'fnServerData': function (sSource, aoData, fnCallback) {
                 aoData.push({
                     "name": "<?= $this->security->get_csrf_token_name() ?>",
@@ -45,6 +47,9 @@ if ($hotel_id) {
                 $(nRow).attr('data-booking_id',aData[7]);
                 return nRow;
             },
+            // dom:'<"row"<"col-md-6 text-left"l><"col-md-6 text-right"f>><"table-responsive"t><"row"<"col-md-6 text-left"i><"col-md-6 text-right"p>>',
+            // scrollX: true,
+            //responsive: true,
             "fnFooterCallback": function (nRow, aaData, iStart, iEnd, aiDisplay) {
                 var booking=0,sd = 0,gst=0, discount=0,gross=0;
                 for (var i = 0; i < aaData.length; i++) {
@@ -60,8 +65,7 @@ if ($hotel_id) {
                 nCells[11].innerHTML = currencyFormat(gst);
                 nCells[12].innerHTML = currencyFormat(discount);
                 nCells[13].innerHTML = currencyFormat(gross);
-                // nCells[8].innerHTML = currencyFormat(paid);
-                // nCells[9].innerHTML = currencyFormat(due);
+                
             }
         }).fnSetFilteringDelay().dtFilter([
             {column_number: 1, filter_default_label: "[Hotel Name]", filter_type: "text", data: []},
@@ -79,7 +83,7 @@ if ($hotel_id) {
     });
 </script>
 
-<div class="table-responsive">
+<div class="">
         <table id="rcvTable" cellpadding="0" cellspacing="0" border="0"
                 class="table table-bordered table-hover table-striped">
             <thead>
@@ -88,19 +92,19 @@ if ($hotel_id) {
                     <input class="checkbox checkth" type="checkbox" name="check"/>
                 </th>
                 <th>Holiday Home</th>
-                <th>Location</th>
-                <th>Booking ID</th>
+                <th data-priority="4">Location</th>
+                <th data-priority="1">Booking ID</th>
                 <th>Customer</th>
                 <th>Booking Date</th>
                 <th>Booked From</th>
                 <th>Booked Upto</th>
-                <th>Rooms</th>
+                <th data-priority="5">Rooms</th>
                 <th>Booking Amount</th>
                 <th class="">Caution Money Amount</th>
-                <th class="">GST Amount</th>
-                <th>Discount Amount</th>
+                <th data-priority="6">GST Amount</th>
+                <th data-priority="7">Discount Amount</th>
                 <th>Total bill amount</th>
-                <th>Payment Mode</th>
+                <th data-priority="2">Payment Mode</th>
                 <th>Booking status</th>
                 <th>Caution money refund status</th>
                 <th style="width:80px;" class="col-xs-2"><?php echo lang('actions'); ?></th>

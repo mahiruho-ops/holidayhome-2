@@ -72,11 +72,11 @@ h6 {
     vertical-align: top;
 }
 .lt td.sidebar-con { 
-    width: 250px;
+    min-width: 250px;
     background-color: #dadada;
 }
 .sidebar-minified .lt td.sidebar-con { 
-    width: 0px;
+    min-width: 0px;
 }
 #content {
 
@@ -2614,15 +2614,17 @@ tr.canceled-row td{color: red !important;}
 }
 /*End Timeline*/
 
-.table-responsive{overflow-x: hidden;}
+.table-responsive{
+    /*overflow-x: hidden;*/
+}
 
-@media only screen and (max-width: 600px) 
+/*@media only screen and (max-width: 600px) 
 {
     .table-responsive
      {
         overflow-x: auto !important;
       }
-}
+}*/
 
 /*==============================*/
 

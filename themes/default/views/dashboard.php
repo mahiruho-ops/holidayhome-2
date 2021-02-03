@@ -15,6 +15,7 @@
     // }
    
 ?>
+<!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.5.1/main.min.css"> -->
 <link href='<?= $assets ?>fullcalendar/css/fullcalendar.min.css' rel='stylesheet' />
 <link href='<?= $assets ?>fullcalendar/css/fullcalendar.print.css' rel='stylesheet' media='print' />
 <link href="<?= $assets ?>fullcalendar/css/bootstrap-colorpicker.min.css" rel="stylesheet" />
@@ -301,6 +302,8 @@ if($Admin)
 </script>
 <script src='<?= $assets ?>fullcalendar/js/moment.min.js'></script>
 <script src="<?= $assets ?>fullcalendar/js/fullcalendar.min.js"></script>
+<!-- <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.5.1/main.min.js"></script> -->
+<!-- <script src="https://cdn.jsdelivr.net/combine/npm/fullcalendar@5.5.1,npm/fullcalendar@5.5.1/locales-all.min.js"></script> -->
 <script src="<?= $assets ?>fullcalendar/js/lang-all.js"></script>
 <script src='<?= $assets ?>fullcalendar/js/bootstrap-colorpicker.min.js'></script>
 <script src='<?= $assets ?>fullcalendar/js/main.js?v=1.2.2'></script>
