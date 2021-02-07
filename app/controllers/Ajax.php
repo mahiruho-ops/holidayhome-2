@@ -536,7 +536,7 @@ class Ajax extends CI_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $view_link = anchor(AUTHOR_URL.'booking/view?id=$1','<i class="fa fa-file-text-o"></i> View');
+            $view_link = anchor(AUTHOR_URL.'booking/view?id=$1','View');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
             . lang('Action') . ' <span class="caret"></span></button>
@@ -551,7 +551,7 @@ class Ajax extends CI_Controller
             //     $q=$this->db->get();
             //     $hotel_id=$q->row()->hotel_id;
             // }
-            $this->datatables->select("booking.id,hotel_name,concat(DistrictName,', ',StateName) as location,order_id,concat({$this->db->dbprefix('users')}.first_name,' ',{$this->db->dbprefix('users')}.last_name) as customer,DATE_FORMAT({$this->db->dbprefix('booking')}.create_date,'%d-%m-%Y %h:%i %p') as create_date,DATE_FORMAT({$this->db->dbprefix('booking')}.from_date,'%d-%m-%Y %h:%i %p') as from_date,DATE_FORMAT({$this->db->dbprefix('booking')}.to_date,'%d-%m-%Y %h:%i %p') as to_date,GROUP_CONCAT(distinct({$this->db->dbprefix('room')}.room_no)) as rooms,total_room_amount,sd,tax_amount,discount_amount,gross_amount,upper(payment_mode),upper({$this->db->dbprefix('booking')}.status) as status,if({$this->db->dbprefix('caution_money')}.id is null,'UNSETTELED','SETTELED') as refund_status")
+            $this->datatables->select("booking.id as bookingid,hotel_name,concat(DistrictName,', ',StateName) as location,order_id,concat({$this->db->dbprefix('users')}.first_name,' ',{$this->db->dbprefix('users')}.last_name) as customer,DATE_FORMAT({$this->db->dbprefix('booking')}.create_date,'%d-%m-%Y %h:%i %p') as create_date,DATE_FORMAT({$this->db->dbprefix('booking')}.from_date,'%d-%m-%Y %h:%i %p') as from_date,DATE_FORMAT({$this->db->dbprefix('booking')}.to_date,'%d-%m-%Y %h:%i %p') as to_date,GROUP_CONCAT(distinct({$this->db->dbprefix('room')}.room_no)) as rooms,total_room_amount,sd,tax_amount,discount_amount,gross_amount,upper(payment_mode),upper({$this->db->dbprefix('booking')}.status) as status,if({$this->db->dbprefix('caution_money')}.id is null,'UNSETTELED','SETTELED') as refund_status")
             ->from("booking")
             ->join('hotel_master','booking.hotel_id=hotel_master.id','left')
             ->join('state','hotel_master.state=state.StCode','left')
@@ -583,6 +583,8 @@ class Ajax extends CI_Controller
                 $arr=explode(',',$this->input->get('sel_val'));
                 $this->datatables->where_in('booking.id',$arr);
             }
+            $this->datatables->add_column("Actions", $view_link, "encrypt_sha1(bookingid)");
+            echo $this->datatables->generate();
             // $result = $this->datatables->get()->result();
             // $this->datatables
             // ->select("booking.id,DATE_FORMAT(mcs_booking.create_date,'%d-%m-%Y %h:%i %p') as create_date,DATE_FORMAT(mcs_booking.from_date,'%d-%m-%Y %h:%i %p') as from_date,DATE_FORMAT(mcs_booking.to_date,'%d-%m-%Y %h:%i %p') as to_date, concat(hotel_name ,', ',StateName, ',' ,DistrictName) as address,concat(first_name,' ',last_name,', ',phone ) as user_dtl, booking.status, booking.gross_amount, sum(ifnull({$this->db->dbprefix(booking_payment)}.amount,0)) as paid,({$this->db->dbprefix(booking)}.gross_amount-sum(ifnull({$this->db->dbprefix(booking_payment)}.amount,0))) as due")
@@ -604,8 +606,6 @@ class Ajax extends CI_Controller
             //     }
             // }
             //$this->datatables->add_column("Payment Status","$1","booking.gross_amount-paid");
-            $this->datatables->add_column("Actions", $view_link, "encrypt_sha1(id)");
-            echo $this->datatables->generate();
         }
     }
 	public function get_state_by_city()

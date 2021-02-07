@@ -73,6 +73,7 @@ h6 {
 }
 .lt td.sidebar-con { 
     min-width: 250px;
+    width:250px;
     background-color: #dadada;
 }
 .sidebar-minified .lt td.sidebar-con { 
