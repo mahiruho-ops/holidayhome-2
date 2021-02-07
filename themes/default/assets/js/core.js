@@ -896,7 +896,7 @@ $(document).ready(function() {
 });
 $('body').on('click','.booking-dtl td:not(:first-child, :last-child)',function(){
     var booking_id = $(this).closest('tr').data('booking_id');
-    window.location.href = site.base_url + "admin/booking/view/" + booking_id;
+    window.location.href = site.base_url + "admin/booking/view?id=" + booking_id;
 });
 $(document).ready(function() {
     $(document).on('click', '.row_status', function(e) {

@@ -44,7 +44,7 @@ if ($hotel_id) {
             "aoColumns": [{"bSortable": false,"mRender": checkbox}, null, null,null,null,null,null,null,null,{"mRender": currencyFormat},{"mRender": currencyFormat},{"mRender": currencyFormat},{"mRender": currencyFormat},{"mRender": currencyFormat},null,null,null,{"bSortable":false}],
             'fnRowCallback': function (nRow, aData, iDisplayIndex) {
                 nRow.className = 'booking-dtl';
-                $(nRow).attr('data-booking_id',aData[7]);
+                $(nRow).attr('data-booking_id',aData[0]);
                 return nRow;
             },
             // dom:'<"row"<"col-md-6 text-left"l><"col-md-6 text-right"f>><"table-responsive"t><"row"<"col-md-6 text-left"i><"col-md-6 text-right"p>>',
