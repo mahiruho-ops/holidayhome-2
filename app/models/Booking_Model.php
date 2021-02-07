@@ -439,7 +439,7 @@ class Booking_Model extends CI_Model
         return true;
     }
 
-    public function add_booking($userdata,$booking,$booking_room_data){
+    public function add_booking($userdata,$booking,$booking_room_data,$kyc=array()){
         if($userdata['user_id']!=0){
             $user_id = $userdata['user_id'];
         }else{
