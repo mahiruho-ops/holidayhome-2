@@ -38,7 +38,14 @@
                 </div>
             </div>
             <div class="col-md-6">
-            	<?php $this->load->view($this->theme . 'customer',array('user_dtl'=>$booked_for))?>
+            	<div class="row">
+            		<div class="col-sm-6">
+            		<?php $this->load->view($this->theme . 'customer',array('user_dtl'=>$booked_for))?>
+            		</div>
+            		<div class="col-sm-6">
+            			<?= $this->sma->qrcode('link', urlencode(site_url(AUTHOR_URL."booking/checkin?id=".$id)), 2); ?>
+            		</div>
+            	</div>
                <!--  <h3 class="header">
                     Booking For : <?="$booked_for->first_name $booked_for->last_name"?>
                 </h3>

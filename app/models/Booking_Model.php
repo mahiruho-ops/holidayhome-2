@@ -540,7 +540,10 @@ class Booking_Model extends CI_Model
 
         }
         $this->db->insert_batch('booking_room',$booking_room);
-        $this->db->insert_batch('booking_room_facility',$facility_data);
+        if($facility_data && count($facility_data) > 0)
+        {
+            $this->db->insert_batch('booking_room_facility',$facility_data);
+        }
         return true;
     }
     public function get_client_detail($id){
