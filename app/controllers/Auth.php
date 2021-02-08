@@ -79,7 +79,9 @@ class Auth extends MY_Controller
             ->join('groups', 'users.group_id=groups.id', 'left')
             
             ->group_by('users.id')
+            ->where('users.username !=','')
             ->edit_column('active', '$1__$2', 'active, id')
+
             ->add_column("Actions", $action, "id");
             if (!$this->Admin) {
                 $this->datatables->unset_column('id');
