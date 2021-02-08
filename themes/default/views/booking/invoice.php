@@ -42,7 +42,8 @@
             		<div class="col-sm-6">
             		<?php $this->load->view($this->theme . 'customer',array('user_dtl'=>$booked_for))?>
             		</div>
-            		<div class="col-sm-6">
+            		<div class="col-sm-6 text-right">
+            			<p><?=strtoupper($booking->status)?></p>
             			<?= $this->sma->qrcode('link', urlencode(site_url(AUTHOR_URL."booking/checkin?id=".$id)), 2); ?>
             		</div>
             	</div>
