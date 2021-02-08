@@ -123,7 +123,7 @@ class Booking extends MY_Controller
 				}
 			
 		}
-		$this->data['get_users']=$this->Booking_Model->get_user();
+		//$this->data['get_users']=$this->Booking_Model->get_user();
 		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
         $this->page_userconstruct('booking_hotel_detail', $this->data);
 	}
