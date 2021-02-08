@@ -786,8 +786,8 @@ class Booking_Model extends CI_Model
         $this->db->select('booking_room.id as id,booking_id,from_date,to_date,hotel_name,room_no,name as room_type,rate,booking_room.checkin_time as checkin_time,booking_room.checkout_time as checkout_time,canceled,booking_room.client_id as client_id,booking_room.create_date as create_date,booking_room.create_by as create_by,booking_room.update_date as update_date,booking_room.update_by as update_by,hotel_master.checkin_time as hotel_checkin_time,hotel_master.checkout_time as hotel_checkout_time')
         ->from('booking_room')
         ->join('hotel_master','booking_room.hotel_id=hotel_master.id')
-        ->join('category','booking_room.room_type=category.id')
-        ->join('room','booking_room.room_id=room.id')
+        ->join('category','booking_room.room_type=category.id','left')
+        ->join('room','booking_room.room_id=room.id','left')
         ->where('booking_id',$id);
         $query = $this->db->get()->result();
         return $query;
