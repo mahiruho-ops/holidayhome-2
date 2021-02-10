@@ -385,12 +385,12 @@
 						//}
 		
 					}elseif ($booking->status == 'Waiting for approval') {
-						if($this->Admin){
+						// if($this->Admin){
 		?>	
 						<a href="<?=AUTHOR_URL."booking/reject?id=".$id?>" class="btn btn-danger" data-toggle="modal" data-target="#myModal">Reject Booking</a>
 						<a href="<?=AUTHOR_URL."booking/approve?id=".$id?>" class="btn btn-primary">Approve</a>
 		<?php
-					}
+					// }
 				}
 					else{
 		?>

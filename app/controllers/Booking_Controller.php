@@ -581,22 +581,22 @@ class Booking_Controller extends MY_Controller
 	}
 
 	public function approve(){
-		if($this->Admin)
-		{
+		// if($this->Admin)
+		// {
 			$id = $this->helper->decrypt_sha1($this->input->get('id'));
 			$booking = $this->Booking_Model->get_booking_detail($decrypted_id);
 			$this->Booking_Model->updateBookingStatus($id,($booking->booking_type=='general'?'Incomplete':"Booked"));
 			redirect($_SERVER['HTTP_REFERER']);
-		}
+		// }
 	}
 	public function reject()
 	{
-		if($this->Admin)
-		{
+		// if($this->Admin)
+		// {
 			$id = $this->helper->decrypt_sha1($this->input->get('id'));
 			$this->Booking_Model->updateBookingStatus($id,'Rejected');
 			redirect($_SERVER['HTTP_REFERER']);
-		}	
+		// }	
 	}
 	public function index(){
 		if ( ! $this->loggedIn) {
