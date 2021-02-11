@@ -1250,6 +1250,7 @@ class Auth_model extends CI_Model
             $this->set_error('update_unsuccessful');
             return FALSE;
         }
+        $this->db->delete('user_hotel',array('user_id'=>$user->id));
         if(is_array($hotels) && count($hotels) > 0)
         {
             foreach($hotels as $hotel){

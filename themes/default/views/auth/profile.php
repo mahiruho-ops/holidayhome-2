@@ -184,7 +184,7 @@
                                                     }
                                                     $hotel_id = set_value('hotel_id',$hotels);
 
-                                                    echo form_dropdown('hotel_id[]', $hm, $hotel_id, 'id="hotel_id" required="required" class="form-control select" style="width:100%;" multiple');
+                                                    echo form_dropdown('hotel_id[]', $hm, $hotel_id, 'id="hotel_id" class="form-control select" style="width:100%;" multiple');
                                                 ?>
                                             </div>
                                             
@@ -320,21 +320,21 @@
         });
         
     
-        $("#group").change(function(){
+        // $("#group").change(function(){
             
-            var group = $(this).val();
+        //     var group = $(this).val();
 
-            var checkin_checkout_permission = group_permissions.find(x=>x.group_id==group && x.menu_name=="Booking" && (x.submenu_name=="Hotel_Checkin" || x.submenu_name=="Hotel_Checkout"))
+        //     var checkin_checkout_permission = group_permissions.find(x=>x.group_id==group && x.menu_name=="Booking" && (x.submenu_name=="Hotel_Checkin" || x.submenu_name=="Hotel_Checkout"))
 
 
-            if(checkin_checkout_permission!=undefined){
-                $("#hotel_id").prop('disabled',false);
-            }else{
-                $("#hotel_id").select2('val','');
-                $("#hotel_id").prop('disabled',true);
-            }
+        //     if(checkin_checkout_permission!=undefined){
+        //         $("#hotel_id").prop('disabled',false);
+        //     }else{
+        //         $("#hotel_id").select2('val','');
+        //         $("#hotel_id").prop('disabled',true);
+        //     }
             
-        }).change();
+        // }).change();
 
     
 
