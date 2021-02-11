@@ -57,12 +57,17 @@ class Booking_Model extends CI_Model
         $date1 = date_create(date("Y-m-d", strtotime($CheckIn)));
         $date2 = date_create(date("Y-m-d"));
         $diff = date_diff($date1,$date2);
+        $user_hotel = $this->site->getUserHotel();
         $this->db->select('hotel_master.*,state.stateName,city.DistrictName as cityName')
         ->from('hotel_master')
         ->join('city','city.DistCode=hotel_master.city','left')
         ->join('state','state.StCode=hotel_master.state','left')
         ->join('room_type','room_type.hotel_id=hotel_master.id','inner');
         //->where("booking_before_day >",$diff->days);
+        if(count($user_hotel) > 0)
+        {
+            $this->db->where_in('hotel_master.id',$user_hotel);
+        }
         if(!empty($client_id) && $client_id !=0)
         {
             $this->db->where('hotel_master.client_id',$client_id);

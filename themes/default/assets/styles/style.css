@@ -2805,4 +2805,8 @@ h2.panel_header{
         content:" *";
         /*color: red;*/
     }
+
+    .select2-container.select2-container-multi{
+        height: auto !important;
+    }
 /* Gaurav End */

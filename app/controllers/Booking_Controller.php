@@ -34,12 +34,26 @@ class Booking_Controller extends MY_Controller
 		$searchTerm = $this->input->post('searchString');
 		$dateRange = $this->input->post('daterange');
 		
-		$this->form_validation->set_rules('state',"Location",'required',array('required'=>'Please select location from search list.'));
-		$this->form_validation->set_rules('checkin',"Arrival-Departure",'required',array('required'=>"Please select  check in  & check out dates."));
+		
+		$this->form_validation->set_rules('state',"Location",'required',array('required'=>'Please select location from search list.'));	
+		$this->form_validation->set_rules('checkin',"Arrival-Departure",'required',array('required'=>"Please select check in  & check out dates."));
+
+		$user_hotel = $this->site->getUserHotel();
+		if(!empty($hotel_id) && count($user_hotel) > 0)
+		{
+			$hotel_id_list = implode(',', $user_hotel);
+			//var_dump($hotel_id_list);die();
+			$this->form_validation->set_rules('hotel_id','Location',"in_list[$hotel_id_list]",array(
+				//'required'=>'Please select location from search list.',
+				'in_list'=>'You do not have access to selected hotel. Please select another hotel'
+			));
+		}
+
 		if($this->form_validation->run()===true)
 		{
 			if(!empty($hotel_id))
 			{
+
 				redirect("admin/booking/hotel?" . $this->helper->buildGetQuery($_POST));
 			}
 			else{
@@ -104,6 +118,13 @@ class Booking_Controller extends MY_Controller
 			//var_dump($_SERVER,$this->input->get());die();
 			$this->helper->decrypt_get();
 			$this->helper->getToPost();
+			
+			if(!$this->site->isHotelAllowed($_GET['hotel_id']))
+			{
+				$this->session->set_flashdata('error',"You do not have access to this hotel.");
+				redirect('admin/booking/search');
+			}
+
 			$this->data['checkInDate'] = $_GET['checkin'];
 			$this->data['checkOutDate'] = $_GET['checkout'];
 			$this->data['hotel_id'] = $this->helper->encrypt_sha1($_GET['hotel_id']);
@@ -581,22 +602,22 @@ class Booking_Controller extends MY_Controller
 	}
 
 	public function approve(){
-		if($this->Admin)
-		{
+		// if($this->Admin)
+		// {
 			$id = $this->helper->decrypt_sha1($this->input->get('id'));
 			$booking = $this->Booking_Model->get_booking_detail($decrypted_id);
 			$this->Booking_Model->updateBookingStatus($id,($booking->booking_type=='general'?'Incomplete':"Booked"));
 			redirect($_SERVER['HTTP_REFERER']);
-		}
+		// }
 	}
 	public function reject()
 	{
-		if($this->Admin)
-		{
+		// if($this->Admin)
+		// {
 			$id = $this->helper->decrypt_sha1($this->input->get('id'));
 			$this->Booking_Model->updateBookingStatus($id,'Rejected');
 			redirect($_SERVER['HTTP_REFERER']);
-		}	
+		// }	
 	}
 	public function index(){
 		if ( ! $this->loggedIn) {

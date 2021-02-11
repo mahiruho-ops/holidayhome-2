@@ -469,6 +469,32 @@ class Site extends CI_Model
         return $query->result();
     }
 
+    public function getUserHotel($user_id=null)
+    {
+        if (!$user_id) {
+            $user_id = $this->session->userdata('user_id');
+        }
+
+        $q = $this->db->select('hotel_id')->get_where('user_hotel',array('user_id'=>$user_id))->result_array();
+        $result = array();
+
+        if(count($q) > 0)
+            $result = array_column($q, 'hotel_id');
+
+        // var_dump($result);die();
+        return $result;
+    }
+
+    public function isHotelAllowed($hotel_id, $user_id=null)
+    {
+        $user_hotel = $this->getUserHotel($user_id);
+        if(count($user_hotel) > 0)
+        {
+            return in_array($hotel_id, $user_hotel);
+        }
+        return true;
+    }
+
     // Start Autocomplete search bar //
 	public function search_location($location,$client_id=0){
         if(empty($location))
@@ -478,6 +504,7 @@ class Site extends CI_Model
         else {
             $location = strtolower($location);
         }
+        $user_hotel = $this->getUserHotel();
 		$this->db->select('concat(hotel_name ,",",addrs,"," ,DistrictName,"," ,StateName) as result, hotel_master.id as hotelId,city.DistCode as cityId, state.StCode as stateId');
         $this->db->from('hotel_master');
         $this->db->join('state', 'hotel_master.state=state.StCode');
@@ -486,14 +513,22 @@ class Site extends CI_Model
         {
             $this->db->where('hotel_master.client_id',$client_id);
         }
+        if(count($user_hotel) > 0)
+        {
+            $this->db->where_in('hotel_master.id',$user_hotel);
+        }
+        $this->db->group_start();
         $this->db->like('lower(hotel_name)', $location , 'match')
         ->or_like('lower(addrs)',$location,'after')
         ->or_like('lower(DistrictName)',$location,'after')
         ->or_like('lower(StateName)',$location,'after');
+        $this->db->group_end();
         $this->db->limit(10);
         $result = $this->db->get()->result_array();
+       // echo $this->db->last_query();die();
         return $result;
 	}
+
 	public function search_state_city($location){
         if(empty($location))
         {

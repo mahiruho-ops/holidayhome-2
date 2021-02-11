@@ -1158,7 +1158,8 @@ function user_status(x) {
 }
 function bool_to_yes_no(x)
 {
-    return x ? "<span class='text-success'>Yes</span>" : "<span class='text-danger'>No</span>";
+    console.log(x);
+    return x == "1" ? "<span class='text-success'>Yes</span>" : "<span class='text-danger'>No</span>";
 }
 function row_status(x) {
     if(x == null) {
