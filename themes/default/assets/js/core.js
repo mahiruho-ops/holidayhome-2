@@ -651,8 +651,14 @@ $(document).ready(function() {
             }
         }
     });
-    $('#myModal').on('hidden.bs.modal', function() {
+    $('#myModal').on('show.bs.modal',function(e){
+        //console.log(e.relatedTarget.href, $(this).find('.modal-dialog'));
+        $(this).load(e.relatedTarget.href,function() {
+          // alert( "Load was performed." );
+        });
+    }).on('hidden.bs.modal', function() {
         $(this).find('.modal-dialog').empty();
+
         //$(this).find('#myModalLabel').empty().html('&nbsp;');
         //$(this).find('.modal-body').empty().text('Loading...');
         //$(this).find('.modal-footer').empty().html('&nbsp;');
@@ -671,6 +677,7 @@ $(document).ready(function() {
         $('#myModal').css('zIndex', '1040');
     });
     $('.modal').on('show.bs.modal', function () {
+
         $('#modal-loading').show();
         $('.blackbg').css('zIndex', '1041');
         $('.loader').css('zIndex', '1042');
