@@ -330,7 +330,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                             <td colspan="4" class="text-right">Mobile number &nbsp;&nbsp; :</td>
                             <td>
                                 <div class="form-group">
-                                    <input type="text" name="sms_mobile" class="form-control" value="<?=$_GET['se']?>" maxlength="10">
+                                    <input type="text" name="sms_mobile" class="form-control" value="<?=$_GET['sm']?>" maxlength="10">
                                 </div>
                             </td>
                         </tr>
@@ -443,7 +443,8 @@ $(document).ready(function(){
             $("#link_email_tr").removeClass('hide');
         else
             $("#link_email_tr").addClass('hide');
-    }).change();
+    })
+    $('#payment_mode').change();
     $(document).on('change',".room",function(e){
 
         var exp_id = $(this).attr("id").split("_");  
