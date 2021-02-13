@@ -147,6 +147,7 @@ class Booking_Controller extends MY_Controller
 		if ( ! $this->loggedIn) {
             redirect('admin/login');
 		}
+		//var_dump($_SERVER,$this->helper->decrypt_sha1($this->input->get("hotel_id")));
 		//var_dump($this->input->get());die();
 		if($this->session->userdata('failed_booking')){
 			$booking_id = $this->session->userdata('failed_booking');
@@ -199,8 +200,11 @@ class Booking_Controller extends MY_Controller
             redirect('admin/login');
 		}
 		
-		$data = $this->input->post();
 
+		$data = $this->input->post();
+		$this->data['back_path'] = $_POST['back_path'];
+		//var_dump($data['back_path'],$_POST['back_path']);
+		unset($data['back_path']);
 		if(empty($data['user']['user_id']))
 		{
 			$data['user'] = $data['user'];
