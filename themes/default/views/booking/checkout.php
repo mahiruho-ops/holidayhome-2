@@ -86,8 +86,8 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                             <tr>
                                 <td colspan="4" class="text-right">Booking type &nbsp;&nbsp;: </td>
                                 <td class="text-right">
-                                    <label><input type="radio" name="booking_type" value="general" id="generalCheck" checked=""> General</label>
-                                    <label><input type="radio" name="booking_type" value="inspection" id="inspectionCheck"> Inspection</label>
+                                    <label><input type="radio" name="booking_type" value="general" id="generalCheck" <?=!isset($_GET['booking_type'])?'checked':($_GET['booking_type']=='general'?'checked':'')?>> General</label>
+                                    <label><input type="radio" name="booking_type" value="inspection" id="inspectionCheck" <?=$_GET['booking_type']=='inspection'?'checked':''?>> Inspection</label>
                                 </td>
                             </tr>
                         
@@ -142,8 +142,14 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                             $not_select_room = array();
                                             foreach ($room_dtl_value->room as $room_key => $room_value) {
                                                 $not_select_room[$room_value->room_id]=$room_value->room_id;
+                                            $val = $room_value->room_id."_".$room_value->room_no."_".($room_value->status=='Blocked'?'true':'false');
+                                            $selected = "";
+                                            if(isset($_GET['room']))
+                                            {
+                                                $selected = in_array($val,$_GET['room'][$room_dtl_key]['room_id'])?'selected':'';
+                                            }
                                         ?>
-                                            <option value="<?=$room_value->room_id?>_<?=$room_value->room_no?>_<?=$room_value->status=='Blocked'?'true':'false'?>" data-ismanagement='<?=$room_value->status=="Blocked"?"true":"false"?>'>
+                                            <option value="<?=$room_value->room_id?>_<?=$room_value->room_no?>_<?=$room_value->status=='Blocked'?'true':'false'?>" data-ismanagement='<?=$room_value->status=="Blocked"?"true":"false"?>' <?=$selected?>>
                                                 <?=$room_value->room_no?>
                                                 <?=$room_value->status=="Blocked"?"(M)":""?>        
                                             </option>
@@ -311,10 +317,10 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                         <!-- <option value="pay_through_link">Send Payment Link</option> -->
                                        
                                         <!-- <option value="cash" <?=($loggedInUser->allow_cash ? '' : 'disabled');?>>Cash</option> -->
-                                        <option value="cash">Cash</option>
+                                        <option value="cash" <?=$_GET['pm']=='cash'?'selected':''?>>Cash</option>
                                         <!-- <option value="razorpay">RazorPay</option>
                                         <option value="paytm">PayTm</option> -->
-                                        <option value="bank">Online</option>
+                                        <option value="bank" <?=$_GET['pm']=='bank'?'selected':''?>>Online</option>
                                     </select>
                                 </div>
                                 <span class="hide" id="paymentNotApplicable">Not Applicable</span>
@@ -324,7 +330,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                             <td colspan="4" class="text-right">Mobile number &nbsp;&nbsp; :</td>
                             <td>
                                 <div class="form-group">
-                                    <input type="text" name="sms_mobile" class="form-control" value="" maxlength="10">
+                                    <input type="text" name="sms_mobile" class="form-control" value="<?=$_GET['se']?>" maxlength="10">
                                 </div>
                             </td>
                         </tr>
@@ -332,7 +338,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                             <td colspan="4" class="text-right">Email address &nbsp;&nbsp; :</td>
                             <td>
                                 <div class="form-group">
-                                    <input type="email" name="link_email" class="form-control" value="<?=$user_dtl->email?>">
+                                    <input type="email" name="link_email" class="form-control" value="<?=!empty($_GET['le']) ? $_GET['le'] : $user_dtl->email?>">
                                 </div>
                             </td>
                         </tr>
@@ -351,28 +357,30 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                             <div class="form-row">
                                 <div class="col-sm-12">
                                     <label for="kyc_name">Full name</label>
-                                    <input type="text" name="kyc[name]" id="kyc_name" class="form-control" required="">
+                                    <input type="text" name="kyc[name]" id="kyc_name" class="form-control" required="" value="<?=$_GET['kyc']['name']?>">
                                 </div>
                                 <div class="col-sm-12">
                                     <label for="kyc_address">Address</label>
-                                    <textarea class="form-control skip" rows="4" name="kyc[address]" id="kyc_address" required=""></textarea>
+                                    <textarea class="form-control skip" rows="4" name="kyc[address]" id="kyc_address" required="">
+                                        <?=trim($_GET['kyc']['address'])?>
+                                    </textarea>
                                 </div>
                                 <div class="col-sm-6">
                                     <label for="kyc_contact">Mobile No</label>
-                                    <input type="text" name="kyc[contact]" id="kyc_contact" class="form-control" required="">
+                                    <input type="text" name="kyc[contact]" id="kyc_contact" class="form-control" required="" value="<?=$_GET['kyc']['contact']?>">
                                 </div>
                                 <div class="col-sm-6">
                                     <label for="kyc_document_type">ID type</label>
                                     <select class="form-control" name="kyc[document_type]" id="kyc_document_type" required="">
-                                        <option>Aadhar Card</option>
-                                        <option>Driving License</option>
-                                        <option>PAN Card</option>
-                                        <option>Voter ID Card</option>
+                                        <option <?=$_GET['kyc']['document_type']=='Aadhar Card'?'selected':''?>>Aadhar Card</option>
+                                        <option <?=$_GET['kyc']['document_type']=='Driving License'?'selected':''?>>Driving License</option>
+                                        <option <?=$_GET['kyc']['document_type']=='PAN Card'?'selected':''?>>PAN Card</option>
+                                        <option <?=$_GET['kyc']['document_type']=='Voter ID Card'?'selected':''?>>Voter ID Card</option>
                                     </select>
                                 </div>
                                 <div class="col-sm-6">
                                     <label for="kyc_document_no">ID number</label>
-                                    <input type="text" name="kyc[document_no]" class="form-control" id="kyc_document_no" required="">
+                                    <input type="text" name="kyc[document_no]" class="form-control" id="kyc_document_no" required="" value="<?=$_GET['kyc']['document_no']?>">
                                 </div>
                             </div>
                         </div>
@@ -389,12 +397,12 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                             <div class="form-row">
                                 <div class="col-sm-12">
                                     <label for="emergency_contact">Full name</label>
-                                    <input type="text" name="emergency_contact" id="emergency_contact" class="form-control" required="">
+                                    <input type="text" name="emergency_contact" id="emergency_contact" class="form-control" required="" value="<?=$_GET['ec']?>">
                                 </div>
                                 
                                 <div class="col-sm-6">
                                     <label for="emergency_contact_no">Mobile No</label>
-                                    <input type="text" name="emergency_contact_no" id="emergency_contact_no" class="form-control" required="">
+                                    <input type="text" name="emergency_contact_no" id="emergency_contact_no" class="form-control" required="" value="<?=$_GET['ecn']?>">
                                 </div>
                             </div>
                         </div>
@@ -408,7 +416,11 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
         </div>
     </div>
 </div>
-<?= form_close() ?>
+
+<?php
+echo form_hidden('back_path',$_SERVER['QUERY_STRING']);
+echo form_close();
+?>
 
 <script>
 var temp_val ='';
@@ -427,11 +439,11 @@ $(document).ready(function(){
         $.fn.net_amount_calculation();
     })
     $(document).on('change','#payment_mode',function(){
-        if($(this).val()=='pay_through_link')
+        if($(this).val()=='bank')
             $("#link_email_tr").removeClass('hide');
         else
             $("#link_email_tr").addClass('hide');
-    });
+    }).change();
     $(document).on('change',".room",function(e){
 
         var exp_id = $(this).attr("id").split("_");  

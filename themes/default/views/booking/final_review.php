@@ -78,8 +78,10 @@
                         </tr>
                         
                         <?php
+                            $room_data = array();
                         	foreach($booking_data['room'] as $categoy_key => $category)
                         	{
+                                $room_data[$categoy_key]['room_id'] = $category['room_id'];
                     		?>
                     		<tr>
                     			<td><?="{$category['categoryname']} X {$category['room_count']}"?>
@@ -249,7 +251,23 @@
         			<?php
             		}
             	?>
-            	<button class="pull-left btn btn-secondary" type="button">Back</button>
+                <?php
+                    $booking_data['kyc']['address'] = trim($booking_data['kyc']['address']);
+                    $step1_data = array(
+                        'room' => $room_data,
+                        'pm'=> $booking_data['payment_mode'],
+                        'sm'=> $booking_data['sms_mobile'],
+                        'kyc'=>$booking_data['kyc'],
+                        'ec'=>$booking_data['emergency_contact'],
+                        'ecn'=>$booking_data['emergency_contact_no'],
+                        'bt'=>$booking_data['booking_type'],
+                        'le'=>$booking_data['link_email']
+                    );
+                    //var_dump($step1_data);
+                  //  echo http_build_query($step1_data);
+
+                ?>
+            	<a href='<?=base_url("admin/booking/step1?".$back_path."&".http_build_query($step1_data))?>' class="pull-left btn btn-primary">Back</a>
             </div>
 		</div>
 	</div>
