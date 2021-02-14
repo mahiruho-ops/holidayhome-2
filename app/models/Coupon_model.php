@@ -141,9 +141,17 @@ class Coupon_model extends CI_Model
         ->where('expiryDate>=',date("Y-m-d H:i:s"))
         ->where('minimumBillingAmount<=',$amount)
         ->where('coupon.client_id',$client_id);
-        if($user_dtl->is_shareholder && !empty($user_dtl->share_account_no))
+        if($user_dtl->is_shareholder && !empty($user_dtl->share_account_no) && $user_dtl->is_employee)
+        {
+            $this->db->where("(group_id in ($user_dtl->group_id, -1, -2) or group_id is null)");    
+        }
+        elseif($user_dtl->is_shareholder && !empty($user_dtl->share_account_no))
         {
             $this->db->where("(group_id in ($user_dtl->group_id, -1) or group_id is null)");    
+        }
+        elseif($user_dtl->is_employee)
+        {
+            $this->db->where("(group_id in ($user_dtl->group_id, -2) or group_id is null)");    
         }
         else{
             $this->db->where("(group_id = $user_dtl->group_id or group_id is null)");

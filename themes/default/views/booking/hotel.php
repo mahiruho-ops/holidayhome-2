@@ -143,6 +143,17 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                 </div>
                 <div class="col-md-4">
                     <div class="form-group">
+                        <label for="is_employee">Is Employee?</label>
+                        <div class="checkbox">
+                                <input type="checkbox" name="user[is_employee]" id="is_employee" value="1" <?=set_checkbox("user[is_employee]",1)?>/>
+                                Yes
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+                <div class="col-md-4">
+                    <div class="form-group">
                         <label for="pfno">PF Account No</label>
                         <div class="controls">
                             <input type="text" class="form-control" id="pfno" name="user[pfno]" value="<?=set_value('user[pfno]')?>"/>

@@ -155,6 +155,16 @@
                                                     
                                                 </div>
                                             </div>
+
+                                            <div class="form-group">
+                                                <label for="is_employee">Is Employee?</label>
+                                                <div class="checkbox">
+                                                    
+                                                        <input type="checkbox" name="is_employee" id="is_employee" value="1" <?=set_checkbox("is_employee",1,$user->is_employee)?>/>
+                                                        Yes
+                                                    
+                                                </div>
+                                            </div>
                                             
                                             <!-- <div class="form-group">
                                                 <?= lang('status', 'status'); ?>

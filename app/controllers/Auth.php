@@ -613,6 +613,7 @@ class Auth extends MY_Controller
                 'is_shareholder'=>($this->input->post('is_shareholder')) ? 1 : 0,
                 'is_management' => ($this->input->post('is_management')) ? 1 : 0,
                 'allow_cash' => ($this->input->post('allow_cash')) ? 1 : 0,
+                'is_employee' => ($this->input->post('is_employee')) ? 1 : 0,
             );
             
             $active = $this->input->post('status');
@@ -691,6 +692,7 @@ class Auth extends MY_Controller
                     'is_shareholder'=>($this->input->post('is_shareholder')) ? 1 : 0,
                     'is_management' => ($this->input->post('is_management')) ? 1 : 0,
                     'allow_cash' => ($this->input->post('allow_cash')) ? 1 : 0,
+                    'is_employee' => ($this->input->post('is_employee')) ? 1 : 0,
                 );
                
             } else {
