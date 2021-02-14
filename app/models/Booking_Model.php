@@ -267,7 +267,7 @@ class Booking_Model extends CI_Model
         $email = $additional_data['email'];
         $password = $this->random_strings(8);
         $notify = FALSE;
-        $additional_data['group_id'] = 5;
+        $additional_data['group_id'] = $this->site->getGroupByName('member')->id;
         $additional_data['department_id']=0;
         $additional_data['client_id'] = $this->session->userdata('client_id')?$this->helper->decrypt_sha1($this->session->userdata('client_id')):0;
        

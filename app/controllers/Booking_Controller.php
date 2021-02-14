@@ -817,6 +817,17 @@ class Booking_Controller extends MY_Controller
 		}
 		
 		$booking_detail = $this->Booking_Model->get_booking_detail($this->helper->decrypt_sha1($id));
+
+		$currentDate = new DateTime();
+		$checkin_time = new DateTime($booking_detail->from_date);
+		$checkout_time = new DateTime($booking_detail->to_date);
+		if(!($currentDate >=$checkin_time && $currentDate <$checkout_time))
+		{
+			$this->session->set_flashdata('error','Checkin for this booking is not possible at this time');
+			redirect($_SERVER['HTTP_REFERER']);
+		}
+
+		//if()
 		$this->data['booked_for']=$this->site->getUser($booking_detail->user_id);
 		$this->data['hotel']=$this->Booking_Model->get_hotel_details($booking_detail->hotel_id,1);
 		$this->data['sel_person'] = $this->Booking_Model->get_total_person_of_booking_rooms($this->helper->decrypt_sha1($id));

@@ -250,6 +250,12 @@ class Site extends CI_Model
         return $q->result();
     }
 
+    public function getGroupByName($group_name)
+    {
+        $q = $this->db->get_where('groups',array('name'=>$group_name));
+        return $q->row();
+    }
+
     public function allGroupPermission()
     {
         $this->db->select('groups.name,groups.description,groups.id as group_id,menu.menu_name,menu.id as menu_id,submenu.submenu_id,submenu.submenu_name')

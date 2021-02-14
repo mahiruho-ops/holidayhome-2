@@ -42,7 +42,7 @@
                         <div class="row">
                             <div class="col-sm-4">
                                 <div class="form-group">
-                                    <input type="text" name="checkin_date" class="form-control" id="checkin_date" placeholder="Check-in Date" autocomplete="off" value="<?=set_value('checkin_date')?>" required>
+                                    <input type="text" name="checkin_date" class="form-control" id="checkin_date" placeholder="Check-in Date" autocomplete="off" value="<?=set_value('checkin_date',date('D, d M, Y H:i'))?>" required readonly>
                                 </div>
                             </div>
                         </div>

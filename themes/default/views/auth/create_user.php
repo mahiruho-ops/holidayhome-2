@@ -129,6 +129,15 @@
                             </div>
                         </div>
                         <div class="form-group">
+                            <label for="is_employee">Is Employee?</label>
+                            <div class="checkbox">
+                                
+                                    <input type="checkbox" name="is_employee" id="is_employee" value="1" <?=set_checkbox("is_employee",1)?>/>
+                                    Yes
+                                
+                            </div>
+                        </div>
+                        <div class="form-group">
                             <?= lang('User_Status', 'status'); ?>
                             <?php
                             $opt = array(1 => lang('active'), 0 => lang('inactive'));
