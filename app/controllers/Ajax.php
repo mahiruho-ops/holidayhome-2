@@ -585,6 +585,7 @@ class Ajax extends CI_Controller
             }
             $this->datatables->add_column("Actions", $view_link, "encrypt_sha1(bookingid)");
             echo $this->datatables->generate();
+            // echo "</br>".$this->db->last_query();
             // $result = $this->datatables->get()->result();
             // $this->datatables
             // ->select("booking.id,DATE_FORMAT(mcs_booking.create_date,'%d-%m-%Y %h:%i %p') as create_date,DATE_FORMAT(mcs_booking.from_date,'%d-%m-%Y %h:%i %p') as from_date,DATE_FORMAT(mcs_booking.to_date,'%d-%m-%Y %h:%i %p') as to_date, concat(hotel_name ,', ',StateName, ',' ,DistrictName) as address,concat(first_name,' ',last_name,', ',phone ) as user_dtl, booking.status, booking.gross_amount, sum(ifnull({$this->db->dbprefix(booking_payment)}.amount,0)) as paid,({$this->db->dbprefix(booking)}.gross_amount-sum(ifnull({$this->db->dbprefix(booking_payment)}.amount,0))) as due")

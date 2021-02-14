@@ -398,6 +398,7 @@ class Datatables
     {
         $aaData = array();
         $rResult = $this->get_display_result();
+        //var_dump($rResult->result());die();
 
         if ($output == 'json') {
             $iTotal = $this->get_total_results();

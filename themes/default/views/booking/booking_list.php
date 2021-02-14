@@ -15,7 +15,7 @@ if ($hotel_id) {
     //var dtypes = 
     $(document).ready(function () {
         var oTable = $('#rcvTable').dataTable({
-            "aaSorting": [[2, "desc"]],
+            "aaSorting": [[5, "desc"]],
             "aLengthMenu": [[10, 25, 50, 100, -1], [10, 25, 50, 100, "<?= lang('all') ?>"]],
             "iDisplayLength": <?= $Settings->rows_per_page ?>,
             'bProcessing': true,'bServerSide': true,
@@ -41,7 +41,7 @@ if ($hotel_id) {
                 });
                 $.ajax({'dataType': 'json', 'type': 'POST', 'url': sSource, 'data': aoData, 'success': fnCallback});
             },
-            "aoColumns": [{"bSortable": false,"mRender": checkbox}, null, null,null,null,null,null,null,null,{"mRender": currencyFormat},{"mRender": currencyFormat},{"mRender": currencyFormat},{"mRender": currencyFormat},{"mRender": currencyFormat},null,null,null,{"bSortable":false}],
+            "aoColumns": [{"bSortable": false,"mRender": checkbox,"bSearchable":false}, null, null,null,null,null,null,null,{"bSearchable":false},{"mRender": currencyFormat},{"mRender": currencyFormat},{"mRender": currencyFormat},{"mRender": currencyFormat},{"mRender": currencyFormat},null,null,null,{"bSortable":false,"bSearchable":false}],
             'fnRowCallback': function (nRow, aData, iDisplayIndex) {
                 nRow.className = 'booking-dtl';
                 $(nRow).attr('data-booking_id',aData[0]);
@@ -75,9 +75,9 @@ if ($hotel_id) {
             {column_number: 5, filter_default_label: "[DD-MM-YYYY]", filter_type: "text", data: []},
             {column_number: 6, filter_default_label: "[DD-MM-YYYY]", filter_type: "text", data: []},
             {column_number: 7, filter_default_label: "[DD-MM-YYYY]", filter_type: "text", data: []},
-            {column_number: 8, filter_default_label: "[Room no]", filter_type: "text", data: []},
-            {column_number: 14, filter_default_label: "[Payment mode]", filter_type: "text", data: ['BANK','CASH']},
-            {column_number: 15, filter_default_label: "Status", filter_type: "select", data: ['Booked','Hold','Canceled','CheckIn','CheckOut','Incomplete']},
+            //{column_number: 8, filter_default_label: "[Room no]", filter_type: "text", data: []},
+            {column_number: 14, filter_default_label: "[Payment mode]", filter_type: "select", data: ['BANK','CASH']},
+            {column_number: 15, filter_default_label: "Status", filter_type: "select", data: ['Booked','Hold','Canceled','CheckIn','CheckOut','Incomplete','Waiting for approval','Rejected']},
             {column_number: 16, filter_default_label: "[Caution Money Refund]", filter_type: "text", data: ['SETTELED','UNSETTELED']},
         ], "footer");
     });
