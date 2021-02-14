@@ -609,6 +609,7 @@ class Booking_Model extends CI_Model
 
     public function updateBookingStatus($booking_id,$status)
     {
+        // var_dump($booking_id,$status); die();
         $where = array("booking_id"=>$booking_id,'canceled'=>0);
         $toUpdate = array('canceled'=>($status=="Canceled"?1:0));
         if($this->db->update('booking_room',$toUpdate,$where))
@@ -616,6 +617,7 @@ class Booking_Model extends CI_Model
             $this->db->update('booking',array('status'=>$status),array('id'=>$booking_id));
             return true;
         }
+        return false;
     }
     public function razorpapy_transaction_control(){
         $booking_dtl=$this->get_booking_detail_by_order_id($this->input->post('order_id'));

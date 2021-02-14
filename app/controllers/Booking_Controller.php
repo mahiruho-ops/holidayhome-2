@@ -610,7 +610,14 @@ class Booking_Controller extends MY_Controller
 		// {
 			$id = $this->helper->decrypt_sha1($this->input->get('id'));
 			$booking = $this->Booking_Model->get_booking_detail($decrypted_id);
-			$this->Booking_Model->updateBookingStatus($id,($booking->booking_type=='general'?'Incomplete':"Booked"));
+			if($this->Booking_Model->updateBookingStatus($id,($booking->booking_type=='general'?'Incomplete':"Booked")))
+			{
+				$this->session->set_flashdata('message','Booking approved');	
+			}
+			else
+			{
+				$this->session->set_flashdata('error','Failed... Try again!');
+			}
 			redirect($_SERVER['HTTP_REFERER']);
 		// }
 	}
@@ -618,8 +625,15 @@ class Booking_Controller extends MY_Controller
 	{
 		// if($this->Admin)
 		// {
-			$id = $this->helper->decrypt_sha1($this->input->get('id'));
-			$this->Booking_Model->updateBookingStatus($id,'Rejected');
+			$id = $this->helper->decrypt_sha1($this->input->post('id'));
+			if($this->Booking_Model->updateBookingStatus($id,'Rejected'))
+			{
+				$this->session->set_flashdata('message','Booking rejected');
+			}
+			else{
+				$this->session->set_flashdata('error','Failed... Try again!');	
+			}
+
 			redirect($_SERVER['HTTP_REFERER']);
 		// }	
 	}
