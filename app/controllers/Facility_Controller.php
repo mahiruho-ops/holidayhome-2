@@ -36,7 +36,7 @@ class Facility_Controller extends MY_Controller
         { 
             $data = array(
                 'name'          => $this->input->post('facility_name') , 
-                'price'         => $this->input->post('facility_price') ,
+                // 'price'         => $this->input->post('facility_price') ,
                 'type'          => $this->input->post('facility_type') , 
                 'description'   => $this->input->post('facility_description') ,
                 'client_id'     => $this->Client_id, 

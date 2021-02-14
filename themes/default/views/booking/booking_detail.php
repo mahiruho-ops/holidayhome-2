@@ -387,7 +387,32 @@
 					}elseif ($booking->status == 'Waiting for approval') {
 						// if($this->Admin){
 		?>	
-						<a href="<?=AUTHOR_URL."booking/reject?id=".$id?>" class="btn btn-danger" data-toggle="modal" data-target="#myModal">Reject Booking</a>
+						<a href="#" class="btn btn-danger" data-toggle="modal" data-target="#rejectModal">Reject Booking</a>
+
+						<div class="modal" id="rejectModal">
+							<div class="modal-dialog">
+							    <div class="modal-content">
+							        <div class="modal-header">
+							            <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><i class="fa fa-2x">&times;</i>
+							            </button>
+							            <h4 class="modal-title" id="">Reject booking</h4>
+							        </div>
+							        <?php
+							            
+							            echo form_open('admin/booking/reject'); 
+							            echo form_hidden('id',$id);
+							        ?>
+							        <div class="modal-body">
+							        	<p><strong>Are you sure, you want to reject this booking?</strong></p>
+							        </div>
+							        <div class="modal-footer">
+							            <?php echo form_submit('submit', 'Yes', 'class="btn btn-danger"'); ?>
+							            <button type="button" class="btn btn-default" data-dismiss="modal" aria-hidden="true">No</button>
+							        </div>
+							    </div>
+							    <?php echo form_close(); ?>
+							</div>
+						</div>
 						<a href="<?=AUTHOR_URL."booking/approve?id=".$id?>" class="btn btn-primary">Approve</a>
 		<?php
 					// }
