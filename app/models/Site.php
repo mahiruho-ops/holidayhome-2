@@ -65,6 +65,14 @@ class Site extends CI_Model
         }
         return FALSE;
     }
+    public function isShareholderUser($user)
+    {
+        if(isset($user->is_shareholder) && $user->is_shareholder &&  !empty($user->share_account_no))
+        {
+            return true;
+        }
+        return false;
+    }
     public function searchUser($term,$limit = 10) {
         
         $this->db->select("users.*,users.id as user_id,users.state as stateName,users.city as cityName,groups.name as groupName,concat({$this->db->dbprefix("users")}.first_name,' ',ifnull({$this->db->dbprefix("users")}.last_name,'')) as fullName")

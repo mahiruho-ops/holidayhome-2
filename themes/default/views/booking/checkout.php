@@ -115,7 +115,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                 {
                                     continue;
                                 }
-                               
+                                
                                 $gstObject = $this->sma->taxAsPerRate($taxes,$room_dtl_value->price);
                                 //var_dump($gstObject);
                                 $gst = $gstObject->tax_percentage;

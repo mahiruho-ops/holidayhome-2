@@ -110,10 +110,10 @@ class Hotel_Controller extends MY_Controller
         //var_dump($this->form_validation->run(),validation_errors(), $this->input->post('hotel_category'));die();
         if($this->form_validation->run() === true)
         { 
-            if(empty($this->input->post('hotel_category')))
-            {
+            // if(empty($this->input->post('hotel_category')))
+            // {
 
-            }
+            // }
             $data = array(
                 'hotel_name'        => $this->input->post('hotel_name') , 
                 'addrs'             => $this->input->post('addrs') ,
@@ -207,7 +207,7 @@ class Hotel_Controller extends MY_Controller
                 $other_charges = $this->input->post('other_charges');
             }
         }
-        if($this->form_validation->run() === true && !empty($this->input->post('hotel_category')) && $this->Hotel_Model->insert_hotel($data,$data_image,$categories,$amenities,$other_charges))
+        if($this->form_validation->run() === true && !empty($categories) && $this->Hotel_Model->insert_hotel($data,$data_image,$categories,$amenities,$other_charges))
         {
             $this->session->set_flashdata("message","Hotel added successfully ");
             redirect(AUTHOR_URL."hotel");
@@ -223,6 +223,7 @@ class Hotel_Controller extends MY_Controller
         }
     }
     public function modify_hotel(){
+        // var_dump($this->input->post());die();
         $id = $this->input->get_post('id');
         $this->form_validation->set_rules('hotel_name', lang("Hotel Name"), 'required');
         $this->form_validation->set_rules('description', "Short description", 'required|max_length[400]');

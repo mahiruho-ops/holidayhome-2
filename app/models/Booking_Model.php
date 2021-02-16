@@ -252,7 +252,7 @@ class Booking_Model extends CI_Model
         if($hotel_id!=0)
         {
             $this->db->join("hotel_category","hotel_category.cat_id=category.id and hotel_category.hotel_id=$hotel_id",'left')
-            ->select('category.*,hotel_category.id as hotel_category_id,hotel_category.price,adult_capacity,child_capacity');
+            ->select('category.*,hotel_category.id as hotel_category_id,hotel_category.price,adult_capacity,child_capacity,hotel_category.shareholder_price,hotel_category.staff_price');
         }
         $q = $this->db->get();
         return $q->row_array();
@@ -328,14 +328,38 @@ class Booking_Model extends CI_Model
         return true;
     }
     
-    public function get_room_details_by_get_data($room_types){
+    public function get_room_details_by_get_data($room_types,$user=null){
         arsort($room_types);
-        //var_dump($room_types);
+        // var_dump($room_types,$user);die();
         $data = array();
         $rooms_list = array();
         foreach ($room_types as $room_types_key => $room_types_value) {
+            //var_dump($room_types_value);
             $data[$room_types_key] = new stdClass();
             $data[$room_types_key]->category_id = $room_types_value['category_id'];
+            $price = 0;
+            if($user != null)
+            {
+                //var_dump($this->site->isShareholderUser($user));die();
+                if($this->site->isShareholderUser($user) && $user->is_employee)
+                {
+                    $price = $room_types_value['shareholder_price'] < $room_types_value['staff_price'] ? $room_types_value['shareholder_price'] : $room_types_value['staff_price'];
+                    
+                }
+                elseif($this->site->isShareholderUser($user))
+                {
+                    $price = $room_types_value['shareholder_price'];
+                }
+                elseif($user->is_employee)
+                {
+                    $price = $room_types_value['staff_price'];   
+                }
+            }
+            if(!empty($price) && $price != 0)
+            {
+                $room_types_value['price'] = $price;
+            }
+
             $data[$room_types_key]->price = $room_types_value['price'];
             $data[$room_types_key]->roomCount = $room_types_value['roomCount'];
             $data[$room_types_key]->categoryname= $room_types_value['name'];

@@ -281,6 +281,8 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
             echo form_hidden('roomTypes[' . $roomTypeKey.'][adult_capacity]',$roomType['category_detail']['adult_capacity']);
             echo form_hidden('roomTypes[' . $roomTypeKey.'][child_capacity]',$roomType['category_detail']['child_capacity']);
             echo form_hidden('roomTypes[' . $roomTypeKey.'][base_price]',$roomType['category_detail']['price']);
+            echo form_hidden('roomTypes[' . $roomTypeKey.'][shareholder_price]',$roomType['category_detail']['shareholder_price']);
+            echo form_hidden('roomTypes[' . $roomTypeKey.'][staff_price]',$roomType['category_detail']['staff_price']);
             echo form_hidden('roomTypes[' . $roomTypeKey.'][price_rule_name]',$roomType['price_rule']['name']);
             echo form_hidden('roomTypes[' . $roomTypeKey.'][add_discount]',$roomType['price_rule']['add_discount']);
             echo form_hidden('roomTypes[' . $roomTypeKey.'][rate_in_amount]',$roomType['price_rule']['rate_in_amount']);

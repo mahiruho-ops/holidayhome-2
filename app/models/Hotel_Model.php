@@ -81,10 +81,12 @@ class Hotel_Model extends CI_Model
                     'adult_capacity'=>$category['adult_capacity'],
                     'child_capacity'=>$category['child_capacity'],
                     'create_date'=>date('Y-m-d H:i:s'),
-                    'create_by'         => $this->session->userdata('user_id') ,
+                    'create_by'         => $this->session->userdata('user_id'),
                     'update_date'       => date('Y-m-d H:i:s'), 
-                    'update_by'         => $this->session->userdata('user_id') ,
+                    'update_by'         => $this->session->userdata('user_id'),
                     'client_id'         => $this->Client_id,
+                    'shareholder_price'=>!empty($category['shareholder_price']) ? $category['shareholder_price'] : $category['price'],
+                    'staff_price'=>!empty($category['staff_price']) ? $category['staff_price'] : $category['price']
                 );
             }
             $this->db->insert_batch('hotel_category', $data);
@@ -121,8 +123,10 @@ class Hotel_Model extends CI_Model
         return true;
     }
     public function update_hotel($data,$data_image,$remove_image,$remove_image_id,$id,$categories,$amenities,$other_charges=array()){
+        // var_dump($categories);die();
         $this->db->update('hotel_master',$data,array('id'=>$this->helper->decrypt_sha1($id),'client_id'=>$this->Client_id));
         $affected_rows = $this->db->affected_rows();
+        //var_dump($affected_rows);die();
         if($affected_rows>=1 && $affected_rows!=''){
             if(!empty($data_image)){
                 $this->insert_hotel_image($this->helper->decrypt_sha1($id),$data_image);
@@ -161,6 +165,7 @@ class Hotel_Model extends CI_Model
 
     public function update_hotel_category($hotel_id,$categories)
     {
+        //var_dump($hotel_id,$categories);die();
         if(count($categories) > 0)
         {
             foreach($categories as $cat_id=>$category)
@@ -177,9 +182,12 @@ class Hotel_Model extends CI_Model
                     'update_date'       => date('Y-m-d H:i:s'), 
                     'update_by'         => $this->session->userdata('user_id') ,
                     'client_id'         => $this->Client_id,
+                    'shareholder_price'=>!empty($category['shareholder_price']) ? $category['shareholder_price'] : $category['price'],
+                    'staff_price'=>!empty($category['staff_price']) ? $category['staff_price'] : $category['price']
                 );
             }
             $this->db->insert_batch('hotel_category', $data);
+            //echo $this->db->last_query();die();
         }
         return true;
     }
@@ -364,7 +372,7 @@ class Hotel_Model extends CI_Model
         // SELECT mcs_category.*,mcs_hotel_category.price FROM `mcs_category` 
         // left join mcs_hotel_category on(mcs_hotel_category.cat_id=mcs_category.id and mcs_hotel_category.hotel_id = 39)
         // where  mcs_category.client_id=1
-        $this->db->select('category.*,hotel_category.price as categoryPrice,hotel_category.adult_capacity as adult_capacity, hotel_category.child_capacity as child_capacity,hotel_category.id as hotel_category_id')
+        $this->db->select('category.*,hotel_category.price as categoryPrice,hotel_category.adult_capacity as adult_capacity, hotel_category.child_capacity as child_capacity,hotel_category.shareholder_price,hotel_category.staff_price,hotel_category.id as hotel_category_id')
         ->from('category')
         ->join('hotel_category',"hotel_category.cat_id=category.id and hotel_category.hotel_id=$hotelId",'left')
         ->where('category.client_id',$this->Client_id);
