@@ -187,7 +187,7 @@ class Booking_Controller extends MY_Controller
 		//var_dump($user);die();
 		$this->data['user_dtl'] = $user;
 		// $this->data['user_dtl'] = (empty($user['user_id'])?(object)$this->input->get('user'):$this->site->getUser($this->input->get('user')['user_id']));
-		$this->data['room_dtl'] = $this->Booking_Model->get_room_details_by_get_data($this->input->get('roomTypes'));
+		$this->data['room_dtl'] = $this->Booking_Model->get_room_details_by_get_data($this->input->get('roomTypes'),$user);
 		$this->data['tax']=$this->Booking_Model->select_tax($hotel_id);
 		//var_dump($this->data['tax']);die();
 		$this->data['loggedInUser'] = $this->site->getUser();

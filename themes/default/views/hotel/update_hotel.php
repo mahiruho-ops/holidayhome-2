@@ -286,10 +286,10 @@
                             }
                         ?>
                   
-                        <tr>
+                        <tr id="category_row<?=$category->id?>">
                             <td>
                                 <label>
-                                <input type="checkbox" data-gcheck="#category_adult<?=$category->id?>,#category_price<?=$category->id?>,#category_child<?=$category->id?>"  <?=$checked?>/> <?=$category->name?>
+                                <input type="checkbox" data-gcheck="#category_row<?=$category->id?> .roomType"  <?=$checked?>/> <?=$category->name?>
                                 </label>
                             </td>
                             <td>
@@ -305,6 +305,18 @@
                             <td>
                                 <div class="form-group">
                                     <input type="text" id="category_price<?=$category->id?>"name="hotel_category[<?=$category->id?>][price]" value="<?=set_value("hotel_category[$category->id][price]",$category->categoryPrice)?>" class="form-control roomType text-right" required <?=$disabled?>>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" id="category_shareholder_price<?=$category->id?>"
+                                    name="hotel_category[<?=$category->id?>][shareholder_price]"
+                                    value="<?=set_value('hotel_category[' . $category->id . '][shareholder_price]',$category->shareholder_price)?>"
+                                    class="form-control roomType text-right" required <?=$disabled?> placeholder="for shareholder">
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" id="category_staff_price<?=$category->id?>"
+                                    name="hotel_category[<?=$category->id?>][staff_price]"
+                                    value="<?=set_value('hotel_category[' . $category->id . '][staff_price]',$category->staff_price)?>"
+                                    class="form-control roomType text-right" required <?=$disabled?> placeholder="for staff">
                                 </div>
                             </td>
                         </tr>
