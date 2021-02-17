@@ -145,7 +145,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                     <div class="form-group">
                         <label for="is_employee">Is Employee?</label>
                         <div class="checkbox">
-                                <input type="checkbox" name="user[is_employee]" id="is_employee" value="1" <?=set_checkbox("user[is_employee]",1)?>/>
+                            <input type="checkbox" name="user[is_employee]" id="is_employee" value="1" <?=set_checkbox("user[is_employee]",1)?>/>
                                 Yes
                             
                         </div>
@@ -398,13 +398,13 @@ $(document).ready(function(){
         var id = parseInt($(this).val());
         if(id===0)
         {
-            $("#external_user").addClass("in").find("input,select,textarea").prop('disabled',false);
+            $("#external_user").addClass("in").find("input,select,textarea").prop('disabled',false).iCheck('update');
             $("#external_user").slideDown(function(){
             	$("#first_name").focus();
             });
         }        
         else{
-            $("#external_user").slideUp().removeClass("in").find("input,select,textarea").prop('disabled',true);
+            $("#external_user").slideUp().removeClass("in").find("input,select,textarea").prop('disabled',true).iCheck('update');
         }
        // $("#search-form").bootstrapValidator('revalidateField',$(this));
     });
@@ -415,7 +415,7 @@ $(document).ready(function(){
     	}
     	else
     	{
-    		$("#external_user").addClass("in").find("input,select,textarea").prop('disabled',false);
+    		$("#external_user").addClass("in").find("input,select,textarea").prop('disabled',false).iCheck('update');
     		$("#external_user").slideDown(function(){
             	$("#first_name").focus();
     		});
@@ -433,9 +433,9 @@ $(document).ready(function(){
         }
     });
     $("#new-customer").on('show.bs.collapse',function(){
-        $(this).find('input,select').prop('disabled',false);
+        $(this).find('input,select').prop('disabled',false).iCheck('update');
     }).on('hide.bs.collapse',function(){
-        $(this).find('input,select').prop('disabled',true);
+        $(this).find('input,select').prop('disabled',true).iCheck('update');
     }).collapse($("[name=customer_type].new-customer").is(':checked') ? 'show':'hide');
 });
 </script>

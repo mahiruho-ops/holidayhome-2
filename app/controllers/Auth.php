@@ -582,6 +582,9 @@ class Auth extends MY_Controller
 
         $this->data['title'] = "Create User";
         $this->form_validation->set_rules('username', lang("username"), 'trim|is_unique[users.username]');
+        $this->form_validation->set_rules('pfno', "PF no", 'trim|is_unique[users.pf_no]');
+        $this->form_validation->set_rules('share_account_no', "Share account no", 'trim|is_unique[users.share_account_no]');
+
         // $this->form_validation->set_rules('email', lang("email"), 'trim|is_unique[users.email]');
         $this->form_validation->set_rules('email', lang("email"), 'trim');
         $this->form_validation->set_rules('status', lang("status"), 'trim|required');
@@ -656,6 +659,14 @@ class Auth extends MY_Controller
 
         if ($user->username != $this->input->post('username')) {
             $this->form_validation->set_rules('username', lang("username"), 'trim|is_unique[users.username]');
+        }
+        if($user->pf_np != $this->input->post('pfno'))
+        {
+            $this->form_validation->set_rules('pfno', "PF no", 'trim|is_unique[users.pf_no]');
+        }
+        if($user->share_account_no != $this->input->post('share_account_no'))
+        {
+            $this->form_validation->set_rules('share_account_no', "Share account no", 'trim|is_unique[users.share_account_no]');
         }
         $this->form_validation->set_rules('email', lang("email"), 'trim');
         $this->form_validation->set_rules('pincode', 'pincode', 'numeric|exact_length[6]');

@@ -102,7 +102,7 @@
                             	<?=$this->sma->formatMoney($booking_data['all_room_price'])?>
                             </td>
                         </tr>
-                        <tr>
+                        <tr class="hide">
                             <td colspan="4" class="text-right">
                                 Coupon
                             </td>
