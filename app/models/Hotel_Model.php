@@ -317,23 +317,25 @@ class Hotel_Model extends CI_Model
         $query = $this->db->get()->row();
         return $query;
     }
-    public function insert_room($id,$data,$category = array()){
-        $this->db->insert("room",$data);
-        $room_id = $this->db->insert_id();
-        if($room_id && !empty($category)){
-            foreach ($category as $key => $value) {
-                $data_value[$key]=array(
-                    'hotel_id'      => $id ,
-                    'room_id'       => $room_id ,
-                    'room_type'     => $key ,
-                    'parity'        => $value['priority'],
-                    'create_by'     => $this->session->userdata('user_id') ,
-                    'create_date'   => date('Y-m-d H:i:s') ,
-                    'client_id'     => $this->Client_id ,
-                );
+    public function insert_room($id,$data,$category = array())
+    {
+        foreach ($data as $room_data) {
+            $this->db->insert("room",$room_data);
+            $room_id = $this->db->insert_id();
+            if($room_id && !empty($category)){
+                foreach ($category as $key => $value) {
+                    $data_value[$key]=array(
+                        'hotel_id'      => $id ,
+                        'room_id'       => $room_id ,
+                        'room_type'     => $key ,
+                        'parity'        => $value['priority'],
+                        'create_by'     => $this->session->userdata('user_id') ,
+                        'create_date'   => date('Y-m-d H:i:s') ,
+                        'client_id'     => $this->Client_id ,
+                    );
+                }
+                $this->db->insert_batch("room_type",$data_value);
             }
-            $this->db->insert_batch("room_type",$data_value);
-            return true;
         }
         return true;
     }

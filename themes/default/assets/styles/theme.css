@@ -19,6 +19,7 @@
 /*@import "https://cdn.jsdelivr.net/npm/select2@4.1.0-beta.1/dist/css/select2.min.css";*/
 @import "helpers/bootstrap-datatimepicker.css";
 @import "helpers/print.css";
+@import "bootstrap-tagsinput.css";
 
 @font-face {
   font-family: 'FontAwesome';

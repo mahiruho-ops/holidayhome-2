@@ -15,7 +15,12 @@
                 <div class="col-sm-4">
                     <div class="form-group">
                         <label for="room_no">Room No</label>
-                        <input type="text" name="room_no" id="room_no" class="form-control text-right" placeholder="Enter Room No" value="<?=set_value("room_no")?>" required>
+                        <div class="">
+                        <select class="form-control skip" name="room_no[]" id="room_no" placeholder="Enter Room No" multiple data-role="tagsinput"></select>
+                    </div>
+                        <!-- <div class="form-control" style="height: auto;">
+                            <input type="text" name="room_no" id="room_no" class="form-control text-right" placeholder="Enter Room No" value="<?=set_value("room_no")?>" data-role="tagsinput" required>
+                        </div> -->
                     </div>
                 </div>
                 <div class="col-sm-4">
@@ -103,6 +108,9 @@ $(document).ready(function(){
       $("#myTable").append('<tr id="row_'+counter+'"><td><select name="room_type[]" id="room_type_'+counter+'" class="form-control room_type"><option value="0">Select Room Type</option><?php foreach ($get_category as $key => $value) { echo'<option value="'.$value->id.'">'.$value->name.'</option>'; } ?></select></td><td><input type="text" name="room_price[]" id="room_price_'+counter+'" class="form-control" placeholder="Enter Room Price"></td><td><button type="button" class="ibtnDel btn btn-md btn-danger" id="'+counter+'" onclick="remove_row(this.id)">-</button></td></tr>');
       $("#room_type_"+counter).select2();
       counter++;
+    });
+    $("#room_no").tagsinput({
+      confirmKeys: [13, 44, 32]
     });
 });
 var remove_row = function(id){
