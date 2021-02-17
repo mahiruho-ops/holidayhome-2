@@ -99,6 +99,8 @@ class Booking_Controller extends MY_Controller
 				$this->form_validation->set_rules('user[city]','City','required');
 				$this->form_validation->set_rules('user[pincode]','Pincode','required');
 				$this->form_validation->set_rules('user[address]','Address','required');
+				$this->form_validation->set_rules('user[pfno]', "PF no", 'trim|is_unique[users.pf_no]');
+        		$this->form_validation->set_rules('user[share_account_no]', "Share account no", 'trim|is_unique[users.share_account_no]');
 			}
 		}
 
@@ -387,7 +389,7 @@ class Booking_Controller extends MY_Controller
 				'booking_type'			=> $this->input->post('booking_type'),
 				'payment_mode'			=> empty($_POST['payment_mode']) ? 'cash' : $this->input->post('payment_mode'),
 				'management_room'		=> $this->input->post('management_room'),
-				'by_management'			=> $this->input->post('user')['is_management'],
+				'by_management'			=> isset($user_data['is_management']) ? $user_data['is_management'] : 0,
 				'emergency_contact'		=> $this->input->post('emergency_contact'),
 				'emergency_contact_no'	=> $this->input->post('emergency_contact_no'),
 				'sms_mobile'			=> $this->input->post('sms_mobile'),

@@ -118,7 +118,7 @@
 							<td colspan="3" style="text-align: right !important;">Caution Money</td>
 							<td class="text-right"><?=$booking->sd?></td>
 						</tr>
-						<tr>
+						<tr class="hide">
 							<td colspan="3" style="text-align: right !important;">Coupon Discount</td>
 							<td class="text-right"><?=$booking->coupon_discount?></td>
 						</tr>

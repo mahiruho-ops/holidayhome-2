@@ -7,7 +7,8 @@
                     }
                     ?>
                 </h3>
-                <p><strong>Shareholder:</strong> <?=$user_dtl->is_shareholder?'Yes':'No';?></p>
+                <p><strong>Shareholder:</strong> <?=$this->site->isShareholderUser($user_dtl)?'Yes':'No';?></p>
+                <p><strong>Employee:</strong> <?=$user_dtl->is_employee?'Yes':'No';?></p>
                 <address>
                     <?=$user_dtl->address?><br>
                     <?=$user_dtl->cityName . ", " .  $user_dtl->stateName . ", Pin - " . $user_dtl->pincode?><br>

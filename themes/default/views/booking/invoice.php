@@ -173,7 +173,7 @@
 									<td></td>
 									<td align='right'><?=$booking->sd?></td>
 								</tr>
-								<tr>
+								<tr class="hide">
 									<td colspan="5" align='right'>Coupon Discount</td>
 									<td></td>
 									<td></td>
