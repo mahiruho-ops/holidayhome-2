@@ -362,23 +362,32 @@ class Hotel_Controller extends MY_Controller
         $id = $this->input->get_post('id');
         $decrypted_id = $this->helper->decrypt_sha1($id);
         //var_dump($this->input->post());die();
-        $this->form_validation->set_rules('room_no', lang("Room No"), 'required');
+        $this->form_validation->set_rules('room_no[]', lang("Room No"), 'required');
         $this->form_validation->set_rules('floor_no', lang("Floor No"), 'required');
         $this->form_validation->set_rules('status', lang("Status"), 'required');
         $this->form_validation->set_rules('category[]', lang('Category Name'), 'required',array('required'=>"A room must belong to at least one category."));
         if($this->form_validation->run() === true)
         { 
-            $data = array(
-                'hotel_id'        => $decrypted_id , 
-                'room_no'         => $this->input->post('room_no') ,
-                'floor_no'        => $this->input->post('floor_no') ,
-                'client_id'       => $this->Client_id ,
-                'create_by'       => $this->session->userdata('user_id') ,
-                'create_date'     => date('Y-m-d H:i:s'), 
-                'update_date'     => date('Y-m-d H:i:s'), 
-                'update_by'       => $this->session->userdata('user_id') ,
-                'status'          => $this->input->post('status') ,
-            );
+
+            $room_no = $this->input->post('room_no');
+           // var_dump($room_no);die();
+            $data = array();
+            if(!empty($room_no) && count($room_no) > 0)
+            {
+                foreach ($room_no as $roomno) {
+                    $data[] = array(
+                        'hotel_id'        => $decrypted_id , 
+                        'room_no'         => $roomno ,
+                        'floor_no'        => $this->input->post('floor_no') ,
+                        'client_id'       => $this->Client_id ,
+                        'create_by'       => $this->session->userdata('user_id') ,
+                        'create_date'     => date('Y-m-d H:i:s'), 
+                        'update_date'     => date('Y-m-d H:i:s'), 
+                        'update_by'       => $this->session->userdata('user_id') ,
+                        'status'          => $this->input->post('status') ,
+                    );
+                }
+            }
             $category = $this->input->post('category');
         }
         if($this->form_validation->run() === true && $this->Hotel_Model->insert_room($decrypted_id,$data,$category))

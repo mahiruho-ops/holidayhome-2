@@ -79,6 +79,9 @@
                         <li>
                             <a href="#" id="pdf" data-action="export_pdf"><i class="fa fa-file-pdf-o"></i> <?= lang('export_to_pdf') ?></a>
                         </li>
+                        <li>
+                            <a href="<?="admin/hotel/add-room?id=$hotel_id"?>"><i class="fa fa-file-pdf-o"></i> New Room</a>
+                        </li>
                     </ul>
                 </li>
             </ul>
