@@ -660,7 +660,7 @@ class Auth extends MY_Controller
         if ($user->username != $this->input->post('username')) {
             $this->form_validation->set_rules('username', lang("username"), 'trim|is_unique[users.username]');
         }
-        if($user->pf_np != $this->input->post('pfno'))
+        if($user->pf_no != $this->input->post('pfno'))
         {
             $this->form_validation->set_rules('pfno', "PF no", 'trim|is_unique[users.pf_no]');
         }
