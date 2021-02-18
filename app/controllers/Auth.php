@@ -139,6 +139,7 @@ class Auth extends MY_Controller
         $this->data['title'] = lang('profile');
 
         $user = $this->ion_auth->user($id)->row();
+        // var_dump($user);die();
         if(!$user)
         {
             $this->session->set_flashdata('warning', "User does not exist.");

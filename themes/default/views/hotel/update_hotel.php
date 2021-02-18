@@ -173,7 +173,7 @@
                 <div class="form-group">
                     <label for="contact">Contact</label>
                     <input type="text" name="contact" id="contact" class="form-control text-right"
-                        value="<?=set_value('contact')?set_value('contact'):$get_hotel->contact?>" placeholder="Contact">
+                        value="<?=set_value('contact')?set_value('contact'):$get_hotel->contact?>" placeholder="Contact" minlength="10" maxlength="10">
                 </div>
             </div>
             <div class="col-sm-4">
