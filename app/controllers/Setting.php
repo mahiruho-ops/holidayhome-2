@@ -198,7 +198,7 @@ class Setting extends MY_Controller
             redirect('admin/groups');
         }
         $this->form_validation->set_rules('id', lang("Group id"), 'required');
-        if(trim($group->name) != trim($this->input->post('groupName')))
+        if(trim(strtoupper($group->name)) != trim(strtoupper($this->input->post('groupName'))))
         {
             $this->form_validation->set_rules('groupName', lang("Group Name"), 'required|trim|is_unique[groups.name]');
         }
