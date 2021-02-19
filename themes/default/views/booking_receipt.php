@@ -509,6 +509,6 @@ singed by care taker,</p>
       </div>
    </body>
    <script type="text/javascript">
-         //window.print();
+         window.print();
    </script>
 </html>
