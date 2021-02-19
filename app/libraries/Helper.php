@@ -13,7 +13,13 @@ class Helper
     }
 
 	public function encrypt_sha1($data,$urlencode = false){
-		
+		if($urlencode)
+		{
+			return urlencode($data);
+		}
+		else{
+			return $data;
+		}
 		if(empty($data)){
 			return ;
 		}
