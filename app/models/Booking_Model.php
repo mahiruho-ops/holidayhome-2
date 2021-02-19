@@ -191,7 +191,7 @@ class Booking_Model extends CI_Model
         $this->db->where('status!=','Hold')
         ->where('room.hotel_id',$hotel_id)
         ->join('room_type','room_type.room_id=room.id')
-        ->select('room.*,MIN(mcs_room_type.parity) AS min_parity,(SELECT mcs_room_type.id FROM mcs_room_type WHERE mcs_room_type.room_id = mcs_room.id AND mcs_room_type.parity =(SELECT MIN(mcs_room_type.parity) FROM mcs_room_type WHERE mcs_room_type.room_id = mcs_room.id limit 1) limit 1) AS room_type_id,(SELECT room_type FROM `mcs_room_type` WHERE mcs_room_type.id=room_type_id limit 1)as category_id');
+        ->select('room.id,room.room_no,room.status,MIN(mcs_room_type.parity) AS min_parity,(SELECT mcs_room_type.id FROM mcs_room_type WHERE mcs_room_type.room_id = mcs_room.id AND mcs_room_type.parity =(SELECT MIN(mcs_room_type.parity) FROM mcs_room_type WHERE mcs_room_type.room_id = mcs_room.id limit 1) limit 1) AS room_type_id,(SELECT room_type FROM `mcs_room_type` WHERE mcs_room_type.id=room_type_id limit 1)as category_id');
         if(!$include_blocked_room)
         {
             $this->db->where('status!=','Blocked');

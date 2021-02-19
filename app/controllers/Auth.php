@@ -145,8 +145,9 @@ class Auth extends MY_Controller
             $this->session->set_flashdata('warning', "User does not exist.");
             redirect('admin/users');
         }
-        $groups = $this->site->getGroups();;
-        $user->d_o_b = $user->d_o_b == "0000-00-00"?"" : $this->sma->hrsd($user->d_o_b);
+        $groups = $this->site->getGroups();
+        $user->d_o_b = $user->d_o_b == "0000-00-00" || empty($user->d_o_b)?"" : $this->sma->hrsd($user->d_o_b);
+        // var_dump($user->d_o_b);die();
         $this->data['csrf'] = $this->_get_csrf_nonce();
         $this->data['user'] = $user;
         $this->data['groups'] = $groups;
@@ -706,6 +707,11 @@ class Auth extends MY_Controller
                     'allow_cash' => ($this->input->post('allow_cash')) ? 1 : 0,
                     'is_employee' => ($this->input->post('is_employee')) ? 1 : 0,
                 );
+                $username = $this->input->post('username');
+                if(!empty($username))
+                {
+                    $data['username'] = $username;
+                }
                
             } else {
                 $data = array(

@@ -197,7 +197,26 @@
                                                     echo form_dropdown('hotel_id[]', $hm, $hotel_id, 'id="hotel_id" class="form-control select" style="width:100%;" multiple');
                                                 ?>
                                             </div>
-                                            
+                                            <?php
+                                                if(empty($user->username))
+                                                {
+                                                ?>
+                                                <div class="form-group">
+                                                    <label for="username">Username</label>
+                                                    <input type="text" class="form-control" name="username" value="<?=set_value('username')?>">
+                                                </div>
+                                                <?php
+                                                }
+                                                else
+                                                {
+                                                ?>
+                                                <div class="form-group">
+                                                    <label for="username">Username</label>
+                                                    <input type="text" class="form-control" disabled value="<?=$user->username?>"/>
+                                                </div>
+                                                <?php    
+                                                }
+                                            ?>
                                             
                                             
                                             <?php // if($id!=$this->session->userdata('user_id') && $this->Admin){ ?>
