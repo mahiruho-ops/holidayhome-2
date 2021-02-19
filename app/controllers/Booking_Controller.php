@@ -1104,7 +1104,7 @@ class Booking_Controller extends MY_Controller
 		$hotel=$this->Booking_Model->get_hotel_details($booking->hotel_id,1);
 		$kyc = $this->Booking_Model->get_kyc_detail($decrypted_id);
 		$data = array(
-			'customer_name' 	=> $kyc->name,
+			'customer_name' 	=> !empty($kyc->name) ? $kyc->name : "$booked_for->first_name $booked_for->last_name",
 			'room_no' 			=> implode(',', array_column($rooms, 'room_no')),
 			'from_date'			=> $this->sma->hrsd($booking->from_date),
 			'to_date'			=> $this->sma->hrsd($booking->to_date),
@@ -1112,14 +1112,17 @@ class Booking_Controller extends MY_Controller
 			'hotel_city'		=> $hotel->cityName,
 			'checkin_time'		=> $hotel->checkin_time,
 			'checkout_time'		=> $hotel->checkout_time,
-			'user_name'			=> $booked_for->fullName,
+			'user_name'			=> "$booked_for->first_name $booked_for->last_name",
 			'pfno'				=> empty($booked_for->pfno)?'NA':$booked_for->pfno,
 			'share_account_no'	=> empty($booked_for->share_account_no)?'NA':$booked_for->share_account_no,
 			'address'			=> "$booked_for->address, $booked_for->city, $booked_for->state, Pin - $booked_for->pincode",
 			'booking_date'		=> date('d-m-Y', strtotime($booking->create_date)),
 			'sms_mobile'		=> $booking->sms_mobile,
 			'emergency_contact'	=> $booking->emergency_contact,
-			'emergency_contact_no'=>$booking->emergency_contact_no
+			'emergency_contact_no'=>$booking->emergency_contact_no,
+			'booking_ref'		=> $booking->order_id,
+			'rooms'				=> array_column($rooms, 'room_no'),
+			'caution_money'		=> $this->sma->formatMoney($booking->sd),
 		);
 
 		$this->load->view($this->theme . 'booking_receipt',$data);
@@ -1135,7 +1138,7 @@ class Booking_Controller extends MY_Controller
 		$hotel=$this->Booking_Model->get_hotel_details($booking->hotel_id,1);
 		$kyc = $this->Booking_Model->get_kyc_detail($decrypted_id);
 		$data = array(
-			'customer_name' 	=> $kyc->name,
+			'customer_name' 	=> !empty($kyc->name) ? $kyc->name : "$booked_for->first_name $booked_for->last_name",
 			'room_no' 			=> implode(',', array_column($rooms, 'room_no')),//
 			'from_date'			=> $this->sma->hrsd($booking->from_date),//
 			'to_date'			=> $this->sma->hrsd($booking->to_date),//
@@ -1143,7 +1146,7 @@ class Booking_Controller extends MY_Controller
 			'hotel_city'		=> $hotel->cityName,//
 			'checkin_time'		=> $hotel->checkin_time,
 			'checkout_time'		=> $hotel->checkout_time,
-			'user_name'			=> $booked_for->fullName,//
+			'user_name'			=> "$booked_for->first_name $booked_for->last_name",//
 			'pfno'				=> empty($booked_for->pfno)?'NA':$booked_for->pfno,
 			'share_account_no'	=> empty($booked_for->share_account_no)?'NA':$booked_for->share_account_no,
 			'address'			=> "$booked_for->address, $booked_for->city, $booked_for->state, Pin - $booked_for->pincode",
