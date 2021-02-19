@@ -1773,7 +1773,7 @@ class Auth_model extends CI_Model
         {
             return $this->check_user_permission_url($query->menu_id,$query->submenu_id,$user_id);
         }
-        return 0;
+        return 1;
     }
     public function check_user_permission_url($menu,$submenu,$user_id)
     {
