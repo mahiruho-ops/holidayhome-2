@@ -364,7 +364,7 @@ class Booking_Model extends CI_Model
             $data[$room_types_key]->roomCount = $room_types_value['roomCount'];
             $data[$room_types_key]->categoryname= $room_types_value['name'];
             $data[$room_types_key]->total_room_price = $room_types_value['price'] * $room_types_value['roomCount'];
-            $available_rooms = unserialize(base64_decode($room_types_value['available_rooms']));
+            $available_rooms = unserialize($room_types_value['available_rooms']);
             //var_dump($available_rooms);
                 foreach ($available_rooms as $available_rooms_key => $available_rooms_value) {
                     $rooms_list[$available_rooms_key] = new stdClass();
