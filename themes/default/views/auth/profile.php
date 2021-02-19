@@ -166,13 +166,13 @@
                                                 </div>
                                             </div>
                                             
-                                            <!-- <div class="form-group">
+                                            <div class="form-group">
                                                 <?= lang('status', 'status'); ?>
                                                 <?php
                                                     $opt = array(1 => lang('active'), 0 => lang('inactive'));
                                                     echo form_dropdown('status', $opt, (isset($_POST['status']) ? $_POST['status'] : $user->active), 'id="status" required="required" class="form-control input-tip select" style="width:100%;"');
                                                 ?>
-                                            </div> -->
+                                            </div>
                                             
                                             <div class="form-group">
                                                 <?= lang("group", "group"); ?>

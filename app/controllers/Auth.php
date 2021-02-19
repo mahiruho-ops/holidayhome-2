@@ -706,6 +706,7 @@ class Auth extends MY_Controller
                     'is_management' => ($this->input->post('is_management')) ? 1 : 0,
                     'allow_cash' => ($this->input->post('allow_cash')) ? 1 : 0,
                     'is_employee' => ($this->input->post('is_employee')) ? 1 : 0,
+                    'active'      =>$this->input->post('status')
                 );
                 $username = $this->input->post('username');
                 if(!empty($username))

@@ -1099,7 +1099,8 @@ class Booking_Controller extends MY_Controller
 		$id = $this->input->get_post('id');
 		$decrypted_id = $this->helper->decrypt_sha1($id);
 		$booking = $this->Booking_Model->get_booking_detail($decrypted_id);
-		$rooms=$this->Booking_Model->getBookedRoomByBookingId($decrypted_id,1);
+		$rooms=$this->Booking_Model->getBookedRoomNos($decrypted_id,1);
+		// var_dump($rooms);die();
 		$booked_for=$this->site->getUser($booking->user_id);
 		$hotel=$this->Booking_Model->get_hotel_details($booking->hotel_id,1);
 		$kyc = $this->Booking_Model->get_kyc_detail($decrypted_id);
@@ -1133,7 +1134,7 @@ class Booking_Controller extends MY_Controller
 		$id = $this->input->get_post('id');
 		$decrypted_id = $this->helper->decrypt_sha1($id);
 		$booking = $this->Booking_Model->get_booking_detail($decrypted_id);
-		$rooms=$this->Booking_Model->getBookedRoomByBookingId($decrypted_id,1);
+		$rooms=$this->Booking_Model->getBookedRoomNos($decrypted_id,1);
 		$booked_for=$this->site->getUser($booking->user_id);
 		$hotel=$this->Booking_Model->get_hotel_details($booking->hotel_id,1);
 		$kyc = $this->Booking_Model->get_kyc_detail($decrypted_id);

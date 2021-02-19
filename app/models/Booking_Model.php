@@ -698,6 +698,21 @@ class Booking_Model extends CI_Model
         }
         return $q->result();
     }
+
+    public function getBookedRoomNos($booking_id, $return_array=false)
+    {
+        $this->db->select('room.room_no')
+        ->from('booking_room')
+        ->join('room','booking_room.room_id=room.id and booking_room.hotel_id=room.hotel_id')
+        ->where('booking_id',$booking_id)
+        ->where('canceled',0);
+        $q=$this->db->get();
+        if($return_array)
+        {
+            return $q->result_array();
+        }
+        return $q->result();
+    }
     public function getBookingRooms($booking_id)
     {
         $this->db->select('booking_room.*,category.name,room.room_no')

@@ -414,13 +414,16 @@
       <p class="c0"><span class="c16">Customer Detail :</span><span class="c1">&nbsp;</span></p>
       <p class="c0"><span class="c1">Name : </span><strong class="c3"><?=$user_name?>; </strong><span class="c1">P.I. :</span><strong class="c3">&nbsp;<?=$pfno?></strong><span class="c1">; Share Folio No : </span><strong class="c3"><?=$share_account_no?>; &nbsp;</strong><span class="c1">L.F.No: </span><span class="c3">______________________</span></p>
       <p class="c0"><span class="c1">Address : <strong><?=$address?></strong></span></p>
-      <p class="c0 c9"><span class="c1"></span></p>
+      <!-- <p class="c0 c9"><span class="c1"></span></p> -->
       <p class="c0"><span class="c1">Mobile No : </span><strong><?=$sms_mobile?></strong></p>
       <p class="c0"><span class="c1">Contact Person&rsquo;s Name : </span><strong><?=$emergency_contact?></strong></p>
       <p class="c0"><span class="c1">Contact person&rsquo;s Number : </span><strong><?=$emergency_contact_no?></strong></p>
 
 
       <p style="border-bottom:2px dotted; margin-bottom: 10px"></p>
+
+
+      
       <span style="position: absolute;left: 46%; font-size: medium;">Office Copy</span>
       <p class="c7"><span class="c2" style="margin-left:44px;">Tel No : 033-2225 2906&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Fax : 033-2225 7068</span></p>
       <p class="c7"><span class="c2">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;033-2237 4733&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; e &ndash; mail : enfrcb.sswf@gmail.com</span></p>
@@ -448,7 +451,7 @@
       <p class="c0"><span class="c16">Customer Detail :</span><span class="c1">&nbsp;</span></p>
       <p class="c0"><span class="c1">Name : </span><strong class="c3"><?=$user_name?>; </strong><span class="c1">P.I. :</span><strong class="c3">&nbsp;<?=$pfno?></strong><span class="c1">; Share Folio No : </span><strong class="c3"><?=$share_account_no?>; &nbsp;</strong><span class="c1">L.F.No: </span><span class="c3">______________________</span></p>
       <p class="c0"><span class="c1">Address : <strong><?=$address?></strong></span></p>
-      <p class="c0 c9"><span class="c1"></span></p>
+      
       <p class="c0"><span class="c1">Mobile No : </span><strong><?=$sms_mobile?></strong></p>
       <p class="c0"><span class="c1">Contact Person&rsquo;s Name : </span><strong><?=$emergency_contact?></strong></p>
       <p class="c0"><span class="c1">Contact person&rsquo;s Number : </span><strong><?=$emergency_contact_no?></strong></p>
