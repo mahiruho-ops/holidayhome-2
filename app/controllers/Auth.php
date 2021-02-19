@@ -584,8 +584,23 @@ class Auth extends MY_Controller
 
         $this->data['title'] = "Create User";
         $this->form_validation->set_rules('username', lang("username"), 'trim|is_unique[users.username]');
-        $this->form_validation->set_rules('pfno', "PF no", 'trim|is_unique[users.pf_no]');
-        $this->form_validation->set_rules('share_account_no', "Share account no", 'trim|is_unique[users.share_account_no]');
+        $is_management = ($this->input->post('is_management')) ? 1 : 0;
+        $is_shareholder= ($this->input->post('is_shareholder')) ? 1 : 0;
+        if($is_management)
+        {
+            $this->form_validation->set_rules('pfno', "PF no", 'required|trim|is_unique[users.pf_no]');
+        }
+        else
+        {
+            $this->form_validation->set_rules('pfno', "PF no", 'trim|is_unique[users.pf_no]');   
+        }
+        if($is_shareholder)
+        {
+            $this->form_validation->set_rules('share_account_no', "Share account no", 'required|trim|is_unique[users.share_account_no]');    
+        }
+        else{
+            $this->form_validation->set_rules('share_account_no', "Share account no", 'trim|is_unique[users.share_account_no]');
+        }
 
         // $this->form_validation->set_rules('email', lang("email"), 'trim|is_unique[users.email]');
         $this->form_validation->set_rules('email', lang("email"), 'trim');
@@ -664,11 +679,26 @@ class Auth extends MY_Controller
         }
         if($user->pf_no != $this->input->post('pfno'))
         {
-            $this->form_validation->set_rules('pfno', "PF no", 'trim|is_unique[users.pf_no]');
+            $is_management = ($this->input->post('is_management')) ? 1 : 0;
+            if($is_management)
+            {
+                $this->form_validation->set_rules('pfno', "PF no", 'required|trim|is_unique[users.pf_no]');
+            }
+            else
+            {
+                $this->form_validation->set_rules('pfno', "PF no", 'trim|is_unique[users.pf_no]');   
+            }
         }
         if($user->share_account_no != $this->input->post('share_account_no'))
         {
-            $this->form_validation->set_rules('share_account_no', "Share account no", 'trim|is_unique[users.share_account_no]');
+            $is_shareholder= ($this->input->post('is_shareholder')) ? 1 : 0;
+            if($is_shareholder)
+            {
+                $this->form_validation->set_rules('share_account_no', "Share account no", 'required|trim|is_unique[users.share_account_no]');    
+            }
+            else{
+                $this->form_validation->set_rules('share_account_no', "Share account no", 'trim|is_unique[users.share_account_no]');
+            }
         }
         $this->form_validation->set_rules('email', lang("email"), 'trim');
         $this->form_validation->set_rules('pincode', 'pincode', 'numeric|exact_length[6]');
