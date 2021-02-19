@@ -125,7 +125,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                 $room_cost = ($room_dtl_value->total_room_price * ($diff->days==0?1:$diff->days));
                                 $room_cost_with_gst = $room_cost + $total_gst;
                                 $total_room_price+=$room_cost;
-                                $total_room_count++;
+                                $total_room_count+=$room_dtl_value->roomCount;
                         ?>
                             <tr>
                                 <td>
