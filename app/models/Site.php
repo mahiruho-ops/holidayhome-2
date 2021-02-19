@@ -519,7 +519,7 @@ class Site extends CI_Model
             $location = strtolower($location);
         }
         $user_hotel = $this->getUserHotel();
-		$this->db->select('concat(hotel_name ,"," ,DistrictName,"," ,StateName) as result, hotel_master.id as hotelId,city.DistCode as cityId, state.StCode as stateId');
+		$this->db->select('hotel_name as result, hotel_master.id as hotelId,city.DistCode as cityId, state.StCode as stateId');
         $this->db->from('hotel_master');
         $this->db->join('state', 'hotel_master.state=state.StCode');
         $this->db->join('city', 'hotel_master.city=city.DistCode');
