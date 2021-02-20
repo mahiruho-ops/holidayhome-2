@@ -461,7 +461,8 @@
       <br>
       <br>
       <br>
-      <p class="c14"><span class="c21">Booking Ref No.:</span> <strong><?=$booking_ref?></strong><span class="c1">&nbsp;</span></p>
+      <p class="c14" ><span class="c21">Booking Ref No.:</span> <strong><?=$booking_ref?></strong><span class="c1">&nbsp;</span></p>
+      <p class="c14" style="margin-left: 315px;"><span class="c21">Transaction CD :</span><span class="c1">&nbsp;</span></p>
       <p class="c7"><span class="c1">To,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></p>
       <p class="c7"><span class="c3">The Chief Executive Officer, </span></p>
       <p class="c7"><span class="c1">E &amp; N.F.RAILWAY COOPERATIVE BANK Staff Welfare Fund</span></p>
