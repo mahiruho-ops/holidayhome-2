@@ -677,33 +677,41 @@ class Auth extends MY_Controller
         if ($user->username != $this->input->post('username')) {
             $this->form_validation->set_rules('username', lang("username"), 'trim|is_unique[users.username]');
         }
-        if($user->pf_no != $this->input->post('pfno'))
+        
+        $this->form_validation->set_rules('email', lang("email"), 'trim');
+        $this->form_validation->set_rules('pincode', 'pincode', 'numeric|exact_length[6]');
+        $this->form_validation->set_rules('d_o_b', 'Date of Birth', 'callback_dob_check');
+        $is_management = ($this->input->post('is_management')) ? 1 : 0;
+        $is_shareholder = ($this->input->post('is_shareholder')) ? 1 : 0;
+
+        if($is_management)
         {
-            $is_management = ($this->input->post('is_management')) ? 1 : 0;
-            if($is_management)
+            if(empty($user->pf_no) || ($user->pf_no != $this->input->post('pfno')))
             {
-                $this->form_validation->set_rules('pfno', "PF no", 'required|trim|is_unique[users.pf_no]');
+                $this->form_validation->set_rules('pfno', "PF no", 'required|trim|is_unique[users.pf_no]');       
             }
-            else
+        }
+        else
+        {
+            if($user->pf_no != $this->input->post('pfno'))
             {
                 $this->form_validation->set_rules('pfno', "PF no", 'trim|is_unique[users.pf_no]');   
             }
         }
-        if($user->share_account_no != $this->input->post('share_account_no'))
+
+        if($is_shareholder)
         {
-            $is_shareholder= ($this->input->post('is_shareholder')) ? 1 : 0;
-            if($is_shareholder)
+            if(empty($user->share_account_no) || ($user->share_account_no != $this->input->post('share_account_no')))
             {
                 $this->form_validation->set_rules('share_account_no', "Share account no", 'required|trim|is_unique[users.share_account_no]');    
             }
-            else{
+        }
+        else{
+            if($user->share_account_no != $this->input->post('share_account_no'))
+            {
                 $this->form_validation->set_rules('share_account_no', "Share account no", 'trim|is_unique[users.share_account_no]');
             }
         }
-        $this->form_validation->set_rules('email', lang("email"), 'trim');
-        $this->form_validation->set_rules('pincode', 'pincode', 'numeric|exact_length[6]');
-        $this->form_validation->set_rules('d_o_b', 'Date of Birth', 'callback_dob_check');
-
         if ($this->Admin && $this->session->userdata('user_id') != $id) {
             if ($this->input->post('password')) {
                 $this->form_validation->set_rules('password', lang('edit_user_validation_password_label'), 'required|min_length[8]|max_length[25]|matches[password_confirm]');

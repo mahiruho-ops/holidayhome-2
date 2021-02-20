@@ -131,7 +131,7 @@
                                                 <label for="shareholder">Is shareholder?</label>
                                                 <div class="checkbox">
                                                     
-                                                        <input type="checkbox" name="is_shareholder" id="shareholder" value="1" <?=($user->is_shareholder==1?"checked":"")?>/>
+                                                        <input type="checkbox" name="is_shareholder" id="shareholder" value="1" <?=set_checkbox('is_shareholder',1,$user->is_shareholder==1)?> />
                                                         Yes
                                                     
                                                 </div>
@@ -140,7 +140,7 @@
                                                 <label for="management">From management?</label>
                                                 <div class="checkbox">
                                                     
-                                                        <input type="checkbox" name="is_management" id="management" value="1" <?=($user->is_management==1? "checked":"")?>/>
+                                                        <input type="checkbox" name="is_management" id="management" value="1" <?=set_checkbox('is_management',1,$user->is_management==1)?> />
                                                         Yes
                                                     
                                                 </div>
@@ -150,7 +150,7 @@
                                                 <label for="allow_cash">Allow Cash</label>
                                                 <div class="checkbox">
                                                     
-                                                        <input type="checkbox" name="allow_cash" id="allow_cash" value="1" <?=($user->allow_cash==1? "checked":"")?>/>
+                                                        <input type="checkbox" name="allow_cash" id="allow_cash" value="1" <?=set_checkbox('allow_cash',1,$user->allow_cash==1)?>/>
                                                         Yes
                                                     
                                                 </div>
