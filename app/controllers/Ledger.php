@@ -1,0 +1,134 @@
+<?php
+
+defined('BASEPATH') OR exit('No direct script access allowed');
+
+class Ledger extends MY_Controller
+{
+	function __construct()
+	{
+		parent :: __construct();
+		if ( ! $this->loggedIn) {
+            redirect('admin/login');
+		}
+        $this->load->library('form_validation');
+        $this->load->model('Ledger_model');
+        $this->check_permission();
+	}
+
+	public function new_group()
+	{
+		$this->form_validation->set_rules('ledger_group_name', "Name", 'required|trim|is_unique[acnt_ledger_group.ledger_group_name]');
+        if($this->form_validation->run() === true)
+        { 
+            $data = array(
+                'ledger_group_name'         => $this->input->post('ledger_group_name') ,
+                'parent_ledger_group_id'    => $this->input->post('parent_ledger_group_id'),
+                'created_on'       => date('Y-m-d H:i:s'), 
+                'created_by'         => $this->session->userdata('user_id') ,
+                'updated_on'       => date('Y-m-d H:i:s'), 
+                'updated_by'         => $this->session->userdata('user_id') ,
+                'client_id'         => $this->Client_id,
+            );       
+        }
+        if($this->form_validation->run() === true && $this->Ledger_model->add_group($data))
+        {
+            $this->session->set_flashdata("message","New ledger group created successfully ");
+            redirect($_SERVER["HTTP_REFERER"]);
+        }
+        else
+        {
+            $this->data['ledger_groups'] = $this->Ledger_model->getAllLedgerGroups();
+            array_unshift($this->data['ledger_groups'], array('id'=>0,'text'=>'Root group'));
+            $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+            $this->data['message'] = $this->session->flashdata('message');
+            $this->data['modal_js'] = $this->site->modal_js();
+            $this->load->view($this->theme . 'accounts/ledger/new_group', $this->data);
+        }
+	}
+
+    public function groups()
+    {
+        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => "Ledger Groups"));
+        $meta = array('page_title' => 'Ledger groups', 'bc' => $bc);
+        $this->page_construct('accounts/ledger/groups', $meta, $this->data);
+    }
+
+	
+    public function edit_group(){
+        $id = $this->input->get_post('id');
+        $ledger = $this->Ledger_model->getLedger($id);
+        if($ledger->ledger_group_name != $this->input->post('ledger_group_name'))
+        {
+            $this->form_validation->set_rules('ledger_group_name', "Name", 'required|trim|is_unique[acnt_ledger_group.ledger_group_name]');
+        }
+        //var_dump($this->input->post(),$ledger,$this->form_validation->run(),validation_errors());die();
+        if($this->form_validation->run() === true)
+        { 
+            $data = array(
+                'ledger_group_name'         => $this->input->post('ledger_group_name') ,
+                'parent_ledger_group_id'    => $this->input->post('parent_ledger_group_id'),
+                'updated_on'               => date('Y-m-d H:i:s'), 
+                'updated_by'                => $this->session->userdata('user_id') ,
+            );  
+        }
+        if($this->form_validation->run() === true && $this->Ledger_model->updateLedgerGroup($data,$id))
+        {
+            $this->session->set_flashdata("message","Ledger group update successfully ");
+            redirect($_SERVER["HTTP_REFERER"]);
+        }
+        else
+        {
+            $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+            $this->data['message'] = $this->session->flashdata('message');
+            $this->data['modal_js'] = $this->site->modal_js();
+            $this->data['ledger_groups'] = $this->Ledger_model->getAllLedgerGroups();
+            array_unshift($this->data['ledger_groups'], array('id'=>0,'text'=>'Root group'));
+            $this->data['ledger'] = $ledger;
+            $this->data['id'] = $id;
+            $this->load->view($this->theme . 'accounts/ledger/edit_group', $this->data);
+        }
+    }
+    public function index(){
+        
+        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => "Ledgers"));
+        $meta = array('page_title' => 'Ledgers', 'bc' => $bc);
+        $this->page_construct('accounts/ledger/index', $meta, $this->data);
+    }
+    public function add()
+    {
+
+        $this->form_validation->set_rules('ledger_name', 'Ledger name', 'required|trim|is_unique[acnt_ledger.ledger_name]');
+        $this->form_validation->set_rules('ledger_group_id','Ledger group', 'required');
+        $this->form_validation->set_rules('opening_balance','Opening balance', 'required|numeric');
+        if($this->form_validation->run() === true)
+        { 
+
+            $data = array(
+                'ledger_name'       => $this->input->post('ledger_name'),
+                'ledger_group_id'   => $this->input->post('ledger_group_id'),
+                'opening_balance'   => $this->input->post('opening_balance'),
+                'client_id'         => $this->Client_id,
+                'created_by'        => $this->session->userdata('user_id') ,
+                'created_on'        => date('Y-m-d H:i:s'), 
+                'updated_on'        => date('Y-m-d H:i:s'), 
+                'updated_by'         => $this->session->userdata('user_id') ,
+            );
+        }
+        if($this->form_validation->run() === true && $this->Ledger_model->addLedger($data))
+        {
+            $this->session->set_flashdata("message","Ledger added successfully");
+            redirect('admin/ledger');
+        }
+        else
+        {
+            $this->data['ledger_groups'] = $this->Ledger_model->getAllLedgerGroups();
+            array_unshift($this->data['ledger_groups'], array('id'=>'','text'=>'Select ledger group'));
+            $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => base_url('admin/ledger'), 'page' => 'Ledgers'),array('link'=>'#','page'=>"New Ledger"));
+            $meta = array('page_title' => 'New Ledger', 'bc' => $bc);
+            $this->page_construct('accounts/ledger/add', $meta, $this->data);
+        }
+    }
+}

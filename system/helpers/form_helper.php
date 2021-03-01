@@ -414,6 +414,98 @@ if ( ! function_exists('form_dropdown'))
 	}
 }
 
+if ( ! function_exists('form_dropdown_multilevel'))
+{
+	/**
+	 * Drop-down Menu
+	 *
+	 * @param	mixed	$data
+	 * @param	mixed	$options
+	 * @param	mixed	$selected
+	 * @param	mixed	$extra
+	 * @return	string
+	 */
+	function form_dropdown_multilevel($data = '', $options = array(), $selected = array(), $extra = '')
+	{
+		$defaults = array();
+
+		if (is_array($data))
+		{
+			if (isset($data['selected']))
+			{
+				$selected = $data['selected'];
+				unset($data['selected']); // select tags don't have a selected attribute
+			}
+
+			if (isset($data['options']))
+			{
+				$options = $data['options'];
+				unset($data['options']); // select tags don't use an options attribute
+			}
+		}
+		else
+		{
+			$defaults = array('name' => $data);
+		}
+
+		is_array($selected) OR $selected = array($selected);
+		is_array($options) OR $options = array($options);
+
+		// If no selected state was submitted we will attempt to set it automatically
+		if (empty($selected))
+		{
+			if (is_array($data))
+			{
+				if (isset($data['name'], $_POST[$data['name']]))
+				{
+					$selected = array($_POST[$data['name']]);
+				}
+			}
+			elseif (isset($_POST[$data]))
+			{
+				$selected = array($_POST[$data]);
+			}
+		}
+
+		$extra = _attributes_to_string($extra);
+
+		$multiple = (count($selected) > 1 && stripos($extra, 'multiple') === FALSE) ? ' multiple="multiple"' : '';
+
+		$form = '<select '.rtrim(_parse_form_attributes($data, $defaults)).$extra.$multiple.">\n";
+
+		foreach ($options as $key => $val)
+		{
+			generateMultiLevelOption($val,$selected,$form);
+		}
+
+		return $form."</select>\n";
+	}
+}
+
+function generateMultiLevelOption($option_array,$selected,&$form,$level=0)
+{
+	// $form = "";
+	if(is_array($option_array))
+	{
+
+		$text = (string)$option_array['text'];
+		if($level > 0)
+		{
+			for ($i=0; $i < $level; $i++) { 
+				$text = '&nbsp;&nbsp;&nbsp;&nbsp;'.$text;
+			}
+		}
+		$form .= '<option value="'.html_escape($option_array['id']).'"'
+		.(in_array($option_array['id'], $selected) ? ' selected="selected"' : '').'>'
+		.$text."</option>\n";
+		if(isset($option_array['sub']) && count($option_array['sub']) > 0)
+		{
+			foreach ($option_array['sub'] as $child) {
+				generateMultiLevelOption($child,$selected,$form,$level+1);
+			}
+		}
+	}
+}
 // ------------------------------------------------------------------------
 
 if ( ! function_exists('form_checkbox'))
