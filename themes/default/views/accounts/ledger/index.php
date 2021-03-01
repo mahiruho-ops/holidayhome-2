@@ -52,7 +52,7 @@
             <div class="col-lg-12">
                 
                 <div class="table-responsive">
-                    <table id="ledger_group_table" cellpadding="0" cellspacing="0" border="0"
+                    <table id="ledgers" cellpadding="0" cellspacing="0" border="0"
                            class="table table-bordered table-hover table-striped">
                         <thead>
                         <tr>

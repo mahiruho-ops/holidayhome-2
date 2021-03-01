@@ -879,7 +879,7 @@ class Ajax extends CI_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor(AUTHOR_URL.'ledger/edit-group?id=$1', '<i class="fa fa-edit"></i>', 'data-toggle="modal" data-target="#myModal"');        
+            $edit_link = anchor(AUTHOR_URL.'ledger/edit?id=$1', '<i class="fa fa-edit"></i>', 'data-toggle="modal" data-target="#myModal"');        
             $this->datatables
             ->select('acnt_ledger.id as id,acnt_ledger.ledger_name,acnt_ledger_group.ledger_group_name as group')
             ->from("acnt_ledger")
