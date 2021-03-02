@@ -446,7 +446,7 @@ $(document).ready(function(){
     })
     $('#payment_mode').change();
     $(document).on('change',".room",function(e){
-
+        $(this.form).bootstrapValidator('updateStatus',$(this),'NOT_VALIDATED');
         var exp_id = $(this).attr("id").split("_");  
         var room_count = $("#room_count_"+exp_id[1]).val();
         var value = $(this).val();
@@ -458,7 +458,10 @@ $(document).ready(function(){
                 value = temp_val;
                 $("#"+id).select2('val',value);
                 return false;
-            }else{
+            }else if(parseInt(room_count) > value.length){
+                $(this.form).bootstrapValidator('updateStatus',$(this),'INVALID');
+            }
+            else{
                 temp_val = value;
             }
         }
