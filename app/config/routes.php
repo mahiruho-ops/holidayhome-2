@@ -215,3 +215,10 @@ $route['admin/expenses/add_expense'] = "Expenses/add_expense";
 $route['admin/expenses/edit_expense/(:any)'] = "Expenses/edit_expense/$1";
 $route['admin/expenses/expense_note/(:any)'] = "Expenses/expense_note/$1";
 $route['admin/expenses/expense_actions'] = "Expenses/expense_actions";
+
+
+$route['admin/ledger/new-group'] = "Ledger/new_group";
+$route['admin/ledger/groups'] = "Ledger/groups";
+$route['admin/ledger/edit-group'] = "Ledger/edit_group";
+$route['admin/ledger/add'] = "Ledger/add";
+$route['admin/ledger'] = "Ledger/index";
