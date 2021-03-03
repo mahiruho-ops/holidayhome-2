@@ -110,7 +110,7 @@
                                             </div>
                                             
                                         </div>
-                                        <?php if($id!=$this->session->userdata('user_id') && $this->Admin){?>
+                                        <?php if($can_update){?>
                                         <div class="col-md-6 col-md-offset-1">
                                             
                                             <div class="form-group">

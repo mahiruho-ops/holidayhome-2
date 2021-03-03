@@ -37,12 +37,12 @@ class Auth extends MY_Controller
         if ( ! $this->loggedIn) {
             redirect('admin/login');
         }
-        if ($this->Owner || $this->Admin) {
+        // if ($this->Owner || $this->Admin) {
             
-        }else{
-            $this->session->set_flashdata('warning', lang('access_denied'));
-            redirect(isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : 'admin/welcome');
-        }
+        // }else{
+        //     $this->session->set_flashdata('warning', lang('access_denied'));
+        //     redirect(isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : 'admin/welcome');
+        // }
 
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
         
@@ -54,15 +54,15 @@ class Auth extends MY_Controller
     function getUsers()
     {
         
-        if ($this->Admin) {    
-        }
-        else{
-            $this->session->set_flashdata('warning', lang('access_denied'));
-            $this->sma->md();
-        }
+        // if ($this->Admin) {    
+        // }
+        // else{
+        //     $this->session->set_flashdata('warning', lang('access_denied'));
+        //     $this->sma->md();
+        // }
         $this->load->library('datatables');
 
-        $edit_link = anchor('admin/users/profile/$1','<i class="fa fa-edit"></i> Edit user');
+        $edit_link = anchor('admin/users/profile/$1','<i class="fa fa-edit"></i>');
         $permission_link = anchor('admin/user-permission/$1', '<i class="fa fa-file-text-o"></i> Permission');
         $action = '<div class="text-center"><div class="btn-group text-left">'
         . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
@@ -82,10 +82,10 @@ class Auth extends MY_Controller
             //->where('users.username !=','')
             ->edit_column('active', '$1__$2', 'active, id')
 
-            ->add_column("Actions", $action, "id");
-            if (!$this->Admin) {
-                $this->datatables->unset_column('id');
-            }
+            ->add_column("Actions", $edit_link, "id");
+            // if (!$this->Admin) {
+            //     $this->datatables->unset_column('id');
+            // }
         echo $this->datatables->generate();
     }
     
@@ -145,6 +145,12 @@ class Auth extends MY_Controller
             $this->session->set_flashdata('warning', "User does not exist.");
             redirect('admin/users');
         }
+        $can_update = true;
+        if($this->sma->in_group('superadmin',$id) || $this->session->userdata('group_id') == $user->group_id || $this->session->userdata('user_id')==$user->id)    
+        {
+            $can_update = false;
+        }
+        $this->data['can_update'] = $can_update;
         $groups = $this->site->getGroups();
         $user->d_o_b = $user->d_o_b == "0000-00-00" || empty($user->d_o_b)?"" : $this->sma->hrsd($user->d_o_b);
         // var_dump($user->d_o_b);die();
@@ -575,12 +581,12 @@ class Auth extends MY_Controller
     function create_user()
     {
 
-        if ($this->Admin) {
+        // if ($this->Admin) {
             
-        }else{
-            $this->session->set_flashdata('warning', lang("access_denied"));
-            redirect($_SERVER["HTTP_REFERER"]);
-        }
+        // }else{
+        //     $this->session->set_flashdata('warning', lang("access_denied"));
+        //     redirect($_SERVER["HTTP_REFERER"]);
+        // }
 
         $this->data['title'] = "Create User";
         $this->form_validation->set_rules('username', lang("username"), 'trim|is_unique[users.username]');
@@ -673,7 +679,18 @@ class Auth extends MY_Controller
         }
 
         $user = $this->ion_auth->user($id)->row();
+        $can_update = true;
+        if($this->sma->in_group('superadmin',$id) || $this->session->userdata('group_id') == $user->group_id || $this->session->userdata('user_id')==$user->id)    
+        {
+            $can_update = false;
+        }
 
+        $can_update_personal = false;
+        if($this->session->userdata('user_id')==$user->id || !$this->sma->in_group('superadmin',$id))
+        {
+
+            $can_update_personal= true;
+        }
         if ($user->username != $this->input->post('username')) {
             $this->form_validation->set_rules('username', lang("username"), 'trim|is_unique[users.username]');
         }
@@ -712,7 +729,7 @@ class Auth extends MY_Controller
                 $this->form_validation->set_rules('share_account_no', "Share account no", 'trim|is_unique[users.share_account_no]');
             }
         }
-        if ($this->Admin && $this->session->userdata('user_id') != $id) {
+        if ($can_update) {
             if ($this->input->post('password')) {
                 $this->form_validation->set_rules('password', lang('edit_user_validation_password_label'), 'required|min_length[8]|max_length[25]|matches[password_confirm]');
                 $this->form_validation->set_rules('password_confirm', lang('edit_user_validation_password_confirm_label'), 'required');
@@ -722,7 +739,7 @@ class Auth extends MY_Controller
         $validation_check = $this->form_validation->run();
         if ($validation_check === TRUE) {
            
-            if ($this->Admin && $this->session->userdata('user_id') != $id) {
+            if ($can_update) {
                 $data = array(
                     'first_name' => $this->input->post('first_name'),
                     'last_name' => $this->input->post('last_name'),
@@ -752,7 +769,7 @@ class Auth extends MY_Controller
                     $data['username'] = $username;
                 }
                
-            } else {
+            } elseif($can_update_personal) {
                 $data = array(
                     'first_name' => $this->input->post('first_name'),
                     'last_name' => $this->input->post('last_name'),
@@ -766,7 +783,11 @@ class Auth extends MY_Controller
                     'd_o_b'=>$this->input->post('d_o_b'),
                 );
             }
-            if ($this->Admin && $this->session->userdata('user_id') != $id) {
+            else{
+                $this->session->set_flashdata('error', "Access denied!!!");
+                redirect($_SERVER["HTTP_REFERER"]);
+            }
+            if ($can_update) {
                 if ($this->input->post('password')) {
                     $data['password'] = $this->input->post('password');
                 }
