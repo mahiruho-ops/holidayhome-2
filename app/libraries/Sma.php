@@ -173,6 +173,7 @@ class Sma
 
     public function fsd($inv_date)
     {
+        //var_dump( $this->dateFormats['js_sdate'],$inv_date,date_create_from_format($this->dateFormats['js_sdate'],$inv_date));die();
         if ($inv_date) {
             $jsd = $this->dateFormats['js_sdate'];
             if ($jsd == 'dd-mm-yyyy' || $jsd == 'dd/mm/yyyy' || $jsd == 'dd.mm.yyyy') {
@@ -180,18 +181,21 @@ class Sma
             } elseif ($jsd == 'mm-dd-yyyy' || $jsd == 'mm/dd/yyyy' || $jsd == 'mm.dd.yyyy') {
                 $date = substr($inv_date, -4) . "-" . substr($inv_date, 0, 2) . "-" . substr($inv_date, 3, 2);
             } else {
-                $date = $inv_date;
+                $date = $inv_date; 
             }
             return $date;
         } else {
             return '0000-00-00';
         }
     }
-
+    public function toDbDate($ldate)
+    {
+        return date_format(date_create_from_format('D, j M, Y',$ldate),'Y-m-d'); 
+    }
     public function fld($ldate)
     {
         if ($ldate) {
-            //var_dump(date_create_from_format($this->dateFormats['php_ldate'],$ldate));
+            //var_dump($ldate,$this->dateFormats['php_ldate'],date_create_from_format($this->dateFormats['php_ldate'],$ldate));
             return date_format(date_create_from_format($this->dateFormats['php_ldate'],$ldate),'Y-m-d H:i:s'); 
             // $date = explode(' ', $ldate);
             // $jsd = $this->dateFormats['js_sdate'];
@@ -755,6 +759,24 @@ class Sma
             }
         }
         return (object)['tax_percentage'=>0];
+    }
+
+    public function arrayForSelect($data,$key,$value,$extra_text="Select...",$extra_text_value="")
+    {
+        $result = array();
+        if(!empty($extra_text))
+        {
+            $result[$extra_text_value] = $extra_text;
+        }
+        if((is_object($data) || is_array($data)) && count($data) > 0)
+        {
+            foreach ($data as $row) {
+                $row = (array)$row;
+                $result[$row[$key]] = $row[$value];
+            }
+        }
+        // var_dump($result);
+        return $result;        
     }
 
 }

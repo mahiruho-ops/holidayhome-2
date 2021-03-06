@@ -42,7 +42,7 @@ class Ledger_model extends CI_Model
         return $result; 
     }
 
-    public function getLedger($id)
+    public function getLedgerGroup($id)
     {
         return $this->db->get_where('acnt_ledger_group',array('id'=>$id))->row();
     }
@@ -64,5 +64,43 @@ class Ledger_model extends CI_Model
         }
         return false;
     }
-    
+
+    public function addLedger($data)
+    {
+        if($this->db->insert('acnt_ledger',$data))
+        {
+            return true;
+        }
+        return false;
+    }
+    public function getLedger($id)
+    {
+        $this->db->select('acnt_ledger.*,acnt_ledger_group.ledger_group_name')
+        ->from('acnt_ledger')
+        ->join('acnt_ledger_group','acnt_ledger.ledger_group_id=acnt_ledger_group.id')
+        ->where('acnt_ledger.id',$id);
+        return $this->db->get()->row();
+    }
+
+    public function updateLedger($data,$id)
+    {
+        if($this->db->update('acnt_ledger',$data,array('id'=>$id)))
+        {
+            return true;
+        }
+        return false;
+    }
+
+    public function getLedgers($ledger_group_name='')
+    {
+        $this->db->select('acnt_ledger.*,acnt_ledger_group.ledger_group_name')
+        ->from('acnt_ledger')
+        ->join('acnt_ledger_group','acnt_ledger.ledger_group_id=acnt_ledger_group.id');
+        if($ledger_group_name)
+        {
+            $this->db->where('acnt_ledger_group.ledger_group_name',$ledger_group_name);
+        }
+        $q = $this->db->get();
+        return $q->result();
+    }    
 }

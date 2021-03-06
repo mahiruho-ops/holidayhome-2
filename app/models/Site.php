@@ -148,31 +148,63 @@ class Site extends CI_Model
 
     public function getReference($field) {
 
-        $user_id = $this->session->userdata('user_id');
-        $userData = $this->getUser($user_id);
-        $q = $this->db->get_where('order_ref', array('ref_id' => '1'), 1); 
+        
+        $q = $this->db->get_where('order_ref', array('client_id' => $this->Client_id), 1); 
         if ($q->num_rows() > 0) {
             $ref = $q->row();
             switch ($field) {
-                case 'task':
-                    $ref_no = $ref->task;
+                case 'purchase':
+                    $prefix = $this->Settings->purchase_prefix;
+                    // $ref_no = $ref->purchase;
                     break;
-                case 'task_item':
-                    $ref_no = $ref->task_item;
+                case 'sale':
+                    $prefix = $this->Settings->sales_prefix;
+                    // $ref_no = $ref->sale;
                     break;
                 default:
-                    $ref_no = '';
+                    // $ref_no = '';
+                    $prefix ='';
             }
+
+            $ref_no = (!empty($prefix)) ? $prefix . '/' : '';
+
+            //$year = date('Y');
+
+            if ($this->Settings->reference_format == 1) {
+
+                $ref_no .= date('Y') . "/" . sprintf("%04s", $ref->{$field});
+
+            } elseif ($this->Settings->reference_format == 2) {
+
+                $ref_no .= date('Y') . "/" . date('m') . "/" . sprintf("%04s", $ref->{$field});
+
+                //$ref_no .= date('Y') . "/" . sprintf("%04s", $ref->{$field});
+
+            } elseif ($this->Settings->reference_format == 3) {
+
+                $ref_no .= sprintf("%04s", $ref->{$field});
+
+            } else {
+
+                $ref_no .= $this->getRandomReference();
+
+            }
+
+
+
             return $ref_no;
         }
         return FALSE;
     }
+
+
+    
     public function updateReference($field) {
-        $user_id = $this->session->userdata('user_id');
-        $q = $this->db->get_where('order_ref', array('ref_id' => '1'), 1);
+       
+        $q = $this->db->get_where('order_ref', array('client_id' => $this->Client_id), 1);
         if ($q->num_rows() > 0) {
             $ref = $q->row();
-            $this->db->update('order_ref', array($field => $ref->{$field} + 1), array('ref_id' => '1'));
+            $this->db->update('order_ref', array($field => $ref->{$field} + 1), array('client_id' => $this->Client_id));
             return TRUE;
         }
         return FALSE;

@@ -24,4 +24,15 @@ class Facility_Model extends CI_Model
     public function select_facility(){
         return $this->db->get_where('facility',array('client_id'=>$this->Client_id))->result();
     }
+
+    public function searchFacility($term,$limit=10)
+    {
+        $this->db->like('name',$term)
+        ->from('facility')
+        ->limit($limit)
+        ->where('client_id',$this->Client_id);
+        $q = $this->db->get()->result();
+        // echo $this->db->last_query();die();
+        return $q;
+    }
 }

@@ -12,7 +12,7 @@ class Ledger extends MY_Controller
 		}
         $this->load->library('form_validation');
         $this->load->model('Ledger_model');
-        $this->check_permission();
+        // $this->check_permission();
 	}
 
 	public function new_group()
@@ -57,7 +57,7 @@ class Ledger extends MY_Controller
 	
     public function edit_group(){
         $id = $this->input->get_post('id');
-        $ledger = $this->Ledger_model->getLedger($id);
+        $ledger = $this->Ledger_model->getLedgerGroup($id);
         if($ledger->ledger_group_name != $this->input->post('ledger_group_name'))
         {
             $this->form_validation->set_rules('ledger_group_name', "Name", 'required|trim|is_unique[acnt_ledger_group.ledger_group_name]');
@@ -129,6 +129,50 @@ class Ledger extends MY_Controller
             $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => base_url('admin/ledger'), 'page' => 'Ledgers'),array('link'=>'#','page'=>"New Ledger"));
             $meta = array('page_title' => 'New Ledger', 'bc' => $bc);
             $this->page_construct('accounts/ledger/add', $meta, $this->data);
+        }
+    }
+
+    public function edit()
+    {
+        $id = $this->input->get_post('id');
+        $ledger = $this->Ledger_model->getLedger($id);
+        if(!$ledger)
+        {
+            $this->session->set_flashdata("error","Ledger not found!");
+            redirect($_SERVER["HTTP_REFERER"]);
+        }
+        if($ledger->ledger_name != $this->input->post('ledger_name'))
+        {
+            $this->form_validation->set_rules('ledger_name', 'Ledger name', 'required|trim|is_unique[acnt_ledger.ledger_name]');
+        }
+        $this->form_validation->set_rules('ledger_group_id','Ledger group', 'required');
+        $this->form_validation->set_rules('opening_balance','Opening balance', 'required|numeric');
+
+        if($this->form_validation->run() === true)
+        {
+            $data = array(
+                'ledger_name'       => $this->input->post('ledger_name'),
+                'ledger_group_id'   => $this->input->post('ledger_group_id'),
+                'opening_balance'   => $this->input->post('opening_balance'),
+                'updated_on'        => date('Y-m-d H:i:s'), 
+                'updated_by'        => $this->session->userdata('user_id') ,
+            );
+        }
+
+        if($this->form_validation->run() === true && $this->Ledger_model->updateLedger($data,$id))
+        {
+            $this->session->set_flashdata("message","Ledger updated successfully");
+            redirect('admin/ledger');
+        }
+        else
+        {
+            $this->data['ledger'] = $ledger;
+            $this->data['ledger_groups'] = $this->Ledger_model->getAllLedgerGroups();
+            array_unshift($this->data['ledger_groups'], array('id'=>'','text'=>'Select ledger group'));
+            $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => base_url('admin/ledger'), 'page' => 'Ledgers'),array('link'=>'#','page'=>$ledger->ledger_name));
+            $meta = array('page_title' => $ledger->ledger_name, 'bc' => $bc);
+            $this->page_construct('accounts/ledger/edit', $meta, $this->data);
         }
     }
 }

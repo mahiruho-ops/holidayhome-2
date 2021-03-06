@@ -221,4 +221,9 @@ $route['admin/ledger/new-group'] = "Ledger/new_group";
 $route['admin/ledger/groups'] = "Ledger/groups";
 $route['admin/ledger/edit-group'] = "Ledger/edit_group";
 $route['admin/ledger/add'] = "Ledger/add";
+$route['admin/ledger/edit'] = "Ledger/edit";
 $route['admin/ledger'] = "Ledger/index";
+
+$route['admin/purchases'] = "Purchase/index";
+$route['admin/purchases/add'] = "Purchase/add";
+$route['admin/purchases/edit'] = "Purchase/edit";

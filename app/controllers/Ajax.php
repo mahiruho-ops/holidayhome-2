@@ -879,12 +879,111 @@ class Ajax extends CI_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor(AUTHOR_URL.'ledger/edit?id=$1', '<i class="fa fa-edit"></i>', 'data-toggle="modal" data-target="#myModal"');        
+            $edit_link = anchor(AUTHOR_URL.'ledger/edit?id=$1', '<i class="fa fa-edit"></i>');        
             $this->datatables
             ->select('acnt_ledger.id as id,acnt_ledger.ledger_name,acnt_ledger_group.ledger_group_name as group')
             ->from("acnt_ledger")
             ->join('acnt_ledger_group','acnt_ledger_group.id=acnt_ledger.ledger_group_id','left')
             ->where('acnt_ledger.client_id',$this->Client_id)->order_by('id');
+            
+            $this->datatables->add_column("Actions", $edit_link, "id");
+            echo $this->datatables->generate();
+        }
+    }
+
+    public function getPurchases($pdf=null,$xls=null){
+        if($pdf || $xls)
+        {
+            $this->db
+            ->select('purchases.id as id,purchase_date,invoice_no,reference_no,acnt_ledger.ledger_name,total,total_cost,total_tax')
+            ->from('purchases')
+            ->join('acnt_ledger','purchases.ledger_id=acnt_ledger.id','left')
+            ->where('purchases.client_id',$this->Client_id);
+            
+           
+            $data = $this->db->get()->result();
+            if(!empty($data)){
+                $this->excel->setActiveSheetIndex(0);
+                $this->excel->getActiveSheet()->setTitle("Purchases");
+                if ($pdf) {
+                    $styleArray = array(
+                        'borders' => array(
+                            'allborders' => array(
+                                'style' => PHPExcel_Style_Border::BORDER_THIN
+                            )
+                        )
+                    );
+                    $this->excel->getDefaultStyle()->applyFromArray($styleArray);
+                }
+                $this->excel->getActiveSheet()->getStyle("A1:G1")->getFont()->setBold( true );
+                $this->excel->getActiveSheet()->SetCellValue('A1', 'Date');
+                $this->excel->getActiveSheet()->SetCellValue('B1', 'Invoice No');
+                $this->excel->getActiveSheet()->SetCellValue('C1', 'Reference No');
+                $this->excel->getActiveSheet()->SetCellValue('D1', 'Supplier');
+                $this->excel->getActiveSheet()->SetCellValue('E1', 'Total Cost');
+                $this->excel->getActiveSheet()->SetCellValue('F1', 'Total Tax');
+                $this->excel->getActiveSheet()->SetCellValue('G1', 'Grand Total');
+                $row = 2;
+                foreach ($data as $data_row) {
+                    $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->purchase_date);
+                    $this->excel->getActiveSheet()->SetCellValue('B' . $row, $data_row->invoice_no);
+                    $this->excel->getActiveSheet()->SetCellValue('C' . $row, $data_row->reference_no);
+                    $this->excel->getActiveSheet()->SetCellValue('D' . $row, $data_row->ledger_name);
+                    $this->excel->getActiveSheet()->SetCellValue('E' . $row, $data_row->total_cost);
+                    $this->excel->getActiveSheet()->SetCellValue('F' . $row, $data_row->total_tax);
+                    $this->excel->getActiveSheet()->SetCellValue('G' . $row, $data_row->total);
+                    $row++;
+                }
+                $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(10);
+                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(12);
+                $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(12);
+                $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(20);
+                $this->excel->getActiveSheet()->getColumnDimension('E')->setWidth(12);
+                $this->excel->getActiveSheet()->getColumnDimension('F')->setWidth(12);
+                $this->excel->getActiveSheet()->getColumnDimension('G')->setWidth(12);
+                $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
+                $filename = 'Purchases_' . date('Y_m_d_H_i_s');
+                if ($pdf) {
+                    error_reporting(E_STRICT);
+                    $this->excel->getDefaultStyle()->applyFromArray($styleArray);
+                    $this->excel->getActiveSheet()->getPageSetup()->setOrientation(PHPExcel_Worksheet_PageSetup::ORIENTATION_LANDSCAPE);
+                    require_once(APPPATH . "third_party" . DIRECTORY_SEPARATOR . "MPDF" . DIRECTORY_SEPARATOR . "mpdf.php");
+                    $rendererName = PHPExcel_Settings::PDF_RENDERER_MPDF;
+                    $rendererLibrary = 'MPDF';
+                    $rendererLibraryPath = APPPATH . 'third_party' . DIRECTORY_SEPARATOR . $rendererLibrary;
+                    if (!PHPExcel_Settings::setPdfRenderer($rendererName, $rendererLibraryPath)) {
+                        die('Please set the $rendererName: ' . $rendererName . ' and $rendererLibraryPath: ' . $rendererLibraryPath . ' values' .
+                            PHP_EOL . ' as appropriate for your directory structure');
+                    }
+                    header('Content-Type: application/pdf');
+                    header('Content-Disposition: attachment;filename="' . $filename . '.pdf"');
+                    header('Cache-Control: max-age=0');
+
+                    $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'PDF');
+                    $objWriter->save('php://output');
+                    exit();
+                }
+                if ($xls) {
+                    $this->excel->getActiveSheet()->getStyle('F2:F' . $row)->getAlignment()->setWrapText(true);
+                    ob_clean();
+                    header('Content-Type: application/vnd.ms-excel');
+                    header('Content-Disposition: attachment;filename="' . $filename . '.xls"');
+                    header('Cache-Control: max-age=0');
+                    ob_clean();
+                    $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'Excel5');
+                    $objWriter->save('php://output');
+                    exit();
+                }
+            }
+            $this->session->set_flashdata('error', lang('nothing_found'));
+            redirect($_SERVER["HTTP_REFERER"]);
+        }else{
+            $edit_link = anchor(AUTHOR_URL.'purchases/edit?id=$1', '<i class="fa fa-edit"></i>');        
+            $this->datatables
+            ->select('purchases.id as id,purchase_date,invoice_no,reference_no,acnt_ledger.ledger_name,total')
+            ->from('purchases')
+            ->join('acnt_ledger','purchases.ledger_id=acnt_ledger.id','left')
+            ->where('purchases.client_id',$this->Client_id);
             
             $this->datatables->add_column("Actions", $edit_link, "id");
             echo $this->datatables->generate();
@@ -1577,6 +1676,21 @@ public function fb_login(){
         // return;
         $id = $this->input->get('bookingFacilityId');
         echo json_encode($this->Booking_Model->toggle_booking_facility($id));
+    }
+
+    public function itemSuggestion()
+    {
+        $facilities = $this->Facility_Model->searchFacility($this->input->get_post('term'));
+        $result = array();
+        foreach ($facilities as $facility) {
+            $result[] = array(
+                'id'=>$facility->id,
+                'label'=>$facility->name,
+                'row'=>$facility
+            );
+        }
+
+        echo json_encode($result);
     }
     
 }
