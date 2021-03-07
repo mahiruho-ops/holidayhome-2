@@ -382,7 +382,7 @@ label.checkbox {
     border: none; text-align: center;
 }
 .has-feedback .form-control {
-    /*padding-right: 0px;*/
+    padding-right: 10px;
 }
 .form-control-feedback {
     top: 8px !important;

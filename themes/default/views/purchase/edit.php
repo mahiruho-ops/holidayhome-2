@@ -41,12 +41,12 @@
             <table class="table table-bordered" id="purchaseTable">
                 <thead>
                     <tr>
-                        <th class="col-sm-4">Item</th>
+                        <th class="col-sm-3">Item</th>
                         <th class="col-sm-1">Qty.</th>
-                        <th class="col-sm-1">Rate</th>
+                        <th class="col-sm-2">Rate</th>
                         <th class="col-sm-1">GST(%)</th>
-                        <th class="col-sm-1">Tax</th>
-                        <th class="col-sm-1">Subtotal</th>
+                        <th class="col-sm-2">Tax</th>
+                        <th class="col-sm-2">Subtotal</th>
                         <th class="col-xs-1" style="min-width:30px; width: -1px; text-align: center;"><i class="fa fa-times"></i></th>
                     </tr>
                 </thead>
@@ -103,6 +103,7 @@
                         <td colspan="2"></td>
                         <td class="text-right"><input type="hidden" name="total_tax" id="total_tax" value="<?=set_value('total_tax',$purchase->total_tax)?>"><strong id="total_tax_value"><?=$this->sma->formatMoney(set_value('total_tax',$purchase->total_tax)==""?0:set_value('total_tax',$purchase->total_tax))?></strong></td>
                         <td class="text-right"><input type="hidden" name="total" id="total" value="<?=set_value('total',$purchase->total)?>"><strong id="total_subtotal"><?=$this->sma->formatMoney(set_value('total',$purchase->total)==""?0:set_value('total',$purchase->total))?></strong></td>
+                        <td></td>
                     </tr>
                 </tfoot>
             </table>
@@ -182,11 +183,17 @@
 
         $('body').on('click','.remove_row',function(){
             var tr = $(this).closest('tr');
+            $.each(tr.find('input[name], select[name]'),function(){
+                try{
+                    $('#purchase-form').bootstrapValidator('removeField', $(this));
+                }
+                catch(err)
+                {
+                    console.log($(this),err);
+                }
+            });
             tr.remove();
             calculateTotal();
-            // $.each(tr.find('input[name], select[name]'),function(){
-            //     $('#purchase-form').bootstrapValidator('removeField', $(this));
-            // });
         });
     });
 
