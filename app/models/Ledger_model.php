@@ -16,6 +16,7 @@ class Ledger_model extends CI_Model
             $result[] = array(
                 'id'    =>  $root_group->id,
                 'text'  =>  $root_group->ledger_group_name,
+                'data'  =>  array('classification' => $root_group->classification),
                 'sub'   =>  $this->getSubLedgerGroups($root_group->id)
             );
 
@@ -35,6 +36,7 @@ class Ledger_model extends CI_Model
             $result[] = array(
                 'id'    =>  $child_group->id,
                 'text'  =>  $child_group->ledger_group_name,
+                'data'  =>  array('classification' => $child_group->classification),
                 'sub'   =>  $this->getSubLedgerGroups($child_group->id)
             );
             
@@ -49,10 +51,12 @@ class Ledger_model extends CI_Model
 
     public function add_group($data)
     {
+       
         if($this->db->insert('acnt_ledger_group',$data))
         {
             return true;
         }
+        $this->session->set_flashdata('error','Something went wrong.');
         return false;
     }
 

@@ -20,20 +20,26 @@ class Ledger extends MY_Controller
 		$this->form_validation->set_rules('ledger_group_name', "Name", 'required|trim|is_unique[acnt_ledger_group.ledger_group_name]');
         if($this->form_validation->run() === true)
         { 
+            $classification = $this->input->post('classification');
+            if(empty($classification))
+            {
+                $classification = $this->Ledger_model->getLedgerGroup($this->input->post('parent_ledger_group_id'))->classification;
+            }
             $data = array(
                 'ledger_group_name'         => $this->input->post('ledger_group_name') ,
                 'parent_ledger_group_id'    => $this->input->post('parent_ledger_group_id'),
-                'created_on'       => date('Y-m-d H:i:s'), 
-                'created_by'         => $this->session->userdata('user_id') ,
-                'updated_on'       => date('Y-m-d H:i:s'), 
-                'updated_by'         => $this->session->userdata('user_id') ,
-                'client_id'         => $this->Client_id,
+                'classification'            => $classification,
+                'created_on'                => date('Y-m-d H:i:s'), 
+                'created_by'                => $this->session->userdata('user_id') ,
+                'updated_on'                => date('Y-m-d H:i:s'), 
+                'updated_by'                => $this->session->userdata('user_id') ,
+                'client_id'                 => $this->Client_id,
             );       
         }
         if($this->form_validation->run() === true && $this->Ledger_model->add_group($data))
         {
             $this->session->set_flashdata("message","New ledger group created successfully ");
-            redirect($_SERVER["HTTP_REFERER"]);
+            redirect('admin/ledger/groups');
         }
         else
         {
@@ -48,6 +54,7 @@ class Ledger extends MY_Controller
 
     public function groups()
     {
+        //var_dump($this->Ledger_model->getAllLedgerGroups());die();
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
         $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => "Ledger Groups"));
         $meta = array('page_title' => 'Ledger groups', 'bc' => $bc);
@@ -65,10 +72,16 @@ class Ledger extends MY_Controller
         //var_dump($this->input->post(),$ledger,$this->form_validation->run(),validation_errors());die();
         if($this->form_validation->run() === true)
         { 
+            $classification = $this->input->post('classification');
+            if(empty($classification))
+            {
+                $classification = $this->Ledger_model->getLedgerGroup($this->input->post('parent_ledger_group_id'))->classification;
+            }
             $data = array(
                 'ledger_group_name'         => $this->input->post('ledger_group_name') ,
                 'parent_ledger_group_id'    => $this->input->post('parent_ledger_group_id'),
-                'updated_on'               => date('Y-m-d H:i:s'), 
+                'classification'            => $classification,
+                'updated_on'                => date('Y-m-d H:i:s'), 
                 'updated_by'                => $this->session->userdata('user_id') ,
             );  
         }

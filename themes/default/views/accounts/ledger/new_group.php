@@ -25,6 +25,18 @@
                         <?php echo form_dropdown_multilevel("parent_ledger_group_id",$ledger_groups,'','class="form-control" id="parent_ledger_group_id" required')?>
                     </div>
                     
+                    <div class="form-group">
+                        <label for="classification">Classification</label>
+                        <?php
+                            $classification = array(
+                                'assets'        =>  'Assets',
+                                'liabilities'   =>  'Liabilities',
+                                'income'        =>  'Income',
+                                'expenditure'   =>  'Expenditure'
+                            );
+                            echo form_dropdown("classification",$classification,'','class="form-control" id="classification" required');
+                        ?>
+                    </div>
                 </div>
             </div>
         </div>
@@ -38,3 +50,14 @@
 <?php 
 echo $modal_js;
 ?>
+
+<script type="text/javascript">
+    $(document).ready(function(){
+        $('#parent_ledger_group_id').change(function(e){
+            // debugger;
+            // console.log(e);
+            $("#classification").prop('disabled',$(this).val() != 0).val($(e.added.element[0]).data('classification')).select2();
+            // $(e.added.element[0]).data['classification']
+        });
+    });
+</script>

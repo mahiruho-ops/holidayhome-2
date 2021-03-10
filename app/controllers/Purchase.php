@@ -43,6 +43,9 @@ class Purchase extends MY_Controller
                 'total_cost'        => $this->input->post('total_taxable'),
                 'total_tax'         => $this->input->post('total_tax'),
                 'total'             => $this->input->post('total'),
+                'shipping'          => $this->input->post('shipping'),
+                'discount'          => $this->input->post('discount'),
+                'grand_total'       => $this->input->post('grand_total'),
                 'client_id'         => $this->Client_id,
                 'created_by'        => $this->session->userdata('user_id') ,
                 'created_on'        => date('Y-m-d H:i:s'), 
@@ -98,7 +101,9 @@ class Purchase extends MY_Controller
 
             $purchase_data = array(
                 'purchase_date'     => $this->sma->toDbDate($this->input->post('purchase_date')),
-                
+                'shipping'          => $this->input->post('shipping'),
+                'discount'          => $this->input->post('discount'),
+                'grand_total'       => $this->input->post('grand_total'),
                 'reference_no'      => $this->input->post('reference_no'),
                 'ledger_id'         => $this->input->post('ledger_id'),
                 'total_cost'        => $this->input->post('total_taxable'),

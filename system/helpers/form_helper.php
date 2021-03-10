@@ -495,9 +495,20 @@ function generateMultiLevelOption($option_array,$selected,&$form,$level=0)
 				$text = '&nbsp;&nbsp;&nbsp;&nbsp;'.$text;
 			}
 		}
+
+		$data_attributes = " ";
+		if(isset($option_array['data']) && count($option_array['data']) > 0)
+		{
+			foreach ($option_array['data'] as $key => $value) {
+				//var_dump($key,$value,"data-" . strtolower($key) . "='$value' ");
+				$data_attributes .= "data-" . strtolower($key) . "='$value' ";
+			}
+		}
+		//var_dump($data_attributes,$option_array['data']);
 		$form .= '<option value="'.html_escape($option_array['id']).'"'
-		.(in_array($option_array['id'], $selected) ? ' selected="selected"' : '').'>'
+		.(in_array($option_array['id'], $selected) ? ' selected="selected"' : ''). $data_attributes . '>'
 		.$text."</option>\n";
+
 		if(isset($option_array['sub']) && count($option_array['sub']) > 0)
 		{
 			foreach ($option_array['sub'] as $child) {

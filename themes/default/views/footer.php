@@ -54,7 +54,13 @@ $s2_file_date = $this->parser->parse_string($s2_lang_file, $s2_data, true);
 <script type="text/javascript" src="<?= $assets ?>js/perfect-scrollbar.min.js"></script>
 <script type="text/javascript" src="<?= $assets ?>js/bootstrap-tagsinput.min.js"></script>
 <!-- <script type="text/javascript" src="<?= $assets ?>js/bootstrap-treeview.js"></script> -->
-
+<?php
+    if($m == 'purchase' && ($v == 'add' || $v == 'edit')){
+    ?>
+    <script type="text/javascript" src="<?= $assets ?>js/purchase.js"></script>
+    <?php
+    }
+?>
 
 <script type="text/javascript" charset="UTF-8">var r_u_sure = "<?=lang('r_u_sure')?>";
     <?=$s2_file_date?>

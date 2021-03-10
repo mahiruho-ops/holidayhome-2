@@ -9,6 +9,7 @@ class Purchase_model extends CI_Model
 
     public function addPurchase($purchase_data,$purchase_items)
     {
+        $this->db->trans_begin();
         if($this->db->insert('purchases',$purchase_data))
         {
             $purchase_id = $this->db->insert_id();
@@ -16,9 +17,21 @@ class Purchase_model extends CI_Model
             foreach ($purchase_items as $item) {
                 $item['purchase_id'] = $purchase_id;
                 $this->db->insert('purchase_items',$item);
+                $this->db->set('quantity',"quantity + " . $item['quantity'],false)
+                ->where('id',$item['item_id']);
+                $this->db->update('facility');
             }
-            return true;
         }
+        if ($this->db->trans_status() === FALSE)
+        {
+                $this->db->trans_rollback();
+        }
+        else
+        {
+                $this->db->trans_commit();
+                return true;
+        }
+        $this->session->set_flashdata('error','Something went wrong!!!');
         return false;
     }
 
@@ -39,17 +52,42 @@ class Purchase_model extends CI_Model
         return $purchase;
     }
 
+    public function getPurchaseItems($id)   
+    {
+        return $this->db->get_where('purchase_items',array('purchase_id'=>$id))->result();
+    }
+
     public function editPurchase($id,$purchase_data,$purchase_items)
     {
+        $this->db->trans_begin();
         if($this->db->update('purchases',$purchase_data,array('id'=>$id)))
         {
+            $purchased_items = $this->getPurchaseItems($id);
+            foreach ($purchased_items as $old_item) {
+                $this->db->set('quantity',"quantity - " . $old_item->quantity,false)
+                ->where('id',$old_item->item_id);
+                $this->db->update('facility');
+            }
             $this->db->delete('purchase_items',array('purchase_id'=>$id));
             foreach ($purchase_items as $item) {
                 $item['purchase_id'] = $id;
                 $this->db->insert('purchase_items',$item);
+                $this->db->set('quantity',"quantity + " . $item['quantity'],false)
+                ->where('id',$item['item_id']);
+                $this->db->update('facility');
             }
-            return true;
+            
         }
+        if ($this->db->trans_status() === FALSE)
+        {
+                $this->db->trans_rollback();
+        }
+        else
+        {
+                $this->db->trans_commit();
+                return true;
+        }
+        $this->session->set_flashdata('error','Something went wrong!!!');
         return false;
     }
 }
