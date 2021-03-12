@@ -19,16 +19,14 @@
             "aoColumns": [{
                 "bSortable": false,
                 "mRender": checkbox
-            },null,null, null,{"bVisible":false},{"bSortable":false}],
+            },null,null, {"bSearchable":false},{"bSearchable":false},null,{"bSortable":false}],
             // 'fnRowCallback': function (nRow, aData, iDisplayIndex) {
             //     $(nRow).find('td:eq(1)').addClass('text-right');                
             // },
         }).fnSetFilteringDelay().dtFilter([
             {column_number: 1, filter_default_label: "[Facility Name]", filter_type: "text", data: []},
             {column_number: 2, filter_default_label: "[Type]", filter_type: "text", data: []},
-            {column_number: 3, filter_default_label: "[Description]", filter_type: "text", data: []},
-            // {column_number: 2, filter_default_label: "[Quantity]", filter_type: "text", data: []},
-            {column_number: 4, filter_default_label: "[Price]", filter_type: "text", data: []},
+            {column_number: 5, filter_default_label: "[Available]", filter_type: "text", data: []},
         ], "footer");
     });
 </script>
@@ -68,20 +66,23 @@
                             </th>
                             <th class="col-xs-4">Item</th>
                             <th class="col-xs-2">Type</th>
-                            <th class="col-xs-2">Description</th>
+                            <th class="col-xs-2">Total Stock</th>
+                            <th class="col-xs-2">Total Allocated</th>
+                            <th class="col-xs-2">Available</th>
                             <!-- <th class="col-xs-2">Quantity</th> -->
-                            <th class="col-xs-2">Price</th>
+                            
                             <th style="width:80px;">Action</th>
                         </tr>
                         </thead>
                         <tbody>
                         <tr>
-                            <td colspan="6" class="dataTables_empty"><?= lang('loading_data_from_server') ?></td>
+                            <td colspan="7" class="dataTables_empty"><?= lang('loading_data_from_server') ?></td>
                             
                         </tr>
                         </tbody>
                         <tfoot class="dtFilter">
                         <tr class="active">
+                            <th></th>
                             <th></th>
                             <th></th>
                             <th></th>

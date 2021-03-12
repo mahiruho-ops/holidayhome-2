@@ -983,7 +983,14 @@ function fld(oObj) {
         return '';
     }
 }
-
+function jsdate(dt)
+{
+    if(dt != null)
+    {
+        return moment(dt).format('ddd, D MMM, YYYY');
+    }
+    return '';
+}
 function fsd(oObj) {
     if (oObj != null) {
         var aDate = oObj.split('-');

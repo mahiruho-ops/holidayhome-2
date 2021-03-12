@@ -490,4 +490,79 @@ class Hotel_Controller extends MY_Controller
         $this->data['id'] =urlencode($id);
         $this->page_construct('hotel/view_hotel', $meta, $this->data);
     }
+
+    public function itemAllocation()
+    {
+        $hotel_id = $this->input->get_post('id');
+        $hotel = $this->Booking_Model->get_hotel_details($hotel_id);
+        
+        $this->form_validation->set_rules('allotment_date','Date', 'required');
+        
+        $this->form_validation->set_rules('item[]','Items', 'required',array('required'=>'Please add some items into list.'));
+        if($this->form_validation->run() === true)
+        { 
+            // var_dump($this->input->post());die();
+
+            $allocation_data = array(
+                'allotment_date'   => $this->sma->toDbDate($this->input->post('allotment_date')),
+                'hotel_id'          => $hotel_id,
+                'reference_no'      => $this->input->post('reference_no'),
+                'total_allocation'  => $this->input->post('total_allocation'),
+                'total_discard'  => $this->input->post('total_discard'),
+                'client_id'         => $this->Client_id,
+                'created_by'        => $this->session->userdata('user_id') ,
+                'created_on'        => date('Y-m-d H:i:s'), 
+                'updated_on'        => date('Y-m-d H:i:s'), 
+                'updated_by'         => $this->session->userdata('user_id') ,
+            );
+
+            
+            $allocation_items = array();
+            foreach ($this->input->post('item') as $item) {
+                $allocation_items[] = array(
+                    'allotment_date'   => $this->sma->toDbDate($this->input->post('allotment_date')),
+                    'hotel_id' => $hotel_id,
+                    'item_id' => $item['id'],
+                    'item_name'=> $item['name'],
+                    'alloted_quantity'=>$item['new_allocation'],
+                    'discarded_quantity'=>$item['new_discard'],
+                    'client_id'         => $this->Client_id
+                );
+            }
+            //var_dump($purchase_data,$purchase_items);die();
+        }
+        if($this->form_validation->run() === true && $this->Hotel_Model->addAllocation($allocation_data,$allocation_items))
+        {
+            $this->session->set_flashdata("message","Items alloted successfully");
+            redirect('admin/hotel/allotments');
+        }
+        else
+        {
+            $this->data['hotel'] = $hotel;
+            $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+            $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => base_url('admin/hotel'), 'page' => 'Hotels'),array('link'=>base_url('admin/hotel/view-hotel?id=' . $hotel_id),'page'=>$hotel['hotel_name']),array('link'=>'#','page'=>"Item Allocation"));
+            $meta = array('page_title' => 'Item allocation in ' . $hotel['hotel_name'], 'bc' => $bc);
+            $this->page_construct('hotel/itemAllocation', $meta, $this->data);
+        }
+    }
+
+    public function allocationList()
+    {
+        $hotel_id = $this->input->get('id');
+        $hotel = $this->Booking_Model->get_hotel_details($this->helper->decrypt_sha1($hotel_id));
+        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        $this->data['hotel_id'] = $hotel_id;
+        
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => base_url('admin/hotel'), 'page' => 'Hotels'),array('link'=>base_url('admin/hotel/view-hotel?id=' . $hotel_id),'page'=>$hotel['hotel_name']),array('link'=>'#','page'=>"Allocation List"));
+            $meta = array('page_title' => 'Allocation list in ' . $hotel['hotel_name'], 'bc' => $bc);
+        $this->page_construct('hotel/allocationList', $meta, $this->data);
+    }
+
+    public function allocation()
+    {
+        $id = $this->input->get_post('id');
+        $allocation = $this->Hotel_Model->getAllocations($id);
+        $this->data['allocations'] = $allocation;
+        $this->load->view($this->theme . 'hotel/allocation', $this->data);
+    }
 }

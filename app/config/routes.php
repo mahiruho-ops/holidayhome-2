@@ -139,6 +139,9 @@ $route['admin/hotel/add-room'] = "Hotel_Controller/create_room";
 $route['admin/hotel/list-room'] = "Hotel_Controller/list_room";
 $route['admin/hotel/update-room'] = "Hotel_Controller/modify_room";
 $route['admin/hotel/delete-room'] = "Hotel_Controller/delete_room";
+$route['admin/hotel/allocate-item'] = "Hotel_Controller/itemAllocation";
+$route['admin/hotel/allocation-list'] = "Hotel_Controller/allocationList";
+$route['admin/hotel/allocation'] = "Hotel_Controller/allocation";
 //  End Hotel Master  //
 
 

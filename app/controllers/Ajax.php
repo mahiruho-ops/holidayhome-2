@@ -115,13 +115,123 @@ class Ajax extends CI_Controller
                 <li>' . $delete_link . '</li>
             </ul>
             </div></div>';
-           $this->datatables->select('id,name,type,description,price')->from('facility')
-            ->where('client_id',$this->Client_id);
+           $this->datatables->select("facility.id,facility.name,facility.type,({$this->db->dbprefix('facility')}.quantity + ifnull(sum({$this->db->dbprefix('allocation')}.alloted_quantity),0)) as total_stock,ifnull(sum({$this->db->dbprefix('allocation')}.alloted_quantity),0) as total_allocated,facility.quantity as available")->from("facility")
+            ->where('facility.client_id',$this->Client_id)
+            ->join('allocation','allocation.item_id=facility.id','left')
+            ->group_by('facility.id');
             $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)");
             // $this->datatables->add_column("Actions", $action, "encrypt_sha1(booking.id)");
             echo $this->datatables->generate();
         }
     }
+
+    public function get_allocation($pdf = NULL, $xls = NULL)
+    {
+        if ($pdf || $xls) {
+            $this->db->select('*')
+            ->from('facility')
+            ->where('client_id',$this->Client_id);
+            if($this->input->get('sel_val')!='')
+            {
+                $arr=explode(',',$this->input->get('sel_val'));
+                $this->db->where_in('id',$arr);
+            }
+            $data = $this->db->get()->result();
+            if(!empty($data)){
+                $this->excel->setActiveSheetIndex(0);
+                $this->excel->getActiveSheet()->setTitle(lang('Facility List'));
+                if ($pdf) {
+                    $styleArray = array(
+                        'borders' => array(
+                            'allborders' => array(
+                                'style' => PHPExcel_Style_Border::BORDER_THIN
+                            )
+                        )
+                    );
+                    $this->excel->getDefaultStyle()->applyFromArray($styleArray);
+                }
+                $this->excel->getActiveSheet()->getStyle("A1:D1")->getFont()->setBold( true );
+                $this->excel->getActiveSheet()->SetCellValue('A1', lang('Facility Name'));
+                $this->excel->getActiveSheet()->SetCellValue('B1', lang('Type'));
+                $this->excel->getActiveSheet()->SetCellValue('C1', lang('Description'));
+                $this->excel->getActiveSheet()->SetCellValue('D1', lang('Price'));
+                $row = 2;
+                    foreach ($data as $data_row) {
+                        $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->name);
+                        $this->excel->getActiveSheet()->SetCellValue('B' . $row, $data_row->type);
+                        $this->excel->getActiveSheet()->SetCellValue('C' . $row, $data_row->description);
+                        $this->excel->getActiveSheet()->SetCellValue('D' . $row, $data_row->price);
+                        $row++;
+                    }
+                if ($pdf) {
+                    $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(70);
+                    $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(70);
+                    $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(70);
+                    $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(70);
+                }else{
+                    $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(20);
+                    $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(20);
+                    $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(20);
+                    $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(70);
+                }
+                
+                $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
+                $filename = 'Facility_List_' . date('Y_m_d_H_i_s');
+                if ($pdf) {
+                    error_reporting(E_STRICT);
+                    $this->excel->getDefaultStyle()->applyFromArray($styleArray);
+                    $this->excel->getActiveSheet()->getPageSetup()->setOrientation(PHPExcel_Worksheet_PageSetup::ORIENTATION_LANDSCAPE);
+                    require_once(APPPATH . "third_party" . DIRECTORY_SEPARATOR . "MPDF" . DIRECTORY_SEPARATOR . "mpdf.php");
+                    $rendererName = PHPExcel_Settings::PDF_RENDERER_MPDF;
+                    $rendererLibrary = 'MPDF';
+                    $rendererLibraryPath = APPPATH . 'third_party' . DIRECTORY_SEPARATOR . $rendererLibrary;
+                    if (!PHPExcel_Settings::setPdfRenderer($rendererName, $rendererLibraryPath)) {
+                        die('Please set the $rendererName: ' . $rendererName . ' and $rendererLibraryPath: ' . $rendererLibraryPath . ' values' .
+                            PHP_EOL . ' as appropriate for your directory structure');
+                    }
+    
+                    header('Content-Type: application/pdf');
+                    header('Content-Disposition: attachment;filename="' . $filename . '.pdf"');
+                    header('Cache-Control: max-age=0');
+    
+                    $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'PDF');
+                    $objWriter->save('php://output');
+                    exit();
+                }
+                if ($xls) {
+                    $this->excel->getActiveSheet()->getStyle('F2:F' . $row)->getAlignment()->setWrapText(true);
+                    ob_clean();
+                    header('Content-Type: application/vnd.ms-excel');
+                    header('Content-Disposition: attachment;filename="' . $filename . '.xls"');
+                    header('Cache-Control: max-age=0');
+                    ob_clean();
+                    $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'Excel5');
+                    $objWriter->save('php://output');
+                    exit();
+                }
+            }
+            $this->session->set_flashdata('error', lang('nothing_found'));
+            redirect($_SERVER["HTTP_REFERER"]);
+        }else{
+            //var_dump($_REQUEST);die();
+            $edit_link = anchor(AUTHOR_URL.'facility/update-facility?id=$1','<i class="fa fa-edit"></i> Update');
+            $view_link = anchor(AUTHOR_URL.'hotel/allocation?id=$1','<i class="fa fa-eye"></i> View','data-toggle="modal" data-target="#myModal"');
+            $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>Are you Sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'facility/delete-facility?id=$1' . "'>Yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-trash\"></i>Delete</a>";
+            $action = '<div class="text-center"><div class="btn-group text-left">'
+            . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action<span class="caret"></span></button>
+            <ul class="dropdown-menu pull-right" role="menu">
+                <li>' . $view_link . '</li>
+                
+            </ul>
+            </div></div>';
+           $this->datatables->select("id,allotment_date,reference_no,total_allocation,total_discard")->from("allocation_master")
+            ->where('hotel_id',$this->input->post('hotel_id'));
+            $this->datatables->add_column("Actions", $view_link, "encrypt_sha1(id)");
+            // $this->datatables->add_column("Actions", $action, "encrypt_sha1(booking.id)");
+            echo $this->datatables->generate();
+        }
+    }
+
     public function get_facility_price_by_id(){
         $id = $this->helper->encrypt_sha1($this->input->post('val'));
         $data = $this->Facility_Model->select_facility_by_id($id);
@@ -324,12 +434,16 @@ class Ajax extends CI_Controller
             $room_link = anchor(AUTHOR_URL.'hotel/add-room?id=$1', '<i class="fa fa-plus"></i> New Room');
             $list_room_link = anchor(AUTHOR_URL.'hotel/list-room?id=$1', '<i class="fa fa-list"></i> Rooms');
             $view_link = anchor(AUTHOR_URL.'hotel/view-hotel?id=$1','<i class="fa fa-eye"></i> Detail');
+            $allocation_link = anchor(AUTHOR_URL.'hotel/allocate-item?id=$1','<i class="fa fa-bath"></i> Allocate Item');
+            $allocation_list = anchor(AUTHOR_URL.'hotel/allocation-list?id=$1','<i class="fa fa-list"></i> Allocation List');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action<span class="caret"></span></button>
             <ul class="dropdown-menu pull-right" role="menu">
                 <li>' . $edit_link . '</li>
                 <li>' . $delete_link . '</li>
                 <li>' . $view_link . '</li>
+                 <li>' . $allocation_link . '</li>
+                 <li>' . $allocation_list . '</li>
                 <li class="hotel_room">' . $room_link . '</li>
                 <li class="list_room">' . $list_room_link . '</li>
             </ul>
@@ -1692,6 +1806,26 @@ public function fb_login(){
 
         echo json_encode($result);
     }
+
+    public function itemSuggestionForAllocation()
+    {
+        $hotel_id = $this->input->get_post('allocating_hotel');
+        $facilities = $this->Facility_Model->searchFacility($this->input->get_post('term'));
+        $result = array();
+        foreach ($facilities as $facility) {
+
+            $result[] = array(
+                'id'=>$facility->id,
+                'label'=>$facility->name,
+                'row'=>$facility,
+                'central_stock'=>$facility->quantity,
+                'hotel_stock'=>$this->Hotel_Model->itemStock($facility->id,$hotel_id)
+            );
+        }
+
+        echo json_encode($result);
+    }
+    
     
 }
 ?>

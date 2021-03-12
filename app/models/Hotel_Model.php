@@ -483,4 +483,52 @@ class Hotel_Model extends CI_Model
         $query = $this->db->get();
         return $query->result();
     }
+
+    public function itemStock($item_id,$hotel_id)
+    {
+        $q = $this->db->select("ifnull(sum({$this->db->dbprefix('allocation')}.alloted_quantity),0) as alloted_quantity,ifnull(sum({$this->db->dbprefix('allocation')}.discarded_quantity),0) as discarded_quantity")
+        ->from('allocation')
+        ->where('hotel_id',$hotel_id)
+        ->where('item_id',$item_id)->get();
+
+        if($q->num_rows() > 0)
+        {
+            $row = $q->row();
+            return $row->alloted_quantity + $row->discarded_quantity;
+        }
+        return 0;
+    }
+
+    public function addAllocation($allocation_data,$allocation_items)
+    {
+        $this->db->trans_begin();
+        if($this->db->insert('allocation_master',$allocation_data))
+        {
+            $allocation_id = $this->db->insert_id();
+            //$this->site->updateReference('purchase');
+            foreach ($allocation_items as $item) {
+                $item['allocation_id'] = $allocation_id;
+                $this->db->insert('allocation',$item);
+                $this->db->set('quantity',"quantity - " . $item['alloted_quantity'],false)
+                ->where('id',$item['item_id']);
+                $this->db->update('facility');
+            }
+        }
+        if ($this->db->trans_status() === FALSE)
+        {
+                $this->db->trans_rollback();
+        }
+        else
+        {
+                $this->db->trans_commit();
+                return true;
+        }
+        $this->session->set_flashdata('error','Something went wrong!!!');
+        return false;
+    }
+
+    public function getAllocations($allocation_id)
+    {
+        return $this->db->get_where('allocation',array('allocation_id'=>$allocation_id))->result();
+    }
 }

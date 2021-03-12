@@ -19,10 +19,10 @@
             "aoColumns": [{
                 "bSortable": false,
                 "mRender": checkbox
-            },null,null, null,null,null, {"bSortable":false}]
+            },{"mRender":jsdate},null, null,null,null, {"bSortable":false}]
             
         }).fnSetFilteringDelay().dtFilter([
-            {column_number: 1, filter_default_label: "[Date]", filter_type: "text", data: []},
+            {column_number: 1, filter_default_label: "[YYYY-MM-DD]", filter_type: "text", data: []},
             {column_number: 2, filter_default_label: "[Invoice No]", filter_type: "text", data: []},
             {column_number: 3, filter_default_label: "[Reference No]", filter_type: "text", data: []},
             {column_number: 4, filter_default_label: "[Supplier]", filter_type: "text", data: []},
