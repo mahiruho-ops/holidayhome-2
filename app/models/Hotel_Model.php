@@ -491,6 +491,7 @@ class Hotel_Model extends CI_Model
         ->where('hotel_id',$hotel_id)
         ->where('item_id',$item_id)->get();
 
+       // echo $this->db->last_query(); die();
         if($q->num_rows() > 0)
         {
             $row = $q->row();

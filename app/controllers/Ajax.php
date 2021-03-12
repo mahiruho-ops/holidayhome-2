@@ -1809,7 +1809,7 @@ public function fb_login(){
 
     public function itemSuggestionForAllocation()
     {
-        $hotel_id = $this->input->get_post('allocating_hotel');
+        $hotel_id = $this->input->get_post('hotel_id');
         $facilities = $this->Facility_Model->searchFacility($this->input->get_post('term'));
         $result = array();
         foreach ($facilities as $facility) {
