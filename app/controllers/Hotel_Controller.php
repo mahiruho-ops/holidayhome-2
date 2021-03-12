@@ -534,7 +534,7 @@ class Hotel_Controller extends MY_Controller
         if($this->form_validation->run() === true && $this->Hotel_Model->addAllocation($allocation_data,$allocation_items))
         {
             $this->session->set_flashdata("message","Items alloted successfully");
-            redirect('admin/hotel/allotments');
+            redirect('admin/hotel/allocation-list?id='.$hotel_id);
         }
         else
         {
