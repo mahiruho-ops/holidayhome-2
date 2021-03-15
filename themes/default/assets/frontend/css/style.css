@@ -3887,7 +3887,7 @@ dropdown-menu::before{
     right: 2px;
 }
 #search-panel.panel{
-    margin-top:70px;
+    margin-top: 131px;
 }
 #filters{
         display:none;
@@ -4033,4 +4033,26 @@ dropdown-menu::before{
 
 .para-withot-margin p{
     margin-bottom: 0;
+}
+.clientName{
+    text-align: center;
+}
+
+.header-content-inner img {
+    margin: 100px 0 20px;
+    width: 50%;
+}
+                    
+                    
+.caution_money_text{
+    margin-top: 20px;
+    background-color: #1bbade;
+    padding: 15px 10px;
+}
+    
+.caution_money_text p{
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 0;
 }

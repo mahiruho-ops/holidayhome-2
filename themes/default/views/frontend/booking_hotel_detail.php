@@ -1,19 +1,39 @@
 
 <?php
- // var_dump($hotel); die();
+  // var_dump($hotel['room_types']); die();
 ?>
 <div id="tour-slide" class="owl-carousel owl-theme">
     <?php
-        foreach ($hotel['hotel_images'] as $hotel_image_key => $hotel_image_value) {
-    ?>
-        <div class="item">
-            <img src="<?=base_url('assets/uploads/hotel_image/'.$hotel_image_value['image'])?>" class="img-responsive" alt="">
-        </div>
+        $path = base_url('themes/default/assets/images/noimage.jpg');
+        if(count($hotel['hotel_images']) > 0)
+        {
+
+
+            foreach ($hotel['hotel_images'] as $hotel_image_key => $hotel_image_value) {
+                if(isset($hotel_image_value['image']) && !empty($hotel_image_value['image']))
+                {
+                    $path = base_url('assets/uploads/hotel_image/'.$hotel_image_value['image']);
+                }
+            ?>
+            <div class="item">
+                <img src="<?=$path?>" class="img-responsive" alt="">
+            </div>
     <?php
+            }
+        }
+        else
+        {
+        ?>
+            <div class="item">
+                <img src="<?=$path?>" class="img-responsive" alt="">
+            </div>
+            <div class="item">
+                <img src="<?=$path?>" class="img-responsive" alt="">
+            </div>  
+        <?php
         }
     ?>
 </div>
-
 
 <?php
     echo form_open('checkout', 'id="hotel-form" data-toggle = "validator"');
@@ -137,8 +157,9 @@
                         				</strong><?=$facilities?></p>
                         				<p style="margin-bottom: 5px !important;color: #000000;"><strong>Accommodates : </strong><?=$room_types_value['category_detail']['adult_capacity']?> Adult, <?=$room_types_value['category_detail']['child_capacity']?> Child</p>
                         				<div class="form-group form-row">
-                        					<label class="col-xs-3 col-sm-4 pl-0 pt-6 pr-0">No. of Room : </label>
-                        					<div class="col-xs-4 col-sm-6">
+                        					<label class="col-xs-3 col-sm-4 pl-0 pt-6 pr-0">No. of Room : <?=count($room_types_value['available_rooms'])?></label>
+
+                        					<!-- <div class="col-xs-4 col-sm-6">
                                                 <div class="input-group">
                                                     <span class="input-group-btn">
                                                       <button class="btn btn-default" data-target="#<?=$room_types_key?>" data-incdec="dec" type="button">
@@ -153,7 +174,7 @@
                                                     </span>
                                                 </div>
 
-                                            </div>
+                                            </div> -->
 
 
                                             
@@ -163,7 +184,7 @@
                         			</div>
                         			<div class="room-right">
                         				<div class="hotel-person">
-                        				<?php
+                        				<!-- <?php
 					                        if(isset($room_types_value['price_rule']['add_discount']) && $room_types_value['price_rule']['add_discount']=="discount")
 					                        {
 					                        ?>
@@ -176,7 +197,23 @@
 					                        	<span class="color-blue">&#8377;<?=$room_types_value['price_rule']['new_price']?></span>
 					                        <?php
 					                        }
-					                    ?>
+					                    ?> -->
+                                        <table class="table table-bordered">
+                                            <THEAD>
+                                                <tr>
+                                                    <th>Shareholder</th>
+                                                    <th>General</th>
+                                                </tr>
+
+                                            </THEAD>
+                                            <tbody>
+                                                <tr>
+                                                    <td><?=$this->sma->formatMoney($room_types_value['price_rule']['shareholder_price'])?></td>
+                                                    <td><?=$this->sma->formatMoney($room_types_value['price_rule']['new_price'])?></td>
+
+                                                </tr>
+                                            </tbody>
+                                        </table>
                                         <small>per room per night</small>
 					                	</div>
                                     </div>
@@ -195,7 +232,7 @@
                     </div>
                 </div>
 			</div>
-			<div class="col-sm-5 col-md-4" id="booking-box">
+			<div class="col-sm-5 col-md-4" >
                 
                 <!-- booking -->
                 <div class="" >
@@ -214,7 +251,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="booking-form tour_booking">
+                    <div class="booking-form tour_booking hide">
                         <!-- <table class="table table-condensed" id='t'>
                             <thead>
                                 <tr>
@@ -329,7 +366,12 @@
                     		}
                         ?>
                         -->
-                        <button type="button" data-toggle="modal" data-target="#contactModal" class="btn btn-success btn-block pt-12 pb-12">Contact us to book</button>
+                        
+                    </div>
+                    <button type="button" data-toggle="modal" data-target="#contactModal" class="btn btn-success btn-block pt-12 pb-12">Contact us to book</button>
+
+                    <div class="caution_money_text">
+                        <p>Caution Money Per Room Per Booking is <?=$this->sma->formatMoney($hotel['hotel_detail']['caution_money'])?>.</p>
                     </div>
                 </div>
                 <!-- help center -->

@@ -1,35 +1,16 @@
-@media (min-width:1024px)
-{
-    #search-panel.panel{
-        margin-top: 0px;
-    }
-    .popular-inner, .service-inner, .package, .blog-inner, .blog-wrapper, .blog-details-inner, .contact-inner, .destination, .gallery-inner, .hotels-details-inner, .tour-details-inner, .hotel-inner, .tour-inner{
-        padding: 35px 0;
-    }
-    #tour-slide img {
-        max-height: 60vh;
-    }
-    .hotel-item .room-image {
-        
-        width: 33%;
-        display: table-cell;
-    }
-    .hotel-item .room-body{
-        padding:15px
-    }
-    .profile-edit{
-        padding: 55px 70px 30px;
-    }
-}
+
 @media (min-width: 768px)
 {
+    .clientName{
+        font-size: 13px !important;
+    }
     .hotel-item .room-body {
-        
-width: 50%;
-        
-display: table-cell;
-        
-vertical-align: top;
+        width: 40%;
+        display: table-cell;
+        vertical-align: top;
+    }
+    #search-panel.panel{
+        margin-top: 70px;
     }
     .room-right {
         width: 23%;
@@ -86,5 +67,29 @@ vertical-align: top;
         background-image: url(../images/destination-bg.jpg);
         background-repeat: no-repeat;
         background-size: cover;
+    }
+}
+
+@media (min-width:1024px)
+{
+    #search-panel.panel{
+        margin-top: 0px;
+    }
+    .popular-inner, .service-inner, .package, .blog-inner, .blog-wrapper, .blog-details-inner, .contact-inner, .destination, .gallery-inner, .hotels-details-inner, .tour-details-inner, .hotel-inner, .tour-inner{
+        padding: 35px 0;
+    }
+    #tour-slide img {
+        max-height: 60vh;
+    }
+    .hotel-item .room-image {
+        
+        width: 33%;
+        display: table-cell;
+    }
+    .hotel-item .room-body{
+        padding:15px
+    }
+    .profile-edit{
+        padding: 55px 70px 30px;
     }
 }

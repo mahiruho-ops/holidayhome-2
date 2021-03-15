@@ -1,7 +1,7 @@
 <section class="header header-bg-1 hidden-sm hidden-xs">
     <div class="container">
         <div class="row">
-            <div class="col-md-8 col-md-offset-2">
+            <div class="col-md-8">
                 <div class="header-content">
                     <div class="header-content-inner">
                         <h1>Holiday Homes</h1>
@@ -10,6 +10,14 @@
                     </div>
                 </div>
             </div>
+            <div class="col-md-4">
+                <div class="header-content">
+                    <div class="header-content-inner">
+                        <img src="<?=base_url('themes/default/assets/frontend/images/Railways_logo.bmp')?>">
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 

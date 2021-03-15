@@ -135,7 +135,7 @@
                         </div>
                         <div class="col-sm-7">
                             <p class="text-right">
-                                Design &amp; developed by <a href="https:\\mahiruho.com">Mahiruho</a>
+                                Design, developed &amp; maintained by <a href="https:\\mahiruho.com">Mahiruho</a>
                             </p>
                             <!-- <div class="footer-menu">
                                 <ul>

@@ -51,7 +51,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 */
 // $route['default_controller'] = 'User_Controller';
 
-// $route['default_controller'] = "homeIndex";
+//$route['default_controller'] = "homeIndex";
 $route['default_controller'] = "welcome";
 $route['user'] = "user/home";
 $route['404_override'] = 'errors/error_404';

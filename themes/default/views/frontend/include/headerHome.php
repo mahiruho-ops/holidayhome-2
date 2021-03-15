@@ -89,6 +89,10 @@ $pageName = explode('/', $url)[2];
                             alt="">
                     </a>
                 </div>
+                <ul class="nav navbar-nav">
+                    <li class="active"><a class="clientName">E & NF Railway CB Ltd. SSWF Holiday Home Booking Management System</a></li>
+                </ul>
+                
                 <!--
                 <?php
                         if (!$this->loggedIn) {
