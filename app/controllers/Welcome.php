@@ -197,30 +197,77 @@ class Welcome extends MY_Controller
 
     public function import_csv()
     {
-        $myfile = fopen("Final data for SSWF - SHDTLDATA.csv", "r") or die("Unable to open file!");
-        // Output one line until end-of-file
-        $data=array();
-        while(!feof($myfile)) {
+        try{
+            $this->db->trans_begin();
+            $this->db->update('users',array('sync_status'=>0));
+            $myfile = fopen("Share and Staff details as on 11032021.csv", "r") or die("Unable to open file!");
+            // Output one line until end-of-file
+            $data=array();
+            while(!feof($myfile)) {
 
-          $line = fgets($myfile);
-          $line_array = explode(',', $line);
-          $data = array(
-            'share_account_no'=>$line_array[0],
-            'first_name'=>$line_array[1],
-            'pf_no'=>$line_array[2],
-            'is_shareholder'=>$line_array[3]=="YES"?1:0,
-            'is_management'=>$line_array[4]=="YES"?1:0,
-            'group_id'=>2,
-            'active'=>1,
-            'client_id'=>1,
-            'created_on'=>time(),
-          );
-          //var_dump($data);die();
-          $this->db->insert('users',$data);
+              $line = fgets($myfile);
+              $line_array = explode(',', $line);
+              $first_name = $line_array[0];
+              $pf_no = $line_array[1];
+              $share_account_no = $line_array[2];
+              $is_shareholder = $line_array[3]=="YES"?1:0;
+              $is_management=$line_array[4]=="YES"?1:0;
+              $this->db->where('pf_no',$pf_no)
+              ->or_where('share_account_no',$share_account_no);
+              $user = $this->db->get('users')->row();
+              if($user)
+              {
+                $update_data = array(
+                    'share_account_no' => $share_account_no,
+                    'first_name' => $first_name,
+                    'pf_no' => $pf_no,
+                    'is_management' => $is_management,
+                    'is_shareholder' => $is_shareholder,
+                    'sync_status' => 1
+                );
+                $this->db->update('users',$update_data,array('id'=>$user->id));
+              }else
+              {
+
+                  $data = array(
+                    'share_account_no'=>$share_account_no,
+                    'first_name'=>$first_name,
+                    'pf_no'=>$pf_no,
+                    'is_shareholder'=>$is_shareholder,
+                    'is_management'=>$is_management,
+                    'group_id'=>2,
+                    'active'=>1,
+                    'client_id'=>1,
+                    'created_on'=>time(),
+                    'sync_status'=>1
+                  );
+                  //var_dump($data);die();
+                  $this->db->insert('users',$data);
+              }
+            }
+            fclose($myfile);
+
+            $this->db->update('users',array('is_shareholder'=>0,'is_management'=>0,'is_employee'=>0),array('sync_status'=>0));
+            $this->db->update('users',array('sync_status'=>0));
+
+            if ($this->db->trans_status() === FALSE)
+            {
+                $this->db->trans_rollback();
+            }
+            else
+            {
+
+                $this->db->trans_commit();
+                echo 'done';
+            }
+            //$this->db->insert_batch('users',$data);
+
         }
-        fclose($myfile);
-        //$this->db->insert_batch('users',$data);
-        echo 'done';
+        catch(Exception $ex)
+        {
+            var_dump($ex);
+        }
+        
     }
 
 }
