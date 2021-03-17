@@ -200,9 +200,11 @@ class Welcome extends MY_Controller
         try{
             $this->db->trans_begin();
             $this->db->update('users',array('sync_status'=>0));
-            $myfile = fopen("Share and Staff details as on 11032021.csv", "r") or die("Unable to open file!");
+            $myfile = fopen("sampleupload.csv", "r") or die("Unable to open file!");
             // Output one line until end-of-file
             $data=array();
+            $logfile = fopen("logfile_".date('Ymdhi').".txt", "w") or die("Unable to open file!");
+            fwrite($logfile,"start time - ".date('Y-m-d H:i:s')."\n");
             while(!feof($myfile)) {
 
               $line = fgets($myfile);
@@ -226,6 +228,7 @@ class Welcome extends MY_Controller
                     'sync_status' => 1
                 );
                 $this->db->update('users',$update_data,array('id'=>$user->id));
+                fwrite($logfile, "{$first_name} with pf no : \"{$pf_no}\" and share account no : \"{$share_account_no}\" updated.\n");
               }else
               {
 
@@ -243,6 +246,7 @@ class Welcome extends MY_Controller
                   );
                   //var_dump($data);die();
                   $this->db->insert('users',$data);
+                  fwrite($logfile, "New user created with name : {$user->first_name}, pf no : \"{$pf_no}\" and share account no : \"{$share_account_no}\".\n");
               }
             }
             fclose($myfile);
@@ -261,10 +265,12 @@ class Welcome extends MY_Controller
                 echo 'done';
             }
             //$this->db->insert_batch('users',$data);
-
+            fwrite($logfile,"start time - ".date('Y-m-d H:i:s'));
+            fclose($logfile);
         }
         catch(Exception $ex)
         {
+            fclose($logfile);
             var_dump($ex);
         }
         
