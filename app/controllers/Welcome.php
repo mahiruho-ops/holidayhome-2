@@ -198,7 +198,7 @@ class Welcome extends MY_Controller
     public function import_csv()
     {
         try{
-            $this->db->trans_begin();
+            //$this->db->trans_begin();
             $this->db->update('users',array('sync_status'=>0));
             $myfile = fopen("sampleupload.csv", "r") or die("Unable to open file!");
             // Output one line until end-of-file
@@ -254,19 +254,19 @@ class Welcome extends MY_Controller
             $this->db->update('users',array('is_shareholder'=>0,'is_management'=>0,'is_employee'=>0),array('sync_status'=>0));
             $this->db->update('users',array('sync_status'=>0));
 
-            if ($this->db->trans_status() === FALSE)
-            {
-                $this->db->trans_rollback();
-            }
-            else
-            {
+            // if ($this->db->trans_status() === FALSE)
+            // {
+            //     $this->db->trans_rollback();
+            // }
+            // else
+            // {
 
-                $this->db->trans_commit();
-                echo 'done';
-            }
+            //     $this->db->trans_commit();
+            // }
             //$this->db->insert_batch('users',$data);
             fwrite($logfile,"start time - ".date('Y-m-d H:i:s'));
             fclose($logfile);
+            echo 'done';
         }
         catch(Exception $ex)
         {
