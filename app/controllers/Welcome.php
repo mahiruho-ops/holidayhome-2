@@ -203,7 +203,7 @@ class Welcome extends MY_Controller
             $myfile = fopen("sampleupload.csv", "r") or die("Unable to open file!");
             // Output one line until end-of-file
             $data=array();
-            $logfile = fopen("logfile_".date('Ymdhi').".txt", "w") or die("Unable to open file!");
+            $logfile = fopen("uploadlogfile_".date('Ymdhi').".txt", "w") or die("Unable to open file!");
             fwrite($logfile,"start time - ".date('Y-m-d H:i:s')."\n");
             while(!feof($myfile)) {
 
@@ -246,7 +246,7 @@ class Welcome extends MY_Controller
                   );
                   //var_dump($data);die();
                   $this->db->insert('users',$data);
-                  fwrite($logfile, "New user created with name : {$first_name}, pf no : \"{$pf_no}\" and share account no : \"{$share_account_no}\".\n");
+                  fwrite($logfile, "{$first_name} with pf no : \"{$pf_no}\" and share account no : \"{$share_account_no}\" created.\n");
               }
             }
             fclose($myfile);
