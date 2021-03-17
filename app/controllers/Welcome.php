@@ -246,7 +246,7 @@ class Welcome extends MY_Controller
                   );
                   //var_dump($data);die();
                   $this->db->insert('users',$data);
-                  fwrite($logfile, "New user created with name : {$user->first_name}, pf no : \"{$pf_no}\" and share account no : \"{$share_account_no}\".\n");
+                  fwrite($logfile, "New user created with name : {$first_name}, pf no : \"{$pf_no}\" and share account no : \"{$share_account_no}\".\n");
               }
             }
             fclose($myfile);
