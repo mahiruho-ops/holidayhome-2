@@ -128,9 +128,10 @@ class Ajax extends CI_Controller
     public function get_allocation($pdf = NULL, $xls = NULL)
     {
         if ($pdf || $xls) {
-            $this->db->select('*')
-            ->from('facility')
-            ->where('client_id',$this->Client_id);
+
+            $this->db->select("id,allotment_date,reference_no,total_allocation,total_discard")->from("allocation_master")
+            ->where('hotel_id',$this->input->get('hotel_id'));
+           
             if($this->input->get('sel_val')!='')
             {
                 $arr=explode(',',$this->input->get('sel_val'));
@@ -139,7 +140,7 @@ class Ajax extends CI_Controller
             $data = $this->db->get()->result();
             if(!empty($data)){
                 $this->excel->setActiveSheetIndex(0);
-                $this->excel->getActiveSheet()->setTitle(lang('Facility List'));
+                $this->excel->getActiveSheet()->setTitle(lang('Allocation List'));
                 if ($pdf) {
                     $styleArray = array(
                         'borders' => array(
@@ -150,33 +151,39 @@ class Ajax extends CI_Controller
                     );
                     $this->excel->getDefaultStyle()->applyFromArray($styleArray);
                 }
-                $this->excel->getActiveSheet()->getStyle("A1:D1")->getFont()->setBold( true );
-                $this->excel->getActiveSheet()->SetCellValue('A1', lang('Facility Name'));
-                $this->excel->getActiveSheet()->SetCellValue('B1', lang('Type'));
-                $this->excel->getActiveSheet()->SetCellValue('C1', lang('Description'));
-                $this->excel->getActiveSheet()->SetCellValue('D1', lang('Price'));
-                $row = 2;
+
+                $this->excel->getActiveSheet()->getStyle("A1:D2")->getFont()->setBold( true );
+                $this->excel->getActiveSheet()->SetCellValue('B1', $this->Hotel_Model->get_hotel_name($this->input->get('hotel_id')));
+                $this->excel->getActiveSheet()->SetCellValue('A2', lang('Date'));
+                $this->excel->getActiveSheet()->SetCellValue('B2', lang('Reference No'));
+                $this->excel->getActiveSheet()->SetCellValue('C2', lang('Total Allocation'));
+                $this->excel->getActiveSheet()->SetCellValue('D2', lang('Total Discard'));
+                $row = 3;
                     foreach ($data as $data_row) {
-                        $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->name);
-                        $this->excel->getActiveSheet()->SetCellValue('B' . $row, $data_row->type);
-                        $this->excel->getActiveSheet()->SetCellValue('C' . $row, $data_row->description);
-                        $this->excel->getActiveSheet()->SetCellValue('D' . $row, $data_row->price);
+                        $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->allotment_date);
+                        $this->excel->getActiveSheet()->SetCellValue('B' . $row, $data_row->reference_no);
+                        $this->excel->getActiveSheet()->SetCellValue('C' . $row, $data_row->total_allocation);
+                        $this->excel->getActiveSheet()->SetCellValue('D' . $row, $data_row->total_discard);
                         $row++;
                     }
-                if ($pdf) {
-                    $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(70);
-                    $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(70);
-                    $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(70);
-                    $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(70);
-                }else{
-                    $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(20);
+                    $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(30);
                     $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(20);
-                    $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(20);
-                    $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(70);
-                }
+                    $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(15);
+                    $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(15);
+                // if ($pdf) {
+                //     $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(30);
+                //     $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(20);
+                //     $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(15);
+                //     $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(15);
+                // }else{
+                //     $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(20);
+                //     $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(20);
+                //     $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(20);
+                //     $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(70);
+                // }
                 
                 $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
-                $filename = 'Facility_List_' . date('Y_m_d_H_i_s');
+                $filename = 'Allocation List' . date('Y_m_d_H_i_s');
                 if ($pdf) {
                     error_reporting(E_STRICT);
                     $this->excel->getDefaultStyle()->applyFromArray($styleArray);
@@ -925,7 +932,7 @@ class Ajax extends CI_Controller
         if($pdf || $xls)
         {
             $this->db
-            ->select('acnt_ledger.id,acnt_ledger.ledger_name,acnt_ledger_group.ledger_group_name as group')
+            ->select('acnt_ledger.id,acnt_ledger.ledger_name,acnt_ledger_group.ledger_group_name as group,acnt_ledger.opening_balance')
             ->from("acnt_ledger")
             ->join('acnt_ledger_group','acnt_ledger_group.id=acnt_ledger.ledger_group_id','left')
             ->where('acnt_ledger.client_id',$this->Client_id)->order_by('id');
@@ -948,14 +955,17 @@ class Ajax extends CI_Controller
                 $this->excel->getActiveSheet()->getStyle("A1:B1")->getFont()->setBold( true );
                 $this->excel->getActiveSheet()->SetCellValue('A1', lang('Ledger'));
                 $this->excel->getActiveSheet()->SetCellValue('B1', lang('Group'));
+                $this->excel->getActiveSheet()->SetCellValue('C1', 'Opening Balance');
                 $row = 2;
                 foreach ($data as $data_row) {
                     $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->ledger_name);
                     $this->excel->getActiveSheet()->SetCellValue('B' . $row, strip_tags($data_row->group));
+                    $this->excel->getActiveSheet()->SetCellValue('B' . $row, strip_tags($data_row->opening_balance));
                     $row++;
                 }
                 $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(100);
                 $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(100);
+                $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(100);
                 $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
                 $filename = 'Ledgers_' . date('Y_m_d_H_i_s');
                 if ($pdf) {
@@ -995,7 +1005,7 @@ class Ajax extends CI_Controller
         }else{
             $edit_link = anchor(AUTHOR_URL.'ledger/edit?id=$1', '<i class="fa fa-edit"></i>');        
             $this->datatables
-            ->select('acnt_ledger.id as id,acnt_ledger.ledger_name,acnt_ledger_group.ledger_group_name as group')
+            ->select('acnt_ledger.id as id,acnt_ledger.ledger_name,acnt_ledger_group.ledger_group_name as group,acnt_ledger.opening_balance')
             ->from("acnt_ledger")
             ->join('acnt_ledger_group','acnt_ledger_group.id=acnt_ledger.ledger_group_id','left')
             ->where('acnt_ledger.client_id',$this->Client_id)->order_by('id');
