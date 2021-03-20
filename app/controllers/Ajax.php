@@ -115,7 +115,7 @@ class Ajax extends CI_Controller
                 <li>' . $delete_link . '</li>
             </ul>
             </div></div>';
-           $this->datatables->select("facility.id,facility.name,facility.type,({$this->db->dbprefix('facility')}.quantity + ifnull(sum({$this->db->dbprefix('allocation')}.alloted_quantity),0)) as total_stock,ifnull(sum({$this->db->dbprefix('allocation')}.alloted_quantity),0) as total_allocated,facility.quantity as available")->from("facility")
+           $this->datatables->select("facility.id as id,facility.name,facility.type,({$this->db->dbprefix('facility')}.quantity + ifnull(sum({$this->db->dbprefix('allocation')}.alloted_quantity),0)) as total_stock,ifnull(sum({$this->db->dbprefix('allocation')}.alloted_quantity),0) as total_allocated,facility.quantity as available")->from("facility")
             ->where('facility.client_id',$this->Client_id)
             ->join('allocation','allocation.item_id=facility.id','left')
             ->group_by('facility.id');
@@ -917,14 +917,15 @@ class Ajax extends CI_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor(AUTHOR_URL.'ledger/edit-group?id=$1', '<i class="fa fa-edit"></i>', 'data-toggle="modal" data-target="#myModal"');        
+            $edit_link = anchor(AUTHOR_URL.'ledger/edit-group?id=$1', '<i class="fa fa-edit"></i>', 'data-toggle="modal" data-target="#myModal"');
+           $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>Are you Sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'ledger/delete-group?id=$1' . "'>Yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-trash\"></i></a>";   
             $this->datatables
             ->select('acnt_ledger_group.id as id,acnt_ledger_group.ledger_group_name,parent.ledger_group_name as parent_group')
             ->from("acnt_ledger_group")
             ->join('acnt_ledger_group as parent','parent.id=acnt_ledger_group.parent_ledger_group_id','left')
             ->where('acnt_ledger_group.client_id',$this->Client_id);
             
-            $this->datatables->add_column("Actions", $edit_link, "id");
+            $this->datatables->add_column("Actions", $edit_link ." | ". $delete_link, "id");
             echo $this->datatables->generate();
         }
     }
@@ -960,12 +961,12 @@ class Ajax extends CI_Controller
                 foreach ($data as $data_row) {
                     $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->ledger_name);
                     $this->excel->getActiveSheet()->SetCellValue('B' . $row, strip_tags($data_row->group));
-                    $this->excel->getActiveSheet()->SetCellValue('B' . $row, strip_tags($data_row->opening_balance));
+                    $this->excel->getActiveSheet()->SetCellValue('C' . $row, strip_tags($data_row->opening_balance));
                     $row++;
                 }
-                $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(100);
-                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(100);
-                $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(100);
+                $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(20);
+                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(15);
+                $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(16);
                 $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
                 $filename = 'Ledgers_' . date('Y_m_d_H_i_s');
                 if ($pdf) {

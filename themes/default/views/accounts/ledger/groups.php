@@ -19,7 +19,7 @@
             "aoColumns": [{
                 "bSortable": false,
                 "mRender": checkbox
-            },null, null, {"bSortable":false}]
+            },null, null, {"bSortable":false,"sClass":"text-center"}]
             
         }).fnSetFilteringDelay().dtFilter([
             {column_number: 1, filter_default_label: "[Name]", filter_type: "text", data: []},

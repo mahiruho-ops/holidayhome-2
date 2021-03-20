@@ -33,7 +33,7 @@
                 <div class="col-sm-4">
                     <div class="form-group">
                         <label for="allotment_date">Date</label>
-                        <?=form_input('allotment_date',set_value('allotment_date'),'class="form-control date" required id="allotment_date"')?>
+                        <?=form_input('allotment_date',set_value('allotment_date'),'class="form-control date-no-future" required id="allotment_date"')?>
                     </div>
                 </div>
                 <div class="col-sm-4">

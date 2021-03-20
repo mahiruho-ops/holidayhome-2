@@ -102,6 +102,44 @@ class Ledger extends MY_Controller
             $this->load->view($this->theme . 'accounts/ledger/edit_group', $this->data);
         }
     }
+
+    public function delete_group()
+    {
+        $id = $this->input->get_post('id');
+        $ledger = $this->Ledger_model->getLedgerGroup($id);
+        $ledgersInGroup = $this->Ledger_model->getLedgerByGroup($id);
+        $deletable = false;
+        if(count($ledgersInGroup) == 0)
+        {
+            if(count($this->Ledger_model->getSubLedgerGroups($id)) == 0)
+            {
+                $deletable = true;
+            }
+            else
+            {
+                $this->session->set_flashdata("message","This group has some child group, can't be deleted.");  
+            }
+        }
+        else{
+            $this->session->set_flashdata("message","This group has some ledgers, can't be deleted.");  
+        }
+        if($deletable)
+        {
+            if($this->db->delete('acnt_ledger_group',array('id'=>$id)))
+            {
+                $this->session->set_flashdata("message","Ledger group deleted successfully.");
+             
+            }
+            else
+            {
+                $this->session->set_flashdata("message","Something went wrong.");
+            }
+        }
+        else{
+
+        }
+       redirect('admin/ledger/groups');
+    }
     public function index(){
         
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
@@ -187,5 +225,9 @@ class Ledger extends MY_Controller
             $meta = array('page_title' => $ledger->ledger_name, 'bc' => $bc);
             $this->page_construct('accounts/ledger/edit', $meta, $this->data);
         }
+
+
     }
+
+    
 }

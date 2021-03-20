@@ -16,7 +16,7 @@
                 </p>
                 <div class="col-sm-4">
                   <div class="form-group">
-                    <label for="facility_name">Facility Name</label>
+                    <label for="facility_name">Name</label>
                     <input type="text" name="facility_name" id="facility_name" class="form-control" value="<?=set_value('facility_name')?>" placeholder="Facility Name" required>
                   </div>
                 </div>
@@ -28,7 +28,7 @@
                 </div>  -->
                 <div class="col-sm-4">
                   <div class="form-group">
-                    <label for="facility_type">Facitlity Type</label>
+                    <label for="facility_type">Type</label>
                         <select name="facility_type" id="facility_type" class="form-control" placeholder="Select Type" required>
                             <option value="">Select Type</option>
                             <option value="Service" >Service</option>
@@ -39,7 +39,7 @@
                 </div>
                 <div class="col-sm-4">
                   <div class="form-group">
-                    <label for="facility_description">Facility Description </label>
+                    <label for="facility_description">Description </label>
                     <input type="text" name="facility_description" id="facility_description" class="form-control text-right" value="<?=set_value('facility_description')?>" >
                   </div>
                 </div> 

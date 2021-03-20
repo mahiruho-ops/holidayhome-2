@@ -16,7 +16,7 @@
       <div class="row">
           <div class="col-sm-4">
             <div class="form-group">
-              <label for="facility_name">Item Name</label>
+              <label for="facility_name">Name</label>
               <input type="text" name="facility_name" id="facility_name" class="form-control" value="<?=set_value('facility_name',$sel_facility->name)?>" required>
             </div>
           </div>

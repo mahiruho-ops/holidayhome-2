@@ -96,6 +96,7 @@ class MY_Controller extends CI_Controller
                 'promotional_magazine' => 'Promotional Magazine',
                 'others' => 'Others',
             );
+            // var_dump($this->data['dp_lang']);die();
         }
 
     }

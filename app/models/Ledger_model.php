@@ -106,5 +106,10 @@ class Ledger_model extends CI_Model
         }
         $q = $this->db->get();
         return $q->result();
-    }    
+    }  
+
+    public function getLedgerByGroup($group_id)
+    {
+        return $this->db->get_where('acnt_ledger',array('ledger_group_id'=>$group_id))->result();
+    }  
 }
