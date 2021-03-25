@@ -431,6 +431,40 @@ $(document).ready(function() {
             }
         }
     });
+
+    $('.ledger_search').select2({
+        minimumInputLength: 2,
+       // multiple:true,
+        initSelection: function (element, callback) {
+            $.ajax({
+                type: "get", async: false,
+                url: site.base_url+"ajax/getLedger/" + $(element).val(),
+                dataType: "json",
+                success: function (data) {
+                    callback(data);
+                }
+            });
+        },
+        ajax: {
+            url: site.base_url+"ajax/ledger_suggestion",
+            dataType: 'json',
+            quietMillis: 15,
+            data: function (term, page) {
+                return {
+                    term: term,
+                    limit: 10
+                };
+            },
+            results: function (data, page) {
+                console.log(data);
+                if(data.length != 0) {
+                    return { results: data };
+                } else {
+                    return { results: [{id: 0, text: 'No Match Found'}]};
+                }
+            }
+        }
+    });
   
     $('.input-tip').tooltip({placement: 'top', html: true, trigger: 'hover focus', container: 'body',
         title: function() {
@@ -1058,7 +1092,7 @@ function formatMoney(x, symbol) {
             ''+formatSA(parseFloat(x).toFixed(site.settings.decimals)) +
             (site.settings.display_symbol == 2 ? site.settings.symbol : '');
     }
-    var fmoney = accounting.formatMoney(x, symbol, site.settings.decimals, site.settings.thousands_sep == 0 ? ' ' : site.settings.thousands_sep, site.settings.decimals_sep, "%s%v");
+    var fmoney = accounting.formatMoney(x, "", site.settings.decimals, site.settings.thousands_sep == 0 ? ' ' : site.settings.thousands_sep, site.settings.decimals_sep, "%s%v");
     return (site.settings.display_symbol == 1 ? site.settings.symbol : '') +
         fmoney +
         (site.settings.display_symbol == 2 ? site.settings.symbol : '');
@@ -1709,6 +1743,11 @@ $(document).on("click",".reset",function(){
       }  
     });  
   }
+
+function convertToNumber(x)
+{
+    return isNaN(x) || x=="" ? 0  : parseFloat(x);
+}
 
 
 // $('input').attr('placeholder','');

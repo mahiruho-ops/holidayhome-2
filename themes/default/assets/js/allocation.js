@@ -20,11 +20,11 @@ $(document).ready(function(){
             autoFocus: false,
             delay: 250,
             response: function (event, ui) {
-                if ($(this).val().length >= 16 && ui.content[0].id == 0) {
-                    //audio_error.play();
-                    // bootbox.alert('No matching result found! Product might be out of stock in the selected warehouse.', function () {
-                    //     $('#add_item').focus();
-                    // });
+                if (ui.content.length == 0) {
+                    audio_error.play();
+                    bootbox.alert('No matching result found!', function () {
+                        $('#add_item').focus();
+                    });
                     $(this).removeClass('ui-autocomplete-loading');
                     $(this).val('');
                 }
@@ -124,7 +124,4 @@ $(document).ready(function(){
        
     }
 
-    function convertToNumber(x)
-    {
-        return isNaN(x) || x=="" ? 0  : parseFloat(x);
-    }
+  

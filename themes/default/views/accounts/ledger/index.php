@@ -19,12 +19,13 @@
             "aoColumns": [{
                 "bSortable": false,
                 "mRender": checkbox
-            },null, null,null, {"bSortable":false}]
+            },null, null,{mRender:formatMoney,'sClass':"text-right"},{mRender:formatMoney,'sClass':"text-right"}, {"bSortable":false, 'sClass':'text-center'}]
             
         }).fnSetFilteringDelay().dtFilter([
             {column_number: 1, filter_default_label: "[Name]", filter_type: "text", data: []},
             {column_number: 2, filter_default_label: "[Parent]", filter_type: "text", data: []},
-            {column_number: 3, filter_default_label: "[Opening Balance]", filter_type: "text", data: []}
+            {column_number: 3, filter_default_label: "[Opening Balance]", filter_type: "text", data: []},
+            {column_number: 4, filter_default_label: "[Current Balance]", filter_type: "text", data: []}
         ], "footer");
     });
 </script>
@@ -63,17 +64,19 @@
                             <th class="col-xs-2">Name</th>
                             <th class="col-xs-6">Group</th>
                             <th class="col-xs-2">Opening Balance</th>
+                            <th class="col-xs-2">Current Balance</th>
                             <th style="width:80px;" class="col-xs-2"><?php echo lang('actions'); ?></th>
                         </tr>
                         </thead>
                         <tbody>
                         <tr>
-                            <td colspan="5" class="dataTables_empty"><?= lang('loading_data_from_server') ?></td>
+                            <td colspan="6" class="dataTables_empty"><?= lang('loading_data_from_server') ?></td>
                             
                         </tr>
                         </tbody>
                         <tfoot class="dtFilter">
                         <tr class="active">
+                            <th></th>
                             <th></th>
                             <th></th>
                             <th></th>

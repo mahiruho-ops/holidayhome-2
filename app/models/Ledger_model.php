@@ -112,4 +112,33 @@ class Ledger_model extends CI_Model
     {
         return $this->db->get_where('acnt_ledger',array('ledger_group_id'=>$group_id))->result();
     }  
+
+    public function searchLedger($term,$limit=10,$exclude=null)
+    {
+        $this->db->select("*,concat(ledger_name,' (Cur Bal: ',closing_balance,')') as text,concat(ledger_name,' (Curr. bal. - ',closing_balance,')') as label")
+        
+        ->like('ledger_name',$term);
+
+        if(!empty($exclude))
+        {
+            if(is_array($exclude) && count($exclude) > 0)
+            {
+                $this->db->where_not_in('id',$exclude);
+            }
+            else{
+                $this->db->where('id !=',$exclude);
+            }
+        }
+
+        return $this->db->get('acnt_ledger',$limit)->result_array();
+    }
+
+    public function getLedgerTransaction($ledger_id)
+    {
+        $q = $this->db->where('debit_ledger',$ledger_id)
+        ->or_where('credit_ledger',$ledger_id)
+        ->order_by('id')
+        ->get('acnt_trasaction_record');
+        return $q->result();
+    }
 }

@@ -160,6 +160,7 @@ class Ledger extends MY_Controller
                 'ledger_name'       => $this->input->post('ledger_name'),
                 'ledger_group_id'   => $this->input->post('ledger_group_id'),
                 'opening_balance'   => $this->input->post('opening_balance'),
+                'closing_balance'   => $this->input->post('opening_balance'),
                 'client_id'         => $this->Client_id,
                 'created_by'        => $this->session->userdata('user_id') ,
                 'created_on'        => date('Y-m-d H:i:s'), 
@@ -227,6 +228,23 @@ class Ledger extends MY_Controller
         }
 
 
+    }
+
+    public function view()
+    {
+        $id = $this->input->get_post('id');
+        $ledger = $this->Ledger_model->getLedger($id);
+        if(!$ledger)
+        {
+            $this->session->set_flashdata("error","Ledger not found!");
+            redirect($_SERVER["HTTP_REFERER"]);
+        }
+        $this->data['records'] = $this->Ledger_model->getLedgerTransaction($id);
+        $this->data['ledger'] = $ledger;
+        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => base_url('admin/ledger'), 'page' => 'Ledgers'),array('link'=>'#','page'=>$ledger->ledger_name));
+        $meta = array('page_title' => $ledger->ledger_name, 'bc' => $bc);
+        $this->page_construct('accounts/ledger/view', $meta, $this->data);
     }
 
     

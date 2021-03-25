@@ -65,6 +65,11 @@ $s2_file_date = $this->parser->parse_string($s2_lang_file, $s2_data, true);
     <script type="text/javascript" src="<?= $assets ?>js/allocation.js"></script>
     <?php
     }
+    if($m == 'vouchers' && $v == 'journal'){
+    ?>
+    <script type="text/javascript" src="<?= $assets ?>js/journal-voucher.js"></script>
+    <?php
+    }
 ?>
 
 <script type="text/javascript" charset="UTF-8">var r_u_sure = "<?=lang('r_u_sure')?>";

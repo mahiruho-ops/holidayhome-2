@@ -16,6 +16,7 @@ class Ajax extends CI_Controller
         $this->load->library('datatables');
         $this->load->model('Site');
         $this->load->model('Auth_model');
+         $this->load->model('Ledger_model');
         $this->Client_id = $this->helper->decrypt_sha1($this->session->userdata('client_id'));
 	}
 //  Start Facility  //
@@ -933,7 +934,7 @@ class Ajax extends CI_Controller
         if($pdf || $xls)
         {
             $this->db
-            ->select('acnt_ledger.id,acnt_ledger.ledger_name,acnt_ledger_group.ledger_group_name as group,acnt_ledger.opening_balance')
+            ->select('acnt_ledger.id,acnt_ledger.ledger_name,acnt_ledger_group.ledger_group_name as group,acnt_ledger.opening_balance,acnt_ledger.closing_balance')
             ->from("acnt_ledger")
             ->join('acnt_ledger_group','acnt_ledger_group.id=acnt_ledger.ledger_group_id','left')
             ->where('acnt_ledger.client_id',$this->Client_id)->order_by('id');
@@ -957,16 +958,19 @@ class Ajax extends CI_Controller
                 $this->excel->getActiveSheet()->SetCellValue('A1', lang('Ledger'));
                 $this->excel->getActiveSheet()->SetCellValue('B1', lang('Group'));
                 $this->excel->getActiveSheet()->SetCellValue('C1', 'Opening Balance');
+                $this->excel->getActiveSheet()->SetCellValue('D1', 'Current Balance');
                 $row = 2;
                 foreach ($data as $data_row) {
                     $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->ledger_name);
                     $this->excel->getActiveSheet()->SetCellValue('B' . $row, strip_tags($data_row->group));
                     $this->excel->getActiveSheet()->SetCellValue('C' . $row, strip_tags($data_row->opening_balance));
+                    $this->excel->getActiveSheet()->SetCellValue('D' . $row, strip_tags($data_row->closing_balance));
                     $row++;
                 }
                 $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(20);
                 $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(15);
                 $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(16);
+                $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(16);
                 $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
                 $filename = 'Ledgers_' . date('Y_m_d_H_i_s');
                 if ($pdf) {
@@ -1004,9 +1008,9 @@ class Ajax extends CI_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor(AUTHOR_URL.'ledger/edit?id=$1', '<i class="fa fa-edit"></i>');        
+            $edit_link = anchor(AUTHOR_URL.'ledger/edit?id=$1', '<i class="fa fa-edit"></i>') . " | " . anchor(AUTHOR_URL.'ledger/view?id=$1', '<i class="fa fa-eye"></i>');        
             $this->datatables
-            ->select('acnt_ledger.id as id,acnt_ledger.ledger_name,acnt_ledger_group.ledger_group_name as group,acnt_ledger.opening_balance')
+            ->select('acnt_ledger.id as id,acnt_ledger.ledger_name,acnt_ledger_group.ledger_group_name as group,acnt_ledger.opening_balance,acnt_ledger.closing_balance')
             ->from("acnt_ledger")
             ->join('acnt_ledger_group','acnt_ledger_group.id=acnt_ledger.ledger_group_id','left')
             ->where('acnt_ledger.client_id',$this->Client_id)->order_by('id');
@@ -1835,6 +1839,22 @@ public function fb_login(){
         }
 
         echo json_encode($result);
+    }
+
+    public function ledger_suggestion()
+    {
+        $term = $this->input->get('term');
+        $limit = $this->input->get('limit');
+        $exclude = $this->input->get('exclude');
+        //var_dump($term,$limit);die();
+        $ledgers = $this->Ledger_model->searchLedger($term,$limit,$exclude);
+        echo json_encode($ledgers);
+    }
+
+    public function getLedger($id)
+    {
+        $ledger = $this->Ledger_model->getLedger($id);
+        echo json_encode(array('id'=>$ledger->id,'text'=>$ledger->ledger_name . " (Cur Bal: " . $ledger->closing_balance . ")"));
     }
     
     

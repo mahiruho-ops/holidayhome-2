@@ -1,0 +1,66 @@
+<?php
+
+defined('BASEPATH') OR exit('No direct script access allowed');
+
+class Vouchers extends MY_Controller
+{
+	function __construct()
+	{
+		parent :: __construct();
+		if ( ! $this->loggedIn) {
+            redirect('admin/login');
+		}
+        $this->load->library('form_validation');
+        $this->load->model('Ledger_model');
+        $this->load->model('Voucher_model');
+        // $this->check_permission();
+	}
+
+	public function journal()
+	{
+		$this->form_validation->set_rules('credit_ledger', 'Credit ledger', 'required');
+        $this->form_validation->set_rules('txn_date','Date', 'required');
+        
+        $this->form_validation->set_rules('item[]','Items', 'required',array('required'=>'Please add some items into list.'));
+        if($this->form_validation->run() === true)
+        { 
+            // var_dump($this->input->post());die();
+
+            $data = array(
+                'txn_date'     => $this->sma->toDbDate($this->input->post('txn_date')),
+                'voucher_no'        => $this->site->getReference('journal'),
+                'reference_no'      => $this->input->post('reference_no'),
+                'ledger_id'         => $this->input->post('credit_ledger'),
+                'total_amount'        => $this->input->post('total_amount'),
+                'narration'         => $this->input->post('narration'),
+                'voucher_type'		=> 'journal',
+                'client_id'         => $this->Client_id,
+                'created_by'        => $this->session->userdata('user_id') ,
+                'created_on'        => date('Y-m-d H:i:s'), 
+                'updated_on'        => date('Y-m-d H:i:s'), 
+                'updated_by'         => $this->session->userdata('user_id') ,
+            );
+            $entries = array();
+            foreach ($this->input->post('item') as $item) {
+                $entries[] = array(
+                    'debit_ledger' => $item['id'],
+                    'credit_ledger'=> $this->input->post('credit_ledger'),
+                    'amount'=>$item['amount'],
+                    'client_id'=> $this->Client_id,
+                    'txn_date'     => $this->sma->toDbDate($this->input->post('txn_date')),
+                );
+            }
+            //var_dump($purchase_data,$purchase_items);die();
+        }	
+        if($this->form_validation->run() === true && $this->Voucher_model->addJournal($data,$entries))
+        {
+            $this->session->set_flashdata("message","Journal voucher added successfully");
+            redirect('admin/purchases');
+        }
+        
+		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => base_url('admin/vouchers'), 'page' => "Vouchers"),array('link'=>'#','page'=>"New Journal Voucher"));
+        $meta = array('page_title' => 'New Journal Voucher', 'bc' => $bc);
+        $this->page_construct('accounts/vouchers/journal', $meta, $this->data);
+	}
+}
