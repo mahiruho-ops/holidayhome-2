@@ -436,14 +436,16 @@ $(document).ready(function() {
         minimumInputLength: 2,
        // multiple:true,
         initSelection: function (element, callback) {
-            $.ajax({
-                type: "get", async: false,
-                url: site.base_url+"ajax/getLedger/" + $(element).val(),
-                dataType: "json",
-                success: function (data) {
-                    callback(data);
-                }
-            });
+            if($(element).val() != ""){
+                $.ajax({
+                    type: "get", async: false,
+                    url: site.base_url+"ajax/getLedger/" + $(element).val(),
+                    dataType: "json",
+                    success: function (data) {
+                        callback(data);
+                    }
+                });
+            }
         },
         ajax: {
             url: site.base_url+"ajax/ledger_suggestion",

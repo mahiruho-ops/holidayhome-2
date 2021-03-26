@@ -55,7 +55,7 @@ class Vouchers extends MY_Controller
         if($this->form_validation->run() === true && $this->Voucher_model->addJournal($data,$entries))
         {
             $this->session->set_flashdata("message","Journal voucher added successfully");
-            redirect('admin/purchases');
+            redirect('admin/vouchers/journal');
         }
         
 		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
