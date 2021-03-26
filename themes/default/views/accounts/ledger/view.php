@@ -18,6 +18,26 @@
                 </p>
             </div>
         </div>
+        <form method="GET">
+        <?php
+            echo form_hidden('id',$ledger->id);
+            echo form_input(array("name"=>"rf","class"=>"ledger-daterange-startdate","value"=>set_value_get("record_from"),"type"=>"hidden"));
+            echo form_input(array("name"=>"rt","class"=>"ledger-daterange-enddate","value"=>set_value_get("record_to"),"type"=>"hidden"));
+            $default_daterange =  date($this->dateFormats['php_sdate'],strtotime("-1 months")) .' - ' . date($this->dateFormats['php_sdate']);
+            //var_dump($this->dateFormats['php_sdate'],$default_daterange);
+        ?>
+        <div class="form-horizontal">
+    <div class="form-group">
+       
+        <div class="col-sm-4 col-lg-3">
+            <input type="text" class="form-control ledgerDaterange" name="daterange" value="<?=set_value_get('daterange',$default_daterange)?>" id="daterange"/>
+        </div>
+        <div class="col-sm-2">
+            <input type="submit" class="btn btn-primary" value="Go"/>
+        </div>
+    </div>
+</div>
+</form>
         <?php
         if(count($records) > 0)
         {
@@ -69,6 +89,12 @@
                 </tfoot>
             </table>
         </div>
+        <?php
+        }
+        else
+        {
+        ?>
+        <p>No records found for this date range.</p>
         <?php
         }
         ?>

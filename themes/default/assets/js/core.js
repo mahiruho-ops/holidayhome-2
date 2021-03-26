@@ -868,6 +868,35 @@ $(document).ready(function(){
         }
     });
 
+    var ledgerStartDate = $(".ledger-daterange-startdate");
+    var ledgerEndDate = $(".ledger-daterange-enddate");
+    if(ledgerStartDate && ledgerStartDate.length !=0)
+    {
+        if(ledgerStartDate.val() == undefined || ledgerStartDate.val() == "")
+        {
+            ledgerStartDate.val(moment().add('months', -1).format("YYYY-MM-DD"));
+            ledgerEndDate.val(moment().format("YYYY-MM-DD"));
+        }
+    }
+    $('.ledgerDaterange').daterangepicker({
+        "autoApply": true,
+        //"minDate":moment().format("ddd, DD MMM, YYYY"),
+        "locale": {
+            "format": "ddd, DD MMM, YYYY"
+        },
+        "maxSpan": {
+            "months": 1
+        },
+        // "startDate": moment().format("ddd, DD MMM, YYYY"),
+        // "endDate": moment().add('days', 1).format("ddd, DD MMM, YYYY")
+    }, function(start, end, label) {
+        if(ledgerStartDate && ledgerStartDate.length !=0)
+        {
+            ledgerStartDate.val(start.format('YYYY-MM-DD'));
+            ledgerEndDate.val(end.format('YYYY-MM-DD'));
+        }
+    });
+
     $('.locationAutoComplete').autocomplete({
         method : 'POST',
         source: site.base_url + "ajax/searchLocationOrHotel",

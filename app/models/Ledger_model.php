@@ -133,12 +133,17 @@ class Ledger_model extends CI_Model
         return $this->db->get('acnt_ledger',$limit)->result_array();
     }
 
-    public function getLedgerTransaction($ledger_id)
+    public function getLedgerTransaction($ledger_id,$fromDate,$toDate)
     {
-        $q = $this->db->where('debit_ledger',$ledger_id)
-        ->or_where('credit_ledger',$ledger_id)
-        ->order_by('id')
-        ->get('acnt_trasaction_record');
+        $this->db->group_start();
+        $this->db->where('debit_ledger',$ledger_id)
+        ->or_where('credit_ledger',$ledger_id);
+        $this->db->group_end();
+        $this->db->order_by('id')
+        ->where("txn_date between '$fromDate' and '$toDate'");
+        $q = $this->db->get('acnt_trasaction_record');
+
+        //echo $this->db->last_query();
         return $q->result();
     }
 }

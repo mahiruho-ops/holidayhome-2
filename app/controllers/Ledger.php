@@ -232,6 +232,7 @@ class Ledger extends MY_Controller
 
     public function view()
     {
+        //var_dump($this->input->get());
         $id = $this->input->get_post('id');
         $ledger = $this->Ledger_model->getLedger($id);
         if(!$ledger)
@@ -239,7 +240,16 @@ class Ledger extends MY_Controller
             $this->session->set_flashdata("error","Ledger not found!");
             redirect($_SERVER["HTTP_REFERER"]);
         }
-        $this->data['records'] = $this->Ledger_model->getLedgerTransaction($id);
+        $fromDate = $this->input->get('rf');
+        $toDate = $this->input->get('rt');
+        if(empty($fromDate))
+        {
+            $fromDate = date('Y-m-d',strtotime("-1 months"));
+            $toDate = date('Y-m-d');
+
+        }
+       // var_dump($fromDate,$toDate);die();
+        $this->data['records'] = $this->Ledger_model->getLedgerTransaction($id,$fromDate,$toDate);
         $this->data['ledger'] = $ledger;
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
         $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => base_url('admin/ledger'), 'page' => 'Ledgers'),array('link'=>'#','page'=>$ledger->ledger_name));
