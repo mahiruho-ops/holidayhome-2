@@ -160,7 +160,9 @@ class Ledger extends MY_Controller
                 'ledger_name'       => $this->input->post('ledger_name'),
                 'ledger_group_id'   => $this->input->post('ledger_group_id'),
                 'opening_balance'   => $this->input->post('opening_balance'),
+                'opening_balance_date' => $this->sma->toDbDate($this->input->post('opening_balance_date')),
                 'closing_balance'   => $this->input->post('opening_balance'),
+                'description'   => $this->input->post('description'),
                 'client_id'         => $this->Client_id,
                 'created_by'        => $this->session->userdata('user_id') ,
                 'created_on'        => date('Y-m-d H:i:s'), 
@@ -206,6 +208,8 @@ class Ledger extends MY_Controller
                 'ledger_name'       => $this->input->post('ledger_name'),
                 'ledger_group_id'   => $this->input->post('ledger_group_id'),
                 'opening_balance'   => $this->input->post('opening_balance'),
+                'opening_balance_date' => $this->sma->toDbDate($this->input->post('opening_balance_date')),
+                'description'   => $this->input->post('description'),
                 'updated_on'        => date('Y-m-d H:i:s'), 
                 'updated_by'        => $this->session->userdata('user_id') ,
             );

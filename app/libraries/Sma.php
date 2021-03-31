@@ -155,10 +155,10 @@ class Sma
     public function hrsd($sdate)
     {
         //var_dump($this->dateFormats['php_sdate'],strtotime($sdate));die();
-        if ($sdate) {
+        if ($sdate && $sdate != '0000-00-00') {
             return date($this->dateFormats['php_sdate'], strtotime($sdate));
         } else {
-            return '0000-00-00';
+            return '';
         }
     }
 

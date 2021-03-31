@@ -37,10 +37,30 @@
                         </select>
                   </div>
                 </div>
+                <div class="clearfix"></div>
                 <div class="col-sm-4">
+                    <div class="form-group">
+                        <label for="opening_quantity">Opening quantity</label>
+                        <?=form_input('opening_quantity',set_value('opening_quantity'),'class="form-control" id="opening_quantity" required')?>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label for="opening_quantity_value">Opening quantity value</label>
+                        <?=form_input('opening_quantity_value',set_value('opening_quantity_value'),'class="form-control" id="opening_quantity_value" required')?>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label for="opening_quantity_date">Date</label>
+                        <?=form_input('opening_quantity_date',set_value('opening_quantity_date'),'class="form-control date-no-future" required id="opening_quantity_date" readonly')?>
+                    </div>
+                </div>
+                <div class="col-sm-12">
                   <div class="form-group">
                     <label for="facility_description">Description </label>
-                    <input type="text" name="facility_description" id="facility_description" class="form-control text-right" value="<?=set_value('facility_description')?>" >
+                    <textarea name="facility_description" id="facility_description" class="form-control skip" rows="4"><?=set_value('facility_description')?></textarea>
+                    
                   </div>
                 </div> 
                 <div class="col-lg-12">

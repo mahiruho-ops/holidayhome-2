@@ -29,8 +29,8 @@
         <div class="form-horizontal">
     <div class="form-group">
        
-        <div class="col-sm-4 col-lg-3">
-            <input type="text" class="form-control ledgerDaterange" name="daterange" value="<?=set_value_get('daterange',$default_daterange)?>" id="daterange"/>
+        <div class="col-sm-6 col-lg-4">
+            <input type="text" class="form-control ledgerDaterange" name="daterange" value="<?=set_value_get('daterange',$default_daterange)?>" id="daterange" readonly/>
         </div>
         <div class="col-sm-2">
             <input type="submit" class="btn btn-primary" value="Go"/>

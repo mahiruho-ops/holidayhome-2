@@ -234,8 +234,8 @@ class Ajax extends CI_Controller
             </div></div>';
            $this->datatables->select("id,allotment_date,reference_no,total_allocation,total_discard")->from("allocation_master")
             ->where('hotel_id',$this->input->post('hotel_id'));
-            $this->datatables->add_column("Actions", $view_link, "encrypt_sha1(id)");
-            // $this->datatables->add_column("Actions", $action, "encrypt_sha1(booking.id)");
+            $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)");
+            //$this->datatables->add_column("Actions", $action, "encrypt_sha1(booking.id)");
             echo $this->datatables->generate();
         }
     }
@@ -705,7 +705,7 @@ class Ajax extends CI_Controller
                 $arr=explode(',',$this->input->get('sel_val'));
                 $this->datatables->where_in('booking.id',$arr);
             }
-            $this->datatables->add_column("Actions", $view_link, "encrypt_sha1(bookingid)");
+            $this->datatables->add_column("Actions", $action, "encrypt_sha1(bookingid)");
             echo $this->datatables->generate();
             // echo "</br>".$this->db->last_query();
             // $result = $this->datatables->get()->result();
@@ -835,13 +835,20 @@ class Ajax extends CI_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor(AUTHOR_URL.'amenities/edit?id=$1', '<i class="fa fa-edit"></i>', 'data-toggle="modal" data-target="#myModal"');        
+            $edit_link = anchor(AUTHOR_URL.'amenities/edit?id=$1', '<i class="fa fa-edit"></i> Edit', 'data-toggle="modal" data-target="#myModal"'); 
+            $action = '<div class="text-center"><div class="btn-group text-left">'
+            . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action<span class="caret"></span></button>
+            <ul class="dropdown-menu pull-right" role="menu">
+                <li>' . $edit_link . '</li>
+                
+            </ul>
+            </div></div>';       
             $this->datatables
             ->select('id,amenity_name,description')
             ->from("amenities")
             ->where('client_id',$this->Client_id)
             ->order_by('id');
-            $this->datatables->add_column("Actions", $edit_link, "encrypt_sha1(id)");
+            $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)");
             echo $this->datatables->generate();
         }
     }
@@ -918,15 +925,22 @@ class Ajax extends CI_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor(AUTHOR_URL.'ledger/edit-group?id=$1', '<i class="fa fa-edit"></i>', 'data-toggle="modal" data-target="#myModal"');
-           $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>Are you Sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'ledger/delete-group?id=$1' . "'>Yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-trash\"></i></a>";   
+            $edit_link = anchor(AUTHOR_URL.'ledger/edit-group?id=$1', '<i class="fa fa-edit"></i> Edit', 'data-toggle="modal" data-target="#myModal"');
+           $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>Are you Sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'ledger/delete-group?id=$1' . "'>Yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-trash\"></i> Delete</a>";  
+           $action = '<div class="text-center"><div class="btn-group text-left">'
+            . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action<span class="caret"></span></button>
+            <ul class="dropdown-menu pull-right" role="menu">
+                <li>' . $edit_link . '</li>
+                <li>' . $delete_link . '</li>
+            </ul>
+            </div></div>'; 
             $this->datatables
             ->select('acnt_ledger_group.id as id,acnt_ledger_group.ledger_group_name,parent.ledger_group_name as parent_group')
             ->from("acnt_ledger_group")
             ->join('acnt_ledger_group as parent','parent.id=acnt_ledger_group.parent_ledger_group_id','left')
             ->where('acnt_ledger_group.client_id',$this->Client_id);
             
-            $this->datatables->add_column("Actions", $edit_link ." | ". $delete_link, "id");
+            $this->datatables->add_column("Actions", $action, "id");
             echo $this->datatables->generate();
         }
     }
@@ -934,7 +948,7 @@ class Ajax extends CI_Controller
         if($pdf || $xls)
         {
             $this->db
-            ->select('acnt_ledger.id,acnt_ledger.ledger_name,acnt_ledger_group.ledger_group_name as group,acnt_ledger.opening_balance,acnt_ledger.closing_balance')
+            ->select('acnt_ledger.id,acnt_ledger.ledger_name,acnt_ledger_group.ledger_group_name as group,acnt_ledger.opening_balance,acnt_ledger.opening_balance_date,acnt_ledger.closing_balance,acnt_ledger.description')
             ->from("acnt_ledger")
             ->join('acnt_ledger_group','acnt_ledger_group.id=acnt_ledger.ledger_group_id','left')
             ->where('acnt_ledger.client_id',$this->Client_id)->order_by('id');
@@ -958,19 +972,25 @@ class Ajax extends CI_Controller
                 $this->excel->getActiveSheet()->SetCellValue('A1', lang('Ledger'));
                 $this->excel->getActiveSheet()->SetCellValue('B1', lang('Group'));
                 $this->excel->getActiveSheet()->SetCellValue('C1', 'Opening Balance');
-                $this->excel->getActiveSheet()->SetCellValue('D1', 'Current Balance');
+                $this->excel->getActiveSheet()->SetCellValue('D1', 'Opening Balance Date');
+                $this->excel->getActiveSheet()->SetCellValue('E1', 'Current Balance');
+                $this->excel->getActiveSheet()->SetCellValue('F1', 'Description');
                 $row = 2;
                 foreach ($data as $data_row) {
                     $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->ledger_name);
                     $this->excel->getActiveSheet()->SetCellValue('B' . $row, strip_tags($data_row->group));
                     $this->excel->getActiveSheet()->SetCellValue('C' . $row, strip_tags($data_row->opening_balance));
-                    $this->excel->getActiveSheet()->SetCellValue('D' . $row, strip_tags($data_row->closing_balance));
+                    $this->excel->getActiveSheet()->SetCellValue('D' . $row, strip_tags($data_row->opening_balance_date));
+                    $this->excel->getActiveSheet()->SetCellValue('E' . $row, strip_tags($data_row->closing_balance));
+                    $this->excel->getActiveSheet()->SetCellValue('F' . $row, strip_tags($data_row->description));
                     $row++;
                 }
                 $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(20);
                 $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(15);
                 $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(16);
                 $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(16);
+                $this->excel->getActiveSheet()->getColumnDimension('E')->setWidth(16);
+                $this->excel->getActiveSheet()->getColumnDimension('F')->setWidth(30);
                 $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
                 $filename = 'Ledgers_' . date('Y_m_d_H_i_s');
                 if ($pdf) {
@@ -1008,14 +1028,22 @@ class Ajax extends CI_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor(AUTHOR_URL.'ledger/edit?id=$1', '<i class="fa fa-edit"></i>') . " | " . anchor(AUTHOR_URL.'ledger/view?id=$1', '<i class="fa fa-eye"></i>');        
+            $edit_link = anchor(AUTHOR_URL.'ledger/edit?id=$1', '<i class="fa fa-edit"></i> Edit'); 
+            $view_link = anchor(AUTHOR_URL.'ledger/view?id=$1', '<i class="fa fa-eye"></i> View');
+            $action = '<div class="text-center"><div class="btn-group text-left">'
+            . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action<span class="caret"></span></button>
+            <ul class="dropdown-menu pull-right" role="menu">
+                <li>' . $edit_link . '</li>
+                <li>' . $view_link . '</li>
+            </ul>
+            </div></div>';       
             $this->datatables
-            ->select('acnt_ledger.id as id,acnt_ledger.ledger_name,acnt_ledger_group.ledger_group_name as group,acnt_ledger.opening_balance,acnt_ledger.closing_balance')
+            ->select('acnt_ledger.id as id,acnt_ledger.ledger_name,acnt_ledger_group.ledger_group_name as group,acnt_ledger.opening_balance,acnt_ledger.opening_balance_date,acnt_ledger.closing_balance')
             ->from("acnt_ledger")
             ->join('acnt_ledger_group','acnt_ledger_group.id=acnt_ledger.ledger_group_id','left')
             ->where('acnt_ledger.client_id',$this->Client_id)->order_by('id');
             
-            $this->datatables->add_column("Actions", $edit_link, "id");
+            $this->datatables->add_column("Actions", $action, "id");
             echo $this->datatables->generate();
         }
     }
@@ -1107,14 +1135,21 @@ class Ajax extends CI_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor(AUTHOR_URL.'purchases/edit?id=$1', '<i class="fa fa-edit"></i>');        
+            $edit_link = anchor(AUTHOR_URL.'purchases/edit?id=$1', '<i class="fa fa-edit"></i> Edit'); 
+            $action = '<div class="text-center"><div class="btn-group text-left">'
+            . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action<span class="caret"></span></button>
+            <ul class="dropdown-menu pull-right" role="menu">
+                <li>' . $edit_link . '</li>
+                
+            </ul>
+            </div></div>';       
             $this->datatables
             ->select('purchases.id as id,purchase_date,invoice_no,reference_no,acnt_ledger.ledger_name,total')
             ->from('purchases')
             ->join('acnt_ledger','purchases.ledger_id=acnt_ledger.id','left')
             ->where('purchases.client_id',$this->Client_id);
             
-            $this->datatables->add_column("Actions", $edit_link, "id");
+            $this->datatables->add_column("Actions", $action, "id");
             echo $this->datatables->generate();
         }
     }

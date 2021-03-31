@@ -884,9 +884,9 @@ $(document).ready(function(){
         "locale": {
             "format": "ddd, DD MMM, YYYY"
         },
-        "maxSpan": {
-            "months": 1
-        },
+        // "maxSpan": {
+        //     "months": 1
+        // },
         // "startDate": moment().format("ddd, DD MMM, YYYY"),
         // "endDate": moment().add('days', 1).format("ddd, DD MMM, YYYY")
     }, function(start, end, label) {
@@ -1055,7 +1055,7 @@ function fld(oObj) {
 }
 function jsdate(dt)
 {
-    if(dt != null)
+    if(dt != null && dt != '0000-00-00')
     {
         return moment(dt).format('ddd, D MMM, YYYY');
     }

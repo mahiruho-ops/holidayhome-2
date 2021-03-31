@@ -29,6 +29,18 @@
                         <?=form_input('opening_balance',set_value('opening_balance',$ledger->opening_balance),'class="form-control" id="opening_balance" required')?>
                     </div>
                 </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label for="opening_balance_date">Date</label>
+                        <?=form_input('opening_balance_date',set_value('opening_balance_date',$this->sma->hrsd($ledger->opening_balance_date)),'class="form-control date-no-future" required id="opening_balance_date" readonly')?>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea class="form-control skip" rows="4" name="description" id="description"><?=set_value('description',$ledger->description)?></textarea>
+                    </div>
+                </div>
       
                 <div class="col-lg-12">
                     <button type="submit" class="btn btn-primary">Submit</button>

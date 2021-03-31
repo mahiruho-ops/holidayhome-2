@@ -21,7 +21,7 @@
             <div class="col-sm-4">
                 <div class="form-group">
                     <label for="txn_date">Date</label>
-                    <?=form_input('txn_date',set_value('txn_date'),'class="form-control date-no-future" required id="txn_date"')?>
+                    <?=form_input('txn_date',set_value('txn_date'),'class="form-control date-no-future" required id="txn_date" readonly')?>
                 </div>
             </div>
             <div class="col-sm-4">
