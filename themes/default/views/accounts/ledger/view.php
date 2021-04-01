@@ -39,6 +39,7 @@
 </div>
 </form>
         <?php
+        //var_dump($records);
         if(count($records) > 0)
         {
             $total_debit=0;
@@ -48,10 +49,13 @@
             <table class="table table-bordered table-hover">
                 <thead>
                     <tr>
-                        <th>#</th>
+                        <th>Voucher No</th>
                         <th>Date</th>
+                        <th>Ledger</th>
+                        <th>Narration</th>
                         <th class="text-right">Debit</th>
                         <th class="text-right">Credit</th>
+                        <th class="text-right">Closing</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -59,22 +63,31 @@
                         foreach ($records as $key => $record) {     
                             $debit_amount = "";
                             $credit_amount = "";
+                            $ledger_name = "";
+                            $closing="";
                             if($record->debit_ledger == $ledger->id)
                             {
                                 $debit_amount = $this->sma->formatMoney($record->amount);
                                 $total_debit += $record->amount;
+                                $ledger_name = $record->credit_ledger_name;
+                                $closing = $this->sma->formatMoney($record->debit_closing);
                             }
                             else
                             {
                                 $credit_amount = $this->sma->formatMoney($record->amount);
                                 $total_credit += $record->amount;
+                                $ledger_name = $record->debit_ledger_name;
+                                $closing = $this->sma->formatMoney($record->credit_closing);
                             }
                             ?>
                             <tr>
-                                <td><?=$key+1?></td>
+                                <td><?=$record->voucher_no?></td>
                                 <td><?=$record->txn_date?></td>
+                                <td><?=$ledger_name?></td>
+                                <td><?=$record->narration?></td>
                                 <td class="text-right"><?=$debit_amount?></td>
-                                <td class="text-right"><?=$credit_amount?></td>    
+                                <td class="text-right"><?=$credit_amount?></td>  
+                                <td class="text-right"><?=$closing?></td>  
                             </tr>
                             <?php
                         }
@@ -82,9 +95,10 @@
                 </tbody>
                 <tfoot>
                     <tr>
-                        <td colspan="2" class="text-right">Total</td>
+                        <td colspan="4" class="text-right">Total</td>
                         <td class="text-right"><?=$this->sma->formatMoney($total_debit)?></td>
                         <td class="text-right"><?=$this->sma->formatMoney($total_credit)?></td>
+                        <td></td>
                     </tr>
                 </tfoot>
             </table>

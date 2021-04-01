@@ -14,7 +14,7 @@
                 <div class="col-sm-12">
                     <div class="form-group">
                         <label for="ledger_name">Ledger name</label>
-                        <?=form_input('ledger_name',set_value('ledger_name',$ledger->ledger_name),'class="form-control" maxlength="30" required id="ledger_name"')?>
+                        <?=form_input('ledger_name',set_value('ledger_name',$ledger->ledger_name),'class="form-control" maxlength="500" required id="ledger_name"')?>
                     </div>
                 </div>
                 <div class="col-sm-12">

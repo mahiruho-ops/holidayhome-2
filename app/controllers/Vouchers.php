@@ -48,6 +48,8 @@ class Vouchers extends MY_Controller
                     'amount'=>$item['amount'],
                     'client_id'=> $this->Client_id,
                     'txn_date'     => $this->sma->toDbDate($this->input->post('txn_date')),
+                    'voucher_no'	=> $data['voucher_no'],
+                    'narration'		=> $item['narration']
                 );
             }
             //var_dump($purchase_data,$purchase_items);die();

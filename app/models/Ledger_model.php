@@ -135,12 +135,15 @@ class Ledger_model extends CI_Model
 
     public function getLedgerTransaction($ledger_id,$fromDate,$toDate)
     {
+        $this->db->select('acnt_trasaction_record.*,debit.ledger_name as debit_ledger_name,credit.ledger_name as credit_ledger_name');
         $this->db->group_start();
         $this->db->where('debit_ledger',$ledger_id)
         ->or_where('credit_ledger',$ledger_id);
         $this->db->group_end();
-        $this->db->order_by('id')
-        ->where("txn_date between '$fromDate' and '$toDate'");
+        $this->db->order_by('acnt_trasaction_record.id')
+        ->where("txn_date between '$fromDate' and '$toDate'")
+        ->join('acnt_ledger as debit','debit.id=acnt_trasaction_record.debit_ledger')
+        ->join('acnt_ledger as credit','credit.id=acnt_trasaction_record.credit_ledger');
         $q = $this->db->get('acnt_trasaction_record');
 
         //echo $this->db->last_query();

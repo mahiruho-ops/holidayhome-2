@@ -42,9 +42,10 @@
             <table class="table table-bordered" id="debitLedgerTable">
                 <thead>
                     <tr>
-                        <th class="col-sm-8">Item</th>
+                        <th class="col-sm-6">Item</th>
                         
                         <th class="col-sm-2">Debit</th>
+                        <th class="col-sm-2">Narration</th>
                         <th class="col-xs-1" style="min-width:30px; width: -1px; text-align: center;"><i class="fa fa-times"></i></th>
                     </tr>
                 </thead>
@@ -60,6 +61,7 @@
                                 <strong><?=$value['name']?></strong></td>
                            
                             <td class="text-right"><div class="form-group"><input type="text" name="item[<?=$key?>][amount]" value="<?=$value['amount']?>" class="form-control text-right item_new_debit" ></div></td>
+                            <td><div class="form-group"><input type="text" name="item[<?=$key?>][narration]" value="<?=$value['narration']?>" class="form-control"></div></td>
                             
                             <td class="text-center"><button type="button" class="btn btn-sm remove_row"><i class="fa fa-times"></i></button></td>
                             </tr>
@@ -73,6 +75,7 @@
                     <tr>
                         <td class="text-right">Total</td>
                         <td colspan="1" class="text-right"><input type="hidden" name="total_amount" value="<?=set_value('total_amount','0')?>" class="form-control text-right"><strong id="total_amount"><?=$this->sma->formatMoney(set_value('total_amount',0)=='' ? 0 : set_value('total_amount',0))?></strong></td>
+                        <td></td>
                         <td></td>
                     </tr>
                     
