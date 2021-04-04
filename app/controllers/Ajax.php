@@ -1892,6 +1892,106 @@ public function fb_login(){
         echo json_encode(array('id'=>$ledger->id,'text'=>$ledger->ledger_name . " (Cur Bal: " . $ledger->closing_balance . ")"));
     }
     
+     public function get_vouchers($pdf=null,$xls=null){
+        if($pdf || $xls)
+        {
+            $this->db
+            ->select('txn_date,voucher_no,reference_no,total_amount,voucher_type,narration')
+            ->from('acnt_transaction')
+            ->where('client_id',$this->Client_id);
+            
+           
+            $data = $this->db->get()->result();
+            if(!empty($data)){
+                $this->excel->setActiveSheetIndex(0);
+                $this->excel->getActiveSheet()->setTitle(lang('Voucher List'));
+                if ($pdf) {
+                    $styleArray = array(
+                        'borders' => array(
+                            'allborders' => array(
+                                'style' => PHPExcel_Style_Border::BORDER_THIN
+                            )
+                        )
+                    );
+                    $this->excel->getDefaultStyle()->applyFromArray($styleArray);
+                }
+                $this->excel->getActiveSheet()->getStyle("A1:B1")->getFont()->setBold( true );
+                $this->excel->getActiveSheet()->SetCellValue('A1', 'Date');
+                $this->excel->getActiveSheet()->SetCellValue('B1', 'Voucher no');
+                $this->excel->getActiveSheet()->SetCellValue('C1', 'Reference no');
+                $this->excel->getActiveSheet()->SetCellValue('D1', 'Amount');
+                $this->excel->getActiveSheet()->SetCellValue('E1', 'Voucher Type');
+                $this->excel->getActiveSheet()->SetCellValue('F1', 'Narration');
+                $row = 2;
+                foreach ($data as $data_row) {
+                    $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->txn_date);
+                    $this->excel->getActiveSheet()->SetCellValue('B' . $row, strip_tags($data_row->voucher_no));
+                    $this->excel->getActiveSheet()->SetCellValue('C' . $row, strip_tags($data_row->reference_no));
+                    $this->excel->getActiveSheet()->SetCellValue('D' . $row, strip_tags($data_row->amount));
+                    $this->excel->getActiveSheet()->SetCellValue('E' . $row, strip_tags($data_row->voucher_type));
+                    $this->excel->getActiveSheet()->SetCellValue('F' . $row, strip_tags($data_row->narration));
+                    $row++;
+                }
+                $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(20);
+                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(15);
+                $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(16);
+                $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(16);
+                $this->excel->getActiveSheet()->getColumnDimension('E')->setWidth(16);
+                $this->excel->getActiveSheet()->getColumnDimension('F')->setWidth(30);
+                $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
+                $filename = 'Ledgers_' . date('Y_m_d_H_i_s');
+                if ($pdf) {
+                    error_reporting(E_STRICT);
+                    $this->excel->getDefaultStyle()->applyFromArray($styleArray);
+                    $this->excel->getActiveSheet()->getPageSetup()->setOrientation(PHPExcel_Worksheet_PageSetup::ORIENTATION_LANDSCAPE);
+                    require_once(APPPATH . "third_party" . DIRECTORY_SEPARATOR . "MPDF" . DIRECTORY_SEPARATOR . "mpdf.php");
+                    $rendererName = PHPExcel_Settings::PDF_RENDERER_MPDF;
+                    $rendererLibrary = 'MPDF';
+                    $rendererLibraryPath = APPPATH . 'third_party' . DIRECTORY_SEPARATOR . $rendererLibrary;
+                    if (!PHPExcel_Settings::setPdfRenderer($rendererName, $rendererLibraryPath)) {
+                        die('Please set the $rendererName: ' . $rendererName . ' and $rendererLibraryPath: ' . $rendererLibraryPath . ' values' .
+                            PHP_EOL . ' as appropriate for your directory structure');
+                    }
+                    header('Content-Type: application/pdf');
+                    header('Content-Disposition: attachment;filename="' . $filename . '.pdf"');
+                    header('Cache-Control: max-age=0');
+
+                    $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'PDF');
+                    $objWriter->save('php://output');
+                    exit();
+                }
+                if ($xls) {
+                    $this->excel->getActiveSheet()->getStyle('F2:F' . $row)->getAlignment()->setWrapText(true);
+                    ob_clean();
+                    header('Content-Type: application/vnd.ms-excel');
+                    header('Content-Disposition: attachment;filename="' . $filename . '.xls"');
+                    header('Cache-Control: max-age=0');
+                    ob_clean();
+                    $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'Excel5');
+                    $objWriter->save('php://output');
+                    exit();
+                }
+            }
+            $this->session->set_flashdata('error', lang('nothing_found'));
+            redirect($_SERVER["HTTP_REFERER"]);
+        }else{
+            
+            $view_link = anchor(AUTHOR_URL.'vouchers/view?id=$1', '<i class="fa fa-eye"></i> View');
+            $action = '<div class="text-center"><div class="btn-group text-left">'
+            . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action<span class="caret"></span></button>
+            <ul class="dropdown-menu pull-right" role="menu">
+            
+                <li>' . $view_link . '</li>
+            </ul>
+            </div></div>';       
+            $this->datatables
+            ->select('id,txn_date,voucher_no,reference_no,total_amount,voucher_type')
+            ->from('acnt_transaction')
+            ->where('client_id',$this->Client_id);
+            $this->datatables->add_column("Actions", $action, "id");
+            echo $this->datatables->generate();
+        }
+    }
     
 }
 ?>

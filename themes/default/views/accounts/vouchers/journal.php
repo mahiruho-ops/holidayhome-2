@@ -20,6 +20,18 @@
             </div>
             <div class="col-sm-4">
                 <div class="form-group">
+                    <label for="voucher_type">Type</label>
+                    <?php 
+                        $arr = array(
+                            'journal'=>'Journal',
+                            'payment'=>'Payment',
+                            'receipt'=>'Receipt'
+                        );
+                        echo form_dropdown('voucher_type',$arr,set_value('txn_date'),'class="form-control" required id="voucher_type"')?>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
                     <label for="txn_date">Date</label>
                     <?=form_input('txn_date',set_value('txn_date'),'class="form-control date-no-future" required id="txn_date" readonly')?>
                 </div>

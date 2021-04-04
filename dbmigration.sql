@@ -31,14 +31,14 @@ UPDATE `mcs_order_ref` SET `journal` = '1' WHERE `mcs_order_ref`.`id` = 1;
 
 INSERT INTO `mcs_menu` (`id`, `li_class_name`, `menu_name`, `icon_class`, `active`) VALUES (NULL, 'mm_vouchers', 'Voucher', 'fa fa-star', '1');
 
-INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, `submenu_name`, `status`, `page_type`, `menu_order`, `active`) VALUES (NULL, '17', 'vouchers_journal', 'vouchers/journal', 'fa fa-plus-circle', 'New Journal Voucher', 'Not_Action', 'Page', '1', '1');
+INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, `submenu_name`, `status`, `page_type`, `menu_order`, `active`) VALUES (NULL, '17', 'vouchers_journal', 'vouchers/journal', 'fa fa-plus-circle', 'New Voucher', 'Not_Action', 'Page', '2', '1');
 
 UPDATE `mcs_submenu` SET `href` = 'admin/vouchers/journal' WHERE `mcs_submenu`.`submenu_id` = 96;
 
 
 27-3-21
 ALTER TABLE `mcs_acnt_trasaction_record` ADD `debit_closing` DOUBLE(16,2) NOT NULL AFTER `amount`;
-
+ALTER TABLE `mcs_acnt_trasaction_record` ADD `credit_closing` DOUBLE(16,2) NOT NULL AFTER `debit_closing`
 31-3-21
 ALTER TABLE `mcs_acnt_ledger` ADD `description` TEXT NOT NULL AFTER `closing_balance`;
 ALTER TABLE `mcs_acnt_ledger` ADD `opening_balance_date` DATE NOT NULL AFTER `opening_balance`;
@@ -48,3 +48,5 @@ ALTER TABLE `mcs_facility` ADD `opening_quantity` INT NOT NULL AFTER `descriptio
 1-4-21
 ALTER TABLE `mcs_acnt_ledger` CHANGE `ledger_name` `ledger_name` VARCHAR(500) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL;
 ALTER TABLE `mcs_acnt_trasaction_record` ADD `voucher_no` VARCHAR(100) NOT NULL AFTER `txn_id`, ADD `narration` TEXT NOT NULL AFTER `voucher_no`;
+2-4-21
+INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, `submenu_name`, `status`, `page_type`, `menu_order`, `active`) VALUES (NULL, '17', 'vouchers_index', 'admin/vouchers', 'fa fa-list', 'List Vouchers', 'Not_Action', 'Page', '1', '1');

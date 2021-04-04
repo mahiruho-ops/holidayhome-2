@@ -31,4 +31,21 @@ class Voucher_model extends CI_Model
         $this->session->set_flashdata('error','Something went wrong!!!');
         return false;
     }
+
+    public function getVoucher($id)
+    {
+        $voucher = $this->db->get_where('acnt_transaction',array('id'=>$id))->row();
+        if($voucher && count($voucher) > 0)
+        {
+            $this->db->select('acnt_trasaction_record.*,debit.ledger_name as debit_ledger_name,credit.ledger_name as credit_ledger_name');
+            
+            $this->db->order_by('acnt_trasaction_record.id')
+            ->where('txn_id',$id)
+            ->join('acnt_ledger as debit','debit.id=acnt_trasaction_record.debit_ledger')
+            ->join('acnt_ledger as credit','credit.id=acnt_trasaction_record.credit_ledger');
+            $transactions = $this->db->get('acnt_trasaction_record');
+            $voucher->transactions = $transactions->result();
+        }
+        return $voucher;
+    }
 }

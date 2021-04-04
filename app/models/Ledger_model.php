@@ -79,7 +79,7 @@ class Ledger_model extends CI_Model
     }
     public function getLedger($id)
     {
-        $this->db->select('acnt_ledger.*,acnt_ledger_group.ledger_group_name')
+        $this->db->select('acnt_ledger.*,acnt_ledger_group.ledger_group_name,acnt_ledger_group.classification')
         ->from('acnt_ledger')
         ->join('acnt_ledger_group','acnt_ledger.ledger_group_id=acnt_ledger_group.id')
         ->where('acnt_ledger.id',$id);

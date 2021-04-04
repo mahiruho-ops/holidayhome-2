@@ -2428,17 +2428,26 @@ tr.canceled-row td{color: red !important;}
       
 
 
-
+.only-print{
+    display: none;
+}
     @media print and (width: 21cm) and (height: 29.7cm) {
      @page {
         margin: 0cm;
      }
+}
 }
 
 /* style sheet for "letter" printing */
 @media print and (width: 8.5in) and (height: 6in) {
     @page {
         margin: 0in;
+    }
+}
+
+@media print{
+    .only-print{
+        display: inherit;
     }
 }
 
@@ -2808,5 +2817,8 @@ h2.panel_header{
 
     .select2-container.select2-container-multi{
         height: auto !important;
+    }
+    .text-upper{
+        text-transform: uppercase;
     }
 /* Gaurav End */

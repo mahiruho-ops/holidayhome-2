@@ -33,7 +33,7 @@ class Vouchers extends MY_Controller
                 'ledger_id'         => $this->input->post('credit_ledger'),
                 'total_amount'        => $this->input->post('total_amount'),
                 'narration'         => $this->input->post('narration'),
-                'voucher_type'		=> 'journal',
+                'voucher_type'		=> $this->input->post('voucher_type'),
                 'client_id'         => $this->Client_id,
                 'created_by'        => $this->session->userdata('user_id') ,
                 'created_on'        => date('Y-m-d H:i:s'), 
@@ -64,5 +64,21 @@ class Vouchers extends MY_Controller
         $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => base_url('admin/vouchers'), 'page' => "Vouchers"),array('link'=>'#','page'=>"New Journal Voucher"));
         $meta = array('page_title' => 'New Journal Voucher', 'bc' => $bc);
         $this->page_construct('accounts/vouchers/journal', $meta, $this->data);
+	}
+	public function index()
+	{
+		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => "Vouchers"));
+        $meta = array('page_title' => 'Vouchers', 'bc' => $bc);
+        $this->page_construct('accounts/vouchers/index', $meta, $this->data);
+	}
+
+	public function view()
+	{
+		$this->data['voucher'] = $this->Voucher_model->getVoucher($this->input->get('id'));
+		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => base_url('admin/vouchers'), 'page' => "Vouchers"),array('link'=>'','page'=>$this->data['voucher']->voucher_no));
+        $meta = array('page_title' => 'Voucher #' . $this->data['voucher']->voucher_no, 'bc' => $bc);
+        $this->page_construct('accounts/vouchers/view', $meta, $this->data);	
 	}
 }

@@ -1,24 +1,37 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
-
-   
 ?>
 <div class="box">
     <div class="box-header">
         <h2 class="blue"><i class="fa-fw fa fa-home"></i><?=$ledger->ledger_name?></h2>
     </div>
     <div class="box-content">
+        <h2 class="header text-center only-print">Eastern &amp; North East Frontier Railway Co-operative Bank Limited</h2>
+        <h4 class="header text-center only-print">34 A &amp; B, Sashi Bhusan Dey Street, Kolkata &ndash; 700 012</h4>
         
+        <hr class="seperator">
         <div class="row">
-            <div class="col-sm-12">
-
+            <div class="col-sm-6">
+                
                 <p>
-                    <strong>Group: </strong> <?=$ledger->ledger_group_name?><br>
-                    <strong>Opening Balance: </strong> <?=$this->sma->formatMoney($ledger->opening_balance)?><br>
-                    <strong>Current Balance: </strong> <?=$this->sma->formatMoney($ledger->closing_balance)?><br>
+                    <strong>Ledger name: </strong><?=$ledger->ledger_name?><br>
+                    <strong>Group: </strong><?=$ledger->ledger_group_name?><br>
+                    <strong>Classification: </strong><?=$ledger->classification?>
+                    <!-- <strong>Opening Balance: </strong> <?=$this->sma->formatMoney($ledger->opening_balance)?><br> -->
+                    <!-- <strong>Current Balance: </strong> <?=$this->sma->formatMoney($ledger->closing_balance)?><br> -->
                 </p>
             </div>
+            <div class="col-sm-6">
+                <?php
+                    if(!empty($ledger->description))
+                    {
+                    ?>
+                    <p><strong>Description: </strong><?=$ledger->description?></p>
+                    <?php
+                    }
+                ?>
+            </div>
         </div>
-        <form method="GET">
+        <form method="GET" class="no-print">
         <?php
             echo form_hidden('id',$ledger->id);
             echo form_input(array("name"=>"rf","class"=>"ledger-daterange-startdate","value"=>set_value_get("record_from"),"type"=>"hidden"));
@@ -35,9 +48,13 @@
         <div class="col-sm-2">
             <input type="submit" class="btn btn-primary" value="Go"/>
         </div>
+        <div class="cols-sm-4">
+            <button type="button" class="btn btn-primary" onclick="window.print()">Print</button>
+        </div>
     </div>
 </div>
 </form>
+<p class="only-print"><strong>Date Range:</strong> <?=set_value_get('daterange',$default_daterange)?></p>
         <?php
         //var_dump($records);
         if(count($records) > 0)
@@ -93,9 +110,12 @@
                         }
                     ?>
                 </tbody>
-                <tfoot>
+                <tfoot class="printable">
                     <tr>
-                        <td colspan="4" class="text-right">Total</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td  class="text-right">Total</td>
                         <td class="text-right"><?=$this->sma->formatMoney($total_debit)?></td>
                         <td class="text-right"><?=$this->sma->formatMoney($total_credit)?></td>
                         <td></td>

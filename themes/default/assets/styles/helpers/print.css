@@ -7,7 +7,7 @@
     #header, #sidebar-left, .sidebar-nav, .main-menu,
     footer, .breadcrumb, .box-header, .box-header .fa, .box-icon, .alert, .introtext,
     .table-responsive .row, .table-responsive .table th:first-child,
-    .table-responsive .table td:first-child, .table-responsive .table tfoot,
+    .table-responsive .table td:first-child, .table-responsive .table tfoot:not(.printable),
     .buttons, .modal-open #content, .modal-body .close, .pagination, .close, .staff_note {
         display: none;
     }
