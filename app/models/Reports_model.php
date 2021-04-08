@@ -636,4 +636,16 @@ public function getTotalCapital($start, $end)
         return FALSE;
     }
 
+    public function getLedgerTotalForClassification($classification,$from_date,$to_date,$from_date2,$to_date2)
+    {   
+        $qry = "SET @p0='$classification'; SET @p1='$from_date  00:00:00.000000'; SET @p2='$to_date  00:00:00.000000'; SET @p3='$yearly'; CALL `classification_wise_balance`(@p0, @p1, @p2, @p3);";
+        $qry = "CALL `classification_wise_balance`('$classification', '$from_date  00:00:00.000000', '$to_date  00:00:00.000000','$from_date2  00:00:00.000000', '$to_date2  00:00:00.000000');";
+        $q = $this->db->query($qry);
+        $res = $q->result();
+        $q->next_result(); 
+        $q->free_result(); 
+
+        //var_dump($result->result());die();
+        return $res;
+    }
 }

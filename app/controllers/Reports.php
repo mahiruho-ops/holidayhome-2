@@ -43,226 +43,7 @@ class Reports extends MY_Controller
         $this->page_construct('reports/payments', $meta, $this->data);
     }
 
-    function getPaymentsReport($pdf = NULL, $xls = NULL)
-    {
-        $this->sma->checkPermissions('payments', TRUE);
-
-        $user = $this->input->get('user') ? $this->input->get('user') : NULL;
-        $supplier = $this->input->get('supplier') ? $this->input->get('supplier') : NULL;
-        $customer = $this->input->get('customer') ? $this->input->get('customer') : NULL;
-        $biller = $this->input->get('biller') ? $this->input->get('biller') : NULL;
-        $payment_ref = $this->input->get('payment_ref') ? $this->input->get('payment_ref') : NULL;
-        $sale_ref = $this->input->get('sale_ref') ? $this->input->get('sale_ref') : NULL;
-        $purchase_ref = $this->input->get('purchase_ref') ? $this->input->get('purchase_ref') : NULL;
-        $card = $this->input->get('card') ? $this->input->get('card') : NULL;
-        $cheque = $this->input->get('cheque') ? $this->input->get('cheque') : NULL;
-        $transaction_id = $this->input->get('tid') ? $this->input->get('tid') : NULL;
-        $start_date = $this->input->get('start_date') ? $this->input->get('start_date') : NULL;
-        $end_date = $this->input->get('end_date') ? $this->input->get('end_date') : NULL;
-
-        if ($start_date) {
-            $start_date = $this->sma->fsd($start_date);
-            $end_date = $this->sma->fsd($end_date);
-        }
-        if (!$this->Owner && !$this->Admin && !$this->session->userdata('view_right')) {
-            $user = $this->session->userdata('user_id');
-        }
-        if ($pdf || $xls) {
-
-            $this->db
-                ->select("" . $this->db->dbprefix('payments') . ".date, " . $this->db->dbprefix('payments') . ".reference_no as payment_ref, " . $this->db->dbprefix('sales') . ".reference_no as sale_ref, " . $this->db->dbprefix('purchases') . ".reference_no as purchase_ref, paid_by, amount, type")
-                ->from('payments')
-                ->join('sales', 'payments.sale_id=sales.id', 'left')
-                ->join('purchases', 'payments.purchase_id=purchases.id', 'left')
-                ->group_by('payments.id')
-                ->order_by('payments.date desc');
-
-            if ($user) {
-                $this->db->where('payments.created_by', $user);
-            }
-            if ($card) {
-                $this->db->like('payments.cc_no', $card, 'both');
-            }
-            if ($cheque) {
-                $this->db->where('payments.cheque_no', $cheque);
-            }
-            if ($transaction_id) {
-                $this->db->where('payments.transaction_id', $transaction_id);
-            }
-            if ($customer) {
-                $this->db->where('sales.customer_id', $customer);
-            }
-            if ($supplier) {
-                $this->db->where('purchases.supplier_id', $supplier);
-            }
-            if ($biller) {
-                $this->db->where('sales.biller_id', $biller);
-            }
-            if ($customer) {
-                $this->db->where('sales.customer_id', $customer);
-            }
-            if ($payment_ref) {
-                $this->db->like('payments.reference_no', $payment_ref, 'both');
-            }
-            if ($sale_ref) {
-                $this->db->like('sales.reference_no', $sale_ref, 'both');
-            }
-            if ($purchase_ref) {
-                $this->db->like('purchases.reference_no', $purchase_ref, 'both');
-            }
-            if ($start_date) {
-                $this->db->where($this->db->dbprefix('payments').'.date BETWEEN "' . $start_date . '" and "' . $end_date . '"');
-            }
-
-            $q = $this->db->get();
-            if ($q->num_rows() > 0) {
-                foreach (($q->result()) as $row) {
-                    $data[] = $row;
-                }
-            } else {
-                $data = NULL;
-            }
-
-            if (!empty($data)) {
-
-                $this->load->library('excel');
-                $this->excel->setActiveSheetIndex(0);
-                $this->excel->getActiveSheet()->setTitle(lang('payments_report'));
-                $this->excel->getActiveSheet()->SetCellValue('A1', lang('date'));
-                $this->excel->getActiveSheet()->SetCellValue('B1', lang('payment_reference'));
-                $this->excel->getActiveSheet()->SetCellValue('C1', lang('sale_reference'));
-                $this->excel->getActiveSheet()->SetCellValue('D1', lang('purchase_reference'));
-                $this->excel->getActiveSheet()->SetCellValue('E1', lang('paid_by'));
-                $this->excel->getActiveSheet()->SetCellValue('F1', lang('amount'));
-                $this->excel->getActiveSheet()->SetCellValue('G1', lang('type'));
-
-                $row = 2;
-                $total = 0;
-                foreach ($data as $data_row) {
-                    $this->excel->getActiveSheet()->SetCellValue('A' . $row, $this->sma->hrld($data_row->date));
-                    $this->excel->getActiveSheet()->SetCellValue('B' . $row, $data_row->payment_ref);
-                    $this->excel->getActiveSheet()->SetCellValue('C' . $row, $data_row->sale_ref);
-                    $this->excel->getActiveSheet()->SetCellValue('D' . $row, $data_row->purchase_ref);
-                    $this->excel->getActiveSheet()->SetCellValue('E' . $row, lang($data_row->paid_by));
-                    $this->excel->getActiveSheet()->SetCellValue('F' . $row, $data_row->amount);
-                    $this->excel->getActiveSheet()->SetCellValue('G' . $row, $data_row->type);
-                    if ($data_row->type == 'returned' || $data_row->type == 'sent') {
-                        $total -= $data_row->amount;
-                    } else {
-                        $total += $data_row->amount;
-                    }
-                    $row++;
-                }
-                $this->excel->getActiveSheet()->getStyle("F" . $row)->getBorders()
-                    ->getTop()->setBorderStyle(PHPExcel_Style_Border::BORDER_MEDIUM);
-                $this->excel->getActiveSheet()->SetCellValue('F' . $row, $total);
-
-                $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(20);
-                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(25);
-                $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(25);
-                $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(25);
-                $this->excel->getActiveSheet()->getColumnDimension('E')->setWidth(15);
-                $this->excel->getActiveSheet()->getColumnDimension('F')->setWidth(15);
-                $this->excel->getActiveSheet()->getColumnDimension('G')->setWidth(15);
-                $filename = 'payments_report';
-                $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
-                if ($pdf) {
-                    $styleArray = array(
-                        'borders' => array(
-                            'allborders' => array(
-                                'style' => PHPExcel_Style_Border::BORDER_THIN
-                            )
-                        )
-                    );
-                    $this->excel->getDefaultStyle()->applyFromArray($styleArray);
-                    $this->excel->getActiveSheet()->getPageSetup()->setOrientation(PHPExcel_Worksheet_PageSetup::ORIENTATION_LANDSCAPE);
-                    require_once(APPPATH . "third_party" . DIRECTORY_SEPARATOR . "MPDF" . DIRECTORY_SEPARATOR . "mpdf.php");
-                    $rendererName = PHPExcel_Settings::PDF_RENDERER_MPDF;
-                    $rendererLibrary = 'MPDF';
-                    $rendererLibraryPath = APPPATH . 'third_party' . DIRECTORY_SEPARATOR . $rendererLibrary;
-                    if (!PHPExcel_Settings::setPdfRenderer($rendererName, $rendererLibraryPath)) {
-                        die('Please set the $rendererName: ' . $rendererName . ' and $rendererLibraryPath: ' . $rendererLibraryPath . ' values' .
-                            PHP_EOL . ' as appropriate for your directory structure');
-                    }
-
-                    header('Content-Type: application/pdf');
-                    header('Content-Disposition: attachment;filename="' . $filename . '.pdf"');
-                    header('Cache-Control: max-age=0');
-
-                    $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'PDF');
-                    $objWriter->save('php://output');
-                    exit();
-                }
-                if ($xls) {
-                    ob_clean();
-                    header('Content-Type: application/vnd.ms-excel');
-                    header('Content-Disposition: attachment;filename="' . $filename . '.xls"');
-                    header('Cache-Control: max-age=0');
-                    ob_clean();
-                    $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'Excel5');
-                    $objWriter->save('php://output');
-                    exit();
-                }
-
-            }
-            $this->session->set_flashdata('error', lang('nothing_found'));
-            redirect($_SERVER["HTTP_REFERER"]);
-
-        } else {
-
-            $this->load->library('datatables');
-            $this->datatables
-                ->select("DATE_FORMAT({$this->db->dbprefix('payments')}.date, '%Y-%m-%d %T') as date, " . $this->db->dbprefix('payments') . ".reference_no as payment_ref, " . $this->db->dbprefix('sales') . ".reference_no as sale_ref, " . $this->db->dbprefix('purchases') . ".reference_no as purchase_ref, paid_by, amount, type, {$this->db->dbprefix('payments')}.id as id")
-                ->from('payments')
-                ->join('sales', 'payments.sale_id=sales.id', 'left')
-                ->join('purchases', 'payments.purchase_id=purchases.id', 'left')
-                ->group_by('payments.id');
-
-            if ($user) {
-                $this->datatables->where('payments.created_by', $user);
-            }
-            if ($card) {
-                $this->datatables->like('payments.cc_no', $card, 'both');
-            }
-            if ($cheque) {
-                $this->datatables->where('payments.cheque_no', $cheque);
-            }
-            if ($transaction_id) {
-                $this->datatables->where('payments.transaction_id', $transaction_id);
-            }
-            if ($customer) {
-                $this->datatables->where('sales.customer_id', $customer);
-            }
-            if ($supplier) {
-                $this->datatables->where('purchases.supplier_id', $supplier);
-            }
-            if ($biller) {
-                $this->datatables->where('sales.biller_id', $biller);
-            }
-            if ($customer) {
-                $this->datatables->where('sales.customer_id', $customer);
-            }
-            if ($payment_ref) {
-                $this->datatables->like('payments.reference_no', $payment_ref, 'both');
-            }
-            if ($sale_ref) {
-                $this->datatables->like('sales.reference_no', $sale_ref, 'both');
-            }
-            if ($purchase_ref) {
-                $this->datatables->like('purchases.reference_no', $purchase_ref, 'both');
-            }
-            if ($start_date) {
-                $this->datatables->where($this->db->dbprefix('payments').'.date BETWEEN "' . $start_date . '" and "' . $end_date . '"');
-            }
-
-            echo $this->datatables->generate();
-
-        }
-
-    }
-
-    
-
+   
    
 
     function getUserLogins($id = NULL, $pdf = NULL, $xls = NULL)
@@ -661,6 +442,102 @@ class Reports extends MY_Controller
 
             echo $this->datatables->generate();
         }
+    }
+
+    public function income_expenditure()
+    {
+        $from_date = $this->input->get('rf');
+        $to_date = $this->input->get('rt');
+
+        if(empty($from_date))
+        {
+            if ( date('m') > 3 ) {
+                $from_date = date('Y') .'-04-01';
+                $to_date = (date('Y') + 1) . '-03-31';
+            }
+            else {
+                $from_date = (date('Y') -1) .'-04-01';
+                $to_date = date('Y') . '-03-31';
+            }
+        }
+
+        $to_date2 = date_create($from_date);
+        date_modify($to_date2,'-1 days');
+        $to_date2 = date_format($to_date2,"Y-m-d");
+        
+        $from_date2 = date_create($to_date2);
+        $days_interval = date_diff(date_create($to_date),date_create($from_date))->format("%R$a");
+        date_modify($from_date2, ($days_interval + 1) . " days");
+        $from_date2 = date_format($from_date2,"Y-m-d");
+        //var_dump($from_date,$to_date,$from_date2,$to_date2);die();
+
+        if($this->input->get('rf') != null)
+        {
+            $this->data['incomes'] = $this->reports_model->getLedgerTotalForClassification('income',$from_date,$to_date,$from_date2,$to_date2);
+            $this->data['expenses'] = $this->reports_model->getLedgerTotalForClassification('expenditure',$from_date,$to_date,$from_date2,$to_date2);
+        }
+       
+
+        $this->data['from_date'] = $from_date;
+        $this->data['to_date'] = $to_date;
+        $this->data['from_date2'] = $from_date2;
+        $this->data['to_date2'] = $to_date2;
+        $this->data['daterange'] = date($this->dateFormats['php_sdate'],strtotime($from_date)) . ' - ' . date($this->dateFormats['php_sdate'],strtotime($to_date));
+        $this->data['daterange2'] = date($this->dateFormats['php_sdate'],strtotime($from_date2)) . ' - ' . date($this->dateFormats['php_sdate'],strtotime($to_date2));
+
+        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => 'Income & Expenditure'));
+        $meta = array('page_title' => 'Income & Expenditure', 'bc' => $bc);
+        $this->page_construct('reports/income_expenditure', $meta, $this->data);
+    }
+
+     public function receipts_payments()
+    {
+        $from_date = $this->input->get('rf');
+        $to_date = $this->input->get('rt');
+
+        if(empty($from_date))
+        {
+            if ( date('m') > 3 ) {
+                $from_date = date('Y') .'-04-01';
+                $to_date = (date('Y') + 1) . '-03-31';
+            }
+            else {
+                $from_date = (date('Y') -1) .'-04-01';
+                $to_date = date('Y') . '-03-31';
+            }
+        }
+
+        $to_date2 = date_create($from_date);
+        date_modify($to_date2,'-1 days');
+        $to_date2 = date_format($to_date2,"Y-m-d");
+        
+        $from_date2 = date_create($to_date2);
+        $days_interval = date_diff(date_create($to_date),date_create($from_date))->format("%R$a");
+        date_modify($from_date2, ($days_interval + 1) . " days");
+        $from_date2 = date_format($from_date2,"Y-m-d");
+        //var_dump($from_date,$to_date,$from_date2,$to_date2);die();
+
+        if($this->input->get('rf') != null)
+        {
+            $this->data['incomes'] = $this->reports_model->getLedgerTotalForClassification('income',$from_date,$to_date,$from_date2,$to_date2);
+            $this->data['expenses'] = $this->reports_model->getLedgerTotalForClassification('expenditure',$from_date,$to_date,$from_date2,$to_date2);
+        }
+       
+
+        $this->data['from_date'] = $from_date;
+        $this->data['to_date'] = $to_date;
+        $this->data['from_date2'] = $from_date2;
+        $this->data['to_date2'] = $to_date2;
+        $this->data['daterange'] = date($this->dateFormats['php_sdate'],strtotime($from_date)) . ' - ' . date($this->dateFormats['php_sdate'],strtotime($to_date));
+        $this->data['daterange2'] = date($this->dateFormats['php_sdate'],strtotime($from_date2)) . ' - ' . date($this->dateFormats['php_sdate'],strtotime($to_date2));
+
+        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => 'Income & Expenditure'));
+        $meta = array('page_title' => 'Income & Expenditure', 'bc' => $bc);
+        $this->page_construct('reports/income_expenditure', $meta, $this->data);
     }
 
     

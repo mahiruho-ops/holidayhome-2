@@ -12,12 +12,7 @@
         
         <div class="row">
 
-            <div class="col-sm-12">
-                <div class="form-group">
-                    <label for="credit_ledger">Credit Ledger</label>
-                    <?=form_input('credit_ledger',set_value('credit_ledger'),'class="form-control ledger_search" required id="credit_ledger"')?>
-                </div>
-            </div>
+            
             <div class="col-sm-4">
                 <div class="form-group">
                     <label for="voucher_type">Type</label>
@@ -40,6 +35,12 @@
                 <div class="form-group">
                     <label for="reference_no">Reference No</label>
                     <?=form_input('reference_no',set_value('reference_no'),'class="form-control" id="reference_no"')?>
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="form-group">
+                    <label for="credit_ledger">Credit Ledger</label>
+                    <?=form_input('credit_ledger',set_value('credit_ledger'),'class="form-control ledger_search" required id="credit_ledger"')?>
                 </div>
             </div>
         </div>

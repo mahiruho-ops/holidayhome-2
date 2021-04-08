@@ -252,7 +252,9 @@ class Ledger extends MY_Controller
             $toDate = date('Y-m-d');
 
         }
+        $this->data['fromDate'] = $this->sma->hrsd($fromDate);
        // var_dump($fromDate,$toDate);die();
+        $this->data['opening_balance'] = $this->Ledger_model->getOpeningBalance($id,$fromDate);
         $this->data['records'] = $this->Ledger_model->getLedgerTransaction($id,$fromDate,$toDate);
         $this->data['ledger'] = $ledger;
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');

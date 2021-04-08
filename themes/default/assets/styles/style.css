@@ -225,7 +225,7 @@ h6 {
     border-left: 1px solid #ced1d4;
     text-decoration: none;
     background: #565656;
-    color:#fff;
+    color:#fff !important;
 }
 .box-icon .choose-date {
     -moz-border-bottom-colors: none;

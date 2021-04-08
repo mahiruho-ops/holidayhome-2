@@ -236,3 +236,6 @@ $route['admin/purchases/edit'] = "Purchase/edit";
 $route['admin/vouchers/journal'] = "Vouchers/journal";
 $route['admin/vouchers'] = "Vouchers/index";
 $route['admin/vouchers/view'] = "Vouchers/view";
+
+
+$route['admin/reports/income-expenditure'] = "reports/income_expenditure";

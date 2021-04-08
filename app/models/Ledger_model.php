@@ -149,4 +149,24 @@ class Ledger_model extends CI_Model
         //echo $this->db->last_query();
         return $q->result();
     }
+    public function getOpeningBalance($ledger_id,$dt)
+    {
+        $this->db->where('txn_date <', $dt)->order_by('id','desc')
+        ->group_start();
+        $this->db->where('debit_ledger',$ledger_id)
+        ->or_where('credit_ledger',$ledger_id);
+        $this->db->group_end();
+
+        $q = $this->db->get('acnt_trasaction_record',1);
+        if($q->num_rows() > 0)
+        {
+            $row = $q->row();
+            
+            return $row->debit_ledger==$ledger_id ? $row->debit_closing : $row->credit_closing;
+        }
+        else
+        {
+            return $this->db->get_where('acnt_ledger',array('id'=>$ledger_id))->row()->opening_balance;
+        }
+    }
 }

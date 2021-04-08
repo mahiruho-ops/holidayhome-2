@@ -3,12 +3,20 @@
 <div class="box">
     <div class="box-header">
         <h2 class="blue"><i class="fa-fw fa fa-home"></i><?=$ledger->ledger_name?></h2>
+        <div class="box-icon">
+            <ul class="btn-tasks">
+                <li class="dropdown">
+                    <a href="#" onclick="window.print();return false;"><i class="icon fa fa-print tip" data-placement="left" title="Print"></i></a>
+                </li>
+                
+            </ul>
+        </div>
     </div>
     <div class="box-content">
         <h2 class="header text-center only-print">Eastern &amp; North East Frontier Railway Co-operative Bank Limited</h2>
         <h4 class="header text-center only-print">34 A &amp; B, Sashi Bhusan Dey Street, Kolkata &ndash; 700 012</h4>
         
-        <hr class="seperator">
+        <hr class="seperator only-print">
         <div class="row">
             <div class="col-sm-6">
                 
@@ -48,13 +56,12 @@
         <div class="col-sm-2">
             <input type="submit" class="btn btn-primary" value="Go"/>
         </div>
-        <div class="cols-sm-4">
-            <button type="button" class="btn btn-primary" onclick="window.print()">Print</button>
-        </div>
+        
     </div>
 </div>
 </form>
 <p class="only-print"><strong>Date Range:</strong> <?=set_value_get('daterange',$default_daterange)?></p>
+<p><strong>Opening balance as on <?=$fromDate?>: </strong><?=$this->sma->formatMoney($opening_balance)?> (<?=numberTowords($opening_balance)?>)</p>
         <?php
         //var_dump($records);
         if(count($records) > 0)
@@ -63,7 +70,7 @@
             $total_credit=0;
         ?>
         <div class="table-responsive">
-            <table class="table table-bordered table-hover">
+            <table class="table table-bordered table-hover printable">
                 <thead>
                     <tr>
                         <th>Voucher No</th>
@@ -118,6 +125,15 @@
                         <td  class="text-right">Total</td>
                         <td class="text-right"><?=$this->sma->formatMoney($total_debit)?></td>
                         <td class="text-right"><?=$this->sma->formatMoney($total_credit)?></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td  class="text-right">Total in words</td>
+                        <td class="text-right"><?=numberTowords($total_debit)?></td>
+                        <td class="text-right"><?=numberTowords($total_credit)?></td>
                         <td></td>
                     </tr>
                 </tfoot>
