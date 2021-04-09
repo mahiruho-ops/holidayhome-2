@@ -56,13 +56,13 @@ class Vouchers extends MY_Controller
         }	
         if($this->form_validation->run() === true && $this->Voucher_model->addJournal($data,$entries))
         {
-            $this->session->set_flashdata("message","Journal voucher added successfully");
+            $this->session->set_flashdata("message","Voucher added successfully");
             redirect('admin/vouchers/journal');
         }
         
 		$this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
-        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => base_url('admin/vouchers'), 'page' => "Vouchers"),array('link'=>'#','page'=>"New Journal Voucher"));
-        $meta = array('page_title' => 'New Journal Voucher', 'bc' => $bc);
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => base_url('admin/vouchers'), 'page' => "Vouchers"),array('link'=>'#','page'=>"New Voucher"));
+        $meta = array('page_title' => 'New Voucher', 'bc' => $bc);
         $this->page_construct('accounts/vouchers/journal', $meta, $this->data);
 	}
 	public function index()

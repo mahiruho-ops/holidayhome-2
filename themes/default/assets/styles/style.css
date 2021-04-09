@@ -2410,6 +2410,16 @@ animation: blink 1s steps(2, start) infinite;
     /*background: url('http://bestanimations.com/Holidays/Fireworks/fireworks-animation-4.gif');*/
 
 }
+/*table.printable*/
+.table.printable>tbody>tr>td, .table.printable>tbody>tr>th, .table.printable>tfoot>tr>td, .table.printable>tfoot>tr>th, .table.printable>thead>tr>td, .table.printable>thead>tr>th 
+{
+    border-top: none;
+}
+.table.printable td.total{
+    border-top: 1px solid #ddd;
+    text-decoration: underline;
+    text-decoration-style: double;
+}
 tr.canceled-row{text-decoration: line-through;}
 tr.canceled-row td{color: red !important;}
         @media screen and (min-width: 1920px){

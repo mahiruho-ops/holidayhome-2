@@ -49,6 +49,17 @@ class Ledger_model extends CI_Model
         return $this->db->get_where('acnt_ledger_group',array('id'=>$id))->row();
     }
 
+    public function getLedgerGroupByName($group_name)
+    {
+        $group = $this->db->get_where('acnt_ledger_group',array('ledger_group_name'=>$group_name))->row();
+        if(!empty($group))
+        {
+            $group->sub = $this->getSubLedgerGroups($group->id);
+
+        }
+        return $group;
+    }
+
     public function add_group($data)
     {
        

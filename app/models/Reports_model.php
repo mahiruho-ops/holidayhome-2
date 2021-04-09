@@ -638,14 +638,49 @@ public function getTotalCapital($start, $end)
 
     public function getLedgerTotalForClassification($classification,$from_date,$to_date,$from_date2,$to_date2)
     {   
-        $qry = "SET @p0='$classification'; SET @p1='$from_date  00:00:00.000000'; SET @p2='$to_date  00:00:00.000000'; SET @p3='$yearly'; CALL `classification_wise_balance`(@p0, @p1, @p2, @p3);";
         $qry = "CALL `classification_wise_balance`('$classification', '$from_date  00:00:00.000000', '$to_date  00:00:00.000000','$from_date2  00:00:00.000000', '$to_date2  00:00:00.000000');";
         $q = $this->db->query($qry);
         $res = $q->result();
         $q->next_result(); 
         $q->free_result(); 
-
-        //var_dump($result->result());die();
         return $res;
+    }
+
+    public function getLedgerTotalForGroup($group_name,$from_date,$to_date,$from_date2,$to_date2)
+    {   
+        $this->load->model('Ledger_model');
+        $group = $this->Ledger_model->getLedgerGroupByName($group_name);
+        //var_dump($group);die();
+        if(!empty($group))
+        {
+            $group_ids = $group->id;
+            if(count($group->sub) > 0)
+            {
+
+                $group_ids .= $this->concatGroupIds($group->sub);
+            }
+            $qry = "CALL `group_wise_balance`('$group_ids', '$from_date  00:00:00.000000', '$to_date  00:00:00.000000','$from_date2  00:00:00.000000', '$to_date2  00:00:00.000000');";
+            $q = $this->db->query($qry);
+            $res = $q->result();
+            $q->next_result(); 
+            $q->free_result(); 
+            return $res;
+        }
+        return false;
+
+    }
+
+    private function concatGroupIds($groups)
+    {
+        // $group_ids = "";
+        foreach ($groups as $group) {
+         //var_dump($group);
+            $group_ids = "," . $group['id'];
+            if(!empty($group['sub']) && count($group['sub']) > 0)
+            {
+                $group_ids .= $this->concatGroupIds($group['sub']);
+            }
+        }
+        return $group_ids;
     }
 }

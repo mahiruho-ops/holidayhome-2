@@ -521,8 +521,8 @@ class Reports extends MY_Controller
 
         if($this->input->get('rf') != null)
         {
-            $this->data['incomes'] = $this->reports_model->getLedgerTotalForClassification('income',$from_date,$to_date,$from_date2,$to_date2);
-            $this->data['expenses'] = $this->reports_model->getLedgerTotalForClassification('expenditure',$from_date,$to_date,$from_date2,$to_date2);
+            $this->data['incomes'] = $this->reports_model->getLedgerTotalForGroup('DIRECT INCOME',$from_date,$to_date,$from_date2,$to_date2);
+            $this->data['expenses'] = $this->reports_model->getLedgerTotalForGroup('DIRECT EXPENDITURE',$from_date,$to_date,$from_date2,$to_date2);
         }
        
 
@@ -535,9 +535,9 @@ class Reports extends MY_Controller
 
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
         
-        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => 'Income & Expenditure'));
-        $meta = array('page_title' => 'Income & Expenditure', 'bc' => $bc);
-        $this->page_construct('reports/income_expenditure', $meta, $this->data);
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => 'Receipts & Payments'));
+        $meta = array('page_title' => 'Receipts & Payments', 'bc' => $bc);
+        $this->page_construct('reports/receipts_payments', $meta, $this->data);
     }
 
     

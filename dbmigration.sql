@@ -50,3 +50,10 @@ ALTER TABLE `mcs_acnt_ledger` CHANGE `ledger_name` `ledger_name` VARCHAR(500) CH
 ALTER TABLE `mcs_acnt_trasaction_record` ADD `voucher_no` VARCHAR(100) NOT NULL AFTER `txn_id`, ADD `narration` TEXT NOT NULL AFTER `voucher_no`;
 2-4-21
 INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, `submenu_name`, `status`, `page_type`, `menu_order`, `active`) VALUES (NULL, '17', 'vouchers_index', 'admin/vouchers', 'fa fa-list', 'List Vouchers', 'Not_Action', 'Page', '1', '1');
+
+
+8-4-21
+INSERT INTO `mcs_menu` (`id`, `li_class_name`, `menu_name`, `icon_class`, `active`) VALUES (NULL, 'mm_reports', 'Reports', 'fa fa-star', '1');
+INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, `submenu_name`, `status`, `page_type`, `menu_order`, `active`) VALUES (NULL, '18', 'reports_income_expenditure', 'admin/reports/income-expenditure', 'fa fa-plus-circle', 'Income Expenditure', 'Not_Action', 'Page', '1', '1');
+9-4-21
+INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, `submenu_name`, `status`, `page_type`, `menu_order`, `active`) VALUES (NULL, '18', 'reports_receipts_payments', 'admin/reports/receipts-payments', 'fa fa-plus-circle', 'Receipts Payments', 'Not_Action', 'Page', '2', '1');
