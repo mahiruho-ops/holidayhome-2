@@ -103,9 +103,11 @@ if(isset($incomes) && isset($expenses))
                 ?>
 
                 <?php
+                $total_income1 += $total_cash1;
+                $total_income2 += $total_cash2;
                 foreach ($incomes as $income) {
-                    $total_income1 += $income->first_balance + $total_cash1;
-                    $total_income2 += $income->second_balance + $total_cash2;
+                    $total_income1 += $income->first_balance;
+                    $total_income2 += $income->second_balance;
                 ?>
                 <tr>
                     <td><?=$income->ledger_name?></td>
