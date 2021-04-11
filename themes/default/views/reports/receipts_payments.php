@@ -67,10 +67,45 @@ if(isset($incomes) && isset($expenses))
                     <th class="text-right">Amount</th>
                     <th class="text-right">Amount</th>
                 </tr>
+                <tr>
+                    <td colspan="3">Balance as on <?=date_format(date_create($from_date),'jS F, Y')?></td>
+                </tr>
+                <?php
+                $total_cash1 = 0;
+                $total_cash2 = 0;
+                
+
+                for ($i=0; $i < count($cash_from_date1); $i++) { 
+                ?>
+                <tr>
+                    <td><?=$cash_from_date1[$i]->ledger_name?></td>
+                    <td class="text-right"><?=$this->sma->formatMoney($cash_from_date1[$i]->balance)?></td>
+                    <td class="text-right"><?=$this->sma->formatMoney($cash_from_date2[$i]->balance)?></td>
+                </tr>
+                <?php
+                    $total_cash1 += $cash_from_date1[$i]->balance;
+                    $total_cash2 += $cash_from_date2[$i]->balance;
+                }
+                ?>
+
+                <?php
+                for ($i=0; $i < count($bank_from_date1); $i++) { 
+                ?>
+                <tr>
+                    <td><?=$bank_from_date1[$i]->ledger_name?></td>
+                    <td class="text-right"><?=$this->sma->formatMoney($bank_from_date1[$i]->balance)?></td>
+                    <td class="text-right"><?=$this->sma->formatMoney($bank_from_date2[$i]->balance)?></td>
+                </tr>
+                <?php
+                    $total_cash1 += $bank_from_date1[$i]->balance;
+                    $total_cash2 += $bank_from_date2[$i]->balance;
+                }
+                ?>
+
                 <?php
                 foreach ($incomes as $income) {
-                    $total_income1 += $income->first_balance;
-                    $total_income2 += $income->second_balance;
+                    $total_income1 += $income->first_balance + $total_cash1;
+                    $total_income2 += $income->second_balance + $total_cash2;
                 ?>
                 <tr>
                     <td><?=$income->ledger_name?></td>
@@ -109,9 +144,45 @@ if(isset($incomes) && isset($expenses))
                     <td class="total text-right"><?=$this->sma->formatMoney($total_expense2)?></td>
                 </tr>
                 <tr>
-                    <td>Balance [A-B] being excess of income over Expenditure for the year carried to General Fund</td>
-                    <td class="total text-right"><?=$this->sma->formatMoney($total_income1 - $total_expense1)?></td>
-                    <td class="total text-right"><?=$this->sma->formatMoney($total_income2 - $total_expense2)?></td>
+                    <td colspan="3">Balance [A-B] as on <?=date_format(date_create($to_date),'jS F, Y')?></td>
+                    
+                </tr>
+                <?php
+                $total_cash1 = 0;
+                $total_cash2 = 0;
+                
+
+                for ($i=0; $i < count($cash_to_date1); $i++) { 
+                ?>
+                <tr>
+                    <td><?=$cash_to_date1[$i]->ledger_name?></td>
+                    <td class="text-right"><?=$this->sma->formatMoney($cash_to_date1[$i]->balance)?></td>
+                    <td class="text-right"><?=$this->sma->formatMoney($cash_to_date2[$i]->balance)?></td>
+                </tr>
+                <?php
+                    $total_cash1 += $cash_to_date1[$i]->balance;
+                    $total_cash2 += $cash_to_date2[$i]->balance;
+                }
+                ?>
+
+                <?php
+                for ($i=0; $i < count($bank_to_date1); $i++) { 
+                ?>
+                <tr>
+                    <td><?=$bank_to_date1[$i]->ledger_name?></td>
+                    <td class="text-right"><?=$this->sma->formatMoney($bank_to_date1[$i]->balance)?></td>
+                    <td class="text-right"><?=$this->sma->formatMoney($bank_to_date2[$i]->balance)?></td>
+                </tr>
+                <?php
+                    $total_cash1 += $bank_to_date1[$i]->balance;
+                    $total_cash2 += $bank_to_date2[$i]->balance;
+                }
+                ?>
+
+                <tr>
+                    <td></td>
+                    <td class="total text-right"><?=$this->sma->formatMoney($total_cash1)?></td>
+                    <td class="total text-right"><?=$this->sma->formatMoney($total_cash2)?></td>
                 </tr>
             </tbody>
         </table>

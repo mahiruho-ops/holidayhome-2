@@ -15,6 +15,7 @@ class Reports extends MY_Controller
         $this->lang->load('reports', $this->Settings->user_language);
         $this->load->library('form_validation');
         $this->load->model('reports_model');
+        $this->load->model('Ledger_model');
         $this->data['pb'] = array(
             'cash' => lang('cash'),
             'CC' => lang('CC'),
@@ -473,8 +474,8 @@ class Reports extends MY_Controller
 
         if($this->input->get('rf') != null)
         {
-            $this->data['incomes'] = $this->reports_model->getLedgerTotalForClassification('income',$from_date,$to_date,$from_date2,$to_date2);
-            $this->data['expenses'] = $this->reports_model->getLedgerTotalForClassification('expenditure',$from_date,$to_date,$from_date2,$to_date2);
+            $this->data['incomes'] = $this->Ledger_model->getLedgerTotalForClassification('income',$from_date,$to_date,$from_date2,$to_date2);
+            $this->data['expenses'] = $this->Ledger_model->getLedgerTotalForClassification('expenditure',$from_date,$to_date,$from_date2,$to_date2);
         }
        
 
@@ -521,8 +522,19 @@ class Reports extends MY_Controller
 
         if($this->input->get('rf') != null)
         {
-            $this->data['incomes'] = $this->reports_model->getLedgerTotalForGroup('DIRECT INCOME',$from_date,$to_date,$from_date2,$to_date2);
-            $this->data['expenses'] = $this->reports_model->getLedgerTotalForGroup('DIRECT EXPENDITURE',$from_date,$to_date,$from_date2,$to_date2);
+            $this->data['incomes'] = $this->Ledger_model->getLedgerTotalForGroup('DIRECT INCOME',$from_date,$to_date,$from_date2,$to_date2);
+            $this->data['expenses'] = $this->Ledger_model->getLedgerTotalForGroup('DIRECT EXPENDITURE',$from_date,$to_date,$from_date2,$to_date2);
+
+            $this->data["cash_from_date1"] = $this->Ledger_model->asOnDateBalanceOfLedgerUnderGroup('CASH',$from_date);
+            $this->data["cash_from_date2"] = $this->Ledger_model->asOnDateBalanceOfLedgerUnderGroup('CASH',$from_date2);
+            $this->data["cash_to_date1"] = $this->Ledger_model->asOnDateBalanceOfLedgerUnderGroup('CASH',$to_date);
+            $this->data["cash_to_date2"] = $this->Ledger_model->asOnDateBalanceOfLedgerUnderGroup('CASH',$to_date2);
+
+            $this->data["bank_from_date1"] = $this->Ledger_model->asOnDateBalanceOfLedgerUnderGroup('BANK ACCOUNTS',$from_date);
+            $this->data["bank_to_date1"] = $this->Ledger_model->asOnDateBalanceOfLedgerUnderGroup('BANK ACCOUNTS',$to_date);
+            $this->data["bank_from_date2"] = $this->Ledger_model->asOnDateBalanceOfLedgerUnderGroup('BANK ACCOUNTS',$from_date2);
+            $this->data["bank_to_date2"] = $this->Ledger_model->asOnDateBalanceOfLedgerUnderGroup('BANK ACCOUNTS',$to_date2);
+            //var_dump($this->data);die();
         }
        
 

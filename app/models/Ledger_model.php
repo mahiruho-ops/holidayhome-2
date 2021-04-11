@@ -180,4 +180,92 @@ class Ledger_model extends CI_Model
             return $this->db->get_where('acnt_ledger',array('id'=>$ledger_id))->row()->opening_balance;
         }
     }
+
+    public function getLedgerTotalForClassification($classification,$from_date,$to_date,$from_date2,$to_date2)
+    {   
+        $qry = "CALL `classification_wise_balance`('$classification', '$from_date  00:00:00.000000', '$to_date  00:00:00.000000','$from_date2  00:00:00.000000', '$to_date2  00:00:00.000000');";
+        $q = $this->db->query($qry);
+        $res = $q->result();
+        $q->next_result(); 
+        $q->free_result(); 
+        return $res;
+    }
+
+    public function getLedgerTotalForGroup($group_name,$from_date,$to_date,$from_date2,$to_date2)
+    {   
+        //$this->load->model('Ledger_model');
+        $group = $this->Ledger_model->getLedgerGroupByName($group_name);
+        //var_dump($group);die();
+        if(!empty($group))
+        {
+            $group_ids = $group->id;
+            if(count($group->sub) > 0)
+            {
+
+                $group_ids .= $this->concatGroupIds($group->sub);
+            }
+            $qry = "CALL `group_wise_balance`('$group_ids', '$from_date  00:00:00.000000', '$to_date  00:00:00.000000','$from_date2  00:00:00.000000', '$to_date2  00:00:00.000000');";
+            $q = $this->db->query($qry);
+            $res = $q->result();
+            $q->next_result(); 
+            $q->free_result(); 
+            return $res;
+        }
+        return false;
+
+    }
+
+    public function getAllGroupsUnderGroup($group_name)
+    {
+        $group = $this->getLedgerGroupByName($group_name);
+        if(!empty($group))
+        {
+            $group_ids = $group->id;
+            if(count($group->sub) > 0)
+            {
+
+                $group_ids .= $this->concatGroupIds($group->sub);
+            }
+            // var_dump($group_ids);die();
+            return explode(',',$group_ids);
+        }
+        return false;
+    }
+
+
+    private function concatGroupIds($groups)
+    {
+        // $group_ids = "";
+        foreach ($groups as $group) {
+         //var_dump($group);
+            $group_ids = "," . $group['id'];
+            if(!empty($group['sub']) && count($group['sub']) > 0)
+            {
+                $group_ids .= $this->concatGroupIds($group['sub']);
+            }
+        }
+        return $group_ids;
+    }
+
+   
+
+    public function asOnDateBalanceOfLedgerUnderGroup($group_name,$dt)
+    {
+        $groups = $this->getAllGroupsUnderGroup($group_name);
+        if(!empty($groups))
+        {
+            $this->db->where_in('ledger_group_id',$groups);
+            $ledgers = $this->db->get('acnt_ledger')->result();
+            //var_dump($ledgers);die();
+
+            if(!empty($ledgers))
+            {
+                foreach ($ledgers as $ledger) {
+                    $ledger->balance = $this->getOpeningBalance($ledger->id,$dt);
+                }
+                return $ledgers;
+            }
+        }
+        return false;;
+    }
 }
