@@ -191,6 +191,18 @@ class Ledger_model extends CI_Model
         return $res;
     }
 
+    public function getDepreciation($from_date,$to_date,$from_date2,$to_date2)
+    {
+        $groups = $this->getAllGroupsUnderGroup('FIXED ASSESTS');
+        $group_ids = implode(',', $groups);
+        $qry = "CALL `depriciation`('$group_ids', '$from_date  00:00:00.000000', '$to_date  00:00:00.000000','$from_date2  00:00:00.000000', '$to_date2  00:00:00.000000');";
+        $q = $this->db->query($qry);
+        $res = $q->result_array();
+        $q->next_result(); 
+        $q->free_result(); 
+        return $res;
+    }
+
     public function getLedgerTotalForGroup($group_name,$from_date,$to_date,$from_date2,$to_date2)
     {   
         //$this->load->model('Ledger_model');

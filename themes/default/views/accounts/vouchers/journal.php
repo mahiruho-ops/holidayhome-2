@@ -5,7 +5,7 @@
 ?>
 <div class="box">
     <div class="box-header">
-        <h2 class="blue"><i class="fa-fw fa fa-home"></i>New Jornal Voucher</h2>
+        <h2 class="blue"><i class="fa-fw fa fa-home"></i>New Voucher</h2>
     </div>
     <div class="box-content">
         <p class="introtext"><?= lang('enter_info'); ?></p>

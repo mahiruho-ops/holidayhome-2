@@ -78,7 +78,7 @@ if(isset($incomes) && isset($expenses))
                 for ($i=0; $i < count($cash_from_date1); $i++) { 
                 ?>
                 <tr>
-                    <td><?=$cash_from_date1[$i]->ledger_name?></td>
+                    <td>&emsp;<?=$cash_from_date1[$i]->ledger_name?></td>
                     <td class="text-right"><?=$this->sma->formatMoney($cash_from_date1[$i]->balance)?></td>
                     <td class="text-right"><?=$this->sma->formatMoney($cash_from_date2[$i]->balance)?></td>
                 </tr>
@@ -92,7 +92,7 @@ if(isset($incomes) && isset($expenses))
                 for ($i=0; $i < count($bank_from_date1); $i++) { 
                 ?>
                 <tr>
-                    <td><?=$bank_from_date1[$i]->ledger_name?></td>
+                    <td>&emsp;<?=$bank_from_date1[$i]->ledger_name?></td>
                     <td class="text-right"><?=$this->sma->formatMoney($bank_from_date1[$i]->balance)?></td>
                     <td class="text-right"><?=$this->sma->formatMoney($bank_from_date2[$i]->balance)?></td>
                 </tr>
@@ -157,7 +157,7 @@ if(isset($incomes) && isset($expenses))
                 for ($i=0; $i < count($cash_to_date1); $i++) { 
                 ?>
                 <tr>
-                    <td><?=$cash_to_date1[$i]->ledger_name?></td>
+                    <td>&emsp;<?=$cash_to_date1[$i]->ledger_name?></td>
                     <td class="text-right"><?=$this->sma->formatMoney($cash_to_date1[$i]->balance)?></td>
                     <td class="text-right"><?=$this->sma->formatMoney($cash_to_date2[$i]->balance)?></td>
                 </tr>
@@ -171,7 +171,7 @@ if(isset($incomes) && isset($expenses))
                 for ($i=0; $i < count($bank_to_date1); $i++) { 
                 ?>
                 <tr>
-                    <td><?=$bank_to_date1[$i]->ledger_name?></td>
+                    <td>&emsp;<?=$bank_to_date1[$i]->ledger_name?></td>
                     <td class="text-right"><?=$this->sma->formatMoney($bank_to_date1[$i]->balance)?></td>
                     <td class="text-right"><?=$this->sma->formatMoney($bank_to_date2[$i]->balance)?></td>
                 </tr>

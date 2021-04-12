@@ -240,3 +240,4 @@ $route['admin/vouchers/view'] = "Vouchers/view";
 
 $route['admin/reports/income-expenditure'] = "reports/income_expenditure";
 $route['admin/reports/receipts-payments'] = "reports/receipts_payments";
+$route['admin/reports/depreciation'] = "reports/depreciation";
