@@ -583,6 +583,7 @@ class Reports extends MY_Controller
         {
             $this->data['depreciations'] = $this->Ledger_model->getDepreciation($from_date,$to_date,$from_date2,$to_date2);
             
+            
         }
        
 
@@ -598,5 +599,64 @@ class Reports extends MY_Controller
         $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => 'Depreciation'));
         $meta = array('page_title' => 'Depreciation', 'bc' => $bc);
         $this->page_construct('reports/depreciation', $meta, $this->data);
+    }
+
+    public function balance_sheet()
+    {
+        $from_date = $this->input->get('rf');
+        $to_date = $this->input->get('rt');
+
+        if(empty($from_date))
+        {
+            if ( date('m') > 3 ) {
+                $from_date = date('Y') .'-04-01';
+                $to_date = (date('Y') + 1) . '-03-31';
+            }
+            else {
+                $from_date = (date('Y') -1) .'-04-01';
+                $to_date = date('Y') . '-03-31';
+            }
+        }
+
+        $to_date2 = date_create($from_date);
+        date_modify($to_date2,'-1 days');
+        $to_date2 = date_format($to_date2,"Y-m-d");
+        
+        $from_date2 = date_create($to_date2);
+        $days_interval = date_diff(date_create($to_date),date_create($from_date))->format("%R$a");
+        date_modify($from_date2, ($days_interval + 1) . " days");
+        $from_date2 = date_format($from_date2,"Y-m-d");
+        //var_dump($from_date,$to_date,$from_date2,$to_date2);die();
+
+        if($this->input->get('rf') != null)
+        {
+            $this->data['funds1'] = $this->Ledger_model->asOnDateBalanceOfLedgerUnderGroup('CAPITAL GROUP / GENERAL FUND GROUP',$to_date,1);
+            $this->data['funds2'] = $this->Ledger_model->asOnDateBalanceOfLedgerUnderGroup('CAPITAL GROUP / GENERAL FUND GROUP',$to_date2,1);
+            $this->data['ie'] = $this->reports_model->getIncomeExpenditure($from_date,$to_date,$from_date2,$to_date2);
+            $this->data['liabilities'] = $this->Ledger_model->getLedgerTotalForClassification('liabilities',$from_date,$to_date,$from_date2,$to_date2,1);
+            //$this->data['depreciations'] = $this->Ledger_model->getDepreciation($from_date,$to_date,$from_date2,$to_date2);
+            $this->data['net_block'] = $this->Ledger_model->getFixedAssetNetBlockValue($from_date,$to_date,$from_date2,$to_date2);
+            $this->data["cash_to_date1"] = $this->Ledger_model->asOnDateBalanceOfLedgerUnderGroup('CASH',$to_date,1);
+            $this->data["cash_to_date2"] = $this->Ledger_model->asOnDateBalanceOfLedgerUnderGroup('CASH',$to_date2,1);
+            $this->data["bank_to_date1"] = $this->Ledger_model->asOnDateBalanceOfLedgerUnderGroup('BANK ACCOUNTS',$to_date,1);
+            $this->data["bank_to_date2"] = $this->Ledger_model->asOnDateBalanceOfLedgerUnderGroup('BANK ACCOUNTS',$to_date2,1);
+            $this->data['loans1'] = $this->Ledger_model->asOnDateBalanceOfLedgerUnderGroup('LOANS & ADVANCES',$to_date,1);
+            $this->data['loans2'] = $this->Ledger_model->asOnDateBalanceOfLedgerUnderGroup('LOANS & ADVANCES',$to_date2,1);
+            $this->data['loans_add'] = $this->Ledger_model->getLedgerTotalForGroup('LOANS & ADVANCES',$from_date,$to_date,$from_date2,$to_date2,1);
+        }
+       
+
+        $this->data['from_date'] = $from_date;
+        $this->data['to_date'] = $to_date;
+        $this->data['from_date2'] = $from_date2;
+        $this->data['to_date2'] = $to_date2;
+        $this->data['daterange'] = date($this->dateFormats['php_sdate'],strtotime($from_date)) . ' - ' . date($this->dateFormats['php_sdate'],strtotime($to_date));
+        $this->data['daterange2'] = date($this->dateFormats['php_sdate'],strtotime($from_date2)) . ' - ' . date($this->dateFormats['php_sdate'],strtotime($to_date2));
+
+        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => '#', 'page' => 'Balance Sheet'));
+        $meta = array('page_title' => 'Balance Sheet', 'bc' => $bc);
+        $this->page_construct('reports/balance_sheet', $meta, $this->data);
     }
 }

@@ -41,7 +41,7 @@
 </form>
 <!-- <p class="only-print"><strong>Date Range:</strong> <?=set_value_get('daterange',$default_daterange)?></p> -->
 <?php
-//var_dump($daterange,$incomes,$expenses);
+// var_dump($daterange,$incomes,$expenses);
 if(isset($incomes) && isset($expenses))
 {
     $total_income1 = 0;
@@ -69,13 +69,13 @@ if(isset($incomes) && isset($expenses))
                 </tr>
                 <?php
                 foreach ($incomes as $income) {
-                    $total_income1 += $income->first_balance;
-                    $total_income2 += $income->second_balance;
+                    $total_income1 += $income->first_date;
+                    $total_income2 += $income->second_date;
                 ?>
                 <tr>
                     <td><?=$income->ledger_name?></td>
-                    <td class="text-right"><?=$this->sma->formatMoney($income->first_balance)?></td>
-                    <td class="text-right"><?=$this->sma->formatMoney($income->second_balance)?></td>
+                    <td class="text-right"><?=$this->sma->formatMoney($income->first_date)?></td>
+                    <td class="text-right"><?=$this->sma->formatMoney($income->second_date)?></td>
                 </tr>
                 <?php
                 }
@@ -92,13 +92,13 @@ if(isset($incomes) && isset($expenses))
                 </tr>
                 <?php
                 foreach ($expenses as $expense) {
-                    $total_expense1 += $expense->first_balance;
-                    $total_expense2 += $expense->second_balance;
+                    $total_expense1 += $expense->first_date;
+                    $total_expense2 += $expense->second_date;
                 ?>
                 <tr>
                     <td><?=$expense->ledger_name?></td>
-                    <td class="text-right"><?=$this->sma->formatMoney($expense->first_balance)?></td>
-                    <td class="text-right"><?=$this->sma->formatMoney($expense->second_balance)?></td>
+                    <td class="text-right"><?=$this->sma->formatMoney($expense->first_date)?></td>
+                    <td class="text-right"><?=$this->sma->formatMoney($expense->second_date)?></td>
                 </tr>
                 <?php
                 }

@@ -2831,4 +2831,23 @@ h2.panel_header{
     .text-upper{
         text-transform: uppercase;
     }
+    tbody.subtotal-group td.subtotal-amount{
+        border:1px solid !important;
+        /* border-collapse: separate !important; */
+        /* border-spacing: 3px !important; */
+    }
+    tbody.subtotal-group tr.subtotal-row td.subtotal-amount{
+        border-bottom: none !important;
+        border-top: none !important;
+    }
+    tbody.subtotal-group tr:nth-child(2) td:not(:first-child){
+        border-top: 1px solid #333 !important;
+       
+    }
+    tbody.subtotal-group tr:last-child td:not(:first-child){
+        border-top: 1px solid #333 !important;
+    }
+    .table.printable>tbody+tbody {
+    border-top: none;
+    }
 /* Gaurav End */

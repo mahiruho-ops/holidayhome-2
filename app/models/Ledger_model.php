@@ -181,11 +181,16 @@ class Ledger_model extends CI_Model
         }
     }
 
-    public function getLedgerTotalForClassification($classification,$from_date,$to_date,$from_date2,$to_date2)
+    public function getLedgerTotalForClassification($classification,$from_date,$to_date,$from_date2,$to_date2,$return_array = 0)
     {   
         $qry = "CALL `classification_wise_balance`('$classification', '$from_date  00:00:00.000000', '$to_date  00:00:00.000000','$from_date2  00:00:00.000000', '$to_date2  00:00:00.000000');";
         $q = $this->db->query($qry);
-        $res = $q->result();
+        $res;
+        if($return_array)
+            $res = $q->result_array();
+        else
+            $res = $q->result();
+
         $q->next_result(); 
         $q->free_result(); 
         return $res;
@@ -203,7 +208,18 @@ class Ledger_model extends CI_Model
         return $res;
     }
 
-    public function getLedgerTotalForGroup($group_name,$from_date,$to_date,$from_date2,$to_date2)
+    public function getFixedAssetNetBlockValue($from_date,$to_date,$from_date2,$to_date2)
+    {
+        $dep = $this->getDepreciation($from_date,$to_date,$from_date2,$to_date2);
+        $value1 = array_sum(array_column($dep, 'net_block_as_on_to_date'));
+        $value2 = array_sum(array_column($dep, 'net_block_as_on_to_date2'));
+        return array(
+            'result1' => $value1,
+            'result2' => $value2
+        );
+    }
+
+    public function getLedgerTotalForGroup($group_name,$from_date,$to_date,$from_date2,$to_date2,$return_array = 0)
     {   
         //$this->load->model('Ledger_model');
         $group = $this->Ledger_model->getLedgerGroupByName($group_name);
@@ -218,7 +234,11 @@ class Ledger_model extends CI_Model
             }
             $qry = "CALL `group_wise_balance`('$group_ids', '$from_date  00:00:00.000000', '$to_date  00:00:00.000000','$from_date2  00:00:00.000000', '$to_date2  00:00:00.000000');";
             $q = $this->db->query($qry);
-            $res = $q->result();
+            $res;
+            if($return_array)
+                $res = $q->result_array();
+            else
+                $res = $q->result();
             $q->next_result(); 
             $q->free_result(); 
             return $res;
@@ -261,19 +281,27 @@ class Ledger_model extends CI_Model
 
    
 
-    public function asOnDateBalanceOfLedgerUnderGroup($group_name,$dt)
+    public function asOnDateBalanceOfLedgerUnderGroup($group_name,$dt,$return_array=0)
     {
         $groups = $this->getAllGroupsUnderGroup($group_name);
         if(!empty($groups))
         {
             $this->db->where_in('ledger_group_id',$groups);
-            $ledgers = $this->db->get('acnt_ledger')->result();
+            $q = $this->db->get('acnt_ledger');
+            $ledgers;
+            if($return_array)
+                $ledgers = $q->result_array();
+            else
+                $ledgers = $q->result();
             //var_dump($ledgers);die();
 
             if(!empty($ledgers))
             {
                 foreach ($ledgers as $ledger) {
-                    $ledger->balance = $this->getOpeningBalance($ledger->id,$dt);
+                    if(!$return_array)
+                        $ledger->balance = $this->getOpeningBalance($ledger->id,$dt);
+                    else
+                        $ledger['balance'] = $this->getOpeningBalance($ledger->id,$dt);
                 }
                 return $ledgers;
             }

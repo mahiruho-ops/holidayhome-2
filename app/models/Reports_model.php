@@ -637,4 +637,20 @@ public function getTotalCapital($start, $end)
     }
 
     
+    public function getIncomeExpenditure($from_date,$to_date,$from_date2,$to_date2)
+    {
+        $incomes = $this->Ledger_model->getLedgerTotalForClassification('income',$from_date,$to_date,$from_date2,$to_date2,1);
+        $expenses = $this->Ledger_model->getLedgerTotalForClassification('expenditure',$from_date,$to_date,$from_date2,$to_date2,1);
+        $total_income1 = array_sum(array_column($incomes, 'first_balance'));
+        $total_income2 = array_sum(array_column($incomes, 'second_balance'));
+
+        $total_expense1 = array_sum(array_column($expenses, 'first_balance'));
+        $total_expense2 = array_sum(array_column($expenses, 'second_balance'));
+
+        return array(
+            'result1'   => $total_income1 - $total_expense1,
+            'result2'   => $total_income2 - $total_expense2
+        );
+    }
+
 }
