@@ -24,12 +24,12 @@ h1 {
     line-height: 32px;
     font-weight: bold;
 }
-h2 {
+h2:not(.default) {
     font-size: 16px;
     line-height: 16px;
     font-weight: bold;
 }
-h3 {
+h3:not(.default) {
     font-size: 15px;
     line-height: 15px;
 }
@@ -2856,5 +2856,18 @@ h2.panel_header{
         width:15%;
         border-collapse: separate;
         border-spacing: 3px;
+    }
+    .page_break {
+    page-break-before: always;
+    page-break-after: always;
+    /* padding: 5px; */
+    }
+    .first_page {
+        height: 11in;
+        width: 100%;
+        text-align: center;
+        position: relative;
+        /* margin-left: auto; */
+        /* margin-right: auto; */
     }
 /* Gaurav End */

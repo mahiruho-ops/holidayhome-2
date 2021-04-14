@@ -215,7 +215,8 @@ class Ledger_model extends CI_Model
         $value2 = array_sum(array_column($dep, 'net_block_as_on_to_date2'));
         return array(
             'result1' => $value1,
-            'result2' => $value2
+            'result2' => $value2,
+            'depriciation'=>$dep
         );
     }
 

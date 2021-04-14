@@ -123,6 +123,7 @@ class MY_Controller extends CI_Controller
             $meta['v'] = $data['v'];
             
             $meta['menu'] = $this->site->get_menu_dlt();
+            // var_dump($this->theme . $page);die();
             $this->load->view($this->theme . 'header', $meta);
             $this->load->view($this->theme . $page, $data);
             $this->load->view($this->theme . 'footer');

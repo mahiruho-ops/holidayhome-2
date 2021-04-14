@@ -649,7 +649,9 @@ public function getTotalCapital($start, $end)
 
         return array(
             'result1'   => $total_income1 - $total_expense1,
-            'result2'   => $total_income2 - $total_expense2
+            'result2'   => $total_income2 - $total_expense2,
+            'incomes'   => $incomes,
+            'expenses'  => $expenses
         );
     }
 
