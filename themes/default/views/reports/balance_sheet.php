@@ -180,10 +180,15 @@ if(isset($funds1))
                     <td class="text-right subtotal-amount"><?=$this->sma->formatMoney($loans1[$i]['balance'])?></td>
                     <td class="text-right subtotal-amount"><?=$this->sma->formatMoney($loans2[$i]['balance'])?></td>
                 </tr>
-                <tr class="subtotal-group">
+                <tr class="subtotal-row">
                     <td>&emsp;Add: For the year</td>
                     <td class="text-right subtotal-amount"><?=$this->sma->formatMoney($loans_add[$i]['first_date'])?></td>
                     <td class="text-right subtotal-amount"><?=$this->sma->formatMoney($loans_add[$i]['second_date'])?></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td class="text-right subtotal"><?=$this->sma->formatMoney($loans1[$i]['balance'] + $loans_add[$i]['first_date'])?></td>
+                    <td class="text-right subtotal"><?=$this->sma->formatMoney($loans2[$i]['balance'] + $loans_add[$i]['second_date'])?></td>
                 </tr>
                 </tbody>
                 <?php
@@ -191,18 +196,22 @@ if(isset($funds1))
                 ?>
                 <tbody>
                 <tr>
-                    <td></td>
-                    <td class="text-right subtotal">
+                    <th>TOTAL</th>
+                    <td class="text-right total">
                         <?php
                         $total_loans1 = array_sum(array_column($loans1, 'balance')) + array_sum(array_column($loans_add, 'first_date'));
-                        echo $this->sma->formatMoney($total_loans1);
+                        $total_assets1 = $net_block['result1'] + $total_cb1 + $total_loans1;
+
+                        echo $this->sma->formatMoney($total_assets1);
                         ?>
                     </td>
 
-                    <td class="text-right subtotal">
+                    <td class="text-right total">
                         <?php
                         $total_loans2 = array_sum(array_column($loans2, 'balance')) + array_sum(array_column($loans_add, 'second_date'));
-                        echo $this->sma->formatMoney($total_loans2);
+                        $total_assets2 = $net_block['result2'] + $total_cb2 + $total_loans2;
+
+                        echo $this->sma->formatMoney($total_assets2);
                         ?>
                     </td>
                 </tr>

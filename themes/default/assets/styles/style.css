@@ -2417,8 +2417,9 @@ animation: blink 1s steps(2, start) infinite;
 }
 .table.printable td.total{
     border-top: 1px solid #ddd;
-    text-decoration: underline;
-    text-decoration-style: double;
+    /* text-decoration: underline; */
+    /* text-decoration-style: double; */
+    border-bottom-style: double;
 }
 tr.canceled-row{text-decoration: line-through;}
 tr.canceled-row td{color: red !important;}
@@ -2849,5 +2850,11 @@ h2.panel_header{
     }
     .table.printable>tbody+tbody {
     border-top: none;
+    }
+    .table.printable tr td:not(:first-child), .table.printable tr th:not(:first-child)
+    {
+        width:15%;
+        border-collapse: separate;
+        border-spacing: 3px;
     }
 /* Gaurav End */
