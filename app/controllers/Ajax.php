@@ -1939,7 +1939,7 @@ public function fb_login(){
                 $this->excel->getActiveSheet()->getColumnDimension('E')->setWidth(16);
                 $this->excel->getActiveSheet()->getColumnDimension('F')->setWidth(30);
                 $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
-                $filename = 'Ledgers_' . date('Y_m_d_H_i_s');
+                $filename = 'Vouchers_' . date('Y_m_d_H_i_s');
                 if ($pdf) {
                     error_reporting(E_STRICT);
                     $this->excel->getDefaultStyle()->applyFromArray($styleArray);
