@@ -102,13 +102,13 @@ $(document).ready(function () {
     $('#pdf').click(function (event) {
         var value=$('#sel_val').val();
         event.preventDefault();
-        window.location.href = "<?=site_url('Ajax/get_ledgers/pdf/?v=1')?>";
+        window.location.href = "<?=site_url('Ajax/get_vouchers/pdf/?v=1')?>";
         return false;
     });
     $('#xls').click(function (event) {
         var value=$('#sel_val').val();
         event.preventDefault();
-        window.location.href = "<?=site_url('Ajax/get_ledgers/0/xls/?v=1')?>";
+        window.location.href = "<?=site_url('Ajax/get_vouchers/0/xls/?v=1')?>";
         return false;
     });
 });
