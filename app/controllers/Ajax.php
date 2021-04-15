@@ -1927,7 +1927,7 @@ public function fb_login(){
                     $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->txn_date);
                     $this->excel->getActiveSheet()->SetCellValue('B' . $row, strip_tags($data_row->voucher_no));
                     $this->excel->getActiveSheet()->SetCellValue('C' . $row, strip_tags($data_row->reference_no));
-                    $this->excel->getActiveSheet()->SetCellValue('D' . $row, strip_tags($data_row->amount));
+                    $this->excel->getActiveSheet()->SetCellValue('D' . $row, strip_tags($data_row->total_amount));
                     $this->excel->getActiveSheet()->SetCellValue('E' . $row, strip_tags($data_row->voucher_type));
                     $this->excel->getActiveSheet()->SetCellValue('F' . $row, strip_tags($data_row->narration));
                     $row++;
