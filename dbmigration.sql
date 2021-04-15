@@ -62,3 +62,9 @@ INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, 
 INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, `submenu_name`, `status`, `page_type`, `menu_order`, `active`) VALUES (NULL, '18', 'reports_balance_sheet', 'admin/reports/balance_sheet', 'fa fa-plus-circle', 'Balance Sheet', 'Not_Action', 'Page', '3', '1');
 15-4-21
 UPDATE `mcs_menu` SET `active` = '0' WHERE `mcs_menu`.`id` = 13;
+UPDATE `mcs_submenu` SET `submenu_name` = 'New Ledger Group' WHERE `mcs_submenu`.`submenu_id` = 90; 
+UPDATE `mcs_submenu` SET `submenu_name` = 'Ledger Groups' WHERE `mcs_submenu`.`submenu_id` = 91;
+
+INSERT INTO `mcs_menu` (`id`, `li_class_name`, `menu_name`, `icon_class`, `active`) VALUES (NULL, 'mm_documents', 'Documents', 'fa fa-star', '1');
+INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, `submenu_name`, `status`, `page_type`, `menu_order`, `active`) VALUES (NULL, '19', 'documents_index', 'admin/documents', 'fa fa-plus-circle', 'Documents', 'Not_Action', 'Page', '1', '1');
+INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, `submenu_name`, `status`, `page_type`, `menu_order`, `active`) VALUES (NULL, '19', 'documents_new_document', 'admin/documents/new', 'fa fa-plus-circle', 'New Document', 'Not_Action', 'Page', '2', '1');

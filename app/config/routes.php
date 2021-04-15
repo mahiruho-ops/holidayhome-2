@@ -242,3 +242,6 @@ $route['admin/reports/income-expenditure'] = "reports/income_expenditure";
 $route['admin/reports/receipts-payments'] = "reports/receipts_payments";
 $route['admin/reports/depreciation'] = "reports/depreciation";
 $route['admin/reports/balance_sheet'] = "reports/balance_sheet";
+
+$route['admin/documents/new'] = "documents/new_document";
+$route['admin/documents'] = "documents/index";

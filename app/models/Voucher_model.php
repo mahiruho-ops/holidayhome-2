@@ -48,4 +48,13 @@ class Voucher_model extends CI_Model
         }
         return $voucher;
     }
+
+    public function addDocument($data)
+    {
+        if($this->db->insert('document',$data))
+        {
+            return true;
+        }
+        return false;
+    }
 }

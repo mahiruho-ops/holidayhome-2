@@ -101,6 +101,10 @@ $(document).ready(function(){
         tr.remove();
         calculateTotal();
     });
+
+    // $("#journal-form").submit(function(e){
+        
+    // });
 });
 
 function add_allocation_item(ledger)
@@ -138,4 +142,3 @@ function  calculateTotal()
     $("#credit_ledger").select2('readonly', $("#debitLedgerTable tbody tr").length > 0);
 }
 
-  
