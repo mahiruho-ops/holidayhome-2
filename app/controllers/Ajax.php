@@ -935,7 +935,7 @@ class Ajax extends CI_Controller
             </ul>
             </div></div>'; 
             $this->datatables
-            ->select('acnt_ledger_group.id as id,acnt_ledger_group.ledger_group_name,parent.ledger_group_name as parent_group')
+            ->select('acnt_ledger_group.id as id,acnt_ledger_group.ledger_group_name,ifnull(parent.ledger_group_name,"Root Level") as parent_group')
             ->from("acnt_ledger_group")
             ->join('acnt_ledger_group as parent','parent.id=acnt_ledger_group.parent_ledger_group_id','left')
             ->where('acnt_ledger_group.client_id',$this->Client_id);
@@ -1921,7 +1921,7 @@ public function fb_login(){
                 $this->excel->getActiveSheet()->SetCellValue('C1', 'Reference no');
                 $this->excel->getActiveSheet()->SetCellValue('D1', 'Amount');
                 $this->excel->getActiveSheet()->SetCellValue('E1', 'Voucher Type');
-                $this->excel->getActiveSheet()->SetCellValue('F1', 'Narration');
+                $this->excel->getActiveSheet()->SetCellValue('F1', 'Note');
                 $row = 2;
                 foreach ($data as $data_row) {
                     $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->txn_date);

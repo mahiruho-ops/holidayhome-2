@@ -65,7 +65,32 @@ $(document).ready(function(){
     });
 
     $('#debitLedgerTable').on('change','.item_new_debit',function(){
-        calculateTotal();
+        var newAmount = $(this).val();
+        var ele = $(this);
+        if(isNaN(newAmount) || newAmount == 0)
+        {
+            $(this).val("");
+           bootbox.alert('Invalid amount!');
+        }
+        else if(newAmount < 0)
+        {
+            bootbox.confirm("You have entered Negative Amount. Are you sure to continue with this?",function(data){
+                if(data){
+                    calculateTotal();
+                    console.log(this);
+                    ele.closest('tr').find('.item_new_narration').focus();
+                }else
+                {
+                    ele.val("").focus();
+                }
+            });
+            
+            
+        }else
+        {
+
+            calculateTotal();
+        }
     });
 
     $('body').on('click','.remove_row',function(){
@@ -86,7 +111,7 @@ function add_allocation_item(ledger)
     var tr_html = '<td><input type="hidden" name="item['+row_no+'][id]" value="'+ledger.id+'"/><input type="hidden" name="item['+row_no+'][name]" value="'+ledger.text+'"/><strong>'+ledger.text+'</strong></td>';
     
     tr_html += '<td class="text-right"><div class="form-group"><input type="text" name="item['+row_no+'][amount]" value="" class="form-control text-right item_new_debit"></div></td>';
-    tr_html += '<td class="text-right"><div class="form-group"><input type="text" name="item['+row_no+'][narration]" value="" class="form-control"></div></td>';
+    tr_html += '<td class="text-right"><div class="form-group"><input type="text" name="item['+row_no+'][narration]" value="" class="form-control item_new_narration"></div></td>';
     tr_html += '<td class="text-center"><button type="button" class="btn btn-sm remove_row"><i class="fa fa-times"></i></button></td>';
     newTr.html(tr_html);
     $("#debitLedgerTable tbody").append(newTr);

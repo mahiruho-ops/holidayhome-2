@@ -60,3 +60,5 @@ INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, 
 12-4-21
 INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, `submenu_name`, `status`, `page_type`, `menu_order`, `active`) VALUES (NULL, '18', 'reports_depreciation', 'admin/reports/depreciation', 'fa fa-plus-circle', 'Depreciation', 'Not_Action', 'Page', '3', '1');
 INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, `submenu_name`, `status`, `page_type`, `menu_order`, `active`) VALUES (NULL, '18', 'reports_balance_sheet', 'admin/reports/balance_sheet', 'fa fa-plus-circle', 'Balance Sheet', 'Not_Action', 'Page', '3', '1');
+15-4-21
+UPDATE `mcs_menu` SET `active` = '0' WHERE `mcs_menu`.`id` = 13;

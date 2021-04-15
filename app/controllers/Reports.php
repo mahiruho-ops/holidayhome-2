@@ -453,12 +453,12 @@ class Reports extends MY_Controller
         if(empty($from_date))
         {
             if ( date('m') > 3 ) {
-                $from_date = date('Y') .'-04-01';
-                $to_date = (date('Y') + 1) . '-03-31';
-            }
-            else {
                 $from_date = (date('Y') -1) .'-04-01';
                 $to_date = date('Y') . '-03-31';
+            }
+            else {
+                $from_date = (date('Y') -2) .'-04-01';
+                $to_date = (date('Y') -1) . '-03-31';
             }
         }
 
@@ -501,12 +501,12 @@ class Reports extends MY_Controller
         if(empty($from_date))
         {
             if ( date('m') > 3 ) {
-                $from_date = date('Y') .'-04-01';
-                $to_date = (date('Y') + 1) . '-03-31';
-            }
-            else {
                 $from_date = (date('Y') -1) .'-04-01';
                 $to_date = date('Y') . '-03-31';
+            }
+            else {
+                $from_date = (date('Y') -2) .'-04-01';
+                $to_date = (date('Y') -1) . '-03-31';
             }
         }
 
@@ -560,12 +560,12 @@ class Reports extends MY_Controller
         if(empty($from_date))
         {
             if ( date('m') > 3 ) {
-                $from_date = date('Y') .'-04-01';
-                $to_date = (date('Y') + 1) . '-03-31';
-            }
-            else {
                 $from_date = (date('Y') -1) .'-04-01';
                 $to_date = date('Y') . '-03-31';
+            }
+            else {
+                $from_date = (date('Y') -2) .'-04-01';
+                $to_date = (date('Y') -1) . '-03-31';
             }
         }
 
@@ -609,12 +609,12 @@ class Reports extends MY_Controller
         if(empty($from_date))
         {
             if ( date('m') > 3 ) {
-                $from_date = date('Y') .'-04-01';
-                $to_date = (date('Y') + 1) . '-03-31';
-            }
-            else {
                 $from_date = (date('Y') -1) .'-04-01';
                 $to_date = date('Y') . '-03-31';
+            }
+            else {
+                $from_date = (date('Y') -2) .'-04-01';
+                $to_date = (date('Y') -1) . '-03-31';
             }
         }
 
