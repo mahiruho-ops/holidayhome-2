@@ -90,4 +90,18 @@ class Purchase_model extends CI_Model
         $this->session->set_flashdata('error','Something went wrong!!!');
         return false;
     }
+
+    public function getDueBills($ledger_id='')
+    {
+        $this->db->where('grand_total > paid')
+        ->where('client_id',$this->Client_id);
+        if(!empty($ledger_id))
+        {
+            $this->db->where('ledger_id',$ledger_id);
+        }
+
+        $q = $this->db->get('purchases');
+        //echo $this->db->last_query();die();
+        return $q->result_array();
+    }
 }

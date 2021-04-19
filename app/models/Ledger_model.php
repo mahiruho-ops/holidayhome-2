@@ -309,4 +309,19 @@ class Ledger_model extends CI_Model
         }
         return false;;
     }
+
+    public function isLedgerInGroup($group_name,$ledger_group_id='',$ledger_id='')
+    {
+        $groups = $this->getAllGroupsUnderGroup($group_name);
+        if(!empty($ledger_group_id))
+        {
+            return in_array($ledger_group_id, $groups);
+        }
+        elseif(!empty($ledger_id))
+        {
+            $ledger = $this->getLedger($ledger_id);
+            return in_array($ledger->ledger_group_id, $groups);
+        }
+        return false;
+    }
 }

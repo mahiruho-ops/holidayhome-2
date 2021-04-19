@@ -902,4 +902,14 @@ class Booking_Model extends CI_Model
         $q = $this->db->get_where('booking_kyc',array('booking_id'=>$booking_id));
         return $q->row();
     }
+
+
+    public function getCashBookings()
+    {
+        $this->db->where('payment_mode','cash')
+        ->where('transfer_to_bank',0)
+        ->where_not_in('status',array('Waiting for approval','Rejected','Incomplete'));
+        $q = $this->db->get('booking');
+        return $q->result_array();
+    }
 }

@@ -16,7 +16,8 @@ class Ajax extends CI_Controller
         $this->load->library('datatables');
         $this->load->model('Site');
         $this->load->model('Auth_model');
-         $this->load->model('Ledger_model');
+        $this->load->model('Ledger_model');
+        $this->load->model('Purchase_model');
         $this->Client_id = $this->helper->decrypt_sha1($this->session->userdata('client_id'));
 	}
 //  Start Facility  //
@@ -2094,6 +2095,35 @@ public function fb_login(){
         }
     }
 
-    
+    public function voucher_reference()
+    {
+        $debit_ledger = $this->input->get('debit_ledger');
+        $debit_ledger_group = $this->input->get('debit_ledger_group');
+        $credit_ledger = $this->input->get('credit_ledger');
+        $voucher_type = $this->input->get('voucher_type');
+        $credit_in_cash = $this->Ledger_model->isLedgerInGroup('CASH','',$credit_ledger);
+        $debit_in_bank = $this->Ledger_model->isLedgerInGroup('BANK ACCOUNTS',$debit_ledger_group);
+        $debit_in_sundry_creditors = $this->Ledger_model->isLedgerInGroup('SUNDRY CREDITORS',$debit_ledger_group);
+        $is_payment_voucher = ($voucher_type == 'payment');
+       //var_dump($debit_ledger,$debit_ledger_group,$credit_ledger,$voucher_type,$credit_in_cash,$debit_in_bank,$debit_in_sundry_creditors,$is_payment_voucher);die();
+
+        if($is_payment_voucher && $debit_in_sundry_creditors)
+        {
+            //get purchase id
+            $purchases = $this->Purchase_model->getDueBills($debit_ledger);
+            echo json_encode(array('data_type'=>'purchase','result'=>$purchases));
+
+        }
+        elseif($credit_in_cash && $debit_in_bank)
+        {
+            //get booking_id
+            $bookings = $this->Booking_Model->getCashBookings();
+            echo json_encode(array('data_type'=>'bookings','result'=>$bookings));
+        }
+        else
+        {
+            echo json_encode(array('data_type'=>''));
+        }
+    }
 }
 ?>

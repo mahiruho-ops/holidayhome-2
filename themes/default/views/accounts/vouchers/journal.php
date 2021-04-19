@@ -55,8 +55,9 @@
             <table class="table table-bordered" id="debitLedgerTable">
                 <thead>
                     <tr>
-                        <th class="col-sm-6">Item</th>
-                        
+                        <th class="col-sm-3">Debit Ledger</th>
+                        <th class="col-sm-2">Purpose</th>
+                        <th class="col-sm-2">Reference No.</th>
                         <th class="col-sm-2">Debit</th>
                         <th class="col-sm-2">Narration</th>
                         <th class="col-xs-1" style="min-width:30px; width: -1px; text-align: center;"><i class="fa fa-times"></i></th>
@@ -87,6 +88,8 @@
                    
                     <tr>
                         <td class="text-right">Total</td>
+                        <td></td>
+                        <td></td>
                         <td colspan="1" class="text-right"><input type="hidden" name="total_amount" value="<?=set_value('total_amount','0')?>" class="form-control text-right"><strong id="total_amount"><?=$this->sma->formatMoney(set_value('total_amount',0)=='' ? 0 : set_value('total_amount',0))?></strong></td>
                         <td></td>
                         <td></td>

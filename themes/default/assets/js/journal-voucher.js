@@ -53,8 +53,8 @@ $(document).ready(function(){
             event.preventDefault();
             if (ui.item.id !== 0) {
                 var row = add_allocation_item(ui.item);
-                if (row)
-                    $(this).val('');
+                $(this).val('');
+                
             } else {
                 //audio_error.play();
                // bootbox.alert('No matching result found! Product might be out of stock in the selected warehouse.');
@@ -67,7 +67,7 @@ $(document).ready(function(){
     $('#debitLedgerTable').on('change','.item_new_debit',function(){
         var newAmount = $(this).val();
         var ele = $(this);
-        if(isNaN(newAmount) || newAmount == 0)
+        if(isNaN(newAmount) || newAmount === 0)
         {
             $(this).val("");
            bootbox.alert('Invalid amount!');
@@ -102,6 +102,38 @@ $(document).ready(function(){
         calculateTotal();
     });
 
+    $('body').on('change','.purpose_select',function(){
+        var tr = $(this).closest('tr');
+        tr.find('.reference_select,.reference_text').toggleClass('hide');
+        if($(this).val() == 'booking')
+        {
+            tr.find('.item_new_debit').prop('readonly',true);
+        }
+        else
+        {
+            tr.find('.item_new_debit').prop('readonly',false);
+        }
+        $('form').data('bootstrapValidator').resetForm();
+        // if($(this).val() == 'other')
+        // {
+        //     tr.find('.reference_select').hide();
+        //     tr.find('.reference_text').show();
+        // }
+        // else
+        // {
+        //     tr.find('.reference_text').hide();
+        //     tr.find('.reference_select').show();
+        // }
+    });
+
+    $('body').on('change','.reference_select',function(){
+        var tr = $(this).closest('tr');
+        var selected=$(this).find(':selected');
+        tr.find('.item_new_debit').val(selected.data('balance')).attr('max',selected.data('balance'));
+        $('#journal-form').bootstrapValidator('removeField', tr.find('.item_new_debit'));
+        $('#journal-form').bootstrapValidator('addField', tr.find('.item_new_debit'));
+    });
+
     // $("#journal-form").submit(function(e){
         
     // });
@@ -109,21 +141,91 @@ $(document).ready(function(){
 
 function add_allocation_item(ledger)
 {
-    //console.log(facility);
-    var newTr = $("<tr></tr>");
-    var row_no = (new Date).getTime();
-    var tr_html = '<td><input type="hidden" name="item['+row_no+'][id]" value="'+ledger.id+'"/><input type="hidden" name="item['+row_no+'][name]" value="'+ledger.text+'"/><strong>'+ledger.text+'</strong></td>';
-    
-    tr_html += '<td class="text-right"><div class="form-group"><input type="text" name="item['+row_no+'][amount]" value="" class="form-control text-right item_new_debit"></div></td>';
-    tr_html += '<td class="text-right"><div class="form-group"><input type="text" name="item['+row_no+'][narration]" value="" class="form-control item_new_narration"></div></td>';
-    tr_html += '<td class="text-center"><button type="button" class="btn btn-sm remove_row"><i class="fa fa-times"></i></button></td>';
-    newTr.html(tr_html);
-    $("#debitLedgerTable tbody").append(newTr);
-    calculateTotal();
-    $.each(newTr.find('input[name], select[name]'),function(){
-        $('#journal-form').bootstrapValidator('addField', $(this))
+    $.ajax({
+        type: 'get',
+        url: 'ajax/voucher_reference',
+        dataType: "json",
+        data: {
+            debit_ledger: ledger.id,
+            debit_ledger_group:ledger.ledger_group_id,
+            credit_ledger: $("#credit_ledger").val(),
+            voucher_type:$('#voucher_type').val()
+        },
+        success: function (data) {
+            console.log(data);
+            var row_no = (new Date).getTime();
+            var purposeTd='', referenceTd='',alterReference='';
+            var purposeInput = $('<select name=item['+row_no+'][purpose]" class="form-control purpose_select"></select>');
+            var referencInput = $('<select name=item['+row_no+'][reference]" class="form-control reference_select"></select>');
+            var amountText = $('<input type="text" name="item['+row_no+'][amount]" class="form-control text-right item_new_debit"/>');
+            alterReference = '<input type="text" name="item['+row_no+'][alter_reference]" class="form-control reference_text hide"/>';
+            if(data.data_type == 'purchase')
+            {
+                //purchase
+                purposeInput.append(new Option('Purchase','purchase')).append(new Option('Other','other'));
+                referencInput.append(new Option('Select...'),'');
+                $.each(data.result,function(){
+                    var opt = new Option(this.invoice_no,this.id);
+                    opt.setAttribute('data-total',this.grand_total);
+                    opt.setAttribute('data-paid',this.paid);
+                    opt.setAttribute('data-balance',(this.grand_total - this.paid));
+                    referencInput.append(opt);
+                });
+
+
+            }
+            else if(data.data_type == 'bookings')
+            {
+                //bookings
+                purposeInput.append(new Option('Booking','booking')).append(new Option('Other','other'));
+                referencInput.append(new Option('Select...'),'');
+                $.each(data.result,function(){
+                    var opt = new Option(this.order_id,this.id);
+                    opt.setAttribute('data-balance',this.gross_amount);
+                    referencInput.append(opt);
+                });
+                amountText.prop('readonly',true);
+            }
+            else
+            {
+                //textbox
+                purposeInput = $('<input type="text" class="form-control" name="item['+row_no+'][purpose]"/>');
+                referencInput = $('<input type="text" class="form-control" name="item['+row_no+'][reference]"/>');
+                alterReference = '';
+            }
+
+            purposeTd = '<td><div class="form-group">' + purposeInput.prop('outerHTML') + '</div></td>';
+            referenceTd = '<td><div class="form-group">' + referencInput.prop('outerHTML') + alterReference + '</div></td>';
+            //console.log(facility);
+            var newTr = $("<tr></tr>");
+            var tr_html = '<td><input type="hidden" name="item['+row_no+'][id]" value="'+ledger.id+'"/><input type="hidden" name="item['+row_no+'][name]" value="'+ledger.text+'"/><strong>'+ledger.text+'</strong></td>';
+            tr_html += purposeTd + referenceTd;
+            tr_html += '<td class="text-right"><div class="form-group">'+amountText.prop('outerHTML')+'</div></td>';
+            tr_html += '<td class="text-right"><div class="form-group"><input type="text" name="item['+row_no+'][narration]" value="" class="form-control item_new_narration"></div></td>';
+            tr_html += '<td class="text-center"><button type="button" class="btn btn-sm remove_row"><i class="fa fa-times"></i></button></td>';
+            newTr.html(tr_html);
+            $("#debitLedgerTable tbody").append(newTr);
+            calculateTotal();
+            $.each(newTr.find('input[name], select[name]'),function(){
+                $('#journal-form').bootstrapValidator('addField', $(this))
+            });
+        }
     });
-    return true;
+    // //console.log(facility);
+    // var newTr = $("<tr></tr>");
+    // var row_no = (new Date).getTime();
+    // var tr_html = '<td><input type="hidden" name="item['+row_no+'][id]" value="'+ledger.id+'"/><input type="hidden" name="item['+row_no+'][name]" value="'+ledger.text+'"/><strong>'+ledger.text+'</strong></td>';
+    
+    // tr_html += '<td class="text-right"><div class="form-group"><input type="text" name="item['+row_no+'][amount]" value="" class="form-control text-right item_new_debit"></div></td>';
+    // tr_html += '<td class="text-right"><div class="form-group"><input type="text" name="item['+row_no+'][narration]" value="" class="form-control item_new_narration"></div></td>';
+    // tr_html += '<td class="text-center"><button type="button" class="btn btn-sm remove_row"><i class="fa fa-times"></i></button></td>';
+    // newTr.html(tr_html);
+    // $("#debitLedgerTable tbody").append(newTr);
+    // calculateTotal();
+    // $.each(newTr.find('input[name], select[name]'),function(){
+    //     $('#journal-form').bootstrapValidator('addField', $(this))
+    // });
+    // return true;
 }
 
 function  calculateTotal()
