@@ -49,7 +49,9 @@ class Vouchers extends MY_Controller
                     'client_id'=> $this->Client_id,
                     'txn_date'     => $this->sma->toDbDate($this->input->post('txn_date')),
                     'voucher_no'	=> $data['voucher_no'],
-                    'narration'		=> $item['narration']
+                    'narration'		=> $item['narration'],
+                    'purpose'       => $item['purpose'],
+                    'reference'     => $item['purpose'] == 'purchase' || $item['purpose'] == 'booking' ? $item['reference'] : $item['alter_reference']
                 );
             }
             //var_dump($purchase_data,$purchase_items);die();

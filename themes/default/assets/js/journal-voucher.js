@@ -190,7 +190,7 @@ function add_allocation_item(ledger)
             {
                 //textbox
                 purposeInput = $('<input type="text" class="form-control" name="item['+row_no+'][purpose]"/>');
-                referencInput = $('<input type="text" class="form-control" name="item['+row_no+'][reference]"/>');
+                referencInput = $('<input type="text" class="form-control" name="item['+row_no+'][alter_reference]"/>');
                 alterReference = '';
             }
 
