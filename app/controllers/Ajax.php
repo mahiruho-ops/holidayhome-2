@@ -2102,8 +2102,8 @@ public function fb_login(){
         $credit_ledger = $this->input->get('credit_ledger');
         $voucher_type = $this->input->get('voucher_type');
         $credit_in_cash = $this->Ledger_model->isLedgerInGroup('CASH','',$credit_ledger);
-        $debit_in_bank = $this->Ledger_model->isLedgerInGroup('BANK ACCOUNTS',$debit_ledger_group);
-        $debit_in_sundry_creditors = $this->Ledger_model->isLedgerInGroup('SUNDRY CREDITORS',$debit_ledger_group);
+        $debit_in_bank = $this->Ledger_model->isLedgerInGroup('BANK ACCOUNTS',$debit_ledger_group,$debit_ledger);
+        $debit_in_sundry_creditors = $this->Ledger_model->isLedgerInGroup('SUNDRY CREDITORS',$debit_ledger_group,$debit_ledger);
         $is_payment_voucher = ($voucher_type == 'payment');
        //var_dump($debit_ledger,$debit_ledger_group,$credit_ledger,$voucher_type,$credit_in_cash,$debit_in_bank,$debit_in_sundry_creditors,$is_payment_voucher);die();
 

@@ -71,3 +71,5 @@ INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, 
 19-4-21
 ALTER TABLE `mcs_purchases` ADD `paid` DOUBLE(16,2) NOT NULL AFTER `grand_total`;
 ALTER TABLE `mcs_booking` ADD `transfer_to_bank` BOOLEAN NOT NULL AFTER `sms_mobile`;
+20-4-21
+ALTER TABLE `mcs_acnt_trasaction_record` ADD `purpose` VARCHAR(100) NOT NULL AFTER `txn_date`, ADD `reference` VARCHAR(100) NOT NULL AFTER `purpose`;

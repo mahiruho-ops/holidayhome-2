@@ -22,7 +22,7 @@
                             'payment'=>'Payment',
                             'receipt'=>'Receipt'
                         );
-                        echo form_dropdown('voucher_type',$arr,set_value('txn_date'),'class="form-control" required id="voucher_type"')?>
+                        echo form_dropdown('voucher_type',$arr,set_value('voucher_type'),'class="form-control" required id="voucher_type"')?>
                 </div>
             </div>
             <div class="col-sm-4">
@@ -70,11 +70,24 @@
                             foreach ($_POST['item'] as $key => $value) {
                             ?>
                             <tr>
-                            <td><input type="hidden" name="item[<?=$key?>][id]" value='<?=$value['id']?>'/>
+                            <td>
+                                <input type="hidden" class="row_id" value="<?=$key?>">
+                                <input type="hidden" class="ledger_id" name="item[<?=$key?>][id]" value='<?=$value['id']?>'/>
                                 <input type="hidden" name="item[<?=$key?>][name]" value='<?=$value['name']?>'/>
-                                <strong><?=$value['name']?></strong></td>
-                           
-                            <td class="text-right"><div class="form-group"><input type="text" name="item[<?=$key?>][amount]" value="<?=$value['amount']?>" class="form-control text-right item_new_debit" ></div></td>
+                                <strong><?=$value['name']?></strong>
+                            </td>
+                            <td class="purpose_td">
+                                <?=$value['purpose']?>
+                                
+                            </td>
+                            <td class="reference_td">
+                                <?=($value['purpose']=='purchase' || $value['purpose'] == 'booking' ? $value['reference'] : $value['alter_reference'])?>
+                               
+                            </td>
+                            <td class="text-right amount_td">
+                                <?=$value['amount']?>
+                               
+                            </td>
                             <td><div class="form-group"><input type="text" name="item[<?=$key?>][narration]" value="<?=$value['narration']?>" class="form-control item_new_narration"></div></td>
                             
                             <td class="text-center"><button type="button" class="btn btn-sm remove_row"><i class="fa fa-times"></i></button></td>
