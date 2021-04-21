@@ -58,7 +58,7 @@
                         <th class="col-sm-3">Debit Ledger</th>
                         <th class="col-sm-2">Purpose</th>
                         <th class="col-sm-2">Reference No.</th>
-                        <th class="col-sm-2">Debit</th>
+                        <th class="col-sm-2">Debit Amount</th>
                         <th class="col-sm-2">Narration</th>
                         <th class="col-xs-1" style="min-width:30px; width: -1px; text-align: center;"><i class="fa fa-times"></i></th>
                     </tr>

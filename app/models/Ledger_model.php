@@ -128,7 +128,7 @@ class Ledger_model extends CI_Model
     {
         $this->db->select("*,concat(ledger_name,' (Cur Bal: ',closing_balance,')') as text,concat(ledger_name,' (Curr. bal. - ',closing_balance,')') as label")
         
-        ->like('ledger_name',$term);
+        ->like('ledger_name',$term)->order_by('ledger_name');
 
         if(!empty($exclude))
         {
