@@ -660,11 +660,14 @@ class Ajax extends CI_Controller
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
             $view_link = anchor(AUTHOR_URL.'booking/view?id=$1','View');
+            $reschedule_link = anchor(AUTHOR_URL.'booking/modify?id=$1','Reschedule');
+
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
             . lang('Action') . ' <span class="caret"></span></button>
             <ul class="dropdown-menu pull-right" role="menu">
                 <li>' . $view_link . '</li>
+                
             </ul>
             </div></div>';
             // if($this->session->userdata('group_id')=='6'){

@@ -181,6 +181,7 @@ $route['admin/booking/approve'] = "Booking_Controller/approve";
 $route['admin/booking/reject'] = "Booking_Controller/reject";
 $route['admin/booking/booking-receipt'] = "Booking_Controller/booking_receipt";
 $route['admin/booking/money-receipt'] = "Booking_Controller/money_receipt";
+$route['admin/booking/modify'] = "Booking_Controller/modify";
 // End Hotel Booking //
 
 // Start Coupon //
@@ -245,3 +246,6 @@ $route['admin/reports/balance_sheet'] = "reports/balance_sheet";
 
 $route['admin/documents/new'] = "documents/new_document";
 $route['admin/documents'] = "documents/index";
+
+$route['admin/backup'] = "backup/db_backup";
+$route['admin/restore'] = "backup/db_restore";

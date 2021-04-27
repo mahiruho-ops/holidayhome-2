@@ -53,6 +53,10 @@
 								<p><strong>Management room: </strong><?=$booking->management_room ? "Yes" : "No"?></p>
 								<p><strong>Payment mode: </strong><?=$booking->payment_mode == 'bank' ? 'Online' : 'Cash' ?></p>
 							<?php
+								if(!empty($booking->approval_reason))
+								{
+									echo "<p><strong>Reason: </strong>".$booking->approval_reason."</p>";
+								}
 							}
 							else
 							{
@@ -351,6 +355,7 @@
 					if($booking->status=='Booked' || $booking->status=="Hold"){
 		?>
 						<a href="#" class="btn btn-danger" data-toggle="modal" data-target="#cancel-modal">Cancel Booking</a>
+						<a href="<?=AUTHOR_URL."booking/modify?id=".$id?>" class="btn btn-primary">Reschedule</a>
 						<a href="<?=AUTHOR_URL."booking/checkin?id=".$id?>" class="btn btn-primary">Check-in</a>
 
 						<div class="modal" id="cancel-modal">
