@@ -20,7 +20,7 @@ class Razor {
     public function create_order($api_key,$secret_key,$amount,$order_id)
     {
         $api = new Api($api_key,$secret_key);
-        $data = ['amount'=>$amount, 'currency'=>'INR','receipt'=>$order_id,'payment_capture'=>'0'];
+        $data = ['amount'=>$amount, 'currency'=>'INR','receipt'=>$order_id];
         $razorpayOrder =$api->order->create($data);
         return $razorpayOrder['id'];
     }
