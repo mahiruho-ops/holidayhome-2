@@ -632,16 +632,67 @@ class Booking_Model extends CI_Model
         return $booking_dtl->id;
     }
 
-    public function updateBookingStatus($booking_id,$status)
+    public function updateBookingStatus($booking_id,$status,$full_refund = false)
     {
         // var_dump($booking_id,$status); die();
+        $this->db->trans_begin();
+        //$booking = $this->db->get_where('booking')
         $where = array("booking_id"=>$booking_id,'canceled'=>0);
         $toUpdate = array('canceled'=>($status=="Canceled"?1:0));
         if($this->db->update('booking_room',$toUpdate,$where))
         {
             $this->db->update('booking',array('status'=>$status),array('id'=>$booking_id));
+        }
+       
+        if ($this->db->trans_status() === FALSE)
+        {
+            $this->db->trans_rollback();
+        }
+        else
+        {
+            $this->db->trans_commit();
+            if($status == "Canceled")
+            {
+                $this->db->where(array('booking_id'=>$booking_id,'payment_mode'=>'razorpay','failed'=>0,'refund_status'=>'np'))
+                ->order_by('id','desc')
+                ->limit(1);
+                $payment = $this->db->get('booking_payment')->row();
+                if($payment)
+                {
+                    $this->load->library('Razor');
+                    $client_dtl=$this->Booking_Model->get_client_detail($this->Client_id);
+                    $refund = array();
+                    if($full_refund)
+                    {
+                        $refund = $this->razor->fullRefund($client_dtl->razorpay_dataKey,$client_dtl->razorpay_secret_key,$payment->transaction_id);
+                        
+                        //var_dump($refund);die();
+                    }
+                    else
+                    {
+                        $booking = $this->db->get_where('booking',array('id'=>$booking_id))->row();
+                        if($booking)
+                        {
+                            $refund = $this->razor->refund($client_dtl->razorpay_dataKey,$client_dtl->razorpay_secret_key,($booking->sd)*100,$payment->transaction_id);
+                            //var_dump($refund);die();
+                        }
+                    }
+                    if(!empty($refund) && isset($refund['id']) && isset($refund['status']) && $refund['status'] == 'processed')
+                    {
+                        $refund_data = array(
+                            'refund_status' => $full_refund ? 'full refund processed' : 'sd refund processed',
+                            'refund_amount' => ($refund['amount'])/100,
+                            'refund_id'     => $refund['id']
+                        );
+                        $this->db->update('booking_payment',$refund_data,array('transaction_id'=>$refund['payment_id']));
+                        $this->session->set_flashdata('warning','Refund of '.$this->sma->formatMoney(($refund['amount'])/100).' processed successfully.');
+                    }
+                }
+
+            }
             return true;
         }
+        
         return false;
     }
     public function razorpapy_transaction_control(){

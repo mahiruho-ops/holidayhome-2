@@ -680,11 +680,13 @@ class Booking_Controller extends MY_Controller
 		$this->page_construct('booking/booking_search', $meta, $this->data);
 	}
 	public function cancel_booking(){
+		//var_dump($this->input->post());die();
 		$id = $this->input->get_post('id');
+
         if($_POST['submit']){
         	$booking_id = $this->helper->decrypt_sha1($this->input->post('id'));
         	$status = "Canceled";
-        	$this->Booking_Model->updateBookingStatus($booking_id,$status);
+        	$this->Booking_Model->updateBookingStatus($booking_id,$status,$this->input->post('submit'));
         	$this->session->set_flashdata('message','Booking Canceled Successfully !');
         	redirect(AUTHOR_URL.'booking/view/?id='.urlencode($id));
         }else{

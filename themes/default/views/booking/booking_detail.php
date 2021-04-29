@@ -375,7 +375,15 @@
 							        	<p><strong>Are you sure, you want to cancel this booking?</strong></p>
 							        </div>
 							        <div class="modal-footer">
-							            <?php echo form_submit('submit', 'Yes', 'class="btn btn-danger"'); ?>
+							        	<?php
+							        		if($this->Admin){
+							        	?>
+							        	<button class="btn btn-danger pull-left" type="submit" value="true" name="submit" >Cancel with full refund</button>
+							        	<?php
+							        	}
+							        	?>
+							        	<button class="btn btn-danger" type="submit" value="false" name="submit">Yes</button>
+							            <?php // echo form_submit('submit', 'Yes', 'class="btn btn-danger"'); ?>
 							            <button type="button" class="btn btn-default" data-dismiss="modal" aria-hidden="true">No</button>
 							        </div>
 							    </div>

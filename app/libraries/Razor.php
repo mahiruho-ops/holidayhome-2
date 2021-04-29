@@ -24,6 +24,22 @@ class Razor {
         $razorpayOrder =$api->order->create($data);
         return $razorpayOrder['id'];
     }
+
+    public function refund($api_key,$secret_key,$amount,$payment_id)
+    {
+        $api = new Api($api_key,$secret_key);
+        $payment = $api->payment->fetch($payment_id);
+        $refund = $payment->refund(array('amount' => $amount));
+        return $refund;
+    }
+
+    public function fullRefund($api_key,$secret_key,$payment_id)
+    {
+        $api = new Api($api_key,$secret_key);
+        $payment = $api->payment->fetch($payment_id);
+        $refund = $payment->refund();
+        return $refund;   
+    }
 }
 
 

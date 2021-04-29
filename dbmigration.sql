@@ -217,3 +217,6 @@ INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, 
 INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, `submenu_name`, `status`, `page_type`, `menu_order`, `active`) VALUES (NULL, '20', 'backup_db_restore', 'admin/restore', 'fa fa-folder-open-o ', 'Restore', 'Not_Action', 'Page', '2', '1')
 27-4-21
 ALTER TABLE `mcs_booking` ADD `approval_reason` VARCHAR(100) NOT NULL AFTER `transfer_to_bank`;
+29-4-1
+ALTER TABLE `mcs_booking_payment` ADD `refund_status` ENUM('np','full refund processed','sd refund processed','full refund complete','sd refund complete') NOT NULL DEFAULT 'np' AFTER `response`;
+ALTER TABLE `mcs_booking_payment` ADD `refund_amount` DOUBLE(16,2) NOT NULL AFTER `refund_status`, ADD `refund_id` VARCHAR(500) NOT NULL AFTER `refund_amount`;
