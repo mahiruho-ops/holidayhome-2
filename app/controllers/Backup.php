@@ -47,7 +47,7 @@ class Backup extends MY_Controller
       if($this->form_validation->run() === true)
       {
           $return = $this->Bkp_restor_model->restore_database($data);
-          if($return ==='false'){
+          if($return){
             $this->session->set_flashdata("message","Database Restored Successfully ");
             redirect(base_url('backup/db_restore'));
           }else{    

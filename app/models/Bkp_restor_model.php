@@ -57,7 +57,7 @@ class Bkp_restor_model extends CI_Model
         $password =  rand(1,999999);
         $this->load->dbutil();
         $prefs = array(     
-            'ignore'      => array('mcs_database_backup'), 
+            'ignore'      => array('mcs_database_backup','mcs_user_logins'), 
             'format'      => 'txt',             
             'filename'    => 'my_db_backup.sql'
         );
@@ -87,8 +87,11 @@ class Bkp_restor_model extends CI_Model
         write_file($path, $file_data);
         $lines = file($path);
         $count=count($lines);
+        
+        
         // print_r($count);
-        // die();
+        //  die();
+        $this->db->trans_begin();
         if($count>0){
             // print_r("if");
             $templine = '';
@@ -115,13 +118,17 @@ class Bkp_restor_model extends CI_Model
                     $templine = '';
                 }
             }
-            die();
-            unlink($path);
-            return true;
-        }else{
-            unlink($path);
-            
-            // print_r("else");
+        }
+        unlink($path);
+        if ($this->db->trans_status() === FALSE)
+        {
+            $this->session->set_flashdata('error','commit fail');
+                $this->db->trans_rollback();
+        }
+        else
+        {
+                $this->db->trans_commit();
+                return true;
         }
         return false;
         // print_r($count);
