@@ -62,7 +62,7 @@ class Bkp_restor_model extends CI_Model
             'filename'    => 'my_db_backup.sql'
         );
         $backup = $this->dbutil->backup($prefs);
-        $db_name = 'backup-on-'. date("Y-m-d-H-i-s") .'.sql';
+        $db_name = 'mHotel_backup-on-'. date("Y-m-d-H-i-s") .'.sql';
         $save = 'assets/db_backup/'.$db_name;
         if($this->db->insert('database_backup',array('file_name'=>$db_name,'pass'=>$password,'create_date'=>date('Y-m-d H:i:s')))){
             $contenuto = openssl_encrypt($backup, $ALGORITHM, $password, 0, $IV);
@@ -95,6 +95,8 @@ class Bkp_restor_model extends CI_Model
             $i=1;
             foreach ($lines as $key => $line)
             {
+                // var_dump($line);
+                // continue;
             // Skip it if it's a comment
                 if (substr($line, 0, 2) == '--' || $line == '' || substr($line, 0,1)=="#")
                 {
@@ -113,13 +115,15 @@ class Bkp_restor_model extends CI_Model
                     $templine = '';
                 }
             }
+            die();
             unlink($path);
             return true;
         }else{
             unlink($path);
-            return "false";
+            
             // print_r("else");
         }
+        return false;
         // print_r($count);
         // die();
     }

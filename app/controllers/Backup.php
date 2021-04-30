@@ -47,15 +47,12 @@ class Backup extends MY_Controller
       if($this->form_validation->run() === true)
       {
           $return = $this->Bkp_restor_model->restore_database($data);
-          
           if($return ==='false'){
-              $this->session->set_flashdata("error","Restore Time is not Mached !");
-              redirect(base_url('backup/db_restore'));
-              // echo"if";
+            $this->session->set_flashdata("message","Database Restored Successfully ");
+            redirect(base_url('backup/db_restore'));
           }else{    
-              // echo"else";
-              $this->session->set_flashdata("message","Database Restore Successfully ");
-              redirect(base_url('backup/db_restore'));
+            $this->session->set_flashdata("error","Restore failed !");
+            redirect(base_url('backup/db_restore'));
           }
           // print_r($return);
           // die();
