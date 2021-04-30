@@ -151,40 +151,38 @@
             </div>
             
             <div class="col-sm-12">
-                <h4>Room Types &amp; Amenities</h4>
+                <h4>Other Charges &amp; Amenities</h4>
                 <hr class="seperator" />
             </div>
             <div class="col-md-6">
                 <table class="table table-bordered table-condensed">
                     <thead>
                         <tr>
-                            <th>Room Type</th>
-                            
+                            <th>Name</th>
+                            <th>Charges</th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php
-                            if(count($sel_hotel->hotel_room_type) > 0)
-                            {
-                                foreach($sel_hotel->hotel_room_type as $hotel_room_type_key=>$hotel_room_type_value)
-                                {
-                        ?>
-                        <tr>
-                            <td>
-                                <?="<strong>$hotel_room_type_value->cat_name</strong> for <strong>$hotel_room_type_value->adult_capacity</strong> adult and <strong>$hotel_room_type_value->child_capacity</strong> children @ Rs. <strong>$hotel_room_type_value->price / Night</strong>";?> 
-
-                            </td>
-                            
-                        </tr>
-                        <?php
-                                }
-                            }else{
-                        ?>
-                        <tr>
-                            <td>No rooms created for this hotel.</td>
-                        </tr>
-                        <?php
+                        if(count($sel_hotel->other_charges) > 0)
+                        {
+                            foreach ($sel_hotel->other_charges as $other_charge) {
+                            ?>
+                            <tr>
+                                <td><?=$other_charge['name']?></td>
+                                <td class="text-right"><?=($other_charge['type']=='flat' ? $this->sma->formatMoney($other_charge['value']) : $other_charge['value'] . '%')?></td>
+                            </tr>
+                            <?php
                             }
+                        }
+                        else
+                        {
+                        ?>
+                        <tr>
+                            <td colspan="2">No other charges defined for this hotel.</td>
+                        </tr>
+                        <?php
+                        }
                         ?>
                     </tbody>
                 </table>
@@ -221,6 +219,46 @@
                     </tbody>
                 </table>
             </div>
+            <div class="col-sm-12">
+                <h4>Room Types</h4>
+                <hr class="seperator" />
+            </div>
+            <div class="col-sm-12">
+                <table class="table table-bordered table-condensed">
+                    <thead>
+                        <tr>
+                            <th>Room Type</th>
+                            
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php
+                            if(count($sel_hotel->hotel_room_type) > 0)
+                            {
+                                foreach($sel_hotel->hotel_room_type as $hotel_room_type_key=>$hotel_room_type_value)
+                                {
+                        ?>
+                        <tr>
+                            <td>
+                                <?="<strong>$hotel_room_type_value->cat_name</strong> for <strong>$hotel_room_type_value->adult_capacity</strong> adult and <strong>$hotel_room_type_value->child_capacity</strong> children @ Rs. <strong>$hotel_room_type_value->price / Night</strong>";?> 
+
+                            </td>
+                            
+                        </tr>
+                        <?php
+                                }
+                            }else{
+                        ?>
+                        <tr>
+                            <td>No rooms created for this hotel.</td>
+                        </tr>
+                        <?php
+                            }
+                        ?>
+                    </tbody>
+                </table>
+                
+            </div>
             <div class="col-md-12" style="max-height:258px;overflow:auto">
                 <table class="table table-bordered table-condensed">
                     <thead>
@@ -235,7 +273,9 @@
                             <th>Status</th>
                         </tr>
                         <?php
+                        if(count($sel_booking) > 0){
                             foreach ($sel_booking as $sel_booking_key => $sel_booking_value) {
+                        
                         ?>
                             <tr>
                                 <td><?=$sel_booking_value->user_name?></td>
@@ -249,6 +289,15 @@
                             </tr>
                         <?php
                             }
+                        }
+                        else
+                        {
+                        ?>
+                        <tr>
+                            <td colspan="8">No booking made for this hotel.</td>
+                        </tr>
+                        <?php
+                        }
                         ?>
                     </thead>
                     <tbody>

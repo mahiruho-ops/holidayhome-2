@@ -82,9 +82,9 @@
 		<div class="row">
 			<div class="col-sm-12">
 				    <div class="form-group">
-				       <label for="daterange">Select Reschedule date</label>
+				       <label for="daterange-reschedule">Select Reschedule date</label>
 				        <!-- <div class="col-sm-4 col-lg-3"> -->
-				            <input type="text" class="form-control daterange" name="daterange" value="<?=set_value('daterange',$this->sma->hrsd($booking->from_date) . ' - ' . $this->sma->hrsd($booking->to_date))?>" id="daterange"/>
+				            <input type="text" class="form-control daterange" name="daterange" value="<?=set_value('daterange',$this->sma->hrsd($booking->from_date) . ' - ' . $this->sma->hrsd($booking->to_date))?>" id="daterange-reschedule"/>
 				        <!-- </div> -->
 				        <div class="col-sm-2">
 				        </div>
@@ -99,4 +99,14 @@
 	</div>
 </div>
 
-
+<script type="text/javascript">
+	maxSpan = {'days':<?= (date_diff(date_create($booking->from_date),date_create($booking->to_date),true)->format("%a")) + 1?>};
+	$(document).ready(function(){
+		//$('#daterange-reschedule').data('daterangepicker').maxSpan = {'days':2}
+		// $('.daterange').daterangepicker({
+  //       	"maxSpan": {
+		//         "days": 2
+		//     },
+  //   	})
+	});
+</script>

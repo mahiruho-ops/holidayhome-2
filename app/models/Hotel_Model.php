@@ -451,6 +451,7 @@ class Hotel_Model extends CI_Model
         $query->hotel_image=$this->select_hotel_image_by_id($id);
         $query->hotel_room_type = $this->select_hotel_room_type_by_id($id);
         $query->hotel_amenities = $this->select_hotel_amenities_by_id($id);
+        $query->other_charges = $this->get_other_charges($id);
         return $query;
     }
     public function select_hotel_image_by_id($id){

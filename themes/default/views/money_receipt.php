@@ -7,7 +7,17 @@
       <link rel="shortcut icon" href="<?= $this->data['assets'] ?>images/favicon.ico"/>
       <style type="text/css">
             @import url('https://themes.googleusercontent.com/fonts/css?kit=fpjTOVmNbO4Lz34iLyptLe-xRUSzNQ5029V6iQkeeUfC1sLxPJzfjSduea6t5jb8');
-            
+            @page {
+                size: A4;
+                margin: 15px 10px;
+            }
+
+
+            .page_break {
+                page-break-before: always;
+                page-break-after: always;
+                /* padding: 5px; */
+            }
             .print-button{
                   text-align: center;
             }
@@ -375,12 +385,13 @@
                 border-radius: 7px;
             }
             @media Print{
-                  body{
+                 /* body{
                         margin:20% auto;
-                  }
-                  .print-button{
+                  }*/
+                  .print-button, .no-print{
                         display: none;
                   }
+
             }
       </style>
    </head>
@@ -404,21 +415,25 @@
       <p style="text-align: right; font-weight: bold;">DEALING ASSISTANT</p>
 
 
-      <p style="border-bottom:2px dotted; margin: 75px 0 100px;"></p>
-<span style="position: absolute;left: 46%; font-size: medium;">Office Copy</span>
-      <p class="c7"><span class="c2">Tel No : 033-2225 2906&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Fax : 033-2225 7068</span></p>
-      <p class="c7"><span class="c2">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;033-2237 4733&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; e &ndash; mail : enfrcb.sswf@gmail.com</span></p>
-      <p class="c4"><span class="c13">Eastern &amp; North East Frontier Railway Co-operative Bank Limited</span></p>
-      <p class="c4"><span class="c1">34 A &amp; B, Sashi Bhusan Dey Street, Kolkata &ndash; 700 012</span></p>
-      <p class="c4"><span class="c3">Share holders &amp; Staff Welfare Fund</span></p>
-      <p class="c4 money-receipt"><span>Money receipt for <?=$hotel_name?> at <?=$hotel_city?></span></p>
-      <p class="c4 c9"><span class="c1"></span></p>
-      <p class="c0"><span class="c1">Receipt No :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; Date : <strong><?=$booking_date?></strong></span></p>
-      <p class="c0"><span class="c1">Transaction CD : </span></p>
-      <p class="c6"><span class="c1">Received from Sri /Sm. &nbsp;</span><strong class="c3"><?=$user_name?></strong><span class="c1">&nbsp;sum of Rupees </span><strong class="c3"><?=$amount?>/- </strong><span class="c1">&nbsp;in</span><strong> <?=$mode?></strong><span class="c1">, &nbsp;against the booking of </span><span class="c1">Room no &nbsp;</span><strong class="c3"><?=$room_no?> </strong><span class="c1">at </span><strong><?=$hotel_name?></strong><span class="c1">&nbsp;from &nbsp;</span><strong class="c3"><?=$from_date?></strong><span class="c1">&nbsp;to </span><strong class="c3"><?=$to_date?> &nbsp;</strong><span class="c1">as </span><span class="c3">accommodation charges and caution money.</span></p>
-      <br>
-      <p class="c7"><span class="c18">Rs. : </span><strong><?=$amount_in_words?></strong></p>
-      <p style="text-align: right; font-weight: bold;">DEALING ASSISTANT</p>
+      <p style="border-bottom:2px dotted; margin: 75px 0 100px;" class="no-print"></p>
+      <div class="page_break">
+            <br>
+            <br>
+            <span style="position: absolute;left: 46%; font-size: medium;">Office Copy</span>
+            <p class="c7"><span class="c2">Tel No : 033-2225 2906&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Fax : 033-2225 7068</span></p>
+            <p class="c7"><span class="c2">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;033-2237 4733&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; e &ndash; mail : enfrcb.sswf@gmail.com</span></p>
+            <p class="c4"><span class="c13">Eastern &amp; North East Frontier Railway Co-operative Bank Limited</span></p>
+            <p class="c4"><span class="c1">34 A &amp; B, Sashi Bhusan Dey Street, Kolkata &ndash; 700 012</span></p>
+            <p class="c4"><span class="c3">Share holders &amp; Staff Welfare Fund</span></p>
+            <p class="c4 money-receipt"><span>Money receipt for <?=$hotel_name?> at <?=$hotel_city?></span></p>
+            <p class="c4 c9"><span class="c1"></span></p>
+            <p class="c0"><span class="c1">Receipt No :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; Date : <strong><?=$booking_date?></strong></span></p>
+            <p class="c0"><span class="c1">Transaction CD : </span></p>
+            <p class="c6"><span class="c1">Received from Sri /Sm. &nbsp;</span><strong class="c3"><?=$user_name?></strong><span class="c1">&nbsp;sum of Rupees </span><strong class="c3"><?=$amount?>/- </strong><span class="c1">&nbsp;in</span><strong> <?=$mode?></strong><span class="c1">, &nbsp;against the booking of </span><span class="c1">Room no &nbsp;</span><strong class="c3"><?=$room_no?> </strong><span class="c1">at </span><strong><?=$hotel_name?></strong><span class="c1">&nbsp;from &nbsp;</span><strong class="c3"><?=$from_date?></strong><span class="c1">&nbsp;to </span><strong class="c3"><?=$to_date?> &nbsp;</strong><span class="c1">as </span><span class="c3">accommodation charges and caution money.</span></p>
+            <br>
+            <p class="c7"><span class="c18">Rs. : </span><strong><?=$amount_in_words?></strong></p>
+            <p style="text-align: right; font-weight: bold;">DEALING ASSISTANT</p>
+      </div>
        <div class="print-button">
                   <button onclick="window.print();">Print</button>
       </div>

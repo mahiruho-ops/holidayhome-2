@@ -858,6 +858,7 @@ $(document).ready(function(){
         "locale": {
             "format": "ddd, DD MMM, YYYY"
         },
+        'maxSpan':maxSpan
         // "startDate": moment().format("ddd, DD MMM, YYYY"),
         // "endDate": moment().add('days', 1).format("ddd, DD MMM, YYYY")
     }, function(start, end, label) {

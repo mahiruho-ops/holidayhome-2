@@ -12,6 +12,19 @@
       <link rel="shortcut icon" href="<?= $this->data['assets'] ?>images/favicon.ico"/>
       <style type="text/css">
             @import url('https://themes.googleusercontent.com/fonts/css?kit=fpjTOVmNbO4Lz34iLyptLe-xRUSzNQ5029V6iQkeeUfC1sLxPJzfjSduea6t5jb8');
+
+            @page {
+                size: A4;
+                margin: 15px 10px;
+            }
+
+
+            .page_break {
+    page-break-before: always;
+    page-break-after: always;
+    /* padding: 5px; */
+    }
+
             @media Print{
                   .print-button{
                         display: none;
@@ -401,7 +414,7 @@
       <p class="c7"><span class="c1">Fund Committee Holiday Home, Gour Badsahi Road (Near Fish Market)</span></p>
       <p class="c7"><span class="c19">Puri, Orissa. &nbsp; &nbsp; M- 09090312422</span></p>
       <p class="c11"><span class="c1">Sir,</span></p>
-      <p class="c11"><span class="c1">Please allow Mr. /Mrs. </span><strong class="c3"><?=$customer_name?></strong><span class="c1">&nbsp;to occupy Room No./Cottage No. </span><strong class="c3"><?=$room_no?></strong> <span class="c1"> from </span><strong class="c3"><?=$from_date?></strong><span class="c1">&nbsp;to </span> <strong class="c3"><?=$to_date?></strong> <span class="c1"> at <strong><?="$hotel_name at $hotel_city"?></strong>. AC timing 11 a.m 4 p.m &amp; 8 p.m. to 7 a.m check in <strong><?=$checkin_time?></strong> &amp; check out <?=$checkout_time?></span></p>
+      <p class="c11"><span class="c1">Please allow Mr. /Mrs. </span><strong class="c3"><?=$customer_name?></strong><span class="c1">&nbsp;to occupy Room No./Cottage No. </span><strong class="c3"><?=$room_no?></strong> <span class="c1"> from </span><strong class="c3"><?=$from_date?></strong><span class="c1">&nbsp;to </span> <strong class="c3"><?=$to_date?></strong> <span class="c1"> at <strong><?="$hotel_name at $hotel_city"?></strong>. AC timing 11 a.m 4 p.m &amp; 8 p.m. to 7 a.m check in <strong><?=$checkin_time?></strong> &amp; check out <strong><?=$checkout_time?></strong></span></p>
      
       <p class="c11"><span class="c1">Please allow him to use furniture, beddings, utensils and cookeries &amp; persons (3+1). </span></p>
       <p class="c7" style="padding-top: 20px"><span class="c1">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Trustee Member</span></p>
@@ -420,47 +433,47 @@
       <p class="c0"><span class="c1">Contact person&rsquo;s Number : </span><strong><?=$emergency_contact_no?></strong></p>
 
 
-      <p style="border-bottom:2px dotted; margin-bottom: 10px"></p>
+      <!-- <p style="border-bottom:2px dotted; margin-bottom: 10px"></p> -->
 
 
-      
-      <span style="position: absolute;left: 46%; font-size: medium;">Office Copy</span>
-      <p class="c7"><span class="c2" style="margin-left:44px;">Tel No : 033-2225 2906&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Fax : 033-2225 7068</span></p>
-      <p class="c7"><span class="c2">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;033-2237 4733&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; e &ndash; mail : enfrcb.sswf@gmail.com</span></p>
-      <p class="c4"><span class="c13">Eastern &amp; North East Frontier Railway Co-operative Bank Limited</span></p>
-      <p class="c4"><span class="c1">34 A &amp; B, Sashi Bhusan Dey Street, Kolkata &ndash; 700 012</span></p>
-      <p class="c4" style="border-bottom:5px solid"><span class="c3">Share holders &amp; Staff Welfare Fund</span></p>
-      <p class="c4 c17"><span class="c12">&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;</span><span class="c5">Date :</span> <strong><?=$booking_date?></strong></p>
-      <p class="c14"><span class="c21">Transaction CD :</span><span class="c1">&nbsp;</span></p>
-      <p class="c7"><span class="c1">To,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></p>
-      <p class="c7"><span class="c3">The Caretaker, </span></p>
-      <p class="c7"><span class="c1">E &amp; N.F.RAILWAY COOPERATIVE BANK Share Holder &amp; Staff Welfare</span></p>
-      <p class="c7"><span class="c1">Fund Committee Holiday Home, Gour Badsahi Road (Near Fish Market)</span></p>
-      <p class="c7"><span class="c19">Puri, Orissa. &nbsp; &nbsp; M- 09090312422</span></p>
-      <p class="c11"><span class="c1">Sir,</span></p>
-      <p class="c11"><span class="c1">Please allow Mr. /Mrs. </span><strong class="c3"><?=$customer_name?></strong><span class="c1">&nbsp;to occupy Room No./Cottage No. </span><strong class="c3"><?=$room_no?></strong> <span class="c1"> from </span><strong class="c3"><?=$from_date?></strong><span class="c1">&nbsp;to </span> <strong class="c3"><?=$to_date?></strong> <span class="c1"> at <strong><?="$hotel_name at $hotel_city"?></strong>. AC timing 11 a.m 4 p.m &amp; 8 p.m. to 7 a.m check in <strong><?=$checkin_time?></strong> &amp; check out <?=$checkout_time?></span></p>
+      <div class="page_break">
             
-      <p class="c11"><span class="c1">Please allow him to use furniture, beddings, utensils and cookeries &amp; persons (3+1). </span></p>
-      <p class="c7" style="padding-top: 20px"><span class="c1">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Trustee Member</span></p>
-      <p class="c8 c10"><span class="c1"></span></p>
-      <p class="c11 c10"><span class="c3">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; CEO</span></p>
-      <p class="c7"><span class="c1" style="text-decoration: overline;">Signature of Customer Is attested&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></p>
-      <p class="c7"><span class="c1">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></p>
-      <p class="c7"><span class="c20">&lt;&gt;&lt;&gt;PLEASE CARRY ORIGINAL ID PROOF WITH XEROX COPY.&lt;&gt;&lt;&gt;</span></p>
+            <span style="position: absolute;left: 46%; font-size: medium;">Office Copy</span>
+            <p class="c7"><span class="c2" style="margin-left:44px;">Tel No : 033-2225 2906&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Fax : 033-2225 7068</span></p>
+            <p class="c7"><span class="c2">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;033-2237 4733&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; e &ndash; mail : enfrcb.sswf@gmail.com</span></p>
+            <p class="c4"><span class="c13">Eastern &amp; North East Frontier Railway Co-operative Bank Limited</span></p>
+            <p class="c4"><span class="c1">34 A &amp; B, Sashi Bhusan Dey Street, Kolkata &ndash; 700 012</span></p>
+            <p class="c4" style="border-bottom:5px solid"><span class="c3">Share holders &amp; Staff Welfare Fund</span></p>
+            <p class="c4 c17"><span class="c12">&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;</span><span class="c5">Date :</span> <strong><?=$booking_date?></strong></p>
+            <p class="c14"><span class="c21">Transaction CD :</span><span class="c1">&nbsp;</span></p>
+            <p class="c7"><span class="c1">To,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></p>
+            <p class="c7"><span class="c3">The Caretaker, </span></p>
+            <p class="c7"><span class="c1">E &amp; N.F.RAILWAY COOPERATIVE BANK Share Holder &amp; Staff Welfare</span></p>
+            <p class="c7"><span class="c1">Fund Committee Holiday Home, Gour Badsahi Road (Near Fish Market)</span></p>
+            <p class="c7"><span class="c19">Puri, Orissa. &nbsp; &nbsp; M- 09090312422</span></p>
+            <p class="c11"><span class="c1">Sir,</span></p>
+            <p class="c11"><span class="c1">Please allow Mr. /Mrs. </span><strong class="c3"><?=$customer_name?></strong><span class="c1">&nbsp;to occupy Room No./Cottage No. </span><strong class="c3"><?=$room_no?></strong> <span class="c1"> from </span><strong class="c3"><?=$from_date?></strong><span class="c1">&nbsp;to </span> <strong class="c3"><?=$to_date?></strong> <span class="c1"> at <strong><?="$hotel_name at $hotel_city"?></strong>. AC timing 11 a.m 4 p.m &amp; 8 p.m. to 7 a.m check in <strong><?=$checkin_time?></strong> &amp; check out <strong><?=$checkout_time?></strong></span></p>
+                  
+            <p class="c11"><span class="c1">Please allow him to use furniture, beddings, utensils and cookeries &amp; persons (3+1). </span></p>
+            <p class="c7" style="padding-top: 20px"><span class="c1">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Trustee Member</span></p>
+            <p class="c8 c10"><span class="c1"></span></p>
+            <p class="c11 c10"><span class="c3">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; CEO</span></p>
+            <p class="c7"><span class="c1" style="text-decoration: overline;">Signature of Customer Is attested&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></p>
+            <p class="c7"><span class="c1">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></p>
+            <p class="c7"><span class="c20">&lt;&gt;&lt;&gt;PLEASE CARRY ORIGINAL ID PROOF WITH XEROX COPY.&lt;&gt;&lt;&gt;</span></p>
+            
+            <p class="c0"><span class="c16">Customer Detail :</span><span class="c1">&nbsp;</span></p>
+            <p class="c0"><span class="c1">Name : </span><strong class="c3"><?=$user_name?>; </strong><span class="c1">P.I. :</span><strong class="c3">&nbsp;<?=$pfno?></strong><span class="c1">; Share Folio No : </span><strong class="c3"><?=$share_account_no?>; &nbsp;</strong><span class="c1">L.F.No: </span><span class="c3">______________________</span></p>
+            <p class="c0"><span class="c1">Address : <strong><?=$address?></strong></span></p>
+            
+            <p class="c0"><span class="c1">Mobile No : </span><strong><?=$sms_mobile?></strong></p>
+            <p class="c0"><span class="c1">Contact Person&rsquo;s Name : </span><strong><?=$emergency_contact?></strong></p>
+            <p class="c0"><span class="c1">Contact person&rsquo;s Number : </span><strong><?=$emergency_contact_no?></strong></p>
+      </div>
       
-      <p class="c0"><span class="c16">Customer Detail :</span><span class="c1">&nbsp;</span></p>
-      <p class="c0"><span class="c1">Name : </span><strong class="c3"><?=$user_name?>; </strong><span class="c1">P.I. :</span><strong class="c3">&nbsp;<?=$pfno?></strong><span class="c1">; Share Folio No : </span><strong class="c3"><?=$share_account_no?>; &nbsp;</strong><span class="c1">L.F.No: </span><span class="c3">______________________</span></p>
-      <p class="c0"><span class="c1">Address : <strong><?=$address?></strong></span></p>
-      
-      <p class="c0"><span class="c1">Mobile No : </span><strong><?=$sms_mobile?></strong></p>
-      <p class="c0"><span class="c1">Contact Person&rsquo;s Name : </span><strong><?=$emergency_contact?></strong></p>
-      <p class="c0"><span class="c1">Contact person&rsquo;s Number : </span><strong><?=$emergency_contact_no?></strong></p>
 
       <!-- <p style="border-bottom:2px dotted; margin-bottom: 50px"></p> -->
-      <br>
-      <br>
-      <br>
-      <br>
+     <div class="page_break">
       <p class="c14" ><span class="c21">Booking Ref No.:</span> <strong><?=$booking_ref?></strong><span class="c1">&nbsp;</span></p>
       <p class="c14" style="margin-left: 315px;"><span class="c21">Transaction CD :</span><span class="c1">&nbsp;</span></p>
       <p class="c7"><span class="c1">To,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></p>
@@ -504,7 +517,8 @@
       <br>
       <br>
       <p class="c11"><span class="c1">N.B : This portion must be submitted to the booking clerk for refund of security deposit duly
-singed by care taker,</p>
+singed by care taker,</span></p>
+</div>
       <div class="print-button">
             <button onclick="window.print();">Print</button>
       </div>

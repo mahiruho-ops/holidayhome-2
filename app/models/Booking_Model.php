@@ -741,7 +741,7 @@ class Booking_Model extends CI_Model
         ->join('category','category.id=booking_room.room_type','left')
         ->join('room','room.id=booking_room.room_id','left')
         ->where('booking_id',$booking_id)
-        //->where('canceled',0)
+        ->where('canceled',0)
         ->group_by('room_type');
         $q=$this->db->get();
         if($return_array)
