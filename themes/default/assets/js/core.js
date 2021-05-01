@@ -564,6 +564,11 @@ $(function() {
         $(this).datetimepicker({format: site.dateFormats.js_sdate, fontAwesome: true, todayBtn: 1, autoclose: 1, minView: 2, endDate: new Date() });
     });
 
+    $('.date-no-past').datetimepicker({format: site.dateFormats.js_sdate, fontAwesome: true, language: 'sma', todayBtn: 1, autoclose: 1, minView: 2, startDate: new Date() });
+    $(document).on('focus','.date-no-past', function(t) {
+        $(this).datetimepicker({format: site.dateFormats.js_sdate, fontAwesome: true, todayBtn: 1, autoclose: 1, minView: 2, startDate: new Date() });
+    });
+
     $(document).on('click','.date_month_year', function(t) {
         $(this).datetimepicker({format: month_year_format, fontAwesome: true, todayBtn: 1, autoclose: 1, minView: 2 });
     });

@@ -51,7 +51,7 @@ $s2_file_date = $this->parser->parse_string($s2_lang_file, $s2_data, true);
 <script type="text/javascript" src="<?= $assets ?>js/custom.js"></script>
 <script type="text/javascript" src="<?= $assets ?>js/jquery.calculator.min.js"></script>
 <script type="text/javascript" src="<?= $assets ?>js/jquery_cookie/src/jquery.cookie.js"></script>
-<script type="text/javascript" src="<?= $assets ?>js/core.js?v=1.2.2"></script>
+<script type="text/javascript" src="<?= $assets ?>js/core.js?v=1.2.3"></script>
 <script type="text/javascript" src="<?= $assets ?>js/perfect-scrollbar.min.js"></script>
 <script type="text/javascript" src="<?= $assets ?>js/bootstrap-tagsinput.min.js"></script>
 <!-- <script type="text/javascript" src="<?= $assets ?>js/bootstrap-treeview.js"></script> -->

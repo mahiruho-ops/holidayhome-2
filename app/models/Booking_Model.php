@@ -966,8 +966,11 @@ class Booking_Model extends CI_Model
 
     public function rescheduleBooking($booking_detail,$checkin,$checkout)
     {
+        $checkin = $this->sma->toDbDate($checkin);
+        $checkout = $this->sma->toDbDate($checkout);
+        // var_dump($checkin,$checkout);die();
         $rooms=$this->Booking_Model->getBookedRoomByBookingId($booking_detail->id);
-        $hotel = $this->Booking_Model->hotel_summary($booking_detail->hotel_id, $this->input->post('checkin'), $this->input->post('checkout'));
+        $hotel = $this->Booking_Model->hotel_summary($booking_detail->hotel_id, $checkin, $checkout);
         //var_dump($hotel);die();
         $available_rooms = array();
         $i=0;
@@ -988,8 +991,8 @@ class Booking_Model extends CI_Model
                     'room_type' => $room->room_type,
                     'room_id'   => in_array($room->room_id, $available_rooms[$room->room_type]) ? $room->room_id : $available_rooms[$room->room_type][0],
                     'booking_id' =>  $booking_detail->id,
-                    'from_date' =>  $this->input->post('checkin') . " ". $hotel['hotel_detail']['checkin_time'],
-                    'to_date' => $this->input->post('checkout') . " " . $hotel['hotel_detail']['checkout_time'],
+                    'from_date' =>  $checkin . " ". $hotel['hotel_detail']['checkin_time'],
+                    'to_date' => $checkout . " " . $hotel['hotel_detail']['checkout_time'],
                     'hotel_id' =>  $booking_detail->hotel_id ,
                     'rate' => $room->rate,
                     'caution_money' =>  $room->caution_money, 
@@ -1029,8 +1032,8 @@ class Booking_Model extends CI_Model
                 'update_date'       => date("Y-m-d H:i:s"),
                 'update_by'         => $this->session->userdata('user_id'),
                 'approval_reason'   => 'Rescheduling',
-                'from_date'         => $this->input->post('checkin') . " ". $hotel['hotel_detail']['checkin_time'],
-                'to_date'           => $this->input->post('checkout') . " " . $hotel['hotel_detail']['checkout_time']
+                'from_date'         => $checkin . " ". $hotel['hotel_detail']['checkin_time'],
+                'to_date'           => $checkout . " " . $hotel['hotel_detail']['checkout_time']
             );
             //var_dump($booking_detail,$update_data,$booking_room_data,$facility_data);die();
             $this->db->update('booking',$update_data,array('id'=>$booking_detail->id));

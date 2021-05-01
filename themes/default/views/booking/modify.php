@@ -76,18 +76,23 @@
 		    echo form_open('', 'id="reschedule-form" data-toggle = "validator"');
 		     
 		    echo form_hidden('id',$booking->id);
-		    echo form_input(array("name"=>"checkin","class"=>"daterange-startdate","value"=>set_value("checkin",$booking->from_date),"type"=>"hidden"));
-		    echo form_input(array("name"=>"checkout","class"=>"daterange-enddate","value"=>set_value("checkout",$booking->to_date),"type"=>"hidden"));
+		    
 		?>
 		<div class="row">
 			<div class="col-sm-12">
-				    <div class="form-group">
-				       <label for="daterange-reschedule">Select Reschedule date</label>
-				        <!-- <div class="col-sm-4 col-lg-3"> -->
-				            <input type="text" class="form-control daterange" name="daterange" value="<?=set_value('daterange',$this->sma->hrsd($booking->from_date) . ' - ' . $this->sma->hrsd($booking->to_date))?>" id="daterange-reschedule"/>
-				        <!-- </div> -->
-				        <div class="col-sm-2">
+				    <div class="form-group row">
+				    	<div class="col-sm-12">
+				       		<label for="daterange-reschedule">Select Reschedule date</label>
+				       	</div>
+				       	<div class="col-sm-6">
+				        
+				            <input type="text" class="form-control date-no-past" readonly name="checkin" id="reschedule-startdate" value="<?=set_value('checkin',$this->sma->hrsd($booking->from_date))?>"/>
 				        </div>
+				        <div class="col-sm-6">
+				        
+				            <input type="text" class="form-control" name="checkout" readonly id="reschedule-enddate" value="<?=set_value('checkout',$this->sma->hrsd($booking->to_date))?>"/>
+				        </div>
+				        
 				    </div>
 		            <input type="submit" class="btn btn-primary" value="Go"/>
 				<div class="form-horizontal">
@@ -102,11 +107,20 @@
 <script type="text/javascript">
 	maxSpan = {'days':<?= (date_diff(date_create($booking->from_date),date_create($booking->to_date),true)->format("%a")) + 1?>};
 	$(document).ready(function(){
-		//$('#daterange-reschedule').data('daterangepicker').maxSpan = {'days':2}
+		$("#reschedule-startdate").on('change',function(e){
+			console.log(e);
+			var start_date = $(this).datetimepicker().data('datetimepicker').date;
+			var end_date = moment(start_date).add(<?= (date_diff(date_create($booking->from_date),date_create($booking->to_date),true)->format("%a")) + 1?>,'days').format();
+
+			$("#reschedule-enddate").val(jsdate(end_date));
+		});
+
+		//$('#daterange-reschedule').data('daterangepicker').setStartDate = {'days':2}
 		// $('.daterange').daterangepicker({
   //       	"maxSpan": {
 		//         "days": 2
 		//     },
   //   	})
+
 	});
 </script>
