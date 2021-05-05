@@ -203,7 +203,7 @@ class Welcome extends MY_Controller
             $myfile = fopen("sampleupload.csv", "r") or die("Unable to open file!");
             // Output one line until end-of-file
             $data=array();
-            $logfile = fopen("uploadlogfile_".date('Ymdhi').".txt", "w") or die("Unable to open file!");
+            $logfile = fopen("assets/sync_user_log/uploadlogfile_".date('Ymdhi').".txt", "w") or die("Unable to open file!");
             fwrite($logfile,"start time - ".date('Y-m-d H:i:s')."\n");
             while(!feof($myfile)) {
 
@@ -221,7 +221,7 @@ class Welcome extends MY_Controller
               {
                 $update_data = array(
                     'share_account_no' => $share_account_no,
-                    'first_name' => $first_name,
+                    'first_name' => trim($first_name),
                     'pf_no' => $pf_no,
                     'is_management' => $is_management,
                     'is_shareholder' => $is_shareholder,
@@ -234,7 +234,7 @@ class Welcome extends MY_Controller
 
                   $data = array(
                     'share_account_no'=>$share_account_no,
-                    'first_name'=>$first_name,
+                    'first_name'=>trim($first_name),
                     'pf_no'=>$pf_no,
                     'is_shareholder'=>$is_shareholder,
                     'is_management'=>$is_management,

@@ -2,6 +2,7 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 class Ajax extends CI_Controller
 {
+    public static $logfile;
 	function __construct()
 	{
 		parent:: __construct();
@@ -2126,6 +2127,104 @@ public function fb_login(){
         else
         {
             echo json_encode(array('data_type'=>''));
+        }
+    }
+
+    public function startSync()
+    {
+        try {
+            $this->db->update('users',array('sync_status'=>0));
+            $file_name = "uploadlogfile_".date('Ymdhi').".txt";
+            $logfile = fopen("assets/sync_user_log/" . $file_name, "w") or die("Unable to open file!"); 
+            $text = "start time - ".date('Y-m-d H:i:s')."\n";
+            fwrite($logfile,$text);  
+            fclose($logfile); 
+            echo json_encode(array('result'=>true,'file_name'=>$file_name,'log'=>$text));
+        } catch (Exception $e) {
+            echo json_encode(array('result'=>false,'log'=>'Something went wrong! Process aborted!!!'));
+        }
+    }
+
+    public function syncUser()
+    {
+        $rows = $this->input->post('data');
+        $file_name = $this->input->post('file_name');
+        $last = $this->input->post('last');
+        $response = array();
+        $logfile = fopen("assets/sync_user_log/" . $file_name, "a") or die("Unable to open file!"); 
+        foreach ($rows as $line) {
+              
+          $line_array = explode(',', $line);
+          $first_name = $line_array[0];
+          $pf_no = $line_array[1];
+          $share_account_no = $line_array[2];
+          $is_shareholder = $line_array[3]=="YES"?1:0;
+          $is_management=$line_array[4]=="YES"?1:0;
+          $this->db->where('pf_no',$pf_no)
+          ->or_where('share_account_no',$share_account_no);
+          $user = $this->db->get('users')->row();
+          if($user)
+          {
+            $update_data = array(
+                'share_account_no' => $share_account_no,
+                'first_name' => trim($first_name),
+                'pf_no' => $pf_no,
+                'is_management' => $is_management,
+                'is_shareholder' => $is_shareholder,
+                'sync_status' => 1
+            );
+            $this->db->update('users',$update_data,array('id'=>$user->id));
+            $text = "{$first_name} with pf no : \"{$pf_no}\" and share account no : \"{$share_account_no}\" updated.\n";
+            fwrite($logfile, $text);
+            $response[] = array('log'=>$text,'type'=>'update');
+          }else
+          {
+
+              $data = array(
+                'share_account_no'=>$share_account_no,
+                'first_name'=>trim($first_name),
+                'pf_no'=>$pf_no,
+                'is_shareholder'=>$is_shareholder,
+                'is_management'=>$is_management,
+                'group_id'=>2,
+                'active'=>1,
+                'client_id'=>1,
+                'created_on'=>time(),
+                'sync_status'=>1
+              );
+              //var_dump($data);die();
+              $this->db->insert('users',$data);
+              $text = "{$first_name} with pf no : \"{$pf_no}\" and share account no : \"{$share_account_no}\" created.\n";
+              fwrite($logfile, $text);
+              $response[] = array('log'=>$text,'type'=>'create');
+          }
+        }
+        if($last)
+        {
+            $this->db->update('users',array('is_shareholder'=>0,'is_management'=>0,'is_employee'=>0),array('sync_status'=>0));
+            $this->db->update('users',array('sync_status'=>0));
+            $text = "end time - ".date('Y-m-d H:i:s');
+            fwrite($logfile,$text);
+            $response[] = array('log'=>$text,'type'=>'end');
+        }
+        fclose($logfile);
+        echo json_encode($response);
+        // var_dump($this->input->post('data'));
+    }
+
+    public function endSync()
+    {
+        $file_name = $this->input->get('file_name');
+        try {
+            $this->db->update('users',array('is_shareholder'=>0,'is_management'=>0,'is_employee'=>0),array('sync_status'=>0));
+            $this->db->update('users',array('sync_status'=>0));
+            $logfile = fopen("assets/sync_user_log/" . $file_name, "a") or die("Unable to open file!"); 
+            $text = "end time - ".date('Y-m-d H:i:s');
+            fwrite($logfile,$text);
+            fclose($logfile);
+            echo json_encode(array('result'=>true,'log'=>$text));
+        } catch (Exception $e) {
+            echo json_encode(array('result'=>false,'log'=>'Closing failed'));
         }
     }
 }

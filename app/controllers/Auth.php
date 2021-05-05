@@ -666,6 +666,27 @@ class Auth extends MY_Controller
         }
     }
 
+    function sync_user()
+    {
+        $this->data['title'] = "Sync User";
+        $this->data['error'] = (validation_errors() ? validation_errors() : ($this->ion_auth->errors() ? $this->ion_auth->errors() : $this->session->flashdata('error')));
+        $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/users'), 'page' => lang('users')), array('link' => '#', 'page' => lang('sync_user')));
+        $meta = array('page_title' => lang('Sync Users'), 'bc' => $bc);
+        $this->page_construct('auth/sync_user', $meta, $this->data);
+    }
+
+    function log_files()
+    {
+        $this->load->helper('directory');
+        $this->data['files'] = directory_map('./assets/sync_user_log');
+        
+        $this->data['title'] = "Log files";
+        $this->data['error'] = (validation_errors() ? validation_errors() : ($this->ion_auth->errors() ? $this->ion_auth->errors() : $this->session->flashdata('error')));
+        $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/users'), 'page' => lang('users')), array('link' => '#', 'page' => 'Log files'));
+        $meta = array('page_title' => 'Log files', 'bc' => $bc);
+        $this->page_construct('auth/log_files', $meta, $this->data);
+    }
+
     function edit_user($id = NULL)
     {
         if ($this->input->post('id')) {
