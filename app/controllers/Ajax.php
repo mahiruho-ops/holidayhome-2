@@ -937,11 +937,13 @@ class Ajax extends CI_Controller
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
             $edit_link = anchor(AUTHOR_URL.'ledger/edit-group?id=$1', '<i class="fa fa-edit"></i> Edit', 'data-toggle="modal" data-target="#myModal"');
+            $view_link = anchor(AUTHOR_URL.'ledger/view-group?id=$1', '<i class="fa fa-eye"></i> View');
            $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>Are you Sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'ledger/delete-group?id=$1' . "'>Yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-trash\"></i> Delete</a>";  
            $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action<span class="caret"></span></button>
             <ul class="dropdown-menu pull-right" role="menu">
                 <li>' . $edit_link . '</li>
+                <li>' . $view_link . '</li>
                 <li>' . $delete_link . '</li>
             </ul>
             </div></div>'; 

@@ -103,6 +103,22 @@ class Ledger extends MY_Controller
         }
     }
 
+    public function view_group(){
+        $id = $this->input->get_post('id');
+        $group = $this->Ledger_model->getLedgerGroup($id);
+        $this->data['ledgers'] = $this->Ledger_model->asOnDateBalanceOfLedgerUnderGroup($group->ledger_group_name,date('Y-m-d'),1);
+        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        $this->data['message'] = $this->session->flashdata('message');
+        
+        
+        $this->data['group'] = $group;
+        
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => 'admin/ledger/groups', 'page' => "Ledger Groups"),array('link'=>'#','page'=>$group->ledger_group_name));
+        $meta = array('page_title' => $group->ledger_group_name, 'bc' => $bc);
+        $this->page_construct('accounts/ledger/view_group', $meta, $this->data);
+       
+    }
+
     public function delete_group()
     {
         $id = $this->input->get_post('id');
