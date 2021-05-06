@@ -17,3 +17,11 @@ function encrypt_sha1($data, $urlencode=true){
     // $data = base64_encode($data);
     return $data;
 }
+
+function getGroupBalance($group_name)
+{
+    $ci = & get_instance();
+    $ci->load->model('Ledger_model');
+    //var_dump($group_name);die();
+    return $ci->Ledger_model->getGroupBalance($group_name);
+}

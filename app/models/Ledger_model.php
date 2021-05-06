@@ -169,6 +169,7 @@ class Ledger_model extends CI_Model
         $this->db->group_end();
 
         $q = $this->db->get('acnt_trasaction_record',1);
+        //var_dump($q->result());
         if($q->num_rows() > 0)
         {
             $row = $q->row();
@@ -281,6 +282,13 @@ class Ledger_model extends CI_Model
     }
 
    
+    public function getGroupBalance($group_name)
+    {
+        //var_dump($group_name);die();
+        $ledgers = $this->asOnDateBalanceOfLedgerUnderGroup($group_name,date('Y-m-d'),1);
+        //var_dump($ledgers);die();
+        return array_sum(array_column($ledgers, 'balance'));
+    }
 
     public function asOnDateBalanceOfLedgerUnderGroup($group_name,$dt,$return_array=0)
     {
@@ -294,16 +302,17 @@ class Ledger_model extends CI_Model
                 $ledgers = $q->result_array();
             else
                 $ledgers = $q->result();
-            //var_dump($ledgers);die();
+            // var_dump($ledgers,!empty($ledgers),$dt);die();
 
             if(!empty($ledgers))
             {
-                foreach ($ledgers as $ledger) {
+                foreach ($ledgers as &$ledger) {
                     if(!$return_array)
                         $ledger->balance = $this->getOpeningBalance($ledger->id,$dt);
                     else
-                        $ledger['balance'] = $this->getOpeningBalance($ledger->id,$dt);
+                        $ledger['balance'] = $this->getOpeningBalance($ledger['id'],$dt);
                 }
+                // var_dump($ledgers);
                 return $ledgers;
             }
         }

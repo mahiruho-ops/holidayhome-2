@@ -862,7 +862,7 @@ class Ajax extends CI_Controller
         if($pdf || $xls)
         {
             $this->db
-            ->select('acnt_ledger_group.id,acnt_ledger_group.ledger_group_name,parent.ledger_group_name as parent_group')
+            ->select('acnt_ledger_group.id,acnt_ledger_group.ledger_group_name,parent.ledger_group_name as parent_group,acnt_ledger_group.classification')
             ->from("acnt_ledger_group")
             ->join('acnt_ledger_group as parent','parent.id=acnt_ledger_group.parent_ledger_group_id','left')
             ->where('acnt_ledger_group.client_id',$this->Client_id)->order_by('id');
@@ -885,14 +885,20 @@ class Ajax extends CI_Controller
                 $this->excel->getActiveSheet()->getStyle("A1:B1")->getFont()->setBold( true );
                 $this->excel->getActiveSheet()->SetCellValue('A1', lang('Group Name'));
                 $this->excel->getActiveSheet()->SetCellValue('B1', lang('Parent group'));
+                $this->excel->getActiveSheet()->SetCellValue('C1', 'Classification');
+                $this->excel->getActiveSheet()->SetCellValue('D1', 'Closing Balance');
                 $row = 2;
                 foreach ($data as $data_row) {
                     $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->ledger_group_name);
                     $this->excel->getActiveSheet()->SetCellValue('B' . $row, strip_tags($data_row->parent_group));
+                    $this->excel->getActiveSheet()->SetCellValue('C' . $row, strip_tags($data_row->classification));
+                    $this->excel->getActiveSheet()->SetCellValue('D' . $row, $this->Ledger_model->getGroupBalance($data_row->ledger_group_name));
                     $row++;
                 }
-                $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(100);
-                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(100);
+                $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(40);
+                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(40);
+                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(40);
+                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(40);
                 $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
                 $filename = 'Ledger_groups_' . date('Y_m_d_H_i_s');
                 if ($pdf) {
@@ -940,11 +946,11 @@ class Ajax extends CI_Controller
             </ul>
             </div></div>'; 
             $this->datatables
-            ->select('acnt_ledger_group.id as id,acnt_ledger_group.ledger_group_name,ifnull(parent.ledger_group_name,"Root Level") as parent_group')
+            ->select('acnt_ledger_group.id as id,acnt_ledger_group.ledger_group_name as name,ifnull(parent.ledger_group_name,"Root Level") as parent_group,acnt_ledger_group.classification')
             ->from("acnt_ledger_group")
             ->join('acnt_ledger_group as parent','parent.id=acnt_ledger_group.parent_ledger_group_id','left')
             ->where('acnt_ledger_group.client_id',$this->Client_id);
-            
+            $this->datatables->add_column('balance','$1',"getGroupBalance(name)");
             $this->datatables->add_column("Actions", $action, "id");
             echo $this->datatables->generate();
         }

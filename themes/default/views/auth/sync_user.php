@@ -54,6 +54,8 @@
 
         let text = await file.text();
         var arr = text.split("\r\n");
+        // console.log(arr);
+        // return false;
         if(arr.length > 0)
         {
             var total_task = arr.length + 20;
@@ -63,7 +65,7 @@
                 async:true,
                 dataType:'Json',
                 success:function(data){
-                    console.log(data);
+                    // console.log(data);
                     if(data.result)
                     {
                         $("#success-progress").css("width",'10%').text('0/'+arr.length);
@@ -111,7 +113,7 @@
                                         //     $("#success-progress").css('width',percentage + '%');   
                                         // }
                                     })
-                                    console.log(response);
+                                    // console.log(response);
                                 }
                             });
 
