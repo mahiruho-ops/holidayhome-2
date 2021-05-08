@@ -126,7 +126,7 @@ if(! function_exists('numberTowords')) {
         $string .= implode(' ', $words);
     }
     return $string;*/
-    $number = $number > 0 ? $number : $number * (-1);
+    $number = $number > 0 ? $number : ($number * (-1));
 	
     $decimal = round($number - ($no = floor($number)), 2) * 100;
     $hundred = null;
