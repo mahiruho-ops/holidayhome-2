@@ -24,7 +24,7 @@
                     <strong>Group name: </strong><?=$group->ledger_group_name?><br>
                     
                     <strong>Classification: </strong><?=$group->classification?><br>
-                    <strong>Closing balance: </strong><?=$this->sma->formatMoney(array_sum(array_column($ledgers, 'balance')))?> (<?=numberTowords(45645644144134)?>)
+                    <strong>Closing balance: </strong><?=$this->sma->formatMoney(array_sum(array_column($ledgers, 'balance')))?> (<?=numberTowords(array_sum(array_column($ledgers, 'balance')))?>)
                     <!-- <strong>Opening Balance: </strong> <?=$this->sma->formatMoney($ledger->opening_balance)?><br> -->
                     <!-- <strong>Current Balance: </strong> <?=$this->sma->formatMoney($ledger->closing_balance)?><br> -->
                 </p>

@@ -141,8 +141,10 @@ if(! function_exists('numberTowords')) {
         19 => 'nineteen', 20 => 'twenty', 30 => 'thirty',
         40 => 'forty', 50 => 'fifty', 60 => 'sixty',
         70 => 'seventy', 80 => 'eighty', 90 => 'ninety');
-    $digits = array('', 'hundred','thousand','lakh', 'crore','arab','kharab');
+    $digits = array('', 'hundred','thousand','lakh', 'crore','arab','kharab','neel','padm','shankh','samudra','antya','madhyam','paraardh');
+    $j=0;
     while( $i < $digits_length ) {
+        
         $divider = ($i == 2) ? 10 : 100;
         $number = floor($no % $divider);
         $no = floor($no / $divider);
@@ -152,6 +154,17 @@ if(! function_exists('numberTowords')) {
             $hundred = ($counter == 1 && $str[0]) ? ' and ' : null;
             $str [] = ($number < 21) ? $words[$number].' '. $digits[$counter]. $plural.' '.$hundred:$words[floor($number / 10) * 10].' '.$words[$number % 10]. ' '.$digits[$counter].$plural.' '.$hundred;
         } else $str[] = null;
+        // var_dump(array(
+        //     'divider' => $divider,
+        //     'number'=>$number,
+        //     'no'=>$no,
+        //     'i'=>$i,
+        //     'plural'=>$plural,
+        //     'counter'=>$counter,
+        //     'hundred'=>$hundred,
+        //     'str'=>$str[$j++]
+        // ));
+        //var_dump($str);
     }
     $Rupees = implode('', array_reverse($str));
     $paise = ($decimal) ? "." . ($words[$decimal / 10] . " " . $words[$decimal % 10]) . ' Paise' : '';
