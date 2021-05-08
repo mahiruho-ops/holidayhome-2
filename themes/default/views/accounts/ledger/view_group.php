@@ -1,4 +1,5 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
+    $current_balance = array_sum(array_column($ledgers, 'balance'));
 ?>
 <div class="box">
     <div class="box-header">
@@ -24,7 +25,7 @@
                     <strong>Group name: </strong><?=$group->ledger_group_name?><br>
                     
                     <strong>Classification: </strong><?=$group->classification?><br>
-                    <strong>Closing balance: </strong><?=$this->sma->formatMoney(array_sum(array_column($ledgers, 'balance')))?> (<?=numberTowords(array_sum(array_column($ledgers, 'balance')))?>)
+                    <strong>Closing balance: </strong><?=$this->sma->formatMoney($current_balance))?> (<?=numberTowords($current_balance)?>)
                     <!-- <strong>Opening Balance: </strong> <?=$this->sma->formatMoney($ledger->opening_balance)?><br> -->
                     <!-- <strong>Current Balance: </strong> <?=$this->sma->formatMoney($ledger->closing_balance)?><br> -->
                 </p>
@@ -70,7 +71,7 @@
                     <tr>
                         
                         <td  class="text-right">Total</td>
-                        <td class="text-right"><?=$this->sma->formatMoney(array_sum(array_column($ledgers, 'balance')))?></td>
+                        <td class="text-right"><?=$this->sma->formatMoney($current_balance)?></td>
                         
                     </tr>
                     
