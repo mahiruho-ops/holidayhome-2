@@ -62,6 +62,7 @@
 </form>
 <p class="only-print"><strong>Date Range:</strong> <?=set_value_get('daterange',$default_daterange)?></p>
 <p><strong>Opening balance as on <?=$fromDate?>: </strong><?=$this->sma->formatMoney($opening_balance)?> (<?=numberTowords($opening_balance)?>)</p>
+<p><strong>Closing balance as on <?=$toDate?>: </strong><?=$this->sma->formatMoney($closing_balance)?> (<?=numberTowords($closing_balance)?>)</p>
         <?php
         //var_dump($records);
         if(count($records) > 0)
