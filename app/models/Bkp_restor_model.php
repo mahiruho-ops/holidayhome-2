@@ -72,6 +72,7 @@ class Bkp_restor_model extends CI_Model
         
     // }
     public function Database_export_encrypt(){
+        //var_dump(PHP_OS,$_SERVER);die();
         $ALGORITHM = 'AES-128-CBC';
         $IV    = '12dasdq3g5b2434b';
         $password =  rand(1,999999);
@@ -88,8 +89,8 @@ class Bkp_restor_model extends CI_Model
 
         $filename = "mHotel_backup-" . date("d-m-Y-H-i-s") . ".sql";
         $file_path = 'assets/db_backup/'.$filename;
-         $cmd = "mysqldump -u $DBUSER --password=$DBPASSWD $DATABASE --ignore-table=$DATABASE.mcs_database_backup > $file_path";   
-    // echo $cmd;
+         $cmd = (PHP_OS == 'WINNT' ? "C:\\xampp\mysql\bin\\" : ""). "mysqldump -u $DBUSER --password=$DBPASSWD $DATABASE --ignore-table=$DATABASE.mcs_database_backup > $file_path";   
+     //echo $cmd; die();
         passthru( $cmd );
         
        
@@ -119,7 +120,7 @@ class Bkp_restor_model extends CI_Model
         $DBUSER= $this->db->username;
         $DBPASSWD=$this->db->password;
         $DATABASE=$this->db->database;
-        $cmd = "mysql -u $DBUSER --password=$DBPASSWD $DATABASE < $path";   
+        $cmd = (PHP_OS == 'WINNT' ? "C:\\xampp\mysql\bin\\" : ""). "mysql -u $DBUSER --password=$DBPASSWD $DATABASE < $path";   
     // var_dump($cmd);die();
         passthru($cmd);
         unlink($path);
