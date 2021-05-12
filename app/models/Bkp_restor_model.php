@@ -86,9 +86,9 @@ class Bkp_restor_model extends CI_Model
         $DBPASSWD=$this->db->password;
         $DATABASE=$this->db->database;
 
-        $filename = "mHotel_backup-" . date("d-m-Y H-i-s") . ".sql";
+        $filename = "mHotel_backup-" . date("d-m-Y-H-i-s") . ".sql";
         $file_path = 'assets/db_backup/'.$filename;
-         $cmd = "mysqldump -u $DBUSER --password=$DBPASSWD $DATABASE --ignore-table=$DATABASE.mcs_database_backup --ignore-table=$DATABASE.mcs_users > $file_path";   
+         $cmd = "mysqldump -u $DBUSER --password=$DBPASSWD $DATABASE --ignore-table=$DATABASE.mcs_database_backup > $file_path";   
     // echo $cmd;
         passthru( $cmd );
         
@@ -96,6 +96,7 @@ class Bkp_restor_model extends CI_Model
         if($this->db->insert('database_backup',array('file_name'=>$filename,'pass'=>$password,'create_date'=>date('Y-m-d H:i:s')))){
             $contenuto = openssl_encrypt(file_get_contents($file_path), $ALGORITHM, $password, 0, $IV);
             force_download($filename,$contenuto);
+            unlink($file_path);
             return $data;
         }
         
@@ -113,7 +114,16 @@ class Bkp_restor_model extends CI_Model
         // die();
         $file_data = $this->decrypt_database($row);
         $path = 'assets/db_backup/test.sql';
+
         write_file($path, $file_data);
+        $DBUSER= $this->db->username;
+        $DBPASSWD=$this->db->password;
+        $DATABASE=$this->db->database;
+        $cmd = "mysql -u $DBUSER --password=$DBPASSWD $DATABASE < $path";   
+    // var_dump($cmd);die();
+        passthru($cmd);
+        unlink($path);
+        return true;
         $lines = file($path);
         $count=count($lines);
         
