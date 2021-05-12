@@ -147,7 +147,7 @@ INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, 
 
 INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, `submenu_name`, `status`, `page_type`, `menu_order`, `active`) VALUES (NULL, '15', 'Ledger_add', 'admin/ledger/add', 'fa fa-plus', 'New Ledgers', 'Not_Action', 'Page', '1', '1');
 
-6-3-2021
+--6-3-2021
 
 
 INSERT INTO `mcs_menu` (`id`, `li_class_name`, `menu_name`, `icon_class`, `active`) VALUES (NULL, 'mm_purchase', 'Purchase', 'fa fa-star', '1');
@@ -160,7 +160,7 @@ ALTER TABLE `mcs_acnt_ledger_group` ADD `classification` ENUM('assets','liabilit
 
 ALTER TABLE `mcs_purchases` ADD `shipping` DOUBLE(16,2) NOT NULL AFTER `total`, ADD `discount` DOUBLE(16,2) NOT NULL AFTER `shipping`, ADD `grand_total` DOUBLE(16,2) NOT NULL AFTER `discount`;
 
-23-3-21
+--23-3-21
 
 ALTER TABLE `mcs_acnt_ledger` ADD `closing_balance` DOUBLE(16,2) NOT NULL AFTER `opening_balance`;
 
@@ -174,31 +174,31 @@ INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, 
 UPDATE `mcs_submenu` SET `href` = 'admin/vouchers/journal' WHERE `mcs_submenu`.`submenu_id` = 96;
 
 
-27-3-21
+--27-3-21
 ALTER TABLE `mcs_acnt_trasaction_record` ADD `debit_closing` DOUBLE(16,2) NOT NULL AFTER `amount`;
 ALTER TABLE `mcs_acnt_trasaction_record` ADD `credit_closing` DOUBLE(16,2) NOT NULL AFTER `debit_closing`
-31-3-21
+--31-3-21
 ALTER TABLE `mcs_acnt_ledger` ADD `description` TEXT NOT NULL AFTER `closing_balance`;
 ALTER TABLE `mcs_acnt_ledger` ADD `opening_balance_date` DATE NOT NULL AFTER `opening_balance`;
 
 ALTER TABLE `mcs_facility` ADD `opening_quantity` INT NOT NULL AFTER `description`, ADD `opening_quantity_date` DATE NOT NULL AFTER `opening_quantity`, ADD `opening_quantity_value` DOUBLE(16,2) NOT NULL AFTER `opening_quantity_date`;
 
-1-4-21
+--1-4-21
 ALTER TABLE `mcs_acnt_ledger` CHANGE `ledger_name` `ledger_name` VARCHAR(500) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL;
 ALTER TABLE `mcs_acnt_trasaction_record` ADD `voucher_no` VARCHAR(100) NOT NULL AFTER `txn_id`, ADD `narration` TEXT NOT NULL AFTER `voucher_no`;
-2-4-21
+--2-4-21
 INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, `submenu_name`, `status`, `page_type`, `menu_order`, `active`) VALUES (NULL, '17', 'vouchers_index', 'admin/vouchers', 'fa fa-list', 'List Vouchers', 'Not_Action', 'Page', '1', '1');
 
 
-8-4-21
+--8-4-21
 INSERT INTO `mcs_menu` (`id`, `li_class_name`, `menu_name`, `icon_class`, `active`) VALUES (NULL, 'mm_reports', 'Reports', 'fa fa-file-text', '1');
 INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, `submenu_name`, `status`, `page_type`, `menu_order`, `active`) VALUES (NULL, '18', 'reports_income_expenditure', 'admin/reports/income-expenditure', 'fa fa-plus-circle', 'Income Expenditure', 'Not_Action', 'Page', '1', '1');
-9-4-21
+--9-4-21
 INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, `submenu_name`, `status`, `page_type`, `menu_order`, `active`) VALUES (NULL, '18', 'reports_receipts_payments', 'admin/reports/receipts-payments', 'fa fa-plus-circle', 'Receipts Payments', 'Not_Action', 'Page', '2', '1');
-12-4-21
+--12-4-21
 INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, `submenu_name`, `status`, `page_type`, `menu_order`, `active`) VALUES (NULL, '18', 'reports_depreciation', 'admin/reports/depreciation', 'fa fa-plus-circle', 'Depreciation', 'Not_Action', 'Page', '3', '1');
 INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, `submenu_name`, `status`, `page_type`, `menu_order`, `active`) VALUES (NULL, '18', 'reports_balance_sheet', 'admin/reports/balance_sheet', 'fa fa-plus-circle', 'Balance Sheet', 'Not_Action', 'Page', '3', '1');
-15-4-21
+--15-4-21
 UPDATE `mcs_menu` SET `active` = '0' WHERE `mcs_menu`.`id` = 13;
 UPDATE `mcs_submenu` SET `submenu_name` = 'New Ledger Group' WHERE `mcs_submenu`.`submenu_id` = 90; 
 UPDATE `mcs_submenu` SET `submenu_name` = 'Ledger Groups' WHERE `mcs_submenu`.`submenu_id` = 91;
@@ -206,20 +206,38 @@ UPDATE `mcs_submenu` SET `submenu_name` = 'Ledger Groups' WHERE `mcs_submenu`.`s
 INSERT INTO `mcs_menu` (`id`, `li_class_name`, `menu_name`, `icon_class`, `active`) VALUES (NULL, 'mm_documents', 'Documents', 'fa fa-file', '1');
 INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, `submenu_name`, `status`, `page_type`, `menu_order`, `active`) VALUES (NULL, '19', 'documents_index', 'admin/documents', 'fa fa-plus-circle', 'Documents', 'Not_Action', 'Page', '1', '1');
 INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, `submenu_name`, `status`, `page_type`, `menu_order`, `active`) VALUES (NULL, '19', 'documents_new_document', 'admin/documents/new', 'fa fa-plus-circle', 'New Document', 'Not_Action', 'Page', '2', '1');
-19-4-21
+--19-4-21
 ALTER TABLE `mcs_purchases` ADD `paid` DOUBLE(16,2) NOT NULL AFTER `grand_total`;
 ALTER TABLE `mcs_booking` ADD `transfer_to_bank` BOOLEAN NOT NULL AFTER `sms_mobile`;
-20-4-21
+--20-4-21
 ALTER TABLE `mcs_acnt_trasaction_record` ADD `purpose` VARCHAR(100) NOT NULL AFTER `txn_date`, ADD `reference` VARCHAR(100) NOT NULL AFTER `purpose`;
-26-4-21
+--26-4-21
 INSERT INTO `mcs_menu` (`id`, `li_class_name`, `menu_name`, `icon_class`, `active`) VALUES (NULL, 'mm_backup', 'Backup', 'fa fa-database', '1');
 INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, `submenu_name`, `status`, `page_type`, `menu_order`, `active`) VALUES (NULL, '20', 'backup_db_backup', 'admin/backup', 'fa fa-file-archive-o ', 'New Backup', 'Not_Action', 'Page', '1', '1');
 INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, `submenu_name`, `status`, `page_type`, `menu_order`, `active`) VALUES (NULL, '20', 'backup_db_restore', 'admin/restore', 'fa fa-folder-open-o ', 'Restore', 'Not_Action', 'Page', '2', '1')
-27-4-21
+--27-4-21
 ALTER TABLE `mcs_booking` ADD `approval_reason` VARCHAR(100) NOT NULL AFTER `transfer_to_bank`;
-29-4-1
+--29-4-1
 ALTER TABLE `mcs_booking_payment` ADD `refund_status` ENUM('np','full refund processed','sd refund processed','full refund complete','sd refund complete') NOT NULL DEFAULT 'np' AFTER `response`;
 ALTER TABLE `mcs_booking_payment` ADD `refund_amount` DOUBLE(16,2) NOT NULL AFTER `refund_status`, ADD `refund_id` VARCHAR(500) NOT NULL AFTER `refund_amount`;
-4-5-21
+--4-5-21
 INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, `submenu_name`, `status`, `page_type`, `menu_order`, `active`) VALUES (NULL, '4', 'auth_sync_user', 'admin/sync_user', 'fa fa-user-plus', 'Sync User/Customer', 'Not_Action', 'Page', '3', '1');
 INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, `submenu_name`, `status`, `page_type`, `menu_order`, `active`) VALUES (NULL, '4', 'auth_log_files', 'admin/log_files', 'fa fa-star', 'Log Files', 'Not_Action', 'Page', '4', '1');
+
+-- 10-5-21
+--Trigger
+DELIMITER $$
+CREATE TRIGGER `before_insert_txn_rcrd` BEFORE INSERT ON `mcs_acnt_trasaction_record`
+ FOR EACH ROW BEGIN
+	set @debit_closing = (SELECT mcs_acnt_ledger.closing_balance from mcs_acnt_ledger where mcs_acnt_ledger.id = new.debit_ledger);
+    
+    set @credit_closing = (SELECT mcs_acnt_ledger.closing_balance from mcs_acnt_ledger where mcs_acnt_ledger.id = new.credit_ledger);
+    
+    set new.debit_closing = @debit_closing + new.amount;
+    set new.credit_closing = @credit_closing - new.amount;
+    
+    update mcs_acnt_ledger set mcs_acnt_ledger.closing_balance = new.debit_closing where mcs_acnt_ledger.id = new.debit_ledger;
+    
+    update mcs_acnt_ledger set mcs_acnt_ledger.closing_balance = new.credit_closing where mcs_acnt_ledger.id = new.credit_ledger;
+END
+$$

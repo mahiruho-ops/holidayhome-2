@@ -32,7 +32,29 @@ class Backup extends MY_Controller
    
   public function database_backup()
   {
+     //echo "mysqldump -u root -p {$this->db->password} {$this->db->database} > sakila_20200424.sql";die();
+    // header('Content-type: application/force-download');
+    // header('Content-Disposition: attachment; filename="dbbackup.sql.gz"');
+    //exec("mysqldump -u root -p{$this->db->password} {$this->db->database} > sakila_20200424.sql");
+    // exec("mysqldump -u {$this->db->username} -h {$this->db->hostname} --all-databases");
       $dt = $this->Bkp_restor_model->Database_export_encrypt();
+
+
+    // $DBUSER= $this->db->username;
+    // $DBPASSWD=$this->db->password;
+    // $DATABASE=$this->db->database;
+
+    // $filename = "mHotel_backup-" . date("d-m-Y H-i-s") . ".sql";
+    // $mime = "text/plain";
+
+    // header( "Content-Type: " . $mime );
+    // header( 'Content-Disposition: attachment; filename="' . $filename . '"' );
+
+    // $cmd = "mysqldump -u $DBUSER --password=$DBPASSWD $DATABASE --ignore-table=$DATABASE.mcs_database_backup --ignore-table=$DATABASE.mcs_users > $filename";   
+    // // echo $cmd;
+    // passthru( $cmd );
+
+    // exit(0);
   }
   public function db_restore(){
 

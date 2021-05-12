@@ -51,22 +51,51 @@ class Bkp_restor_model extends CI_Model
                 return true;
                 // die();
     }
+    // public function Database_export_encrypt(){
+    //     $ALGORITHM = 'AES-128-CBC';
+    //     $IV    = '12dasdq3g5b2434b';
+    //     $password =  rand(1,999999);
+    //     $this->load->dbutil();
+    //     $prefs = array(     
+    //         'ignore'      => array('mcs_database_backup','mcs_user_logins'), 
+    //         'format'      => 'txt',             
+    //         'filename'    => 'my_db_backup.sql'
+    //     );
+    //     $backup = $this->dbutil->backup($prefs);
+    //     $db_name = 'mHotel_backup-on-'. date("Y-m-d-H-i-s") .'.sql';
+    //     $save = 'assets/db_backup/'.$db_name;
+    //     if($this->db->insert('database_backup',array('file_name'=>$db_name,'pass'=>$password,'create_date'=>date('Y-m-d H:i:s')))){
+    //         $contenuto = openssl_encrypt($backup, $ALGORITHM, $password, 0, $IV);
+    //         force_download($db_name,$contenuto);
+    //         return $data;
+    //     }
+        
+    // }
     public function Database_export_encrypt(){
         $ALGORITHM = 'AES-128-CBC';
         $IV    = '12dasdq3g5b2434b';
         $password =  rand(1,999999);
-        $this->load->dbutil();
-        $prefs = array(     
-            'ignore'      => array('mcs_database_backup','mcs_user_logins'), 
-            'format'      => 'txt',             
-            'filename'    => 'my_db_backup.sql'
-        );
-        $backup = $this->dbutil->backup($prefs);
-        $db_name = 'mHotel_backup-on-'. date("Y-m-d-H-i-s") .'.sql';
-        $save = 'assets/db_backup/'.$db_name;
-        if($this->db->insert('database_backup',array('file_name'=>$db_name,'pass'=>$password,'create_date'=>date('Y-m-d H:i:s')))){
-            $contenuto = openssl_encrypt($backup, $ALGORITHM, $password, 0, $IV);
-            force_download($db_name,$contenuto);
+        // $this->load->dbutil();
+        // $prefs = array(     
+        //     'ignore'      => array('mcs_database_backup','mcs_user_logins'), 
+        //     'format'      => 'txt',             
+        //     'filename'    => 'my_db_backup.sql'
+        // );
+
+        $DBUSER= $this->db->username;
+        $DBPASSWD=$this->db->password;
+        $DATABASE=$this->db->database;
+
+        $filename = "mHotel_backup-" . date("d-m-Y H-i-s") . ".sql";
+        $file_path = 'assets/db_backup/'.$filename;
+         $cmd = "mysqldump -u $DBUSER --password=$DBPASSWD $DATABASE --ignore-table=$DATABASE.mcs_database_backup --ignore-table=$DATABASE.mcs_users > $file_path";   
+    // echo $cmd;
+        passthru( $cmd );
+        
+       
+        if($this->db->insert('database_backup',array('file_name'=>$filename,'pass'=>$password,'create_date'=>date('Y-m-d H:i:s')))){
+            $contenuto = openssl_encrypt(file_get_contents($file_path), $ALGORITHM, $password, 0, $IV);
+            force_download($filename,$contenuto);
             return $data;
         }
         
