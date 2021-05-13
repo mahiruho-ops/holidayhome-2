@@ -80,6 +80,10 @@
                 </tfoot>
             </table>
         </div>
+
+        <div class="text-right mt-40 only-print">
+            <p style="text-decoration-line: overline;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Signature&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+        </div>
         
     </div>
 </div>

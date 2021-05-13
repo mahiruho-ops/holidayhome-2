@@ -106,7 +106,7 @@
                             }
                             ?>
                             <tr>
-                                <td><?=$record->voucher_no?></td>
+                                <td><a href="admin/vouchers/view?id=<?=$record->txn_id?>" target="_blank"><?=$record->voucher_no?></a></td>
                                 <td><?=$record->txn_date?></td>
                                 <td><?=$ledger_name?></td>
                                 <td><?=$record->narration?></td>
