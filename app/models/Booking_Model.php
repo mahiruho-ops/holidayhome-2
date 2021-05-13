@@ -753,7 +753,7 @@ class Booking_Model extends CI_Model
 
     public function getBookedRoomNos($booking_id, $return_array=false)
     {
-        $this->db->select('room.room_no')
+        $this->db->select('booking_room.*,room.room_no')
         ->from('booking_room')
         ->join('room','booking_room.room_id=room.id and booking_room.hotel_id=room.hotel_id')
         ->where('booking_id',$booking_id)
@@ -969,7 +969,7 @@ class Booking_Model extends CI_Model
         $checkin = $this->sma->toDbDate($checkin);
         $checkout = $this->sma->toDbDate($checkout);
         // var_dump($checkin,$checkout);die();
-        $rooms=$this->Booking_Model->getBookedRoomByBookingId($booking_detail->id);
+        $rooms=$this->Booking_Model->getBookedRoomNos($booking_detail->id);
         $hotel = $this->Booking_Model->hotel_summary($booking_detail->hotel_id, $checkin, $checkout);
         //var_dump($hotel);die();
         $available_rooms = array();
@@ -983,7 +983,7 @@ class Booking_Model extends CI_Model
         $booking_room_data=array();
         $facility_data = array();
         $all_ok = true;
-        //var_dump($available_rooms);
+        // var_dump($available_rooms,$rooms);
         foreach ($rooms as $room) {
             if(isset($available_rooms[$room->room_type]) and count($available_rooms[$room->room_type]) > 0)
             {
@@ -1011,9 +1011,12 @@ class Booking_Model extends CI_Model
                 }
                 else
                 {
-                    $room_data['room_id'] = $available_rooms[$room->room_type][0];
-                    unset($available_rooms[$room->room_type][0]);
+                    $first_key = array_keys($available_rooms[$room->room_type])[0];
+                    //var_dump($first_key);
+                    $room_data['room_id'] = $available_rooms[$room->room_type][$first_key];
+                    unset($available_rooms[$room->room_type][$first_key]);
                 }
+                //var_dump($available_rooms);
                 $booking_room_data[] = $room_data;
                 $faclities = $this->get_facility_byCat($room->room_type);
                
@@ -1034,6 +1037,7 @@ class Booking_Model extends CI_Model
                 break;
             }
         }
+        //die();
         if($all_ok)
         {
             $this->db->trans_begin();
