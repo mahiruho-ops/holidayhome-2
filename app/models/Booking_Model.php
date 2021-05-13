@@ -989,7 +989,7 @@ class Booking_Model extends CI_Model
             {
                 $room_data = array(
                     'room_type' => $room->room_type,
-                    'room_id'   => in_array($room->room_id, $available_rooms[$room->room_type]) ? $room->room_id : $available_rooms[$room->room_type][0],
+                    // 'room_id'   => in_array($room->room_id, $available_rooms[$room->room_type]) ? $room->room_id : $available_rooms[$room->room_type][0],
                     'booking_id' =>  $booking_detail->id,
                     'from_date' =>  $checkin . " ". $hotel['hotel_detail']['checkin_time'],
                     'to_date' => $checkout . " " . $hotel['hotel_detail']['checkout_time'],
@@ -1004,6 +1004,16 @@ class Booking_Model extends CI_Model
                     'update_date' => date("Y-m-d H:i:s"),
                     'update_by' =>  $this->session->userdata('user_id')
                 );
+                if(($room_key = array_search($room->room_id, $available_rooms[$room->room_type])) !== false)
+                {
+                    $room_data['room_id'] = $room->room_id;
+                    unset($available_rooms[$room->room_type][$room_key]);
+                }
+                else
+                {
+                    $room_data['room_id'] = $available_rooms[$room->room_type][0];
+                    unset($available_rooms[$room->room_type][0]);
+                }
                 $booking_room_data[] = $room_data;
                 $faclities = $this->get_facility_byCat($room->room_type);
                
@@ -1017,7 +1027,7 @@ class Booking_Model extends CI_Model
                         'create_date'=>date('Y-m-d')
                     );
                 }
-                unset($available_rooms[$room->room_type][0]);
+                // unset($available_rooms[$room->room_type][0]);
             }else
             {
                 $all_ok = false;
