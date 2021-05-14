@@ -105,7 +105,7 @@ if ($hotel_id) {
                 <th data-priority="7">Discount Amount</th>
                 <th>Total bill amount</th>
                 <th data-priority="2">Payment Mode</th>
-                <th>Booking status</th>
+                <th style="min-width:100px; width: 100px;">Booking status</th>
                 <th>Caution money refund status</th>
                 <th style="width:80px;" class="col-xs-2"><?php echo lang('actions'); ?></th>
             </tr>

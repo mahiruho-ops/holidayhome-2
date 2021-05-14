@@ -496,7 +496,7 @@ class Hotel_Model extends CI_Model
         if($q->num_rows() > 0)
         {
             $row = $q->row();
-            return $row->alloted_quantity + $row->discarded_quantity;
+            return $row->alloted_quantity - $row->discarded_quantity;
         }
         return 0;
     }
@@ -511,9 +511,12 @@ class Hotel_Model extends CI_Model
             foreach ($allocation_items as $item) {
                 $item['allocation_id'] = $allocation_id;
                 $this->db->insert('allocation',$item);
-                $this->db->set('quantity',"quantity - " . $item['alloted_quantity'],false)
-                ->where('id',$item['item_id']);
-                $this->db->update('facility');
+                if(!empty($item['alloted_quantity']))
+                {
+                    $this->db->set('quantity',"quantity - " . $item['alloted_quantity'],false)
+                    ->where('id',$item['item_id']);
+                    $this->db->update('facility');
+                }
             }
         }
         if ($this->db->trans_status() === FALSE)
