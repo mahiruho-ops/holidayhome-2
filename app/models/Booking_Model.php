@@ -171,7 +171,7 @@ class Booking_Model extends CI_Model
     public function getBookedRoomForHotel($hotel_id,$checkIn,$checkOut)
     {
         $this->db->select('booking_room.*')
-        ->where("(date({$this->db->dbprefix('booking_room')}.from_date) between '$checkIn' and DATE_SUB('$checkOut', INTERVAL 1 DAY) or DATE_SUB(date({$this->db->dbprefix('booking_room')}.to_date), INTERVAL 1 DAY) between '$checkIn' and DATE_SUB('$checkOut', INTERVAL 1 DAY)) or '$checkIn' between date({$this->db->dbprefix('booking_room')}.from_date) and DATE_SUB(date({$this->db->dbprefix('booking_room')}.to_date), INTERVAL 1 DAY)")
+        ->where("((date({$this->db->dbprefix('booking_room')}.from_date) between '$checkIn' and DATE_SUB('$checkOut', INTERVAL 1 DAY) or DATE_SUB(date({$this->db->dbprefix('booking_room')}.to_date), INTERVAL 1 DAY) between '$checkIn' and DATE_SUB('$checkOut', INTERVAL 1 DAY)) or ('$checkIn' between date({$this->db->dbprefix('booking_room')}.from_date) and DATE_SUB(date({$this->db->dbprefix('booking_room')}.to_date), INTERVAL 1 DAY)))")
         ->where('booking_room.hotel_id',$hotel_id)
         ->where('canceled',0)
         ->join('booking',"booking.id=booking_room.booking_id and booking.status not in ('CheckOut','Canceled','Rejected')");
@@ -204,6 +204,7 @@ class Booking_Model extends CI_Model
         $this->db->where('room.status!=','Hold');
         $this->db->group_by('room.id');
         $availableRoomsForThisHotel = $this->db->get('room')->result_array();
+        //var_dump($availableRoomsForThisHotel,$this->db->last_query());die();
         $categories= array();
         if(count($availableRoomsForThisHotel) >0)
         {
@@ -228,6 +229,7 @@ class Booking_Model extends CI_Model
                 },$param);
             }
         }
+        // var_dump(array_column($categories, 'available_rooms'));die();
         return $categories;
     }
 
