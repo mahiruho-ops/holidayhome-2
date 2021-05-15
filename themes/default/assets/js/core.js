@@ -81,6 +81,20 @@ $('#csv_file').change(function(e) {
 });
 
 $(document).ready(function() {
+
+    $("body").on('change',".has-feedback .form-control",function(){
+        ele = $(this);
+        var form_group = $(this).closest('.has-feedback');
+        var feedback_icon = form_group.find('.form-control-feedback');
+        if(feedback_icon.css('display') == 'none')
+        {
+            ele.css('padding-right','10px');
+        }
+        else
+        {
+            ele.css('padding-right','20px');
+        }
+    });
     
     $("#mobile").autocomplete({
             // source: '<?= site_url('purchases/suggestions'); ?>',

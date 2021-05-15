@@ -51,7 +51,7 @@
 								<h3>Waiting for approval</h3>
 								<p><strong>Booking type: </strong><?=strtoupper($booking->booking_type)?></p>
 								<p><strong>Management room: </strong><?=$booking->management_room ? "Yes" : "No"?></p>
-								<p><strong>Payment mode: </strong><?=$booking->payment_mode == 'bank' ? 'Online' : 'Cash' ?></p>
+								<p><strong>Payment mode: </strong><?=$booking->booking_type=='inspection' ? 'NA' : ($booking->payment_mode == 'bank' ? 'Online' : 'Cash') ?></p>
 							<?php
 								if(!empty($booking->approval_reason))
 								{

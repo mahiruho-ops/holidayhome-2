@@ -34,6 +34,7 @@
                                     <td><?=$allocation->discarded_quantity?></td>
                                 </tr>
                             <?php
+                                $i++;
                                 }
                             }
                         ?>

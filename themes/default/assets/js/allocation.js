@@ -21,7 +21,7 @@ $(document).ready(function(){
             delay: 250,
             response: function (event, ui) {
                 if (ui.content.length == 0) {
-                    audio_error.play();
+                    // audio_error.play();
                     bootbox.alert('No matching result found!', function () {
                         $('#add_item').focus();
                     });
