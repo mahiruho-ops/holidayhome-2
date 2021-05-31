@@ -32,7 +32,7 @@
             </div>
             <div class="col-sm-6">
                 
-                <p><strong>Narration: </strong><?=$voucher->narration?></p>
+                <p><strong>Notes: </strong><?=$voucher->narration?></p>
 
             </div>
         </div>

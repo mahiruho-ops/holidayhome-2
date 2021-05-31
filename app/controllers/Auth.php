@@ -136,7 +136,7 @@ class Auth extends MY_Controller
             redirect('admin/users');
         }
 
-        $this->data['title'] = lang('profile');
+        $this->data['title'] = "Update User/Customer";
 
         $user = $this->ion_auth->user($id)->row();
         // var_dump($user);die();
@@ -202,8 +202,8 @@ class Auth extends MY_Controller
         );
         $this->data['groupPermissions'] = $this->site->allGroupPermission();
         $this->data['id'] = $id;
-        $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/users'), 'page' => lang('users')), array('link' => '#', 'page' => lang('profile')));
-        $meta = array('page_title' => lang('profile'), 'bc' => $bc);
+        $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/users'), 'page' => lang('users')), array('link' => '#', 'page' => "Update User/Customer"));
+        $meta = array('page_title' => "Update User/Customer", 'bc' => $bc);
         $this->data['sel_hotel'] = $this->Hotel_Model->select_hotel();
         $this->data['hotels'] = $this->site->getUserHotels($id);
         $this->page_construct('auth/profile', $meta, $this->data);

@@ -84,6 +84,7 @@
             </div>
           </div>
           <div class="col-lg-12">
+            <button type="button" class="btn btn-warning" onclick="window.location.reload()">Reset</button>
             <button type="submit" class="btn btn-primary">Submit</button>
           </div>
       </div>

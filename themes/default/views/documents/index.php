@@ -50,6 +50,7 @@
         </div> -->
     </div>
     <div class="box-content">
+        <p class="introtext"><?= lang('list_results'); ?></p>
         <div class="row">
             <div class="col-lg-12">
                 

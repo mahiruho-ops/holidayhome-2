@@ -156,8 +156,6 @@ INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, 
 
 INSERT INTO `mcs_submenu` (`submenu_id`, `menu_id`, `li_id`, `href`, `i_class`, `submenu_name`, `status`, `page_type`, `menu_order`, `active`) VALUES (NULL, '16', 'Purchase_add', 'admin/purchases/add', 'fa fa-plus', 'Add', 'Not_Action', 'Page', '2', '1');
 
-ALTER TABLE `mcs_acnt_ledger_group` ADD `classification` ENUM('assets','liabilities','income','expenditure') NOT NULL AFTER `parent_ledger_group_id`;
-
 ALTER TABLE `mcs_purchases` ADD `shipping` DOUBLE(16,2) NOT NULL AFTER `total`, ADD `discount` DOUBLE(16,2) NOT NULL AFTER `shipping`, ADD `grand_total` DOUBLE(16,2) NOT NULL AFTER `discount`;
 
 --23-3-21
