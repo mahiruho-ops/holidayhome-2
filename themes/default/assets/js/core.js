@@ -472,7 +472,7 @@ $(document).ready(function() {
                 };
             },
             results: function (data, page) {
-                console.log(data);
+                // console.log(data);
                 if(data.length != 0) {
                     return { results: data };
                 } else {

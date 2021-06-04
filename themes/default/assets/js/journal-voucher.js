@@ -1,5 +1,25 @@
 $(document).ready(function(){
     $("#credit_ledger").change(function(e){
+        var ele = $(this);
+        console.log(e);
+        if(e.added)
+        {
+            if(e.added.closing_balance <= 0)
+            {
+                bootbox.confirm("Selected ledger has insufficient balance. Are you sure to continue with this?",function(data){
+                    if(!data){
+                        if(e.removed !== null)
+                        {
+                            ele.val(e.removed.id).trigger('change');
+                        }else
+                        {
+
+                            ele.val(null).trigger('change');
+                        }
+                    }
+                });
+            }
+        }
         $("#add_debit_ledger").prop('disabled',$(this).val()=="");
     }).change();
     var credit_ledger=$("#credit_ledger").val(), voucher_type=$('#voucher_type').val();

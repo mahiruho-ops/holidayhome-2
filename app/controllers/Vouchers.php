@@ -22,7 +22,8 @@ class Vouchers extends MY_Controller
         $this->form_validation->set_rules('txn_date','Date', 'required');
         
         $this->form_validation->set_rules('item[]','Items', 'required',array('required'=>'Please add some items into list.'));
-        if($this->form_validation->run() === true)
+        $all_good = $this->form_validation->run();
+        if($all_good)
         { 
             // var_dump($this->input->post());die();
 
@@ -42,6 +43,15 @@ class Vouchers extends MY_Controller
             );
             $entries = array();
             foreach ($this->input->post('item') as $item) {
+                $reference = $item['purpose'] == 'purchase' || $item['purpose'] == 'booking' ? $item['reference'] : $item['alter_reference'];
+                if(count($entries) > 0)
+                {
+                    if(in_array($reference, array_column($entries,'reference')))
+                    {
+                        $this->session->set_flashdata('error','Same reference number occurs multiple times.');
+                        $all_good = false;
+                    }
+                }
                 $entries[] = array(
                     'debit_ledger' => $item['id'],
                     'credit_ledger'=> $this->input->post('credit_ledger'),
@@ -51,12 +61,13 @@ class Vouchers extends MY_Controller
                     'voucher_no'	=> $data['voucher_no'],
                     'narration'		=> $item['narration'],
                     'purpose'       => $item['purpose'],
-                    'reference'     => $item['purpose'] == 'purchase' || $item['purpose'] == 'booking' ? $item['reference'] : $item['alter_reference']
+                    'reference'     => $reference
                 );
+
             }
             //var_dump($purchase_data,$purchase_items);die();
         }	
-        if($this->form_validation->run() === true && $this->Voucher_model->addJournal($data,$entries))
+        if($all_good && $this->Voucher_model->addJournal($data,$entries))
         {
             $this->session->set_flashdata("message","Voucher added successfully");
             redirect('admin/vouchers/journal');
