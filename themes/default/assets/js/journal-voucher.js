@@ -1,20 +1,23 @@
+var total_debit=0, credit_balance = 0;
 $(document).ready(function(){
     $("#credit_ledger").change(function(e){
         var ele = $(this);
         console.log(e);
         if(e.added)
         {
+            credit_balance = e.added.closing_balance;
             if(e.added.closing_balance <= 0)
             {
                 bootbox.confirm("Selected ledger has insufficient balance. Are you sure to continue with this?",function(data){
                     if(!data){
                         if(e.removed !== null)
                         {
+                            credit_balance = e.removed.closing_balance;
                             ele.val(e.removed.id).trigger('change');
                         }else
                         {
-
-                            ele.val(null).trigger('change');
+                            credit_balance = 0;
+                            ele.select2("val", "").trigger('change');
                         }
                     }
                 });
@@ -49,7 +52,7 @@ $(document).ready(function(){
 
                     var purposeInput = $('<select name=item['+row_no+'][purpose]" class="form-control purpose_select"></select>');
                     var referencInput = $('<select name=item['+row_no+'][reference]" class="form-control reference_select"></select>');
-                    var amountText = $('<input type="text" name="item['+row_no+'][amount]" class="form-control text-right item_new_debit" value="'+amount_value+'"/>');
+                    var amountText = $('<input type="text" name="item['+row_no+'][amount]" class="form-control text-right item_new_debit" value="'+amount_value+'" required/>');
 
                     alterReference = '<input type="text" name="item['+row_no+'][alter_reference]" class="form-control reference_text hide"/>';
                     if(data.data_type == 'purchase')
@@ -173,7 +176,7 @@ $(document).ready(function(){
             bootbox.confirm("You have entered Negative Amount. Are you sure to continue with this?",function(data){
                 if(data){
                     calculateTotal();
-                    console.log(this);
+                    //console.log(this);
                     ele.closest('tr').find('.item_new_narration').focus();
                 }else
                 {
@@ -230,6 +233,35 @@ $(document).ready(function(){
         $('#journal-form').bootstrapValidator('addField', tr.find('.item_new_debit'));
         calculateTotal();
     });
+    var invalidCheckDone = false;
+    
+
+    $('form').bootstrapValidator().on('submit', function (e) {
+      if (!e.isDefaultPrevented() && !invalidCheckDone) {
+        if(total_debit != 0 && $("#credit_ledger").val() != "" && total_debit > credit_balance)
+        {
+           
+            bootbox.confirm("This transaction will cause Negative Balance in your Credit Ledger. Are you sure to continue with it?",function(data){
+               if(!data)
+               {
+                   $('form').data('bootstrapValidator').resetForm();
+                    invalidCheckDone = false;
+               }
+               else{
+                    invalidCheckDone = true;
+                    
+                    $('form').bootstrapValidator().trigger('submit');       
+               }
+               
+            });
+            return false;
+        }
+        else{
+                
+            return true;
+        }
+      }
+    });
 
     // $("#journal-form").submit(function(e){
         
@@ -254,7 +286,7 @@ function add_allocation_item(ledger)
             var purposeTd='', referenceTd='',alterReference='';
             var purposeInput = $('<select name=item['+row_no+'][purpose]" class="form-control purpose_select"></select>');
             var referencInput = $('<select name=item['+row_no+'][reference]" class="form-control reference_select"></select>');
-            var amountText = $('<input type="text" name="item['+row_no+'][amount]" class="form-control text-right item_new_debit"/>');
+            var amountText = $('<input type="text" name="item['+row_no+'][amount]" class="form-control text-right item_new_debit" required/>');
             alterReference = '<input type="text" name="item['+row_no+'][alter_reference]" class="form-control reference_text hide"/>';
             if(data.data_type == 'purchase')
             {
@@ -327,7 +359,7 @@ function add_allocation_item(ledger)
 
 function  calculateTotal()
 {
-    var total_debit=0;
+    total_debit = 0;
     $.each($('#debitLedgerTable tbody tr'),function(){
         var tr = $(this);
         var debit = tr.find('.item_new_debit').val();
