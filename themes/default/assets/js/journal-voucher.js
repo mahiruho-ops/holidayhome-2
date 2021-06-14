@@ -1,4 +1,5 @@
 var total_debit=0, credit_balance = 0;
+var dates = {};
 $(document).ready(function(){
     $("#credit_ledger").change(function(e){
         var ele = $(this);
@@ -65,6 +66,7 @@ $(document).ready(function(){
                             opt.setAttribute('data-total',this.grand_total);
                             opt.setAttribute('data-paid',this.paid);
                             opt.setAttribute('data-balance',(this.grand_total - this.paid));
+                            opt.setAttribute('data-date',this.purchase_date);
                             referencInput.append(opt);
                         });
 
@@ -78,6 +80,7 @@ $(document).ready(function(){
                         $.each(data.result,function(){
                             var opt = new Option(this.order_id,this.id,this.id==refernce_value);
                             opt.setAttribute('data-balance',this.gross_amount);
+                            opt.setAttribute('data-date',this.create_date);
                             referencInput.append(opt);
                         });
                         amountText.prop('readonly',true);
@@ -197,7 +200,9 @@ $(document).ready(function(){
         $.each(tr.find('input[name], select[name]'),function(){
             $('#journal-form').bootstrapValidator('removeField', $(this));
         });
+        delete dates[tr.attr("id")];
         tr.remove();
+        validate_date();
         calculateTotal();
     });
 
@@ -231,6 +236,16 @@ $(document).ready(function(){
         tr.find('.item_new_debit').val(selected.data('balance')).attr('max',selected.data('balance'));
         $('#journal-form').bootstrapValidator('removeField', tr.find('.item_new_debit'));
         $('#journal-form').bootstrapValidator('addField', tr.find('.item_new_debit'));
+        if(selected.data('date') != undefined)
+        {
+            dates[tr.attr("id")] = selected.data('date');
+            
+        }
+        else
+        {
+            delete dates[tr.attr("id")];
+        }
+        validate_date();
         calculateTotal();
     });
     var invalidCheckDone = false;
@@ -268,6 +283,34 @@ $(document).ready(function(){
     // });
 });
 
+function validate_date() {
+    var c = 0;
+    for(var ele in dates)
+    {
+        c++;
+    }
+    if(c > 0)
+    {
+        var only_dates = [];
+        $.each(dates,function(i,v){
+            if(v != ""){
+                only_dates.push(new Date(v));
+            }
+        });
+        var valid_date = _.max(only_dates);
+        // console.log(only_dates, valid_date);
+        $("#txn_date").data('datetimepicker').setStartDate(valid_date);
+        var selectedDate = new moment($("#txn_date").data('datetimepicker').date);
+        if(selectedDate.isBefore(valid_date))
+        {
+            $('#journal-form').bootstrapValidator('updateStatus', $("#txn_date"),'INVALID');
+        }else
+        {
+            $('#journal-form').bootstrapValidator('revalidateField', $("#txn_date"));
+        }
+    }
+}
+
 function add_allocation_item(ledger)
 {
     $.ajax({
@@ -298,6 +341,7 @@ function add_allocation_item(ledger)
                     opt.setAttribute('data-total',this.grand_total);
                     opt.setAttribute('data-paid',this.paid);
                     opt.setAttribute('data-balance',(this.grand_total - this.paid));
+                    opt.setAttribute('data-date',this.purchase_date);
                     referencInput.append(opt);
                 });
 
@@ -311,6 +355,7 @@ function add_allocation_item(ledger)
                 $.each(data.result,function(){
                     var opt = new Option(this.order_id,this.id);
                     opt.setAttribute('data-balance',this.gross_amount);
+                    opt.setAttribute('data-date',this.create_date);
                     referencInput.append(opt);
                 });
                 amountText.prop('readonly',true);
@@ -326,7 +371,7 @@ function add_allocation_item(ledger)
             purposeTd = '<td><div class="form-group">' + purposeInput.prop('outerHTML') + '</div></td>';
             referenceTd = '<td><div class="form-group">' + referencInput.prop('outerHTML') + alterReference + '</div></td>';
             //console.log(facility);
-            var newTr = $("<tr></tr>");
+            var newTr = $("<tr id='"+row_no+"'></tr>");
             var tr_html = '<td><input type="hidden" name="item['+row_no+'][id]" value="'+ledger.id+'"/><input type="hidden" name="item['+row_no+'][name]" value="'+ledger.text+'"/><strong>'+ledger.text+'</strong></td>';
             tr_html += purposeTd + referenceTd;
             tr_html += '<td class="text-right"><div class="form-group">'+amountText.prop('outerHTML')+'</div></td>';

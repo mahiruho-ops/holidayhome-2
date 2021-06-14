@@ -68,7 +68,7 @@ $s2_file_date = $this->parser->parse_string($s2_lang_file, $s2_data, true);
     }
     if($m == 'vouchers' && $v == 'journal'){
     ?>
-    <script type="text/javascript" src="<?= $assets ?>js/journal-voucher.js?v=1.0.2"></script>
+    <script type="text/javascript" src="<?= $assets ?>js/journal-voucher.js?v=1.0.3"></script>
     <?php
     }
 ?>

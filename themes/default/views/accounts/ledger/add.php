@@ -13,7 +13,7 @@
                 <div class="col-sm-12">
                     <div class="form-group">
                         <label for="ledger_name">New Ledger</label>
-                        <?=form_input('ledger_name',set_value('ledger_name'),'class="form-control" maxlength="500" required id="ledger_name"')?>
+                        <?=form_input('ledger_name',set_value('ledger_name'),'class="form-control" maxlength="500" required id="ledger_name" pattern ="^\d*[a-zA-Z\s][a-zA-Z0-9\s]*$"')?>
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -25,7 +25,7 @@
                 <div class="col-sm-4">
                     <div class="form-group">
                         <label for="opening_balance">Opening balance</label>
-                        <?=form_input('opening_balance',set_value('opening_balance',0),'class="form-control" id="opening_balance" required')?>
+                        <?=form_input('opening_balance',set_value('opening_balance',0),'class="form-control" id="opening_balance" required data-bv-numeric=""')?>
                     </div>
                 </div>
                 <div class="col-sm-4">

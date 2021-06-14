@@ -17,7 +17,7 @@
                     <div class="form-group">
                         <label for="ledger_group_name" class="control-label">Name</label>
                        
-                            <?php echo form_input("ledger_group_name","","class='form-control' id='ledger_group_name' autocomplete='off' required");?>
+                            <?php echo form_input("ledger_group_name","","class='form-control' id='ledger_group_name' autocomplete='off' required pattern ='^\d*[a-zA-Z\s][a-zA-Z0-9\s]*$'");?>
                     </div>
 
                     <div class="form-group">

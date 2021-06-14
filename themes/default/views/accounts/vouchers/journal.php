@@ -28,7 +28,7 @@
             <div class="col-sm-4">
                 <div class="form-group">
                     <label for="txn_date">Date</label>
-                    <?=form_input('txn_date',set_value('txn_date'),'class="form-control date-no-future" required id="txn_date" readonly')?>
+                    <?=form_input('txn_date',set_value('txn_date'),'class="form-control date-no-future" required id="txn_date" readonly data-bv-message="Please select a valid date"')?>
                 </div>
             </div>
             <div class="col-sm-4">
@@ -69,7 +69,7 @@
                         {
                             foreach ($_POST['item'] as $key => $value) {
                             ?>
-                            <tr>
+                            <tr id="<?=$key?>">
                             <td>
                                 <input type="hidden" class="row_id" value="<?=$key?>">
                                 <input type="hidden" class="ledger_id" name="item[<?=$key?>][id]" value='<?=$value['id']?>'/>
