@@ -41,13 +41,13 @@
                 <div class="col-sm-4">
                     <div class="form-group">
                         <label for="opening_quantity">Opening quantity</label>
-                        <?=form_input('opening_quantity',set_value('opening_quantity'),'class="form-control" id="opening_quantity" required')?>
+                        <?=form_input('opening_quantity',set_value('opening_quantity'),'class="form-control" id="opening_quantity" data-bv-numeric="" required')?>
                     </div>
                 </div>
                 <div class="col-sm-4">
                     <div class="form-group">
                         <label for="opening_quantity_value">Opening quantity value</label>
-                        <?=form_input('opening_quantity_value',set_value('opening_quantity_value'),'class="form-control" id="opening_quantity_value" required')?>
+                        <?=form_input('opening_quantity_value',set_value('opening_quantity_value'),'class="form-control" id="opening_quantity_value" data-bv-numeric="" required')?>
                     </div>
                 </div>
                 <div class="col-sm-4">
