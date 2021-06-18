@@ -249,6 +249,7 @@ $route['admin/reports/balance_sheet'] = "reports/balance_sheet";
 
 $route['admin/documents/new'] = "documents/new_document";
 $route['admin/documents'] = "documents/index";
+$route['admin/documents/view'] = "documents/view";
 
 $route['admin/backup'] = "backup/db_backup";
 $route['admin/restore'] = "backup/db_restore";

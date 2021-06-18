@@ -73,5 +73,13 @@ class Documents extends MY_Controller
         $this->page_construct('documents/index', $meta, $this->data);
 	}
 
+    public function view()
+    {
+        $this->data['doc'] = $this->Voucher_model->getDoc($this->input->get('id'));
+        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => base_url('admin/documents'), 'page' => "Documents"),array('link'=>'#','page'=>$this->data['doc']->orig_name));
+        $meta = array('page_title' => $this->data['doc']->orig_name, 'bc' => $bc);
+        $this->page_construct('documents/view', $meta, $this->data);    
+    }
 	
 }

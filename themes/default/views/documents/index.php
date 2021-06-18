@@ -33,7 +33,7 @@
 <div class="box">
     <div class="box-header">
         <h2 class="blue"><i class="fa fa-universal-access"></i>Documents</h2>
-        <!-- <div class="box-icon">
+        <div class="box-icon">
             <ul class="btn-tasks">
                 <li class="dropdown">
                     <a data-toggle="dropdown" class="dropdown-toggle" href="#"><i class="icon fa fa-tasks tip" data-placement="left" title="<?= lang("actions") ?>"></i></a>
@@ -47,7 +47,7 @@
                     </ul>
                 </li>
             </ul>
-        </div> -->
+        </div>
     </div>
     <div class="box-content">
         <p class="introtext"><?= lang('list_results'); ?></p>

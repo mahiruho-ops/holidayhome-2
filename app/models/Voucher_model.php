@@ -57,4 +57,10 @@ class Voucher_model extends CI_Model
         }
         return false;
     }
+
+    public function getDoc($id)
+    {
+        $q = $this->db->get_where('document',array('id'=>$id));
+        return $q->row();
+    }
 }

@@ -2010,15 +2010,14 @@ public function fb_login(){
         if($pdf || $xls)
         {
             $this->db
-            ->select('txn_date,voucher_no,reference_no,total_amount,voucher_type,narration')
-            ->from('acnt_transaction')
-            ->where('client_id',$this->Client_id);
+            ->select('id,entry_date,orig_name,file_type')
+            ->from('document');
             
            
             $data = $this->db->get()->result();
             if(!empty($data)){
                 $this->excel->setActiveSheetIndex(0);
-                $this->excel->getActiveSheet()->setTitle(lang('Voucher List'));
+                $this->excel->getActiveSheet()->setTitle(lang('Document List'));
                 if ($pdf) {
                     $styleArray = array(
                         'borders' => array(
@@ -2031,27 +2030,21 @@ public function fb_login(){
                 }
                 $this->excel->getActiveSheet()->getStyle("A1:B1")->getFont()->setBold( true );
                 $this->excel->getActiveSheet()->SetCellValue('A1', 'Date');
-                $this->excel->getActiveSheet()->SetCellValue('B1', 'Voucher no');
-                $this->excel->getActiveSheet()->SetCellValue('C1', 'Reference no');
-                $this->excel->getActiveSheet()->SetCellValue('D1', 'Amount');
-                $this->excel->getActiveSheet()->SetCellValue('E1', 'Voucher Type');
-                $this->excel->getActiveSheet()->SetCellValue('F1', 'Note');
+                $this->excel->getActiveSheet()->SetCellValue('B1', 'File name');
+                $this->excel->getActiveSheet()->SetCellValue('C1', 'File type');
+                
                 $row = 2;
                 foreach ($data as $data_row) {
-                    $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->txn_date);
-                    $this->excel->getActiveSheet()->SetCellValue('B' . $row, strip_tags($data_row->voucher_no));
-                    $this->excel->getActiveSheet()->SetCellValue('C' . $row, strip_tags($data_row->reference_no));
-                    $this->excel->getActiveSheet()->SetCellValue('D' . $row, strip_tags($data_row->total_amount));
-                    $this->excel->getActiveSheet()->SetCellValue('E' . $row, strip_tags($data_row->voucher_type));
-                    $this->excel->getActiveSheet()->SetCellValue('F' . $row, strip_tags($data_row->narration));
+                    $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->entry_date);
+                    $this->excel->getActiveSheet()->SetCellValue('B' . $row, strip_tags($data_row->orig_name));
+                    $this->excel->getActiveSheet()->SetCellValue('C' . $row, strip_tags($data_row->file_type));
+                    
                     $row++;
                 }
                 $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(20);
-                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(15);
+                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(20);
                 $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(16);
-                $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(16);
-                $this->excel->getActiveSheet()->getColumnDimension('E')->setWidth(16);
-                $this->excel->getActiveSheet()->getColumnDimension('F')->setWidth(30);
+                
                 $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
                 $filename = 'Vouchers_' . date('Y_m_d_H_i_s');
                 if ($pdf) {
@@ -2090,7 +2083,7 @@ public function fb_login(){
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
             
-            $view_link = anchor('#', '<i class="fa fa-eye"></i> View');
+            $view_link = anchor('admin/documents/view?id=$1', '<i class="fa fa-eye"></i> View');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action<span class="caret"></span></button>
             <ul class="dropdown-menu pull-right" role="menu">
@@ -2099,7 +2092,7 @@ public function fb_login(){
             </ul>
             </div></div>';       
             $this->datatables
-            ->select('id,entry_date,file_name,file_type')
+            ->select('id,entry_date,orig_name,file_type')
             ->from('document');
             // ->where('client_id',$this->Client_id);
             $this->datatables->add_column("Actions", $action, "id");
