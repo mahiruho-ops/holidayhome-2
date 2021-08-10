@@ -37,12 +37,12 @@ class Facility_Controller extends MY_Controller
             $data = array(
                 'name'          => $this->input->post('facility_name') , 
                 'opening_quantity'  => $this->input->post('opening_quantity'),
-                'quantity'  => $this->input->post('opening_quantity'),
-                'opening_quantity_date' => $this->sma->toDbDate($this->input->post('opening_quantity_date')),
-                'opening_quantity_value' => $this->input->post('opening_quantity_value'),
+                // 'quantity'  => $this->input->post('opening_quantity'),
+                // 'opening_quantity_date' => $this->sma->toDbDate($this->input->post('opening_quantity_date')),
+                // 'opening_quantity_value' => $this->input->post('opening_quantity_value'),
                 // 'price'         => $this->input->post('facility_price') ,
                 'type'          => $this->input->post('facility_type') , 
-                'description'   => $this->input->post('facility_description') ,
+                // 'description'   => $this->input->post('facility_description') ,
                 'client_id'     => $this->Client_id, 
                 'create_date'   => date('Y-m-d H:i:s'), 
                 'create_by'     => $this->session->userdata('user_id'),
@@ -79,12 +79,12 @@ class Facility_Controller extends MY_Controller
         { 
             $data = array(
                 'name'          => $this->input->post('facility_name') , 
-                'opening_quantity'  => $this->input->post('opening_quantity'),
-                'opening_quantity_date' => $this->sma->toDbDate($this->input->post('opening_quantity_date')),
-                'opening_quantity_value' => $this->input->post('opening_quantity_value'),
+                // 'opening_quantity'  => $this->input->post('opening_quantity'),
+                // 'opening_quantity_date' => $this->sma->toDbDate($this->input->post('opening_quantity_date')),
+                // 'opening_quantity_value' => $this->input->post('opening_quantity_value'),
                 
                 'type'          => $this->input->post('facility_type'), 
-                'description'   => $this->input->post('facility_description') ,
+                // 'description'   => $this->input->post('facility_description') ,
                 'update_date'   => date('Y-m-d H:i:s'),
                 'update_by'     => $this->session->userdata('user_id'),
             );

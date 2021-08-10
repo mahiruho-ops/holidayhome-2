@@ -45,7 +45,7 @@
 <div class="container">
     <div class="row">
         <div class="col-sm-4 col-sm-offset-4 text-center" style="margin-top:5%;margin-bottom:10px;">
-            <p class="clientLogo">E &amp; NF Railway CB Ltd. SSWF Holiday Home Booking Management System</p>
+            <p class="clientLogo">Kamarhati Municipal Employee's Welfare Socity</p>
         </div>
         <div id="content" class="col-sm-12 full">
             <div class="row">

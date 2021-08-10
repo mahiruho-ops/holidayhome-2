@@ -8,7 +8,7 @@
       <meta content="text/html; charset=UTF-8" http-equiv="content-type">
       <base href="<?= site_url() ?>"/>
       <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-      <title>Booking Receipt - HolidayHome</title>
+      <title>Booking Receipt - mHotel</title>
       <link rel="shortcut icon" href="<?= $this->data['assets'] ?>images/favicon.ico"/>
       <style type="text/css">
             @import url('https://themes.googleusercontent.com/fonts/css?kit=fpjTOVmNbO4Lz34iLyptLe-xRUSzNQ5029V6iQkeeUfC1sLxPJzfjSduea6t5jb8');
@@ -400,19 +400,19 @@
       <div class="print-button">
             <button onclick="window.print();">Print</button>
       </div>
-      <span style="position: absolute;left: 46%; font-size: medium;">Customer Copy</span>
-      <p class="c7"><span class="c2" style="margin-left:44px;">Tel No : 033-2225 2906&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Fax : 033-2225 7068</span></p>
-      <p class="c7"><span class="c2">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;033-2237 4733&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; e &ndash; mail : enfrcb.sswf@gmail.com</span></p>
-      <p class="c4"><span class="c13">Eastern &amp; North East Frontier Railway Co-operative Bank Limited</span></p>
-      <p class="c4"><span class="c1">34 A &amp; B, Sashi Bhusan Dey Street, Kolkata &ndash; 700 012</span></p>
-      <p class="c4" style="border-bottom:5px solid"><span class="c3">Share holders &amp; Staff Welfare Fund</span></p>
-      <p class="c4 c17"><span class="c12">&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;</span><span class="c5">Date :</span> <strong><?=$booking_date?></strong></p>
+      <p style="text-align:center"><span >Customer Copy</span></p>
+      <p class="c7"><span class="c2" style="margin-left:44px;">Tel No : (033) 2564-1361&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  e &ndash; mail : kamarhati_municipality@rediffmail.com</span></p>
+      
+      <p class="c4"><span class="c13">Kamarhati Municipal Employee's Welfare Socity</span></p>
+      <p class="c4"><span class="c1">1, M.M. Feeder Road,Rathtala. Kolkata-700056</span></p>
+      <!-- <p class="c4" style="border-bottom:5px solid"><span class="c3">Share holders &amp; Staff Welfare Fund</span></p> -->
+      <p class="c4 c17"><span class="c12">&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; </span><span class="c5">Date :</span> <strong><?=$booking_date?></strong></p>
       <p class="c14"><span class="c21">Transaction CD :</span><span class="c1">&nbsp;</span></p>
       <p class="c7"><span class="c1">To,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></p>
       <p class="c7"><span class="c3">The Caretaker, </span></p>
-      <p class="c7"><span class="c1">E &amp; N.F.RAILWAY COOPERATIVE BANK Share Holder &amp; Staff Welfare</span></p>
-      <p class="c7"><span class="c1">Fund Committee Holiday Home, Gour Badsahi Road (Near Fish Market)</span></p>
-      <p class="c7"><span class="c19">Puri, Orissa. &nbsp; &nbsp; M- 09090312422</span></p>
+      <p class="c7"><span class="c1">Kamarhati Municipal Employee's Welfare Socity</span></p>
+      <!-- <p class="c7"><span class="c1">Fund Committee Holiday Home, Gour Badsahi Road (Near Fish Market)</span></p>
+      <p class="c7"><span class="c19">Puri, Orissa. &nbsp; &nbsp; M- 09090312422</span></p> -->
       <p class="c11"><span class="c1">Sir,</span></p>
       <p class="c11"><span class="c1">Please allow Mr. /Mrs. </span><strong class="c3"><?=$customer_name?></strong><span class="c1">&nbsp;to occupy Room No./Cottage No. </span><strong class="c3"><?=$room_no?></strong> <span class="c1"> from </span><strong class="c3"><?=$from_date?></strong><span class="c1">&nbsp;to </span> <strong class="c3"><?=$to_date?></strong> <span class="c1"> at <strong><?="$hotel_name at $hotel_city"?></strong>. AC timing 11 a.m 4 p.m &amp; 8 p.m. to 7 a.m check in <strong><?=$checkin_time?></strong> &amp; check out <strong><?=$checkout_time?></strong></span></p>
      
@@ -437,20 +437,20 @@
 
 
       <div class="page_break">
-            
-            <span style="position: absolute;left: 46%; font-size: medium;">Office Copy</span>
-            <p class="c7"><span class="c2" style="margin-left:44px;">Tel No : 033-2225 2906&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Fax : 033-2225 7068</span></p>
-            <p class="c7"><span class="c2">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;033-2237 4733&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; e &ndash; mail : enfrcb.sswf@gmail.com</span></p>
-            <p class="c4"><span class="c13">Eastern &amp; North East Frontier Railway Co-operative Bank Limited</span></p>
-            <p class="c4"><span class="c1">34 A &amp; B, Sashi Bhusan Dey Street, Kolkata &ndash; 700 012</span></p>
-            <p class="c4" style="border-bottom:5px solid"><span class="c3">Share holders &amp; Staff Welfare Fund</span></p>
+             <p style="text-align:center"><span >Office Copy</span></p>
+            <!-- <span style="position: absolute;left: 46%; font-size: medium;">Office Copy</span> -->
+             <p class="c7"><span class="c2" style="margin-left:44px;">Tel No : (033) 2564-1361&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  e &ndash; mail : kamarhati_municipality@rediffmail.com</span></p>
+           
+            <p class="c4"><span class="c13">Kamarhati Municipal Employee's Welfare Socity</span></p>
+            <p class="c4"><span class="c1">1, M.M. Feeder Road,Rathtala. Kolkata-700056</span></p>
+            <!-- <p class="c4" style="border-bottom:5px solid"><span class="c3">Share holders &amp; Staff Welfare Fund</span></p> -->
             <p class="c4 c17"><span class="c12">&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;</span><span class="c5">Date :</span> <strong><?=$booking_date?></strong></p>
             <p class="c14"><span class="c21">Transaction CD :</span><span class="c1">&nbsp;</span></p>
             <p class="c7"><span class="c1">To,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></p>
             <p class="c7"><span class="c3">The Caretaker, </span></p>
-            <p class="c7"><span class="c1">E &amp; N.F.RAILWAY COOPERATIVE BANK Share Holder &amp; Staff Welfare</span></p>
-            <p class="c7"><span class="c1">Fund Committee Holiday Home, Gour Badsahi Road (Near Fish Market)</span></p>
-            <p class="c7"><span class="c19">Puri, Orissa. &nbsp; &nbsp; M- 09090312422</span></p>
+            <p class="c7"><span class="c1">Kamarhati Municipal Employee's Welfare Socity</span></p>
+            <!-- <p class="c7"><span class="c1">Fund Committee Holiday Home, Gour Badsahi Road (Near Fish Market)</span></p>
+            <p class="c7"><span class="c19">Puri, Orissa. &nbsp; &nbsp; M- 09090312422</span></p> -->
             <p class="c11"><span class="c1">Sir,</span></p>
             <p class="c11"><span class="c1">Please allow Mr. /Mrs. </span><strong class="c3"><?=$customer_name?></strong><span class="c1">&nbsp;to occupy Room No./Cottage No. </span><strong class="c3"><?=$room_no?></strong> <span class="c1"> from </span><strong class="c3"><?=$from_date?></strong><span class="c1">&nbsp;to </span> <strong class="c3"><?=$to_date?></strong> <span class="c1"> at <strong><?="$hotel_name at $hotel_city"?></strong>. AC timing 11 a.m 4 p.m &amp; 8 p.m. to 7 a.m check in <strong><?=$checkin_time?></strong> &amp; check out <strong><?=$checkout_time?></strong></span></p>
                   
@@ -478,8 +478,8 @@
       <p class="c14" style="margin-left: 315px;"><span class="c21">Transaction CD :</span><span class="c1">&nbsp;</span></p>
       <p class="c7"><span class="c1">To,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></p>
       <p class="c7"><span class="c3">The Chief Executive Officer, </span></p>
-      <p class="c7"><span class="c1">E &amp; N.F.RAILWAY COOPERATIVE BANK Staff Welfare Fund</span></p>
-      <p class="c7"><span class="c1">34 A&B Sashi Bhusan Dey Street, Kolkata -700012</span></p>
+      <p class="c7"><span class="c1">Kamarhati Municipal Employee's Welfare Socity</span></p>
+      <p class="c7"><span class="c1">1, M.M. Feeder Road,Rathtala. Kolkata-700056</span></p>
       <p class="c11"><span class="c1">Sir,</span></p>
       <p class="c11"><span class="c1">This is to inform you that the borrower Mr. /Mrs. </span><strong class="c3"><?=$customer_name?></strong><span class="c1">&nbsp;has availed the room no. </span><strong class="c3"><?=$room_no?></strong> <span class="c1"> from </span><strong class="c3"><?=$from_date?></strong><span class="c1">&nbsp;to </span> <strong class="c3"><?=$to_date?></strong>. Status of the room are as follows.</p>
       <p></p>
@@ -524,6 +524,6 @@ singed by care taker,</span></p>
       </div>
    </body>
    <script type="text/javascript">
-         window.print();
+         <!-- window.print(); -->
    </script>
 </html>

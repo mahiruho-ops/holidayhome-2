@@ -33,7 +33,7 @@
             </div>
           </div>
           <div class="clearfix"></div>
-          <div class="col-sm-4">
+          <!-- <div class="col-sm-4">
               <div class="form-group">
                   <label for="opening_quantity">Opening balance</label>
                   <?=form_input('opening_quantity',set_value('opening_quantity',$sel_facility->opening_quantity),'class="form-control" id="opening_quantity" data-bv-numeric="" required')?>
@@ -59,7 +59,7 @@
                   
               
             </div>
-          </div> 
+          </div> --> 
           <div class="col-lg-12">
             <button type="button" onclick="window.location.reload()" class="btn btn-warning">Reset</button>
             <button type="submit" class="btn btn-primary">Submit</button>

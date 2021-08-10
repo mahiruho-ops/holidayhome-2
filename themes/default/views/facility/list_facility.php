@@ -19,14 +19,14 @@
             "aoColumns": [{
                 "bSortable": false,
                 "mRender": checkbox
-            },null,null, {"bSearchable":false,"mRender":getNumber,"sClass":"text-right"},{"bSearchable":false,"mRender":getNumber,"sClass":"text-right"},{mRender:getNumber,sClass:"text-right"},{"bSortable":false}],
+            },null,null,{"bSortable":false}],
             // 'fnRowCallback': function (nRow, aData, iDisplayIndex) {
             //     $(nRow).find('td:eq(1)').addClass('text-right');                
             // },
         }).fnSetFilteringDelay().dtFilter([
             {column_number: 1, filter_default_label: "[Facility Name]", filter_type: "text", data: []},
             {column_number: 2, filter_default_label: "[Type]", filter_type: "text", data: []},
-            {column_number: 5, filter_default_label: "[Available]", filter_type: "text", data: []},
+            // {column_number: 5, filter_default_label: "[Available]", filter_type: "text", data: []},
         ], "footer");
     });
 </script>
@@ -66,9 +66,9 @@
                             </th>
                             <th class="col-xs-4">Item</th>
                             <th class="col-xs-2">Type</th>
-                            <th class="col-xs-2">Total Stock</th>
+                            <!-- <th class="col-xs-2">Total Stock</th>
                             <th class="col-xs-2">Total Allocated</th>
-                            <th class="col-xs-2">Available</th>
+                            <th class="col-xs-2">Available</th> -->
                             <!-- <th class="col-xs-2">Quantity</th> -->
                             
                             <th style="width:80px;">Action</th>
@@ -76,7 +76,7 @@
                         </thead>
                         <tbody>
                         <tr>
-                            <td colspan="7" class="dataTables_empty"><?= lang('loading_data_from_server') ?></td>
+                            <td colspan="4" class="dataTables_empty"><?= lang('loading_data_from_server') ?></td>
                             
                         </tr>
                         </tbody>
@@ -84,9 +84,9 @@
                         <tr class="active">
                             <th></th>
                             <th></th>
+                            <!-- <th></th>
                             <th></th>
-                            <th></th>
-                            <th></th>
+                            <th></th> -->
                             <th></th>
                             <th style="width:85px;"><?= lang("actions"); ?></th>
                         </tr>

@@ -191,7 +191,7 @@ echo form_open(AUTHOR_URL.'booking/search', 'id="search-form" data-toggle = "val
                                 <input type="hidden" name="gst_price" value="<?=$total_gst_price?>" id="gst_price">
                             </td>
                         </tr>
-                        <tr class="hide">
+                        <tr>
                             <td colspan="3" class="text-right">
                                 Coupon
                             </td>
