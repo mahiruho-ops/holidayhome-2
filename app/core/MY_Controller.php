@@ -231,7 +231,8 @@ class MY_Controller extends CI_Controller
             //$years = round((time()-$timeInput)/(3600*24*365.25));
             if($years >= 18)
             {
-                return date_format($dob_dt,'Y-m-d');
+                return true;
+                // return date_format($dob_dt,'Y-m-d');
             }
             else
             {

@@ -26,8 +26,11 @@
             </div>
         </div>
          <?php
+            // var_dump($menu);die();
             foreach ($menu as $menu_key => $menu_value) 
             {
+                if($menu_value->active)
+                {
         ?>
             <div class="col-md-6 col-lg-4 menu-group">
                 <div class="checkbox">
@@ -36,15 +39,18 @@
                 <?php
                      foreach ($menu_value->child as $submenu_key => $submenu_value) 
                      {
+                        if($submenu_value->active){
                     ?>
                         <div class="checkbox">
                         <label><input type="checkbox" class="active_check sub-menu" name="menu_<?=$menu_value->id?>_submenu_<?=$submenu_value->submenu_id?>" value="active" ><?=$submenu_value->submenu_name?></label>
                         </div>
                     <?php
+                        }
                      }
                 ?>
             </div>
         <?php
+                }
             }
          ?>
            

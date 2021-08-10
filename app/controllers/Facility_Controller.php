@@ -36,7 +36,7 @@ class Facility_Controller extends MY_Controller
         { 
             $data = array(
                 'name'          => $this->input->post('facility_name') , 
-                'opening_quantity'  => $this->input->post('opening_quantity'),
+                // 'opening_quantity'  => $this->input->post('opening_quantity'),
                 // 'quantity'  => $this->input->post('opening_quantity'),
                 // 'opening_quantity_date' => $this->sma->toDbDate($this->input->post('opening_quantity_date')),
                 // 'opening_quantity_value' => $this->input->post('opening_quantity_value'),
