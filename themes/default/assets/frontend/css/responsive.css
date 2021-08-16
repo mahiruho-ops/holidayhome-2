@@ -5,9 +5,12 @@
         font-size: 13px !important;
     }
     .hotel-item .room-body {
-        width: 40%;
-        display: table-cell;
-        vertical-align: top;
+        
+width: 50%;
+        
+display: table-cell;
+        
+vertical-align: top;
     }
     #search-panel.panel{
         margin-top: 70px;

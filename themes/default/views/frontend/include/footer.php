@@ -68,7 +68,7 @@
         {
         ?>
         <footer>
-            <!-- <div class="container">
+            <div class="container">
                 <div class="row">
                     
                     <div class="col-sm-4 col-md-3">
@@ -126,12 +126,12 @@
                     </div>
                     
                 </div>
-            </div> -->
+            </div>
             <div class="sub-footer">
                 <div class="container">
                     <div class="row">
                         <div class="col-sm-5">
-                            <p>Copyright E & NF Railway CB Ltd © <?=date("Y")?>. All rights reserved</p>
+                            <!-- <p>Copyright KAMARHATI MUNICIPAL EMPLOYEE'S WELFARE SOCITY © <?=date("Y")?>. All rights reserved</p> -->
                         </div>
                         <div class="col-sm-7">
                             <p class="text-right">

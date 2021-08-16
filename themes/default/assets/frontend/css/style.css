@@ -3008,10 +3008,10 @@ footer {
     background-color: #242121;
     color: #fff;
     width: 100%;
-    position: fixed;
+    /*position: fixed;
     bottom: 0;
-    z-index: 0;
-    /* padding-top: 35px; */
+    z-index: 0;*/
+     padding-top: 35px; 
 }
 footer .footer-title {
     margin: 0 0 30px;

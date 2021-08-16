@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Hotel Booking</title>
+        <title>mHotel Pro</title>
         <!-- Favicons -->
         <link rel="shortcut icon" href="<?=base_url('themes/default/assets/frontend/images/favicon.png')?>"
             type="image/x-icon">
@@ -46,7 +46,7 @@ $pageName = explode('/', $url)[2];
                 <div class="container">
                 <!--Brand and toggle get grouped for better mobile display-->
                 <div class="navbar-header">
-                    <!--
+                    
                     <?php
                         if (!$this->loggedIn) {
                         ?>
@@ -83,17 +83,17 @@ $pageName = explode('/', $url)[2];
                         <?php
                         }
                     ?>
-                    -->
+                    
                     <a class="navbar-brand" href="<?=base_url()?>">
                         <img src="<?=base_url('themes/default/assets/frontend/images/logo.png')?>" class="img-resposive"
                             alt="">
                     </a>
                 </div>
                 <ul class="nav navbar-nav">
-                    <li class="active"><a class="clientName">E & NF Railway CB Ltd. SSWF Holiday Home Booking Management System</a></li>
+                    <li class="active"><a class="clientName">Kamarhati Municipal Employee's Welfare Socity</a></li>
                 </ul>
                 
-                <!--
+                
                 <?php
                         if (!$this->loggedIn) {
                             ?>
@@ -135,7 +135,7 @@ $pageName = explode('/', $url)[2];
                     <?php
                         }
                     ?>
-                -->
+                
                 </div>  
                 <!-- /.container -->
             </nav>
