@@ -701,14 +701,14 @@ class Auth extends MY_Controller
         }
 
         $user = $this->ion_auth->user($id)->row();
-        $can_update = true;
+        $can_update = false;
         if($this->sma->in_group('superadmin',$id) || $this->session->userdata('group_id') == $user->group_id || $this->session->userdata('user_id')==$user->id)    
         {
-            $can_update = false;
+            $can_update = true;
         }
 
         $can_update_personal = false;
-        if($this->session->userdata('user_id')==$user->id || !$this->sma->in_group('superadmin',$id))
+        if($this->session->userdata('user_id')==$user->id || $this->sma->in_group('superadmin',$id))
         {
 
             $can_update_personal= true;
