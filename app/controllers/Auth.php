@@ -621,7 +621,6 @@ class Auth extends MY_Controller
             $email = strtolower($this->input->post('email'));
             $password = $this->input->post('password');
             $notify = $this->input->post('notify');
-            $dob_dt = date_format(date_create_from_format($this->dateFormats['php_sdate'],$this->input->post('d_o_b')),'Y-m-d');
 
             $additional_data = array(
                 'first_name' => $this->input->post('first_name'),
@@ -634,7 +633,7 @@ class Auth extends MY_Controller
                 'state'=> $this->input->post('state'),
                 'city'=>$this->input->post('city'),
                 'pincode'=>$this->input->post('pincode'),
-                'd_o_b'=>$dob_dt,
+                'd_o_b'=>$this->input->post('d_o_b'),
                 'pf_no'=>$this->input->post('pfno'),
                 'share_account_no'=>$this->input->post('share_account_no'),
                 'is_shareholder'=>($this->input->post('is_shareholder')) ? 1 : 0,
@@ -701,14 +700,14 @@ class Auth extends MY_Controller
         }
 
         $user = $this->ion_auth->user($id)->row();
-        $can_update = false;
+        $can_update = true;
         if($this->sma->in_group('superadmin',$id) || $this->session->userdata('group_id') == $user->group_id || $this->session->userdata('user_id')==$user->id)    
         {
-            $can_update = true;
+            $can_update = false;
         }
 
         $can_update_personal = false;
-        if($this->session->userdata('user_id')==$user->id || $this->sma->in_group('superadmin',$id))
+        if($this->session->userdata('user_id')==$user->id || !$this->sma->in_group('superadmin',$id))
         {
 
             $can_update_personal= true;
@@ -760,7 +759,7 @@ class Auth extends MY_Controller
         }
         $validation_check = $this->form_validation->run();
         if ($validation_check === TRUE) {
-           $dob_dt = date_format(date_create_from_format($this->dateFormats['php_sdate'],$this->input->post('d_o_b')),'Y-m-d');
+           
             if ($can_update) {
                 $data = array(
                     'first_name' => $this->input->post('first_name'),
@@ -775,7 +774,7 @@ class Auth extends MY_Controller
                     'state'=>$this->input->post('state'),
                     'pincode'=>$this->input->post('pincode'),
                     //'d_o_b'=>($this->input->post('d_o_b') ? $this->sma->cidf($this->input->post('d_o_b')):''),
-                    'd_o_b'=>$dob_dt,
+                    'd_o_b'=>$this->input->post('d_o_b'),
                     'hotels' => $this->input->post('hotel_id')?$this->input->post('hotel_id'):array(),
                     'pf_no'=>$this->input->post('pfno'),
                     'share_account_no'=>$this->input->post('share_account_no'),

@@ -892,13 +892,13 @@ class Settings_model extends CI_Model
     public function menu_tree()
     {
         $menu = array();
-        $this->db->select('id,menu_name,active')
+        $this->db->select('id,menu_name')
         ->from('menu');
         $query = $this->db->get();
         foreach ($query->result() as $menu_key => $menu_value) 
         {
             $menu[] = $menu_value;
-            $this->db->select('submenu_id,submenu_name,active')
+            $this->db->select('submenu_id,submenu_name')
             ->from('submenu')
             ->where('menu_id',$menu_value->id)
             ->where('active',1)

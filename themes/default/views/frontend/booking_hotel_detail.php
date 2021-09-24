@@ -2,11 +2,6 @@
 <?php
   // var_dump($hotel['room_types']); die();
 ?>
-<style type="text/css">
-    .room-body .input-group-btn .btn{
-        padding: 6px 12px;
-    }
-</style>
 <div id="tour-slide" class="owl-carousel owl-theme">
     <?php
         $path = base_url('themes/default/assets/images/noimage.jpg');
@@ -164,7 +159,7 @@
                         				<div class="form-group form-row">
                         					<label class="col-xs-3 col-sm-4 pl-0 pt-6 pr-0">No. of Room : <?=count($room_types_value['available_rooms'])?></label>
 
-                        					<div class="col-xs-4 col-sm-6">
+                        					<!-- <div class="col-xs-4 col-sm-6">
                                                 <div class="input-group">
                                                     <span class="input-group-btn">
                                                       <button class="btn btn-default" data-target="#<?=$room_types_key?>" data-incdec="dec" type="button">
@@ -179,7 +174,7 @@
                                                     </span>
                                                 </div>
 
-                                            </div> 
+                                            </div> -->
 
 
                                             
@@ -189,7 +184,7 @@
                         			</div>
                         			<div class="room-right">
                         				<div class="hotel-person">
-                        				<?php
+                        				<!-- <?php
 					                        if(isset($room_types_value['price_rule']['add_discount']) && $room_types_value['price_rule']['add_discount']=="discount")
 					                        {
 					                        ?>
@@ -202,8 +197,8 @@
 					                        	<span class="color-blue">&#8377;<?=$room_types_value['price_rule']['new_price']?></span>
 					                        <?php
 					                        }
-					                    ?>
-                                        <!-- <table class="table table-bordered">
+					                    ?> -->
+                                        <table class="table table-bordered">
                                             <THEAD>
                                                 <tr>
                                                     <th>Shareholder</th>
@@ -218,7 +213,7 @@
 
                                                 </tr>
                                             </tbody>
-                                        </table> -->
+                                        </table>
                                         <small>per room per night</small>
 					                	</div>
                                     </div>
@@ -256,7 +251,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="booking-form tour_booking">
+                    <div class="booking-form tour_booking hide">
                         <!-- <table class="table table-condensed" id='t'>
                             <thead>
                                 <tr>
@@ -337,12 +332,12 @@
                                         
                                        <div class="pull-right">
                                             <label class="radio-inline">
-                                               <input type="radio" name="payment_mode" value="razorpay">
+                                               <input type="radio" name="payment_mode" value="razorpay" disabled>
                                                RazorPay
                                            </label>
                                        
                                            <label class="radio-inline">
-                                               <input type="radio" name="payment_mode" value="paytm">
+                                               <input type="radio" name="payment_mode" value="paytm" disabled>
                                                PayTm
                                            </label>
                                         </div>
@@ -358,7 +353,7 @@
                                 </tr>
                             </tbody>
                     	</table>
-                        
+                        <!--
                         <?php
                             if($this->session->userdata('user_id')!=''){
                         ?>
@@ -370,14 +365,14 @@
                     	<?php
                     		}
                         ?>
-                    
+                        -->
                         
                     </div>
-                   <!--  <button type="button" data-toggle="modal" data-target="#contactModal" class="btn btn-success btn-block pt-12 pb-12">Contact us to book</button>
+                    <button type="button" data-toggle="modal" data-target="#contactModal" class="btn btn-success btn-block pt-12 pb-12">Contact us to book</button>
 
                     <div class="caution_money_text">
                         <p>Caution Money Per Room Per Booking is <?=$this->sma->formatMoney($hotel['hotel_detail']['caution_money'])?>.</p>
-                    </div> -->
+                    </div>
                 </div>
                 <!-- help center -->
                 <!-- <div class="sidber-box help-widget">

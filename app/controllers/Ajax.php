@@ -49,23 +49,26 @@ class Ajax extends CI_Controller
                 $this->excel->getActiveSheet()->getStyle("A1:D1")->getFont()->setBold( true );
                 $this->excel->getActiveSheet()->SetCellValue('A1', lang('Facility Name'));
                 $this->excel->getActiveSheet()->SetCellValue('B1', lang('Type'));
-                // $this->excel->getActiveSheet()->SetCellValue('C1', lang('Description'));
-                // $this->excel->getActiveSheet()->SetCellValue('D1', lang('Price'));
+                $this->excel->getActiveSheet()->SetCellValue('C1', lang('Description'));
+                $this->excel->getActiveSheet()->SetCellValue('D1', lang('Price'));
                 $row = 2;
                     foreach ($data as $data_row) {
                         $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->name);
                         $this->excel->getActiveSheet()->SetCellValue('B' . $row, $data_row->type);
-                        
+                        $this->excel->getActiveSheet()->SetCellValue('C' . $row, $data_row->description);
+                        $this->excel->getActiveSheet()->SetCellValue('D' . $row, $data_row->price);
                         $row++;
                     }
                 if ($pdf) {
                     $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(70);
                     $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(70);
-                    
+                    $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(70);
+                    $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(70);
                 }else{
                     $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(20);
                     $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(20);
-                    
+                    $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(20);
+                    $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(70);
                 }
                 
                 $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
@@ -115,9 +118,9 @@ class Ajax extends CI_Controller
                 <li>' . $delete_link . '</li>
             </ul>
             </div></div>';
-           $this->datatables->select("facility.id as id,facility.name,facility.type")->from("facility")
+           $this->datatables->select("facility.id as id,facility.name,facility.type,({$this->db->dbprefix('facility')}.quantity + ifnull(sum({$this->db->dbprefix('allocation')}.alloted_quantity),0)) as total_stock,ifnull(sum({$this->db->dbprefix('allocation')}.alloted_quantity),0) as total_allocated,facility.quantity as available")->from("facility")
             ->where('facility.client_id',$this->Client_id)
-            // ->join('allocation','allocation.item_id=facility.id','left')
+            ->join('allocation','allocation.item_id=facility.id','left')
             ->group_by('facility.id');
             $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)");
             // $this->datatables->add_column("Actions", $action, "encrypt_sha1(booking.id)");
@@ -449,7 +452,8 @@ class Ajax extends CI_Controller
                 <li>' . $edit_link . '</li>
                 <li>' . $delete_link . '</li>
                 <li>' . $view_link . '</li>
-                 
+                 <li>' . $allocation_link . '</li>
+                 <li>' . $allocation_list . '</li>
                 <li class="hotel_room">' . $room_link . '</li>
                 <li class="list_room">' . $list_room_link . '</li>
             </ul>
