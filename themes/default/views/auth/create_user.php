@@ -172,14 +172,13 @@
                             <div class="form-group">
                             <?php echo lang('username', 'username'); ?>
                             <div class="controls">
-                                <input type="text" value="<?=set_value('username')?>" autocomplete="username" id="username" name="username" class="form-control"
-                                        required="required" pattern=".{4,20}"/>
+                                <input type="text" value="<?=set_value('username')?>" autocomplete="username" id="username" name="username" class="form-control" pattern=".{4,20}"/>
                             </div>
                         </div>
                         <div class="form-group">
                             <?php echo lang('password', 'password'); ?>
                             <div class="controls">
-                                <?php echo form_password('password', '', 'autocomplete="new-password" class="form-control tip" id="password" required="required" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" data-bv-regexp-message="'.lang('pasword_hint').'"'); ?>
+                                <?php echo form_password('password', '', 'autocomplete="new-password" class="form-control tip" id="password" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" data-bv-regexp-message="'.lang('pasword_hint').'"'); ?>
                                 <span class="help-block"><?= lang('pasword_hint') ?></span>
                             </div>
                         </div>
@@ -187,7 +186,7 @@
                         <div class="form-group">
                             <?php echo lang('confirm_password', 'confirm_password'); ?>
                             <div class="controls">
-                                <?php echo form_password('confirm_password', '', 'autocomplete="new-password" class="form-control" id="confirm_password" required="required" data-bv-identical="true" data-bv-identical-field="password" data-bv-identical-message="' . lang('pw_not_same') . '"'); ?>
+                                <?php echo form_password('confirm_password', '', 'autocomplete="new-password" class="form-control" id="confirm_password"  data-bv-identical="true" data-bv-identical-field="password" data-bv-identical-message="' . lang('pw_not_same') . '"'); ?>
                             </div>
                         </div>
 
@@ -196,7 +195,7 @@
                         <div class="row">
                             <div class="col-md-8">
                                 <label class="checkbox" for="notify">
-                                    <input type="checkbox" name="notify" value="1" id="notify" checked="checked"/>
+                                    <input type="checkbox" name="notify" value="1" id="notify"/>
                                     <?= lang('notify_user_by_email') ?>
                                 </label>
                             </div>

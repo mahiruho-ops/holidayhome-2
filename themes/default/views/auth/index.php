@@ -14,7 +14,7 @@ if($user_permission_id->user_permission->all_ids != ''){
 <script>
     $(document).ready(function () {
         var oTable = $('#UsrTable').dataTable({
-            "aaSorting": [[2, "asc"], [3, "asc"]],
+            "aaSorting": [[1, "asc"]],
             "aLengthMenu": [[10, 25, 50, 100, -1], [10, 25, 50, 100, "<?= lang('all') ?>"]],
             "iDisplayLength": <?= $Settings->rows_per_page ?>,
             'bProcessing': true, 'bServerSide': true,
@@ -41,7 +41,7 @@ if($user_permission_id->user_permission->all_ids != ''){
         }).fnSetFilteringDelay().dtFilter([
             {column_number: 1, filter_default_label: "[<?=lang('name');?>]", filter_type: "text", data: []},
             // {column_number: 2, filter_default_label: "[<?=lang('last_name');?>]", filter_type: "text", data: []},
-            {column_number: 2, filter_default_label: "[<?=lang('email_address');?>]", filter_type: "text", data: []},
+            {column_number: 2, filter_default_label: "[PF No]", filter_type: "text", data: []},
             {column_number: 3, filter_default_label: "[<?=lang('Contact');?>]", filter_type: "text", data: []},
             // {column_number: 5, filter_default_label: "[<?=lang('Department');?>]", filter_type: "text", data: []},
             {column_number: 4, filter_default_label: "[<?=lang('group');?>]", filter_type: "text", data: []},
@@ -114,7 +114,7 @@ if($user_permission_id->user_permission->all_ids != ''){
                                 <input class="checkbox checkth" type="checkbox" name="check"/>
                             </th>
                             <th class="col-xs-2">Name</th>
-                            <th class="col-xs-2"><?php echo lang('email_address'); ?></th>
+                            <th class="col-xs-2">PF No</th>
                             <th class="col-xs-2">Contact No</th>
                             <th class="col-xs-2"><?php echo lang('group'); ?></th>
                             <th style="width:100px;"><?php echo lang('status'); ?></th>
