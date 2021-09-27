@@ -10,8 +10,10 @@ class Helper
     {
         $this->ci =& get_instance();
         $this->ci->load->library('encrypt');
+        $this->ci->load->model('Ledger_model');
     }
 
+    
 	public function encrypt_sha1($data,$urlencode = false){
 		if($urlencode)
 		{

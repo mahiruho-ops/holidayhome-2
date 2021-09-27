@@ -245,7 +245,8 @@
                                 </div>
                                 <?php echo form_hidden('id', $id); ?>
                                 <?php echo form_hidden($csrf); ?>
-                                <p><?php echo form_submit('update', lang('update'), 'class="btn btn-primary"'); ?></p>
+                                <button type="button" class="btn btn-warning" onclick="window.location.reload()">Reset</button>
+                                <?php echo form_submit('update', lang('update'), 'class="btn btn-primary"'); ?>
                                 <?php echo form_close(); ?>
                             </div>
                             <!-- column -->

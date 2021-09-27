@@ -24,7 +24,7 @@
             "aoColumns": [{
                 "bSortable": false,
                 "mRender": checkbox
-            },{"mRender":jsdate},null,null,null,{"bSortable":false}],
+            },{"mRender":jsdate},null,{mRender:getNumber,sClass:"text-right"},{mRender:getNumber,sClass:"text-right"},{"bSortable":false}],
             // 'fnRowCallback': function (nRow, aData, iDisplayIndex) {
             //     $(nRow).find('td:eq(1)').addClass('text-right');                
             // },
@@ -53,6 +53,9 @@
                         </li>
                         <li>
                             <a href="#" id="pdf" data-action="export_pdf"><i class="fa fa-file-pdf-o"></i> <?= lang('export_to_pdf') ?></a>
+                        </li>
+                        <li>
+                            <a href='<?=base_url("admin/hotel/allocate-item?id=$hotel_id")?>'>New Allocation</a>
                         </li>
                     </ul>
                 </li>
@@ -118,13 +121,13 @@ $(document).ready(function () {
     $('#pdf').click(function (event) {
         var value=$('#sel_val').val();
         event.preventDefault();
-        window.location.href = "<?=site_url('Ajax/get_facility/pdf/?v=1')?>"+"&sel_val="+value;
+        window.location.href = "<?=site_url('Ajax/get_allocation/pdf/?v=1')?>"+"&sel_val="+value+"&hotel_id=<?=$hotel_id?>";
         return false;
     });
     $('#xls').click(function (event) {
         var value=$('#sel_val').val();
         event.preventDefault();
-        window.location.href = "<?=site_url('Ajax/get_facility/0/xls/?v=1')?>"+"&sel_val="+value;
+        window.location.href = "<?=site_url('Ajax/get_allocation/0/xls/?v=1')?>"+"&sel_val="+value+"&hotel_id=<?=$hotel_id?>";
         return false;
     });
 });

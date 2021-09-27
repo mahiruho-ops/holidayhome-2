@@ -6,8 +6,8 @@
     body:before, body:after, .no-print,
     #header, #sidebar-left, .sidebar-nav, .main-menu,
     footer, .breadcrumb, .box-header, .box-header .fa, .box-icon, .alert, .introtext,
-    .table-responsive .row, .table-responsive .table th:first-child,
-    .table-responsive .table td:first-child, .table-responsive .table tfoot,
+    .table-responsive .row, .table-responsive .table:not(.printable) th:first-child,
+    .table-responsive .table:not(.printable) td:first-child, .table-responsive .table:not(.printable) tfoot:not(.printable),
     .buttons, .modal-open #content, .modal-body .close, .pagination, .close, .staff_note {
         display: none;
     }
@@ -20,8 +20,7 @@
     .modal-content .table tfoot { display: table-row-group !important; }
     .modal-header { border-bottom: 0; }
     .modal-lg { width: 100%; }
-    .table-responsive .table th,
-    .table-responsive .table td { display: table-cell; border-top: none !important; border-left: none !important; border-right: none !important; border-bottom: 1px solid #CCC !important; }
+    .table-responsive .table:not(.printable) th, .table-responsive .table:not(.printable) td { display: table-cell; border-top: none !important; border-left: none !important; border-right: none !important; border-bottom: 1px solid #CCC !important; }
     a:after {
         display: none;
     }
@@ -32,7 +31,7 @@
     .border-right {
         border-right: 0 !important;
     }
-    .table thead th { background: #F5F5F5 !important; background-color: #F5F5F5 !important; border-top: 1px solid #f5F5F5 !important; }
+    .table thead th {background: #F5F5F5 !important;background-color: #F5F5F5 !important;border-top: 1px solid #f5F5F5 !important;border-bottom: none !important;}
     .well { border-top: 0 !important; }
     .box-header { border: 0 !important; }
     .box-header h2 { display: block; border: 0 !important; }

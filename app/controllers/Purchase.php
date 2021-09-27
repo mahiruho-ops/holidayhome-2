@@ -73,7 +73,7 @@ class Purchase extends MY_Controller
         }
         else
         {
-            $suppliers = $this->Ledger_model->getLedgers('Sundry Creditors');
+            $suppliers = $this->Ledger_model->getLedgers('SUNDRY CREDITORS');
             $this->data['suppliers'] = $this->sma->arrayForSelect($suppliers,'id','ledger_name');
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
             $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => base_url('admin/purchase'), 'page' => 'Purchases'),array('link'=>'#','page'=>"New Purchase"));
@@ -133,7 +133,7 @@ class Purchase extends MY_Controller
         }
         else
         {
-            $suppliers = $this->Ledger_model->getLedgers('Sundry Creditors');
+            $suppliers = $this->Ledger_model->getLedgers('SUNDRY CREDITORS');
             $this->data['suppliers'] = $this->sma->arrayForSelect($suppliers,'id','ledger_name');
             $this->data['purchase'] = $purchase;
             $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');

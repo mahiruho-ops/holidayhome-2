@@ -20,9 +20,25 @@ class Razor {
     public function create_order($api_key,$secret_key,$amount,$order_id)
     {
         $api = new Api($api_key,$secret_key);
-        $data = ['amount'=>$amount, 'currency'=>'INR','receipt'=>$order_id,'payment_capture'=>'0'];
+        $data = ['amount'=>$amount, 'currency'=>'INR','receipt'=>$order_id];
         $razorpayOrder =$api->order->create($data);
         return $razorpayOrder['id'];
+    }
+
+    public function refund($api_key,$secret_key,$amount,$payment_id)
+    {
+        $api = new Api($api_key,$secret_key);
+        $payment = $api->payment->fetch($payment_id);
+        $refund = $payment->refund(array('amount' => $amount));
+        return $refund;
+    }
+
+    public function fullRefund($api_key,$secret_key,$payment_id)
+    {
+        $api = new Api($api_key,$secret_key);
+        $payment = $api->payment->fetch($payment_id);
+        $refund = $payment->refund();
+        return $refund;   
     }
 }
 

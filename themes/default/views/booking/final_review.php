@@ -171,7 +171,7 @@
                         <tr>
                             <td colspan="4" class="text-right">Payment mode &nbsp;&nbsp; :</td>
                             <td class="text-right">
-                                <?=strtoupper($booking_data['payment_mode'] ? $booking_data['payment_mode'] : 'Cash')?>
+                                <?=strtoupper($booking_data['booking_type'] == 'inspection' ? "NA" : ($booking_data['payment_mode'] ? $booking_data['payment_mode'] : 'Cash'))?>
                             </td>
                         </tr>
                         <tr>

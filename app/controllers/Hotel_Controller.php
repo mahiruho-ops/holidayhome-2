@@ -8,16 +8,18 @@ class Hotel_Controller extends MY_Controller
 	function __construct()
 	{
 		parent::__construct();
+        if ( ! $this->loggedIn) {
+            redirect('admin/login');
+        }
         $this->lang->load('auth', $this->Settings->user_language);
         $this->load->library('form_validation');
         $this->form_validation->set_error_delimiters($this->config->item('error_start_delimiter', 'ion_auth'), $this->config->item('error_end_delimiter', 'ion_auth'));
         $this->load->library('ion_auth');
         $this->check_permission();
+
 	}
     public function create_bed(){
-        if ( ! $this->loggedIn) {
-            redirect('login');
-        }
+        
         $this->form_validation->set_rules('bed_name', lang("Bed Name"), 'required');
         if($this->form_validation->run() === true)
         { 

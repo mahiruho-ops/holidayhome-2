@@ -81,6 +81,20 @@ $('#csv_file').change(function(e) {
 });
 
 $(document).ready(function() {
+
+    $("body").on('change',".has-feedback .form-control",function(){
+        ele = $(this);
+        var form_group = $(this).closest('.has-feedback');
+        var feedback_icon = form_group.find('.form-control-feedback');
+        if(feedback_icon.css('display') == 'none')
+        {
+            ele.css('padding-right','10px');
+        }
+        else
+        {
+            ele.css('padding-right','20px');
+        }
+    });
     
     $("#mobile").autocomplete({
             // source: '<?= site_url('purchases/suggestions'); ?>',
@@ -431,6 +445,42 @@ $(document).ready(function() {
             }
         }
     });
+
+    $('.ledger_search').select2({
+        minimumInputLength: 2,
+       // multiple:true,
+        initSelection: function (element, callback) {
+            if($(element).val() != ""){
+                $.ajax({
+                    type: "get", async: false,
+                    url: site.base_url+"ajax/getLedger/" + $(element).val(),
+                    dataType: "json",
+                    success: function (data) {
+                        callback(data);
+                    }
+                });
+            }
+        },
+        ajax: {
+            url: site.base_url+"ajax/ledger_suggestion",
+            dataType: 'json',
+            quietMillis: 15,
+            data: function (term, page) {
+                return {
+                    term: term,
+                    limit: 10
+                };
+            },
+            results: function (data, page) {
+                // console.log(data);
+                if(data.length != 0) {
+                    return { results: data };
+                } else {
+                    return { results: [{id: 0, text: 'No Match Found'}]};
+                }
+            }
+        }
+    });
   
     $('.input-tip').tooltip({placement: 'top', html: true, trigger: 'hover focus', container: 'body',
         title: function() {
@@ -521,6 +571,16 @@ $(function() {
     $('.date').datetimepicker({format: site.dateFormats.js_sdate, fontAwesome: true, language: 'sma', todayBtn: 1, autoclose: 1, minView: 2 });
     $(document).on('focus','.date', function(t) {
         $(this).datetimepicker({format: site.dateFormats.js_sdate, fontAwesome: true, todayBtn: 1, autoclose: 1, minView: 2 });
+    });
+
+     $('.date-no-future').datetimepicker({format: site.dateFormats.js_sdate, fontAwesome: true, language: 'sma', todayBtn: 1, autoclose: 1, minView: 2, endDate: new Date() });
+    $(document).on('focus','.date-no-future', function(t) {
+        $(this).datetimepicker({format: site.dateFormats.js_sdate, fontAwesome: true, todayBtn: 1, autoclose: 1, minView: 2, endDate: new Date() });
+    });
+
+    $('.date-no-past').datetimepicker({format: site.dateFormats.js_sdate, fontAwesome: true, language: 'sma', todayBtn: 1, autoclose: 1, minView: 2, startDate: new Date() });
+    $(document).on('focus','.date-no-past', function(t) {
+        $(this).datetimepicker({format: site.dateFormats.js_sdate, fontAwesome: true, todayBtn: 1, autoclose: 1, minView: 2, startDate: new Date() });
     });
 
     $(document).on('click','.date_month_year', function(t) {
@@ -817,6 +877,7 @@ $(document).ready(function(){
         "locale": {
             "format": "ddd, DD MMM, YYYY"
         },
+        'maxSpan':maxSpan
         // "startDate": moment().format("ddd, DD MMM, YYYY"),
         // "endDate": moment().add('days', 1).format("ddd, DD MMM, YYYY")
     }, function(start, end, label) {
@@ -824,6 +885,35 @@ $(document).ready(function(){
         {
             startDate.val(start.format('YYYY-MM-DD'));
             endDate.val(end.format('YYYY-MM-DD'));
+        }
+    });
+
+    var ledgerStartDate = $(".ledger-daterange-startdate");
+    var ledgerEndDate = $(".ledger-daterange-enddate");
+    if(ledgerStartDate && ledgerStartDate.length !=0)
+    {
+        if(ledgerStartDate.val() == undefined || ledgerStartDate.val() == "")
+        {
+            ledgerStartDate.val(moment().add('months', -1).format("YYYY-MM-DD"));
+            ledgerEndDate.val(moment().format("YYYY-MM-DD"));
+        }
+    }
+    $('.ledgerDaterange').daterangepicker({
+        "autoApply": true,
+        //"minDate":moment().format("ddd, DD MMM, YYYY"),
+        "locale": {
+            "format": "ddd, DD MMM, YYYY"
+        },
+        // "maxSpan": {
+        //     "months": 1
+        // },
+        // "startDate": moment().format("ddd, DD MMM, YYYY"),
+        // "endDate": moment().add('days', 1).format("ddd, DD MMM, YYYY")
+    }, function(start, end, label) {
+        if(ledgerStartDate && ledgerStartDate.length !=0)
+        {
+            ledgerStartDate.val(start.format('YYYY-MM-DD'));
+            ledgerEndDate.val(end.format('YYYY-MM-DD'));
         }
     });
 
@@ -985,7 +1075,7 @@ function fld(oObj) {
 }
 function jsdate(dt)
 {
-    if(dt != null)
+    if(dt != null && dt != '0000-00-00')
     {
         return moment(dt).format('ddd, D MMM, YYYY');
     }
@@ -1053,7 +1143,7 @@ function formatMoney(x, symbol) {
             ''+formatSA(parseFloat(x).toFixed(site.settings.decimals)) +
             (site.settings.display_symbol == 2 ? site.settings.symbol : '');
     }
-    var fmoney = accounting.formatMoney(x, symbol, site.settings.decimals, site.settings.thousands_sep == 0 ? ' ' : site.settings.thousands_sep, site.settings.decimals_sep, "%s%v");
+    var fmoney = accounting.formatMoney(x, "", site.settings.decimals, site.settings.thousands_sep == 0 ? ' ' : site.settings.thousands_sep, site.settings.decimals_sep, "%s%v");
     return (site.settings.display_symbol == 1 ? site.settings.symbol : '') +
         fmoney +
         (site.settings.display_symbol == 2 ? site.settings.symbol : '');
@@ -1705,5 +1795,27 @@ $(document).on("click",".reset",function(){
     });  
   }
 
+function convertToNumber(x)
+{
+    return isNaN(x) || x=="" ? 0  : parseFloat(x);
+}
+
+function readTextFile(file)
+{
+    var rawFile = new XMLHttpRequest();
+    rawFile.open("GET", file, false);
+    rawFile.onreadystatechange = function ()
+    {
+        if(rawFile.readyState === 4)
+        {
+            if(rawFile.status === 200 || rawFile.status == 0)
+            {
+                var allText = rawFile.responseText;
+                alert(allText);
+            }
+        }
+    }
+    rawFile.send(null);
+}
 
 // $('input').attr('placeholder','');

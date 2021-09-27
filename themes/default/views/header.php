@@ -13,7 +13,7 @@
     <title><?=!empty($page_title)?$page_title . ' - ' : ''?>HolidayHome</title>
     <link rel="shortcut icon" href="<?= $assets ?>images/favicon.ico"/>
     <link href="<?= $assets ?>styles/theme.css?v=1.0.2" rel="stylesheet"/>
-    <link href="<?= $assets ?>styles/style.css?v=1.0.4" rel="stylesheet"/>
+    <link href="<?= $assets ?>styles/style.css?v=1.0.6" rel="stylesheet"/>
     <link href="<?=base_url('themes/default/assets/frontend/css/spacing-helpers.less')?>" rel="stylesheet/less" type="text/css" />
     <script src="//cdnjs.cloudflare.com/ajax/libs/less.js/3.9.0/less.min.js" ></script>
     <link href="<?= $assets ?>styles/toastr.min.css" rel="stylesheet"/>

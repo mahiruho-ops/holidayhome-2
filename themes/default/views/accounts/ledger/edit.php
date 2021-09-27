@@ -14,7 +14,7 @@
                 <div class="col-sm-12">
                     <div class="form-group">
                         <label for="ledger_name">Ledger name</label>
-                        <?=form_input('ledger_name',set_value('ledger_name',$ledger->ledger_name),'class="form-control" maxlength="30" required id="ledger_name"')?>
+                        <?=form_input('ledger_name',set_value('ledger_name',$ledger->ledger_name),'class="form-control" maxlength="500" required id="ledger_name" pattern ="^\d*[a-zA-Z\s][a-zA-Z0-9\s]*$"')?>
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -26,7 +26,19 @@
                 <div class="col-sm-4">
                     <div class="form-group">
                         <label for="opening_balance">Opening balance</label>
-                        <?=form_input('opening_balance',set_value('opening_balance',$ledger->opening_balance),'class="form-control" id="opening_balance" required')?>
+                        <?=form_input('opening_balance',set_value('opening_balance',$ledger->opening_balance),'class="form-control" id="opening_balance" required data-bv-numeric=""')?>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label for="opening_balance_date">Date</label>
+                        <?=form_input('opening_balance_date',set_value('opening_balance_date',$this->sma->hrsd($ledger->opening_balance_date)),'class="form-control date-no-future" required id="opening_balance_date" readonly')?>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea class="form-control skip" rows="4" name="description" id="description"><?=set_value('description',$ledger->description)?></textarea>
                     </div>
                 </div>
       

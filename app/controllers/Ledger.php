@@ -102,6 +102,60 @@ class Ledger extends MY_Controller
             $this->load->view($this->theme . 'accounts/ledger/edit_group', $this->data);
         }
     }
+
+    public function view_group(){
+        $id = $this->input->get_post('id');
+        $group = $this->Ledger_model->getLedgerGroup($id);
+        $this->data['ledgers'] = $this->Ledger_model->asOnDateBalanceOfLedgerUnderGroup($group->ledger_group_name,date('Y-m-d'),1);
+        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        $this->data['message'] = $this->session->flashdata('message');
+        
+        
+        $this->data['group'] = $group;
+        
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => 'admin/ledger/groups', 'page' => "Ledger Groups"),array('link'=>'#','page'=>$group->ledger_group_name));
+        $meta = array('page_title' => $group->ledger_group_name, 'bc' => $bc);
+        $this->page_construct('accounts/ledger/view_group', $meta, $this->data);
+       
+    }
+
+    public function delete_group()
+    {
+        $id = $this->input->get_post('id');
+        $ledger = $this->Ledger_model->getLedgerGroup($id);
+        $ledgersInGroup = $this->Ledger_model->getLedgerByGroup($id);
+        $deletable = false;
+        if(count($ledgersInGroup) == 0)
+        {
+            if(count($this->Ledger_model->getSubLedgerGroups($id)) == 0)
+            {
+                $deletable = true;
+            }
+            else
+            {
+                $this->session->set_flashdata("message","This group has some child group, can't be deleted.");  
+            }
+        }
+        else{
+            $this->session->set_flashdata("message","This group has some ledgers, can't be deleted.");  
+        }
+        if($deletable)
+        {
+            if($this->db->delete('acnt_ledger_group',array('id'=>$id)))
+            {
+                $this->session->set_flashdata("message","Ledger group deleted successfully.");
+             
+            }
+            else
+            {
+                $this->session->set_flashdata("message","Something went wrong.");
+            }
+        }
+        else{
+
+        }
+       redirect('admin/ledger/groups');
+    }
     public function index(){
         
         $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
@@ -122,6 +176,9 @@ class Ledger extends MY_Controller
                 'ledger_name'       => $this->input->post('ledger_name'),
                 'ledger_group_id'   => $this->input->post('ledger_group_id'),
                 'opening_balance'   => $this->input->post('opening_balance'),
+                'opening_balance_date' => $this->sma->toDbDate($this->input->post('opening_balance_date')),
+                'closing_balance'   => $this->input->post('opening_balance'),
+                'description'   => $this->input->post('description'),
                 'client_id'         => $this->Client_id,
                 'created_by'        => $this->session->userdata('user_id') ,
                 'created_on'        => date('Y-m-d H:i:s'), 
@@ -167,6 +224,8 @@ class Ledger extends MY_Controller
                 'ledger_name'       => $this->input->post('ledger_name'),
                 'ledger_group_id'   => $this->input->post('ledger_group_id'),
                 'opening_balance'   => $this->input->post('opening_balance'),
+                'opening_balance_date' => $this->sma->toDbDate($this->input->post('opening_balance_date')),
+                'description'   => $this->input->post('description'),
                 'updated_on'        => date('Y-m-d H:i:s'), 
                 'updated_by'        => $this->session->userdata('user_id') ,
             );
@@ -187,5 +246,42 @@ class Ledger extends MY_Controller
             $meta = array('page_title' => $ledger->ledger_name, 'bc' => $bc);
             $this->page_construct('accounts/ledger/edit', $meta, $this->data);
         }
+
+
     }
+
+    public function view()
+    {
+        //var_dump($this->input->get());
+        $id = $this->input->get_post('id');
+        $ledger = $this->Ledger_model->getLedger($id);
+        if(!$ledger)
+        {
+            $this->session->set_flashdata("error","Ledger not found!");
+            redirect($_SERVER["HTTP_REFERER"]);
+        }
+        $fromDate = $this->input->get('rf');
+        $toDate = $this->input->get('rt');
+        if(empty($fromDate))
+        {
+            $fromDate = date('Y-m-d',strtotime("-1 months"));
+            $toDate = date('Y-m-d');
+
+        }
+        $this->data['fromDate'] = $this->sma->hrsd($fromDate);
+        $this->data['toDate'] = $this->sma->hrsd($toDate);
+       // var_dump($fromDate,$toDate);die();
+        $this->data['opening_balance'] = $this->Ledger_model->getOpeningBalance($id,$fromDate);
+        $toDatePlusOne = date_format(date_add(date_create($toDate),date_interval_create_from_date_string("1 days")),'Y-m-d');
+        // var_dump($toDatePlusOne);
+        $this->data['closing_balance'] = $this->Ledger_model->getOpeningBalance($id,$toDatePlusOne);
+        $this->data['records'] = $this->Ledger_model->getLedgerTransaction($id,$fromDate,$toDate);
+        $this->data['ledger'] = $ledger;
+        $this->data['error'] = (validation_errors()) ? validation_errors() : $this->session->flashdata('error');
+        $bc = array(array('link' => base_url(), 'page' => lang('home')), array('link' => base_url('admin/ledger'), 'page' => 'Ledgers'),array('link'=>'#','page'=>$ledger->ledger_name));
+        $meta = array('page_title' => $ledger->ledger_name, 'bc' => $bc);
+        $this->page_construct('accounts/ledger/view', $meta, $this->data);
+    }
+
+    
 }

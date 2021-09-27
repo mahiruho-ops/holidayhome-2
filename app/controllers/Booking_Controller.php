@@ -557,6 +557,36 @@ class Booking_Controller extends MY_Controller
 
 	}
 
+	public function modify(){
+		$id = $this->input->get_post('id');
+		$decrypted_id = $this->helper->decrypt_sha1($id);
+		$this->data['booking']=$this->Booking_Model->get_booking_detail($decrypted_id);
+		$booking_detail = $this->data['booking'];
+		
+		$this->form_validation->set_rules('checkin',"Arrival-Departure",'required',array('required'=>"Please select check in  & check out dates."));
+		if($this->form_validation->run() === true && $this->Booking_Model->rescheduleBooking($booking_detail,$this->input->post('checkin'), $this->input->post('checkout')))
+		{
+			$this->session->set_flashdata('message','Request for rescheduling placed successfully');
+			redirect(AUTHOR_URL.'booking/view?id=' . $booking_detail->id); 
+			//var_dump($available_rooms,$rooms,$booking_room_data);die();
+
+		}
+		
+		$this->data['hotel']=$this->Booking_Model->get_hotel_details($booking_detail->hotel_id,1);
+		$this->data['booked_for']=$this->site->getUser($booking_detail->user_id);
+		$this->data['hotel_images']=$this->Booking_Model->hotel_images($booking_detail->hotel_id);
+		
+		
+		
+		
+		$this->data['id'] = urlencode($id);
+		$bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/booking/list'), 'page' => lang('Bookings')),array('link'=>'#','page'=>$booking_detail->order_id));
+		$meta = array('page_title' => "Booking #$booking_detail->order_id", 'bc' => $bc);
+		
+		$this->page_construct('booking/modify', $meta, $this->data);
+
+	}
+
 	public function caution_money_adjustment()
 	{
 		$id = $this->input->get_post('id');
@@ -650,11 +680,13 @@ class Booking_Controller extends MY_Controller
 		$this->page_construct('booking/booking_search', $meta, $this->data);
 	}
 	public function cancel_booking(){
+		//var_dump($this->input->post());die();
 		$id = $this->input->get_post('id');
+
         if($_POST['submit']){
         	$booking_id = $this->helper->decrypt_sha1($this->input->post('id'));
         	$status = "Canceled";
-        	$this->Booking_Model->updateBookingStatus($booking_id,$status);
+        	$this->Booking_Model->updateBookingStatus($booking_id,$status,$this->input->post('submit'));
         	$this->session->set_flashdata('message','Booking Canceled Successfully !');
         	redirect(AUTHOR_URL.'booking/view/?id='.urlencode($id));
         }else{

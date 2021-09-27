@@ -197,30 +197,83 @@ class Welcome extends MY_Controller
 
     public function import_csv()
     {
-        $myfile = fopen("Final data for SSWF - SHDTLDATA.csv", "r") or die("Unable to open file!");
-        // Output one line until end-of-file
-        $data=array();
-        while(!feof($myfile)) {
+        try{
+            //$this->db->trans_begin();
+            $this->db->update('users',array('sync_status'=>0));
+            $myfile = fopen("sampleupload.csv", "r") or die("Unable to open file!");
+            // Output one line until end-of-file
+            $data=array();
+            $logfile = fopen("assets/sync_user_log/uploadlogfile_".date('Ymdhi').".txt", "w") or die("Unable to open file!");
+            fwrite($logfile,"start time - ".date('Y-m-d H:i:s')."\n");
+            while(!feof($myfile)) {
 
-          $line = fgets($myfile);
-          $line_array = explode(',', $line);
-          $data = array(
-            'share_account_no'=>$line_array[0],
-            'first_name'=>$line_array[1],
-            'pf_no'=>$line_array[2],
-            'is_shareholder'=>$line_array[3]=="YES"?1:0,
-            'is_management'=>$line_array[4]=="YES"?1:0,
-            'group_id'=>2,
-            'active'=>1,
-            'client_id'=>1,
-            'created_on'=>time(),
-          );
-          //var_dump($data);die();
-          $this->db->insert('users',$data);
+              $line = fgets($myfile);
+              $line_array = explode(',', $line);
+              $first_name = $line_array[0];
+              $pf_no = $line_array[1];
+              $share_account_no = $line_array[2];
+              $is_shareholder = $line_array[3]=="YES"?1:0;
+              $is_management=$line_array[4]=="YES"?1:0;
+              $this->db->where('pf_no',$pf_no)
+              ->or_where('share_account_no',$share_account_no);
+              $user = $this->db->get('users')->row();
+              if($user)
+              {
+                $update_data = array(
+                    'share_account_no' => $share_account_no,
+                    'first_name' => trim($first_name),
+                    'pf_no' => $pf_no,
+                    'is_management' => $is_management,
+                    'is_shareholder' => $is_shareholder,
+                    'sync_status' => 1
+                );
+                $this->db->update('users',$update_data,array('id'=>$user->id));
+                fwrite($logfile, "{$first_name} with pf no : \"{$pf_no}\" and share account no : \"{$share_account_no}\" updated.\n");
+              }else
+              {
+
+                  $data = array(
+                    'share_account_no'=>$share_account_no,
+                    'first_name'=>trim($first_name),
+                    'pf_no'=>$pf_no,
+                    'is_shareholder'=>$is_shareholder,
+                    'is_management'=>$is_management,
+                    'group_id'=>2,
+                    'active'=>1,
+                    'client_id'=>1,
+                    'created_on'=>time(),
+                    'sync_status'=>1
+                  );
+                  //var_dump($data);die();
+                  $this->db->insert('users',$data);
+                  fwrite($logfile, "{$first_name} with pf no : \"{$pf_no}\" and share account no : \"{$share_account_no}\" created.\n");
+              }
+            }
+            fclose($myfile);
+
+            $this->db->update('users',array('is_shareholder'=>0,'is_management'=>0,'is_employee'=>0),array('sync_status'=>0));
+            $this->db->update('users',array('sync_status'=>0));
+
+            // if ($this->db->trans_status() === FALSE)
+            // {
+            //     $this->db->trans_rollback();
+            // }
+            // else
+            // {
+
+            //     $this->db->trans_commit();
+            // }
+            //$this->db->insert_batch('users',$data);
+            fwrite($logfile,"start time - ".date('Y-m-d H:i:s'));
+            fclose($logfile);
+            echo 'done';
         }
-        fclose($myfile);
-        //$this->db->insert_batch('users',$data);
-        echo 'done';
+        catch(Exception $ex)
+        {
+            fclose($logfile);
+            var_dump($ex);
+        }
+        
     }
 
 }

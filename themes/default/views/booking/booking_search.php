@@ -19,6 +19,7 @@
         </div>
     </div>
     <div class="box-content">
+        <p class="introtext"><?= lang('list_results'); ?></p>
         <div class="row">
             <?=form_open('')?>
             <div class="col-sm-4 col-lg-3">

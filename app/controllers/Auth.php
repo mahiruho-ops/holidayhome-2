@@ -80,7 +80,7 @@ class Auth extends MY_Controller
         </div></div>';
         // $action = anchor('admin/users/profile/$1','<i class="fa fa-edit"></i>');
         $this->datatables
-            ->select("{$this->db->dbprefix('users')}.id as id, concat({$this->db->dbprefix('users')}.first_name,' ', ifnull({$this->db->dbprefix('users')}.last_name,'')) as full_name, email,phone,{$this->db->dbprefix('groups')}.description as name, active,is_management")
+            ->select("{$this->db->dbprefix('users')}.id as id, concat({$this->db->dbprefix('users')}.first_name,' ', ifnull({$this->db->dbprefix('users')}.last_name,'')) as full_name, pf_no,phone,{$this->db->dbprefix('groups')}.description as name, active,is_management")
             ->from("users")
             ->join('groups', 'users.group_id=groups.id', 'left')
             
@@ -132,7 +132,7 @@ class Auth extends MY_Controller
 
     function profile($id = NULL)
     {
-    	// var_dump($this->identity_column);
+        // var_dump($this->identity_column);
         // || !$this->ion_auth->in_group('owner') && $id != $this->session->userdata('user_id')
         if (!$this->ion_auth->logged_in()) {
             $this->session->set_flashdata('warning', lang("access_denied"));
@@ -142,7 +142,7 @@ class Auth extends MY_Controller
             redirect('admin/users');
         }
 
-        $this->data['title'] = lang('profile');
+        $this->data['title'] = "Update User/Customer";
 
         $user = $this->ion_auth->user($id)->row();
         $logged_in_user = $this->session->userdata('user_id');
@@ -152,8 +152,9 @@ class Auth extends MY_Controller
             $this->session->set_flashdata('warning', "User does not exist.");
             redirect('admin/users');
         }
+        // $logged_in_user = $this->session->userdata('user_id');
         $can_update = false;
-        if($this->sma->in_group('superadmin',$logged_in_user) || $this->session->userdata('group_id') == $user->group_id || $logged_in_user==$user->id)    
+        if($this->sma->in_group('superadmin',$logged_in_user) || $this->session->userdata('user_id')==$user->id)    
         {
             $can_update = true;
         }
@@ -210,8 +211,8 @@ class Auth extends MY_Controller
         );
         $this->data['groupPermissions'] = $this->site->allGroupPermission();
         $this->data['id'] = $id;
-        $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/users'), 'page' => lang('users')), array('link' => '#', 'page' => lang('profile')));
-        $meta = array('page_title' => lang('profile'), 'bc' => $bc);
+        $bc = array(array('link' => base_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/users'), 'page' => lang('users')), array('link' => '#', 'page' => "Update User/Customer"));
+        $meta = array('page_title' => "Update User/Customer", 'bc' => $bc);
         $this->data['sel_hotel'] = $this->Hotel_Model->select_hotel();
         $this->data['hotels'] = $this->site->getUserHotels($id);
         $this->page_construct('auth/profile', $meta, $this->data);
@@ -597,7 +598,13 @@ class Auth extends MY_Controller
         // }
 
         $this->data['title'] = "Create User";
-        $this->form_validation->set_rules('username', lang("username"), 'trim|is_unique[users.username]');
+        $active = $this->input->post('status');
+        if($active)    
+        {
+            $this->form_validation->set_rules('username', lang("username"), 'trim|required|is_unique[users.username]');
+            $this->form_validation->set_rules('password', lang("password"), 'required|regex_match[/(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}/]');
+            $this->form_validation->set_rules('confirm_password', lang("confirm_password"), 'required|matches[password]');
+        }
         $is_management = ($this->input->post('is_management')) ? 1 : 0;
         $is_shareholder= ($this->input->post('is_shareholder')) ? 1 : 0;
         if($is_management)
@@ -629,6 +636,7 @@ class Auth extends MY_Controller
             $email = strtolower($this->input->post('email'));
             $password = $this->input->post('password');
             $notify = $this->input->post('notify');
+            $dob_dt = date_format(date_create_from_format($this->dateFormats['php_sdate'],$this->input->post('d_o_b')),'Y-m-d');
 
             $additional_data = array(
                 'first_name' => $this->input->post('first_name'),
@@ -641,7 +649,7 @@ class Auth extends MY_Controller
                 'state'=> $this->input->post('state'),
                 'city'=>$this->input->post('city'),
                 'pincode'=>$this->input->post('pincode'),
-                'd_o_b'=>$this->input->post('d_o_b'),
+                'd_o_b'=>$dob_dt,
                 'pf_no'=>$this->input->post('pfno'),
                 'share_account_no'=>$this->input->post('share_account_no'),
                 'is_shareholder'=>($this->input->post('is_shareholder')) ? 1 : 0,
@@ -650,7 +658,6 @@ class Auth extends MY_Controller
                 'is_employee' => ($this->input->post('is_employee')) ? 1 : 0,
             );
             
-            $active = $this->input->post('status');
             $hotels = $this->input->post('hotel_id')?$this->input->post('hotel_id'):array();
             //var_dump($hotels);die();
         }
@@ -674,6 +681,27 @@ class Auth extends MY_Controller
         }
     }
 
+    function sync_user()
+    {
+        $this->data['title'] = "Sync User";
+        $this->data['error'] = (validation_errors() ? validation_errors() : ($this->ion_auth->errors() ? $this->ion_auth->errors() : $this->session->flashdata('error')));
+        $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/users'), 'page' => lang('users')), array('link' => '#', 'page' => lang('sync_user')));
+        $meta = array('page_title' => lang('Sync Users'), 'bc' => $bc);
+        $this->page_construct('auth/sync_user', $meta, $this->data);
+    }
+
+    function log_files()
+    {
+        $this->load->helper('directory');
+        $this->data['files'] = directory_map('./assets/sync_user_log');
+        
+        $this->data['title'] = "Log files";
+        $this->data['error'] = (validation_errors() ? validation_errors() : ($this->ion_auth->errors() ? $this->ion_auth->errors() : $this->session->flashdata('error')));
+        $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/users'), 'page' => lang('users')), array('link' => '#', 'page' => 'Log files'));
+        $meta = array('page_title' => 'Log files', 'bc' => $bc);
+        $this->page_construct('auth/log_files', $meta, $this->data);
+    }
+
     function edit_user($id = NULL)
     {
         if ($this->input->post('id')) {
@@ -681,18 +709,19 @@ class Auth extends MY_Controller
         }
         $this->data['title'] = lang("edit_user");
 
-        if (!$this->loggedIn && $id != $this->session->userdata('user_id')) {
-            $this->session->set_flashdata('warning', lang("access_denied"));
-            redirect($_SERVER["HTTP_REFERER"]);
-        }
+        // if (!$this->loggedIn && $id != $this->session->userdata('user_id')) {
+        //     $this->session->set_flashdata('warning', lang("access_denied"));
+        //     redirect($_SERVER["HTTP_REFERER"]);
+        // }
 
         $user = $this->ion_auth->user($id)->row();
         $logged_in_user = $this->session->userdata('user_id');
         $can_update = false;
-        if($this->sma->in_group('superadmin',$logged_in_user) || $this->session->userdata('group_id') == $user->group_id || $logged_in_user==$user->id)    
+        if($this->sma->in_group('superadmin',$logged_in_user) ||  $this->session->userdata('user_id')==$user->id)    
         {
             $can_update = true;
         }
+        // var_dump($id,$can_update);die();
 
         $can_update_personal = false;
         if($logged_in_user==$user->id || $this->sma->in_group('superadmin',$logged_in_user))
@@ -700,6 +729,31 @@ class Auth extends MY_Controller
 
             $can_update_personal= true;
         }
+
+        if($can_update)
+        {
+            if($this->input->post('status'))
+            {
+                if(empty($user->username))
+                {
+                    $this->form_validation->set_rules('username', lang("username"), 'trim|required|is_unique[users.username]');
+                    $this->form_validation->set_rules('password', lang("password"), 'required|regex_match[/(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}/]');
+                    $this->form_validation->set_rules('password_confirm', lang("confirm_password"), 'required|matches[password]');
+                }
+            }
+            else
+            {
+                if(empty($user->username) && !empty($this->input->post('username')))
+                {
+                    $this->form_validation->set_rules('username', lang("username"), 'trim|is_unique[users.username]');
+                    $this->form_validation->set_rules('password', lang("password"), 'required|regex_match[/(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}/]');
+                    $this->form_validation->set_rules('password_confirm', lang("confirm_password"), 'required|matches[password]');
+                }
+            }
+        }
+
+
+
         if ($user->username != $this->input->post('username')) {
             $this->form_validation->set_rules('username', lang("username"), 'trim|is_unique[users.username]');
         }
@@ -747,7 +801,7 @@ class Auth extends MY_Controller
         }
         $validation_check = $this->form_validation->run();
         if ($validation_check === TRUE) {
-           
+           $dob_dt = date_format(date_create_from_format($this->dateFormats['php_sdate'],$this->input->post('d_o_b')),'Y-m-d');
             if ($can_update) {
                 $data = array(
                     'first_name' => $this->input->post('first_name'),
@@ -757,12 +811,12 @@ class Auth extends MY_Controller
                     'email'=>strtolower($this->input->post('email')),
                     'gender' => $this->input->post('gender'),
                     'group_id' => $this->input->post('group') ? $this->input->post('group') : '2',
-                	//'department_id' => empty($this->input->post('department_id'))?0:$this->input->post('department_id'),
+                    //'department_id' => empty($this->input->post('department_id'))?0:$this->input->post('department_id'),
                     'city'=>$this->input->post('city'),
                     'state'=>$this->input->post('state'),
                     'pincode'=>$this->input->post('pincode'),
                     //'d_o_b'=>($this->input->post('d_o_b') ? $this->sma->cidf($this->input->post('d_o_b')):''),
-                    'd_o_b'=>$this->input->post('d_o_b'),
+                    'd_o_b'=>$dob_dt,
                     'hotels' => $this->input->post('hotel_id')?$this->input->post('hotel_id'):array(),
                     'pf_no'=>$this->input->post('pfno'),
                     'share_account_no'=>$this->input->post('share_account_no'),

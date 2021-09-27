@@ -2,6 +2,7 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 class Ajax extends CI_Controller
 {
+    public static $logfile;
 	function __construct()
 	{
 		parent:: __construct();
@@ -16,6 +17,8 @@ class Ajax extends CI_Controller
         $this->load->library('datatables');
         $this->load->model('Site');
         $this->load->model('Auth_model');
+        $this->load->model('Ledger_model');
+        $this->load->model('Purchase_model');
         $this->Client_id = $this->helper->decrypt_sha1($this->session->userdata('client_id'));
 	}
 //  Start Facility  //
@@ -115,7 +118,7 @@ class Ajax extends CI_Controller
                 <li>' . $delete_link . '</li>
             </ul>
             </div></div>';
-           $this->datatables->select("facility.id,facility.name,facility.type,({$this->db->dbprefix('facility')}.quantity + ifnull(sum({$this->db->dbprefix('allocation')}.alloted_quantity),0)) as total_stock,ifnull(sum({$this->db->dbprefix('allocation')}.alloted_quantity),0) as total_allocated,facility.quantity as available")->from("facility")
+           $this->datatables->select("facility.id as id,facility.name,facility.type,({$this->db->dbprefix('facility')}.quantity + ifnull(sum({$this->db->dbprefix('allocation')}.alloted_quantity),0)) as total_stock,ifnull(sum({$this->db->dbprefix('allocation')}.alloted_quantity),0) as total_allocated,facility.quantity as available")->from("facility")
             ->where('facility.client_id',$this->Client_id)
             ->join('allocation','allocation.item_id=facility.id','left')
             ->group_by('facility.id');
@@ -128,9 +131,10 @@ class Ajax extends CI_Controller
     public function get_allocation($pdf = NULL, $xls = NULL)
     {
         if ($pdf || $xls) {
-            $this->db->select('*')
-            ->from('facility')
-            ->where('client_id',$this->Client_id);
+
+            $this->db->select("id,allotment_date,reference_no,total_allocation,total_discard")->from("allocation_master")
+            ->where('hotel_id',$this->input->get('hotel_id'));
+           
             if($this->input->get('sel_val')!='')
             {
                 $arr=explode(',',$this->input->get('sel_val'));
@@ -139,7 +143,7 @@ class Ajax extends CI_Controller
             $data = $this->db->get()->result();
             if(!empty($data)){
                 $this->excel->setActiveSheetIndex(0);
-                $this->excel->getActiveSheet()->setTitle(lang('Facility List'));
+                $this->excel->getActiveSheet()->setTitle(lang('Allocation List'));
                 if ($pdf) {
                     $styleArray = array(
                         'borders' => array(
@@ -150,33 +154,39 @@ class Ajax extends CI_Controller
                     );
                     $this->excel->getDefaultStyle()->applyFromArray($styleArray);
                 }
-                $this->excel->getActiveSheet()->getStyle("A1:D1")->getFont()->setBold( true );
-                $this->excel->getActiveSheet()->SetCellValue('A1', lang('Facility Name'));
-                $this->excel->getActiveSheet()->SetCellValue('B1', lang('Type'));
-                $this->excel->getActiveSheet()->SetCellValue('C1', lang('Description'));
-                $this->excel->getActiveSheet()->SetCellValue('D1', lang('Price'));
-                $row = 2;
+
+                $this->excel->getActiveSheet()->getStyle("A1:D2")->getFont()->setBold( true );
+                $this->excel->getActiveSheet()->SetCellValue('B1', $this->Hotel_Model->get_hotel_name($this->input->get('hotel_id')));
+                $this->excel->getActiveSheet()->SetCellValue('A2', lang('Date'));
+                $this->excel->getActiveSheet()->SetCellValue('B2', lang('Reference No'));
+                $this->excel->getActiveSheet()->SetCellValue('C2', lang('Total Allocation'));
+                $this->excel->getActiveSheet()->SetCellValue('D2', lang('Total Discard'));
+                $row = 3;
                     foreach ($data as $data_row) {
-                        $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->name);
-                        $this->excel->getActiveSheet()->SetCellValue('B' . $row, $data_row->type);
-                        $this->excel->getActiveSheet()->SetCellValue('C' . $row, $data_row->description);
-                        $this->excel->getActiveSheet()->SetCellValue('D' . $row, $data_row->price);
+                        $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->allotment_date);
+                        $this->excel->getActiveSheet()->SetCellValue('B' . $row, $data_row->reference_no);
+                        $this->excel->getActiveSheet()->SetCellValue('C' . $row, $data_row->total_allocation);
+                        $this->excel->getActiveSheet()->SetCellValue('D' . $row, $data_row->total_discard);
                         $row++;
                     }
-                if ($pdf) {
-                    $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(70);
-                    $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(70);
-                    $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(70);
-                    $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(70);
-                }else{
-                    $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(20);
+                    $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(30);
                     $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(20);
-                    $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(20);
-                    $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(70);
-                }
+                    $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(15);
+                    $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(15);
+                // if ($pdf) {
+                //     $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(30);
+                //     $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(20);
+                //     $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(15);
+                //     $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(15);
+                // }else{
+                //     $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(20);
+                //     $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(20);
+                //     $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(20);
+                //     $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(70);
+                // }
                 
                 $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
-                $filename = 'Facility_List_' . date('Y_m_d_H_i_s');
+                $filename = 'Allocation List' . date('Y_m_d_H_i_s');
                 if ($pdf) {
                     error_reporting(E_STRICT);
                     $this->excel->getDefaultStyle()->applyFromArray($styleArray);
@@ -226,8 +236,8 @@ class Ajax extends CI_Controller
             </div></div>';
            $this->datatables->select("id,allotment_date,reference_no,total_allocation,total_discard")->from("allocation_master")
             ->where('hotel_id',$this->input->post('hotel_id'));
-            $this->datatables->add_column("Actions", $view_link, "encrypt_sha1(id)");
-            // $this->datatables->add_column("Actions", $action, "encrypt_sha1(booking.id)");
+            $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)");
+            //$this->datatables->add_column("Actions", $action, "encrypt_sha1(booking.id)");
             echo $this->datatables->generate();
         }
     }
@@ -483,7 +493,7 @@ class Ajax extends CI_Controller
             ->join('city','city.DistCode=hotel_master.city','left')
             ->join('users','users.id=booking.user_id','left')
             ->join('booking_kyc','booking.id=booking_kyc.booking_id','left')
-            ->join('booking_room','booking.id=booking_room.booking_id and booking_room.canceled=0')
+            ->join('booking_room','booking.id=booking_room.booking_id')
             ->join('room','room.id=booking_room.room_id and booking_room.booking_id=booking.id')
             ->join('caution_money','booking.id=caution_money.booking_id','left')
             ->join('booking_room_facility','booking.id=booking_room_facility.booking_id and booking_room_facility.damaged_status=1','left')
@@ -651,11 +661,14 @@ class Ajax extends CI_Controller
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
             $view_link = anchor(AUTHOR_URL.'booking/view?id=$1','View');
+            $reschedule_link = anchor(AUTHOR_URL.'booking/modify?id=$1','Reschedule');
+
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">'
             . lang('Action') . ' <span class="caret"></span></button>
             <ul class="dropdown-menu pull-right" role="menu">
                 <li>' . $view_link . '</li>
+                
             </ul>
             </div></div>';
             // if($this->session->userdata('group_id')=='6'){
@@ -672,7 +685,7 @@ class Ajax extends CI_Controller
             ->join('city','city.DistCode=hotel_master.city','left')
             ->join('users','users.id=booking.user_id','left')
             ->join('booking_kyc','booking.id=booking_kyc.booking_id','left')
-            ->join('booking_room','booking.id=booking_room.booking_id and booking_room.canceled=0')
+            ->join('booking_room','booking.id=booking_room.booking_id')
             ->join('room','room.id=booking_room.room_id and booking_room.booking_id=booking.id')
             ->join('caution_money','booking.id=caution_money.booking_id','left')
             ->join('booking_room_facility','booking.id=booking_room_facility.booking_id','left')
@@ -697,7 +710,7 @@ class Ajax extends CI_Controller
                 $arr=explode(',',$this->input->get('sel_val'));
                 $this->datatables->where_in('booking.id',$arr);
             }
-            $this->datatables->add_column("Actions", $view_link, "encrypt_sha1(bookingid)");
+            $this->datatables->add_column("Actions", $action, "encrypt_sha1(bookingid)");
             echo $this->datatables->generate();
             // echo "</br>".$this->db->last_query();
             // $result = $this->datatables->get()->result();
@@ -827,13 +840,20 @@ class Ajax extends CI_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor(AUTHOR_URL.'amenities/edit?id=$1', '<i class="fa fa-edit"></i>', 'data-toggle="modal" data-target="#myModal"');        
+            $edit_link = anchor(AUTHOR_URL.'amenities/edit?id=$1', '<i class="fa fa-edit"></i> Edit', 'data-toggle="modal" data-target="#myModal"'); 
+            $action = '<div class="text-center"><div class="btn-group text-left">'
+            . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action<span class="caret"></span></button>
+            <ul class="dropdown-menu pull-right" role="menu">
+                <li>' . $edit_link . '</li>
+                
+            </ul>
+            </div></div>';       
             $this->datatables
             ->select('id,amenity_name,description')
             ->from("amenities")
             ->where('client_id',$this->Client_id)
             ->order_by('id');
-            $this->datatables->add_column("Actions", $edit_link, "encrypt_sha1(id)");
+            $this->datatables->add_column("Actions", $action, "encrypt_sha1(id)");
             echo $this->datatables->generate();
         }
     }
@@ -842,7 +862,7 @@ class Ajax extends CI_Controller
         if($pdf || $xls)
         {
             $this->db
-            ->select('acnt_ledger_group.id,acnt_ledger_group.ledger_group_name,parent.ledger_group_name as parent_group')
+            ->select('acnt_ledger_group.id,acnt_ledger_group.ledger_group_name,parent.ledger_group_name as parent_group,acnt_ledger_group.classification')
             ->from("acnt_ledger_group")
             ->join('acnt_ledger_group as parent','parent.id=acnt_ledger_group.parent_ledger_group_id','left')
             ->where('acnt_ledger_group.client_id',$this->Client_id)->order_by('id');
@@ -865,14 +885,20 @@ class Ajax extends CI_Controller
                 $this->excel->getActiveSheet()->getStyle("A1:B1")->getFont()->setBold( true );
                 $this->excel->getActiveSheet()->SetCellValue('A1', lang('Group Name'));
                 $this->excel->getActiveSheet()->SetCellValue('B1', lang('Parent group'));
+                $this->excel->getActiveSheet()->SetCellValue('C1', 'Classification');
+                $this->excel->getActiveSheet()->SetCellValue('D1', 'Closing Balance');
                 $row = 2;
                 foreach ($data as $data_row) {
                     $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->ledger_group_name);
                     $this->excel->getActiveSheet()->SetCellValue('B' . $row, strip_tags($data_row->parent_group));
+                    $this->excel->getActiveSheet()->SetCellValue('C' . $row, strip_tags($data_row->classification));
+                    $this->excel->getActiveSheet()->SetCellValue('D' . $row, $this->Ledger_model->getGroupBalance($data_row->ledger_group_name));
                     $row++;
                 }
-                $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(100);
-                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(100);
+                $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(40);
+                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(40);
+                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(40);
+                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(40);
                 $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
                 $filename = 'Ledger_groups_' . date('Y_m_d_H_i_s');
                 if ($pdf) {
@@ -910,14 +936,24 @@ class Ajax extends CI_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor(AUTHOR_URL.'ledger/edit-group?id=$1', '<i class="fa fa-edit"></i>', 'data-toggle="modal" data-target="#myModal"');        
+            $edit_link = anchor(AUTHOR_URL.'ledger/edit-group?id=$1', '<i class="fa fa-edit"></i> Edit', 'data-toggle="modal" data-target="#myModal"');
+            $view_link = anchor(AUTHOR_URL.'ledger/view-group?id=$1', '<i class="fa fa-eye"></i> View');
+           $delete_link = "<a href='#' class='po' title='<b>Delete</b>' data-content=\"<p>Are you Sure?</p><a class='btn btn-danger' href='" . AUTHOR_URL.'ledger/delete-group?id=$1' . "'>Yes</a> <button class='btn po-close'>No</button>\"  rel='popover'><i class=\"fa fa-trash\"></i> Delete</a>";  
+           $action = '<div class="text-center"><div class="btn-group text-left">'
+            . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action<span class="caret"></span></button>
+            <ul class="dropdown-menu pull-right" role="menu">
+                <li>' . $edit_link . '</li>
+                <li>' . $view_link . '</li>
+                <li>' . $delete_link . '</li>
+            </ul>
+            </div></div>'; 
             $this->datatables
-            ->select('acnt_ledger_group.id as id,acnt_ledger_group.ledger_group_name,parent.ledger_group_name as parent_group')
+            ->select('acnt_ledger_group.id as id,acnt_ledger_group.ledger_group_name as name,ifnull(parent.ledger_group_name,"Root Level") as parent_group,acnt_ledger_group.classification')
             ->from("acnt_ledger_group")
             ->join('acnt_ledger_group as parent','parent.id=acnt_ledger_group.parent_ledger_group_id','left')
             ->where('acnt_ledger_group.client_id',$this->Client_id);
-            
-            $this->datatables->add_column("Actions", $edit_link, "id");
+            $this->datatables->add_column('balance','$1',"getGroupBalance(name)");
+            $this->datatables->add_column("Actions", $action, "id");
             echo $this->datatables->generate();
         }
     }
@@ -925,7 +961,7 @@ class Ajax extends CI_Controller
         if($pdf || $xls)
         {
             $this->db
-            ->select('acnt_ledger.id,acnt_ledger.ledger_name,acnt_ledger_group.ledger_group_name as group')
+            ->select('acnt_ledger.id,acnt_ledger.ledger_name,acnt_ledger_group.ledger_group_name as group,acnt_ledger.opening_balance,acnt_ledger.opening_balance_date,acnt_ledger.closing_balance,acnt_ledger.description')
             ->from("acnt_ledger")
             ->join('acnt_ledger_group','acnt_ledger_group.id=acnt_ledger.ledger_group_id','left')
             ->where('acnt_ledger.client_id',$this->Client_id)->order_by('id');
@@ -948,14 +984,26 @@ class Ajax extends CI_Controller
                 $this->excel->getActiveSheet()->getStyle("A1:B1")->getFont()->setBold( true );
                 $this->excel->getActiveSheet()->SetCellValue('A1', lang('Ledger'));
                 $this->excel->getActiveSheet()->SetCellValue('B1', lang('Group'));
+                $this->excel->getActiveSheet()->SetCellValue('C1', 'Opening Balance');
+                $this->excel->getActiveSheet()->SetCellValue('D1', 'Opening Balance Date');
+                $this->excel->getActiveSheet()->SetCellValue('E1', 'Current Balance');
+                $this->excel->getActiveSheet()->SetCellValue('F1', 'Description');
                 $row = 2;
                 foreach ($data as $data_row) {
                     $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->ledger_name);
                     $this->excel->getActiveSheet()->SetCellValue('B' . $row, strip_tags($data_row->group));
+                    $this->excel->getActiveSheet()->SetCellValue('C' . $row, strip_tags($data_row->opening_balance));
+                    $this->excel->getActiveSheet()->SetCellValue('D' . $row, strip_tags($data_row->opening_balance_date));
+                    $this->excel->getActiveSheet()->SetCellValue('E' . $row, strip_tags($data_row->closing_balance));
+                    $this->excel->getActiveSheet()->SetCellValue('F' . $row, strip_tags($data_row->description));
                     $row++;
                 }
-                $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(100);
-                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(100);
+                $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(20);
+                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(15);
+                $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(16);
+                $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(16);
+                $this->excel->getActiveSheet()->getColumnDimension('E')->setWidth(16);
+                $this->excel->getActiveSheet()->getColumnDimension('F')->setWidth(30);
                 $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
                 $filename = 'Ledgers_' . date('Y_m_d_H_i_s');
                 if ($pdf) {
@@ -993,14 +1041,22 @@ class Ajax extends CI_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor(AUTHOR_URL.'ledger/edit?id=$1', '<i class="fa fa-edit"></i>');        
+            $edit_link = anchor(AUTHOR_URL.'ledger/edit?id=$1', '<i class="fa fa-edit"></i> Edit'); 
+            $view_link = anchor(AUTHOR_URL.'ledger/view?id=$1', '<i class="fa fa-eye"></i> View');
+            $action = '<div class="text-center"><div class="btn-group text-left">'
+            . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action<span class="caret"></span></button>
+            <ul class="dropdown-menu pull-right" role="menu">
+                <li>' . $edit_link . '</li>
+                <li>' . $view_link . '</li>
+            </ul>
+            </div></div>';       
             $this->datatables
-            ->select('acnt_ledger.id as id,acnt_ledger.ledger_name,acnt_ledger_group.ledger_group_name as group')
+            ->select('acnt_ledger.id as id,acnt_ledger.ledger_name,acnt_ledger_group.ledger_group_name as group,acnt_ledger.opening_balance,acnt_ledger.opening_balance_date,acnt_ledger.closing_balance')
             ->from("acnt_ledger")
             ->join('acnt_ledger_group','acnt_ledger_group.id=acnt_ledger.ledger_group_id','left')
             ->where('acnt_ledger.client_id',$this->Client_id)->order_by('id');
             
-            $this->datatables->add_column("Actions", $edit_link, "id");
+            $this->datatables->add_column("Actions", $action, "id");
             echo $this->datatables->generate();
         }
     }
@@ -1092,14 +1148,21 @@ class Ajax extends CI_Controller
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            $edit_link = anchor(AUTHOR_URL.'purchases/edit?id=$1', '<i class="fa fa-edit"></i>');        
+            $edit_link = anchor(AUTHOR_URL.'purchases/edit?id=$1', '<i class="fa fa-edit"></i> Edit'); 
+            $action = '<div class="text-center"><div class="btn-group text-left">'
+            . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action<span class="caret"></span></button>
+            <ul class="dropdown-menu pull-right" role="menu">
+                <li>' . $edit_link . '</li>
+                
+            </ul>
+            </div></div>';       
             $this->datatables
             ->select('purchases.id as id,purchase_date,invoice_no,reference_no,acnt_ledger.ledger_name,total')
             ->from('purchases')
             ->join('acnt_ledger','purchases.ledger_id=acnt_ledger.id','left')
             ->where('purchases.client_id',$this->Client_id);
             
-            $this->datatables->add_column("Actions", $edit_link, "id");
+            $this->datatables->add_column("Actions", $action, "id");
             echo $this->datatables->generate();
         }
     }
@@ -1825,7 +1888,345 @@ public function fb_login(){
 
         echo json_encode($result);
     }
+
+    public function ledger_suggestion()
+    {
+        $term = $this->input->get('term');
+        $limit = $this->input->get('limit');
+        $exclude = $this->input->get('exclude');
+        //var_dump($term,$limit);die();
+        $ledgers = $this->Ledger_model->searchLedger($term,$limit,$exclude);
+        echo json_encode($ledgers);
+    }
+
+    public function getLedger($id)
+    {
+        $ledger = $this->Ledger_model->getLedger($id);
+        echo json_encode(array('id'=>$ledger->id,'text'=>$ledger->ledger_name . " (Cur Bal: " . $ledger->closing_balance . ")"));
+    }
     
-    
+     public function get_vouchers($pdf=null,$xls=null){
+        if($pdf || $xls)
+        {
+            $this->db
+            ->select('txn_date,voucher_no,reference_no,total_amount,voucher_type,narration')
+            ->from('acnt_transaction')
+            ->where('client_id',$this->Client_id);
+            
+           
+            $data = $this->db->get()->result();
+            if(!empty($data)){
+                $this->excel->setActiveSheetIndex(0);
+                $this->excel->getActiveSheet()->setTitle(lang('Voucher List'));
+                if ($pdf) {
+                    $styleArray = array(
+                        'borders' => array(
+                            'allborders' => array(
+                                'style' => PHPExcel_Style_Border::BORDER_THIN
+                            )
+                        )
+                    );
+                    $this->excel->getDefaultStyle()->applyFromArray($styleArray);
+                }
+                $this->excel->getActiveSheet()->getStyle("A1:B1")->getFont()->setBold( true );
+                $this->excel->getActiveSheet()->SetCellValue('A1', 'Date');
+                $this->excel->getActiveSheet()->SetCellValue('B1', 'Voucher no');
+                $this->excel->getActiveSheet()->SetCellValue('C1', 'Reference no');
+                $this->excel->getActiveSheet()->SetCellValue('D1', 'Amount');
+                $this->excel->getActiveSheet()->SetCellValue('E1', 'Voucher Type');
+                $this->excel->getActiveSheet()->SetCellValue('F1', 'Note');
+                $row = 2;
+                foreach ($data as $data_row) {
+                    $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->txn_date);
+                    $this->excel->getActiveSheet()->SetCellValue('B' . $row, strip_tags($data_row->voucher_no));
+                    $this->excel->getActiveSheet()->SetCellValue('C' . $row, strip_tags($data_row->reference_no));
+                    $this->excel->getActiveSheet()->SetCellValue('D' . $row, strip_tags($data_row->total_amount));
+                    $this->excel->getActiveSheet()->SetCellValue('E' . $row, strip_tags($data_row->voucher_type));
+                    $this->excel->getActiveSheet()->SetCellValue('F' . $row, strip_tags($data_row->narration));
+                    $row++;
+                }
+                $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(20);
+                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(15);
+                $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(16);
+                $this->excel->getActiveSheet()->getColumnDimension('D')->setWidth(16);
+                $this->excel->getActiveSheet()->getColumnDimension('E')->setWidth(16);
+                $this->excel->getActiveSheet()->getColumnDimension('F')->setWidth(30);
+                $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
+                $filename = 'Vouchers_' . date('Y_m_d_H_i_s');
+                if ($pdf) {
+                    error_reporting(E_STRICT);
+                    $this->excel->getDefaultStyle()->applyFromArray($styleArray);
+                    $this->excel->getActiveSheet()->getPageSetup()->setOrientation(PHPExcel_Worksheet_PageSetup::ORIENTATION_LANDSCAPE);
+                    require_once(APPPATH . "third_party" . DIRECTORY_SEPARATOR . "MPDF" . DIRECTORY_SEPARATOR . "mpdf.php");
+                    $rendererName = PHPExcel_Settings::PDF_RENDERER_MPDF;
+                    $rendererLibrary = 'MPDF';
+                    $rendererLibraryPath = APPPATH . 'third_party' . DIRECTORY_SEPARATOR . $rendererLibrary;
+                    if (!PHPExcel_Settings::setPdfRenderer($rendererName, $rendererLibraryPath)) {
+                        die('Please set the $rendererName: ' . $rendererName . ' and $rendererLibraryPath: ' . $rendererLibraryPath . ' values' .
+                            PHP_EOL . ' as appropriate for your directory structure');
+                    }
+                    header('Content-Type: application/pdf');
+                    header('Content-Disposition: attachment;filename="' . $filename . '.pdf"');
+                    header('Cache-Control: max-age=0');
+
+                    $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'PDF');
+                    $objWriter->save('php://output');
+                    exit();
+                }
+                if ($xls) {
+                    $this->excel->getActiveSheet()->getStyle('F2:F' . $row)->getAlignment()->setWrapText(true);
+                    ob_clean();
+                    header('Content-Type: application/vnd.ms-excel');
+                    header('Content-Disposition: attachment;filename="' . $filename . '.xls"');
+                    header('Cache-Control: max-age=0');
+                    ob_clean();
+                    $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'Excel5');
+                    $objWriter->save('php://output');
+                    exit();
+                }
+            }
+            $this->session->set_flashdata('error', lang('nothing_found'));
+            redirect($_SERVER["HTTP_REFERER"]);
+        }else{
+            
+            $view_link = anchor(AUTHOR_URL.'vouchers/view?id=$1', '<i class="fa fa-eye"></i> View');
+            $action = '<div class="text-center"><div class="btn-group text-left">'
+            . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action<span class="caret"></span></button>
+            <ul class="dropdown-menu pull-right" role="menu">
+            
+                <li>' . $view_link . '</li>
+            </ul>
+            </div></div>';       
+            $this->datatables
+            ->select('id,txn_date,voucher_no,reference_no,total_amount,voucher_type')
+            ->from('acnt_transaction')
+            ->where('client_id',$this->Client_id);
+            $this->datatables->add_column("Actions", $action, "id");
+            echo $this->datatables->generate();
+        }
+    }
+
+    public function get_documents($pdf=null,$xls=null){
+        if($pdf || $xls)
+        {
+            $this->db
+            ->select('id,entry_date,orig_name,file_type')
+            ->from('document');
+            
+           
+            $data = $this->db->get()->result();
+            if(!empty($data)){
+                $this->excel->setActiveSheetIndex(0);
+                $this->excel->getActiveSheet()->setTitle(lang('Document List'));
+                if ($pdf) {
+                    $styleArray = array(
+                        'borders' => array(
+                            'allborders' => array(
+                                'style' => PHPExcel_Style_Border::BORDER_THIN
+                            )
+                        )
+                    );
+                    $this->excel->getDefaultStyle()->applyFromArray($styleArray);
+                }
+                $this->excel->getActiveSheet()->getStyle("A1:B1")->getFont()->setBold( true );
+                $this->excel->getActiveSheet()->SetCellValue('A1', 'Date');
+                $this->excel->getActiveSheet()->SetCellValue('B1', 'File name');
+                $this->excel->getActiveSheet()->SetCellValue('C1', 'File type');
+                
+                $row = 2;
+                foreach ($data as $data_row) {
+                    $this->excel->getActiveSheet()->SetCellValue('A' . $row, $data_row->entry_date);
+                    $this->excel->getActiveSheet()->SetCellValue('B' . $row, strip_tags($data_row->orig_name));
+                    $this->excel->getActiveSheet()->SetCellValue('C' . $row, strip_tags($data_row->file_type));
+                    
+                    $row++;
+                }
+                $this->excel->getActiveSheet()->getColumnDimension('A')->setWidth(20);
+                $this->excel->getActiveSheet()->getColumnDimension('B')->setWidth(20);
+                $this->excel->getActiveSheet()->getColumnDimension('C')->setWidth(16);
+                
+                $this->excel->getDefaultStyle()->getAlignment()->setVertical(PHPExcel_Style_Alignment::VERTICAL_CENTER);
+                $filename = 'Vouchers_' . date('Y_m_d_H_i_s');
+                if ($pdf) {
+                    error_reporting(E_STRICT);
+                    $this->excel->getDefaultStyle()->applyFromArray($styleArray);
+                    $this->excel->getActiveSheet()->getPageSetup()->setOrientation(PHPExcel_Worksheet_PageSetup::ORIENTATION_LANDSCAPE);
+                    require_once(APPPATH . "third_party" . DIRECTORY_SEPARATOR . "MPDF" . DIRECTORY_SEPARATOR . "mpdf.php");
+                    $rendererName = PHPExcel_Settings::PDF_RENDERER_MPDF;
+                    $rendererLibrary = 'MPDF';
+                    $rendererLibraryPath = APPPATH . 'third_party' . DIRECTORY_SEPARATOR . $rendererLibrary;
+                    if (!PHPExcel_Settings::setPdfRenderer($rendererName, $rendererLibraryPath)) {
+                        die('Please set the $rendererName: ' . $rendererName . ' and $rendererLibraryPath: ' . $rendererLibraryPath . ' values' .
+                            PHP_EOL . ' as appropriate for your directory structure');
+                    }
+                    header('Content-Type: application/pdf');
+                    header('Content-Disposition: attachment;filename="' . $filename . '.pdf"');
+                    header('Cache-Control: max-age=0');
+
+                    $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'PDF');
+                    $objWriter->save('php://output');
+                    exit();
+                }
+                if ($xls) {
+                    $this->excel->getActiveSheet()->getStyle('F2:F' . $row)->getAlignment()->setWrapText(true);
+                    ob_clean();
+                    header('Content-Type: application/vnd.ms-excel');
+                    header('Content-Disposition: attachment;filename="' . $filename . '.xls"');
+                    header('Cache-Control: max-age=0');
+                    ob_clean();
+                    $objWriter = PHPExcel_IOFactory::createWriter($this->excel, 'Excel5');
+                    $objWriter->save('php://output');
+                    exit();
+                }
+            }
+            $this->session->set_flashdata('error', lang('nothing_found'));
+            redirect($_SERVER["HTTP_REFERER"]);
+        }else{
+            
+            $view_link = anchor('admin/documents/view?id=$1', '<i class="fa fa-eye"></i> View');
+            $action = '<div class="text-center"><div class="btn-group text-left">'
+            . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action<span class="caret"></span></button>
+            <ul class="dropdown-menu pull-right" role="menu">
+            
+                <li>' . $view_link . '</li>
+            </ul>
+            </div></div>';       
+            $this->datatables
+            ->select('id,entry_date,orig_name,file_type')
+            ->from('document');
+            // ->where('client_id',$this->Client_id);
+            $this->datatables->add_column("Actions", $action, "id");
+            echo $this->datatables->generate();
+        }
+    }
+
+    public function voucher_reference()
+    {
+        $debit_ledger = $this->input->get('debit_ledger');
+        $debit_ledger_group = $this->input->get('debit_ledger_group');
+        $credit_ledger = $this->input->get('credit_ledger');
+        $voucher_type = $this->input->get('voucher_type');
+        $credit_in_cash = $this->Ledger_model->isLedgerInGroup('CASH','',$credit_ledger);
+        $debit_in_bank = $this->Ledger_model->isLedgerInGroup('BANK ACCOUNTS',$debit_ledger_group,$debit_ledger);
+        $debit_in_sundry_creditors = $this->Ledger_model->isLedgerInGroup('SUNDRY CREDITORS',$debit_ledger_group,$debit_ledger);
+        $is_payment_voucher = ($voucher_type == 'payment');
+       //var_dump($debit_ledger,$debit_ledger_group,$credit_ledger,$voucher_type,$credit_in_cash,$debit_in_bank,$debit_in_sundry_creditors,$is_payment_voucher);die();
+
+        if($is_payment_voucher && $debit_in_sundry_creditors)
+        {
+            //get purchase id
+            $purchases = $this->Purchase_model->getDueBills($debit_ledger);
+            echo json_encode(array('data_type'=>'purchase','result'=>$purchases));
+
+        }
+        elseif($credit_in_cash && $debit_in_bank)
+        {
+            //get booking_id
+            $bookings = $this->Booking_Model->getCashBookings();
+            echo json_encode(array('data_type'=>'bookings','result'=>$bookings));
+        }
+        else
+        {
+            echo json_encode(array('data_type'=>''));
+        }
+    }
+
+    public function startSync()
+    {
+        try {
+            $this->db->update('users',array('sync_status'=>0));
+            $file_name = "uploadlogfile_".date('Ymdhi').".txt";
+            $logfile = fopen("assets/sync_user_log/" . $file_name, "w") or die("Unable to open file!"); 
+            $text = "start time - ".date('Y-m-d H:i:s')."\n";
+            fwrite($logfile,$text);  
+            fclose($logfile); 
+            echo json_encode(array('result'=>true,'file_name'=>$file_name,'log'=>$text));
+        } catch (Exception $e) {
+            echo json_encode(array('result'=>false,'log'=>'Something went wrong! Process aborted!!!'));
+        }
+    }
+
+    public function syncUser()
+    {
+        $rows = $this->input->post('data');
+        $file_name = $this->input->post('file_name');
+        $last = $this->input->post('last');
+        $response = array();
+        $logfile = fopen("assets/sync_user_log/" . $file_name, "a") or die("Unable to open file!"); 
+        foreach ($rows as $line) {
+              
+          $line_array = explode(',', $line);
+          $first_name = $line_array[0];
+          $pf_no = $line_array[1];
+          $share_account_no = $line_array[2];
+          $is_shareholder = $line_array[3]=="YES"?1:0;
+          $is_management=$line_array[4]=="YES"?1:0;
+          $this->db->where('pf_no',$pf_no)
+          ->or_where('share_account_no',$share_account_no);
+          $user = $this->db->get('users')->row();
+          if($user)
+          {
+            $update_data = array(
+                'share_account_no' => $share_account_no,
+                'first_name' => trim($first_name),
+                'pf_no' => $pf_no,
+                'is_management' => $is_management,
+                'is_shareholder' => $is_shareholder,
+                'sync_status' => 1
+            );
+            $this->db->update('users',$update_data,array('id'=>$user->id));
+            $text = "{$first_name} with pf no : \"{$pf_no}\" and share account no : \"{$share_account_no}\" updated.\n";
+            fwrite($logfile, $text);
+            $response[] = array('log'=>$text,'type'=>'update');
+          }else
+          {
+
+              $data = array(
+                'share_account_no'=>$share_account_no,
+                'first_name'=>trim($first_name),
+                'pf_no'=>$pf_no,
+                'is_shareholder'=>$is_shareholder,
+                'is_management'=>$is_management,
+                'group_id'=>2,
+                'active'=>1,
+                'client_id'=>1,
+                'created_on'=>time(),
+                'sync_status'=>1
+              );
+              //var_dump($data);die();
+              $this->db->insert('users',$data);
+              $text = "{$first_name} with pf no : \"{$pf_no}\" and share account no : \"{$share_account_no}\" created.\n";
+              fwrite($logfile, $text);
+              $response[] = array('log'=>$text,'type'=>'create');
+          }
+        }
+        if($last)
+        {
+            $this->db->update('users',array('is_shareholder'=>0,'is_management'=>0,'is_employee'=>0),array('sync_status'=>0));
+            $this->db->update('users',array('sync_status'=>0));
+            $text = "end time - ".date('Y-m-d H:i:s');
+            fwrite($logfile,$text);
+            $response[] = array('log'=>$text,'type'=>'end');
+        }
+        fclose($logfile);
+        echo json_encode($response);
+        // var_dump($this->input->post('data'));
+    }
+
+    public function endSync()
+    {
+        $file_name = $this->input->get('file_name');
+        try {
+            $this->db->update('users',array('is_shareholder'=>0,'is_management'=>0,'is_employee'=>0),array('sync_status'=>0));
+            $this->db->update('users',array('sync_status'=>0));
+            $logfile = fopen("assets/sync_user_log/" . $file_name, "a") or die("Unable to open file!"); 
+            $text = "end time - ".date('Y-m-d H:i:s');
+            fwrite($logfile,$text);
+            fclose($logfile);
+            echo json_encode(array('result'=>true,'log'=>$text));
+        } catch (Exception $e) {
+            echo json_encode(array('result'=>false,'log'=>'Closing failed'));
+        }
+    }
 }
 ?>

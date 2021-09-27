@@ -20,7 +20,7 @@
                 <div class="col-sm-4">
                     <div class="form-group">
                         <label for="purchase_date">Date</label>
-                        <?=form_input('purchase_date',set_value('purchase_date',$this->sma->hrsd($purchase->purchase_date)),'class="form-control date" required id="purchase_date"')?>
+                        <?=form_input('purchase_date',set_value('purchase_date',$this->sma->hrsd($purchase->purchase_date)),'class="form-control date-no-future" required id="purchase_date" readonly')?>
                     </div>
                 </div>
                 <div class="col-sm-4">

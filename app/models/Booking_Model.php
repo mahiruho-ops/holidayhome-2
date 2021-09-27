@@ -171,13 +171,13 @@ class Booking_Model extends CI_Model
     public function getBookedRoomForHotel($hotel_id,$checkIn,$checkOut)
     {
         $this->db->select('booking_room.*')
-        ->where("(date({$this->db->dbprefix('booking_room')}.from_date) between '$checkIn' and DATE_SUB('$checkOut', INTERVAL 1 DAY) or DATE_SUB(date({$this->db->dbprefix('booking_room')}.to_date), INTERVAL 1 DAY) between '$checkIn' and DATE_SUB('$checkOut', INTERVAL 1 DAY)) or '$checkIn' between date({$this->db->dbprefix('booking_room')}.from_date) and DATE_SUB(date({$this->db->dbprefix('booking_room')}.to_date), INTERVAL 1 DAY)")
+        ->where("((date({$this->db->dbprefix('booking_room')}.from_date) between '$checkIn' and DATE_SUB('$checkOut', INTERVAL 1 DAY) or DATE_SUB(date({$this->db->dbprefix('booking_room')}.to_date), INTERVAL 1 DAY) between '$checkIn' and DATE_SUB('$checkOut', INTERVAL 1 DAY)) or ('$checkIn' between date({$this->db->dbprefix('booking_room')}.from_date) and DATE_SUB(date({$this->db->dbprefix('booking_room')}.to_date), INTERVAL 1 DAY)))")
         ->where('booking_room.hotel_id',$hotel_id)
         ->where('canceled',0)
         ->join('booking',"booking.id=booking_room.booking_id and booking.status not in ('CheckOut','Canceled','Rejected')");
         // ->where("booking.status not in ('CheckOut','Canceled','Rejected')");
         $bookedRoomForThisHotel = $this->db->get('booking_room')->result_array();
-        // echo $this->db->last_query();var_dump($this->db->last_query(),$bookedRoomForThisHotel);die();
+        //echo $this->db->last_query();var_dump($this->db->last_query(),$bookedRoomForThisHotel);die();
         return $bookedRoomForThisHotel;
     }
 
@@ -204,6 +204,7 @@ class Booking_Model extends CI_Model
         $this->db->where('room.status!=','Hold');
         $this->db->group_by('room.id');
         $availableRoomsForThisHotel = $this->db->get('room')->result_array();
+        //var_dump($availableRoomsForThisHotel,$this->db->last_query());die();
         $categories= array();
         if(count($availableRoomsForThisHotel) >0)
         {
@@ -228,6 +229,7 @@ class Booking_Model extends CI_Model
                 },$param);
             }
         }
+        // var_dump(array_column($categories, 'available_rooms'));die();
         return $categories;
     }
 
@@ -632,16 +634,67 @@ class Booking_Model extends CI_Model
         return $booking_dtl->id;
     }
 
-    public function updateBookingStatus($booking_id,$status)
+    public function updateBookingStatus($booking_id,$status,$full_refund = false)
     {
         // var_dump($booking_id,$status); die();
+        $this->db->trans_begin();
+        //$booking = $this->db->get_where('booking')
         $where = array("booking_id"=>$booking_id,'canceled'=>0);
         $toUpdate = array('canceled'=>($status=="Canceled"?1:0));
         if($this->db->update('booking_room',$toUpdate,$where))
         {
             $this->db->update('booking',array('status'=>$status),array('id'=>$booking_id));
+        }
+       
+        if ($this->db->trans_status() === FALSE)
+        {
+            $this->db->trans_rollback();
+        }
+        else
+        {
+            $this->db->trans_commit();
+            if($status == "Canceled")
+            {
+                $this->db->where(array('booking_id'=>$booking_id,'payment_mode'=>'razorpay','failed'=>0,'refund_status'=>'np'))
+                ->order_by('id','desc')
+                ->limit(1);
+                $payment = $this->db->get('booking_payment')->row();
+                if($payment)
+                {
+                    $this->load->library('Razor');
+                    $client_dtl=$this->Booking_Model->get_client_detail($this->Client_id);
+                    $refund = array();
+                    if($full_refund)
+                    {
+                        $refund = $this->razor->fullRefund($client_dtl->razorpay_dataKey,$client_dtl->razorpay_secret_key,$payment->transaction_id);
+                        
+                        //var_dump($refund);die();
+                    }
+                    else
+                    {
+                        $booking = $this->db->get_where('booking',array('id'=>$booking_id))->row();
+                        if($booking)
+                        {
+                            $refund = $this->razor->refund($client_dtl->razorpay_dataKey,$client_dtl->razorpay_secret_key,($booking->sd)*100,$payment->transaction_id);
+                            //var_dump($refund);die();
+                        }
+                    }
+                    if(!empty($refund) && isset($refund['id']) && isset($refund['status']) && $refund['status'] == 'processed')
+                    {
+                        $refund_data = array(
+                            'refund_status' => $full_refund ? 'full refund processed' : 'sd refund processed',
+                            'refund_amount' => ($refund['amount'])/100,
+                            'refund_id'     => $refund['id']
+                        );
+                        $this->db->update('booking_payment',$refund_data,array('transaction_id'=>$refund['payment_id']));
+                        $this->session->set_flashdata('warning','Refund of '.$this->sma->formatMoney(($refund['amount'])/100).' processed successfully.');
+                    }
+                }
+
+            }
             return true;
         }
+        
         return false;
     }
     public function razorpapy_transaction_control(){
@@ -690,7 +743,7 @@ class Booking_Model extends CI_Model
         ->join('category','category.id=booking_room.room_type','left')
         ->join('room','room.id=booking_room.room_id','left')
         ->where('booking_id',$booking_id)
-        //->where('canceled',0)
+        ->where('canceled',0)
         ->group_by('room_type');
         $q=$this->db->get();
         if($return_array)
@@ -702,7 +755,7 @@ class Booking_Model extends CI_Model
 
     public function getBookedRoomNos($booking_id, $return_array=false)
     {
-        $this->db->select('room.room_no')
+        $this->db->select('booking_room.*,room.room_no')
         ->from('booking_room')
         ->join('room','booking_room.room_id=room.id and booking_room.hotel_id=room.hotel_id')
         ->where('booking_id',$booking_id)
@@ -901,5 +954,128 @@ class Booking_Model extends CI_Model
     {
         $q = $this->db->get_where('booking_kyc',array('booking_id'=>$booking_id));
         return $q->row();
+    }
+
+
+    public function getCashBookings()
+    {
+        $this->db->where('payment_mode','cash')
+        ->where('transfer_to_bank',0)
+        ->where_not_in('status',array('Waiting for approval','Rejected','Incomplete'));
+        $q = $this->db->get('booking');
+        return $q->result_array();
+    }
+
+    public function rescheduleBooking($booking_detail,$checkin,$checkout)
+    {
+        $checkin = $this->sma->toDbDate($checkin);
+        $checkout = $this->sma->toDbDate($checkout);
+        // var_dump($checkin,$checkout);die();
+        $rooms=$this->Booking_Model->getBookedRoomNos($booking_detail->id);
+        $hotel = $this->Booking_Model->hotel_summary($booking_detail->hotel_id, $checkin, $checkout);
+        //var_dump($hotel);die();
+        $available_rooms = array();
+        $i=0;
+        foreach ($hotel['room_types'] as $hotel_key => $hotel_value) {
+            foreach ($hotel_value['available_rooms'] as $available_rooms_key => $available_rooms_value) {
+                $available_rooms[$hotel_key][]=$available_rooms_value['id'];
+                $i++;
+            }
+        }
+        $booking_room_data=array();
+        $facility_data = array();
+        $all_ok = true;
+        // var_dump($available_rooms,$rooms);
+        foreach ($rooms as $room) {
+            if(isset($available_rooms[$room->room_type]) and count($available_rooms[$room->room_type]) > 0)
+            {
+                $room_data = array(
+                    'room_type' => $room->room_type,
+                    // 'room_id'   => in_array($room->room_id, $available_rooms[$room->room_type]) ? $room->room_id : $available_rooms[$room->room_type][0],
+                    'booking_id' =>  $booking_detail->id,
+                    'from_date' =>  $checkin . " ". $hotel['hotel_detail']['checkin_time'],
+                    'to_date' => $checkout . " " . $hotel['hotel_detail']['checkout_time'],
+                    'hotel_id' =>  $booking_detail->hotel_id ,
+                    'rate' => $room->rate,
+                    'caution_money' =>  $room->caution_money, 
+                    'gst_rate' =>  $room->gst_rate, 
+                    'gst_value' =>  $room->gst_value,
+                    'client_id' =>  $room->client_id ,
+                    'create_date' => $room->create_date, 
+                    'create_by' =>  $room->create_by, 
+                    'update_date' => date("Y-m-d H:i:s"),
+                    'update_by' =>  $this->session->userdata('user_id')
+                );
+                if(($room_key = array_search($room->room_id, $available_rooms[$room->room_type])) !== false)
+                {
+                    $room_data['room_id'] = $room->room_id;
+                    unset($available_rooms[$room->room_type][$room_key]);
+                }
+                else
+                {
+                    $first_key = array_keys($available_rooms[$room->room_type])[0];
+                    //var_dump($first_key);
+                    $room_data['room_id'] = $available_rooms[$room->room_type][$first_key];
+                    unset($available_rooms[$room->room_type][$first_key]);
+                }
+                //var_dump($available_rooms);
+                $booking_room_data[] = $room_data;
+                $faclities = $this->get_facility_byCat($room->room_type);
+               
+                foreach ($faclities as $facility) {
+                    $facility_data[] = array(
+                        'booking_id' => $booking_detail->id,
+                        'facility_id'=> $facility['facility_id'],
+                        'room_id'    => $room_data['room_id'],
+                        'room_type_id'=> $room_data['room_type'],
+                        'rate' => $facility['price'],
+                        'create_date'=>date('Y-m-d')
+                    );
+                }
+                // unset($available_rooms[$room->room_type][0]);
+            }else
+            {
+                $all_ok = false;
+                break;
+            }
+        }
+        //die();
+        if($all_ok)
+        {
+            $this->db->trans_begin();
+            $update_data = array(
+                'status'            => 'Waiting for approval',
+                'update_date'       => date("Y-m-d H:i:s"),
+                'update_by'         => $this->session->userdata('user_id'),
+                'approval_reason'   => 'Rescheduling',
+                'from_date'         => $checkin . " ". $hotel['hotel_detail']['checkin_time'],
+                'to_date'           => $checkout . " " . $hotel['hotel_detail']['checkout_time']
+            );
+            //var_dump($booking_detail,$update_data,$booking_room_data,$facility_data);die();
+            $this->db->update('booking',$update_data,array('id'=>$booking_detail->id));
+            $this->db->update('booking_room',array('canceled'=>1),array('booking_id'=>$booking_detail->id));
+            $this->db->delete('booking_room_facility',array('booking_id'=>$booking_detail->id));
+            $this->db->insert_batch('booking_room',$booking_room_data);
+            if($facility_data && count($facility_data) > 0)
+            {
+                $this->db->insert_batch('booking_room_facility',$facility_data);
+            }
+
+            
+            
+            if ($this->db->trans_status() === FALSE)
+            {
+                    $this->db->trans_rollback();
+            }
+            else
+            {
+                    $this->db->trans_commit();
+                    return true;
+            }
+            $this->session->set_flashdata('error','Something went wrong!!!');
+            return false;
+        }
+        $this->session->set_flashdata('error','Rooms are not available. Please try another date.');
+        return false;
     }
 }

@@ -24,12 +24,12 @@ h1 {
     line-height: 32px;
     font-weight: bold;
 }
-h2 {
+h2:not(.default) {
     font-size: 16px;
     line-height: 16px;
     font-weight: bold;
 }
-h3 {
+h3:not(.default) {
     font-size: 15px;
     line-height: 15px;
 }
@@ -225,7 +225,7 @@ h6 {
     border-left: 1px solid #ced1d4;
     text-decoration: none;
     background: #565656;
-    color:#fff;
+    color:#fff !important;
 }
 .box-icon .choose-date {
     -moz-border-bottom-colors: none;
@@ -2410,6 +2410,17 @@ animation: blink 1s steps(2, start) infinite;
     /*background: url('http://bestanimations.com/Holidays/Fireworks/fireworks-animation-4.gif');*/
 
 }
+/*table.printable*/
+.table.printable>tbody>tr>td, .table.printable>tbody>tr>th, .table.printable>tfoot>tr>td, .table.printable>tfoot>tr>th, .table.printable>thead>tr>td, .table.printable>thead>tr>th 
+{
+    border-top: none;
+}
+.table.printable td.total{
+    border-top: 1px solid #ddd;
+    /* text-decoration: underline; */
+    /* text-decoration-style: double; */
+    border-bottom-style: double;
+}
 tr.canceled-row{text-decoration: line-through;}
 tr.canceled-row td{color: red !important;}
         @media screen and (min-width: 1920px){
@@ -2428,17 +2439,26 @@ tr.canceled-row td{color: red !important;}
       
 
 
-
+.only-print{
+    display: none;
+}
     @media print and (width: 21cm) and (height: 29.7cm) {
      @page {
         margin: 0cm;
      }
+}
 }
 
 /* style sheet for "letter" printing */
 @media print and (width: 8.5in) and (height: 6in) {
     @page {
         margin: 0in;
+    }
+}
+
+@media print{
+    .only-print{
+        display: inherit;
     }
 }
 
@@ -2808,5 +2828,46 @@ h2.panel_header{
 
     .select2-container.select2-container-multi{
         height: auto !important;
+    }
+    .text-upper{
+        text-transform: uppercase;
+    }
+    tbody.subtotal-group td.subtotal-amount{
+        border:1px solid !important;
+        /* border-collapse: separate !important; */
+        /* border-spacing: 3px !important; */
+    }
+    tbody.subtotal-group tr.subtotal-row td.subtotal-amount{
+        border-bottom: none !important;
+        border-top: none !important;
+    }
+    tbody.subtotal-group tr:nth-child(2) td:not(:first-child){
+        border-top: 1px solid #333 !important;
+       
+    }
+    tbody.subtotal-group tr:last-child td:not(:first-child){
+        border-top: 1px solid #333 !important;
+    }
+    .table.printable>tbody+tbody {
+    border-top: none;
+    }
+    .table.printable tr td:not(:first-child), .table.printable tr th:not(:first-child)
+    {
+        width:15%;
+        border-collapse: separate;
+        border-spacing: 3px;
+    }
+    .page_break {
+    page-break-before: always;
+    page-break-after: always;
+    /* padding: 5px; */
+    }
+    .first_page {
+        height: 11in;
+        width: 100%;
+        text-align: center;
+        position: relative;
+        /* margin-left: auto; */
+        /* margin-right: auto; */
     }
 /* Gaurav End */
