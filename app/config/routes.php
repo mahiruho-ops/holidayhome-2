@@ -230,3 +230,6 @@ $route['admin/ledger'] = "Ledger/index";
 $route['admin/purchases'] = "Purchase/index";
 $route['admin/purchases/add'] = "Purchase/add";
 $route['admin/purchases/edit'] = "Purchase/edit";
+
+
+$route['contact-vendor'] = "Auth/contact_vendor";

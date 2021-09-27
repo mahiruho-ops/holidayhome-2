@@ -63,6 +63,18 @@ class MY_Controller extends CI_Controller
         $this->dateFormats = $dateFormats;
         $this->data['dateFormats'] = $dateFormats;
         if ($this->loggedIn) {
+            if($this->Settings->locked)
+            {
+                // $locking_date = date_create($this->Settings->locking_date);
+                $locking_date =  date('Y-m-d', strtotime($this->Settings->locking_date.' + 150 days'));
+                if(date('Y-m-d') >=  $locking_date)
+                {
+                    if($this->loggedIn && !($this->v == "contact_vendor" || $this->v == "logout"))
+                    {
+                        redirect('contact-vendor');
+                    }
+                }
+            }
             
             $this->Admin = $this->sma->in_group('superadmin') ? true : null;
             $this->GroupName = $this->sma->group_name();
@@ -96,6 +108,7 @@ class MY_Controller extends CI_Controller
                 'promotional_magazine' => 'Promotional Magazine',
                 'others' => 'Others',
             );
+            // var_dump($this->data['dp_lang']);die();
         }
 
     }
@@ -122,6 +135,7 @@ class MY_Controller extends CI_Controller
             $meta['v'] = $data['v'];
             
             $meta['menu'] = $this->site->get_menu_dlt();
+            // var_dump($this->theme . $page);die();
             $this->load->view($this->theme . 'header', $meta);
             $this->load->view($this->theme . $page, $data);
             $this->load->view($this->theme . 'footer');

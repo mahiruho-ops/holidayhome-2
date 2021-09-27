@@ -837,11 +837,11 @@ class Booking_Controller extends MY_Controller
 		$currentDate = new DateTime();
 		$checkin_time = new DateTime($booking_detail->from_date);
 		$checkout_time = new DateTime($booking_detail->to_date);
-		if(!($currentDate >=$checkin_time && $currentDate <$checkout_time))
-		{
-			$this->session->set_flashdata('error','Checkin for this booking is not possible at this time');
-			redirect($_SERVER['HTTP_REFERER']);
-		}
+		// if(!($currentDate >=$checkin_time && $currentDate <$checkout_time))
+		// {
+		// 	$this->session->set_flashdata('error','Checkin for this booking is not possible at this time');
+		// 	redirect($_SERVER['HTTP_REFERER']);
+		// }
 
 		//if()
 		$this->data['booked_for']=$this->site->getUser($booking_detail->user_id);
