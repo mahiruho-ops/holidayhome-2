@@ -342,7 +342,7 @@
 			?>
 			<a href="<?=AUTHOR_URL."booking/invoice?id=".$id?>" class="btn btn-primary">Print Booking Details</a>
 			<a href="<?=AUTHOR_URL."booking/booking-receipt?id=".$id?>" class="btn btn-primary" target="_blank">Booking Receipt</a>
-			<a href="<?=AUTHOR_URL."booking/money-receipt?id=".$id?>" class="btn btn-primary" target="_blank">Money Receipt</a>
+			<!-- <a href="<?=AUTHOR_URL."booking/money-receipt?id=".$id?>" class="btn btn-primary" target="_blank">Money Receipt</a> -->
 			<?php
 			}
 			if($booking->status=="CheckOut"){

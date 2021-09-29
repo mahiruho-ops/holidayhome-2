@@ -253,3 +253,5 @@ $route['admin/documents/view'] = "documents/view";
 
 $route['admin/backup'] = "backup/db_backup";
 $route['admin/restore'] = "backup/db_restore";
+
+$route['contact-vendor'] = "Auth/contact_vendor";

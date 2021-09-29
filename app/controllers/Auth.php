@@ -16,6 +16,8 @@ class Auth extends MY_Controller
         $this->load->model('auth_model');
         $this->load->library('ion_auth');
         //$this->sma->logoutEmployeeExternal();
+
+        
     }
 
     function index()
@@ -126,6 +128,9 @@ class Auth extends MY_Controller
 
     function profile($id = NULL)
     {
+        if (!$this->loggedIn) {
+            redirect('login');
+        }
         // var_dump($this->identity_column);
         // || !$this->ion_auth->in_group('owner') && $id != $this->session->userdata('user_id')
         if (!$this->ion_auth->logged_in()) {
@@ -526,6 +531,9 @@ class Auth extends MY_Controller
 
     function activate($id, $code = false)
     {
+        if (!$this->loggedIn) {
+            redirect('login');
+        }
 
         if ($code !== false) {
             $activation = $this->ion_auth->activate($id, $code);
@@ -548,6 +556,9 @@ class Auth extends MY_Controller
 
     function deactivate($id = NULL)
     {
+        if (!$this->loggedIn) {
+            redirect('login');
+        }
         $this->sma->checkPermissions('users', TRUE);
         $id = $this->config->item('use_mongodb', 'ion_auth') ? (string)$id : (int)$id;
         $this->form_validation->set_rules('confirm', lang("confirm"), 'required');
@@ -581,7 +592,9 @@ class Auth extends MY_Controller
 
     function create_user()
     {
-
+        if (!$this->loggedIn) {
+            redirect('login');
+        }
         // if ($this->Admin) {
             
         // }else{
@@ -675,6 +688,9 @@ class Auth extends MY_Controller
 
     function sync_user()
     {
+        if (!$this->loggedIn) {
+            redirect('login');
+        }
         $this->data['title'] = "Sync User";
         $this->data['error'] = (validation_errors() ? validation_errors() : ($this->ion_auth->errors() ? $this->ion_auth->errors() : $this->session->flashdata('error')));
         $bc = array(array('link' => site_url('admin'), 'page' => lang('home')), array('link' => site_url('admin/users'), 'page' => lang('users')), array('link' => '#', 'page' => lang('sync_user')));
@@ -684,6 +700,9 @@ class Auth extends MY_Controller
 
     function log_files()
     {
+        if (!$this->loggedIn) {
+            redirect('login');
+        }
         $this->load->helper('directory');
         $this->data['files'] = directory_map('./assets/sync_user_log');
         
@@ -696,6 +715,9 @@ class Auth extends MY_Controller
 
     function edit_user($id = NULL)
     {
+        if (!$this->loggedIn) {
+            redirect('login');
+        }
         if ($this->input->post('id')) {
             $id = $this->input->post('id');
         }
@@ -862,6 +884,9 @@ class Auth extends MY_Controller
 
     function edit_frontend_user($id = NULL)
     {
+        if (!$this->loggedIn) {
+            redirect('login');
+        }
         //var_dump($id);die();
         if ($this->input->post('id')) {
             $id = $this->input->post('id');

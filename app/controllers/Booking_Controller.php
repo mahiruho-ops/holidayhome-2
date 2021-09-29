@@ -1156,6 +1156,10 @@ class Booking_Controller extends MY_Controller
 			'booking_ref'		=> $booking->order_id,
 			'rooms'				=> array_column($rooms, 'room_no'),
 			'caution_money'		=> $this->sma->formatMoney($booking->sd),
+			'amount'			=> $this->sma->formatMoney($booking->gross_amount),//
+			'mode'				=> strtoupper($booking->payment_mode),//
+			'amount_in_words'	=> strtoupper(numberTowords((float)$booking->gross_amount))
+
 		);
 
 		$this->load->view($this->theme . 'booking_receipt',$data);
