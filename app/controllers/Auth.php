@@ -19,7 +19,13 @@ class Auth extends MY_Controller
 
         
     }
-
+    function contact_vendor()
+    {
+         $bc = array(array('link' => base_url('admin'), 'page' => lang('home')));
+        $meta = array('page_title' => "Contact Vendor", 'bc' => $bc);
+        $this->page_construct('auth/contact_vendor',$meta,$this->data);
+       // $this->load->view('errors/html/error_general',$data);
+    }
     function index()
     {
 
@@ -144,18 +150,20 @@ class Auth extends MY_Controller
         $this->data['title'] = "Update User/Customer";
 
         $user = $this->ion_auth->user($id)->row();
+        $logged_in_user = $this->session->userdata('user_id');
         // var_dump($user);die();
         if(!$user)
         {
             $this->session->set_flashdata('warning', "User does not exist.");
             redirect('admin/users');
         }
-        $logged_in_user = $this->session->userdata('user_id');
+        // $logged_in_user = $this->session->userdata('user_id');
         $can_update = false;
         if($this->sma->in_group('superadmin',$logged_in_user) || $this->session->userdata('user_id')==$user->id)    
         {
             $can_update = true;
         }
+        //var_dump($can_update,$this->sma->in_group('superadmin',$id),$id);die();
         $this->data['can_update'] = $can_update;
         $groups = $this->site->getGroups();
         $user->d_o_b = $user->d_o_b == "0000-00-00" || empty($user->d_o_b)?"" : $this->sma->hrsd($user->d_o_b);
@@ -738,7 +746,7 @@ class Auth extends MY_Controller
         // var_dump($id,$can_update);die();
 
         $can_update_personal = false;
-        if($this->session->userdata('user_id')==$user->id || $this->sma->in_group('superadmin',$logged_in_user))
+        if($logged_in_user==$user->id || $this->sma->in_group('superadmin',$logged_in_user))
         {
 
             $can_update_personal= true;

@@ -63,9 +63,9 @@ $query_builder = TRUE;
 
 $db['default'] = array(
 	'dsn'	=> '',
-	'hostname' => 'localhost',
-	'username' => 'root',
-	'password' => '2KutssEiSnggORat',
+	'hostname' => '172.16.1.78',
+	'username' => 'holidayhome',
+	'password' => 'a3mIVGfWMqcfuUed',
 	// 'password' => 'yXr6mcb9WtiRDgtG',
 	'database' => 'holidayhome2',
 	'dbdriver' => 'mysqli',

@@ -175,7 +175,7 @@ class Booking_Model extends CI_Model
         ->where('booking_room.hotel_id',$hotel_id)
         ->where('canceled',0)
         ->join('booking',"booking.id=booking_room.booking_id and booking.status not in ('CheckOut','Canceled','Rejected')");
-        //->where("booking.status not in ('CheckOut','Canceled','Rejected')");
+        // ->where("booking.status not in ('CheckOut','Canceled','Rejected')");
         $bookedRoomForThisHotel = $this->db->get('booking_room')->result_array();
         //echo $this->db->last_query();var_dump($this->db->last_query(),$bookedRoomForThisHotel);die();
         return $bookedRoomForThisHotel;
