@@ -523,7 +523,7 @@ class Auth extends MY_Controller
                         //if the password was successfully changed
                         $this->session->set_flashdata('message', $this->ion_auth->messages());
                         //$this->logout();
-                        redirect('login');
+                        redirect('admin/login');
                     } else {
                         $this->session->set_flashdata('error', $this->ion_auth->errors());
                         redirect('auth/reset_password/' . $code);
@@ -565,7 +565,7 @@ class Auth extends MY_Controller
     function deactivate($id = NULL)
     {
         if (!$this->loggedIn) {
-            redirect('login');
+            redirect('admin/login');
         }
         $this->sma->checkPermissions('users', TRUE);
         $id = $this->config->item('use_mongodb', 'ion_auth') ? (string)$id : (int)$id;
@@ -601,7 +601,7 @@ class Auth extends MY_Controller
     function create_user()
     {
         if (!$this->loggedIn) {
-            redirect('login');
+            redirect('admin/login');
         }
         // if ($this->Admin) {
             
@@ -697,7 +697,7 @@ class Auth extends MY_Controller
     function sync_user()
     {
         if (!$this->loggedIn) {
-            redirect('login');
+            redirect('admin/login');
         }
         $this->data['title'] = "Sync User";
         $this->data['error'] = (validation_errors() ? validation_errors() : ($this->ion_auth->errors() ? $this->ion_auth->errors() : $this->session->flashdata('error')));
@@ -709,7 +709,7 @@ class Auth extends MY_Controller
     function log_files()
     {
         if (!$this->loggedIn) {
-            redirect('login');
+            redirect('admin/login');
         }
         $this->load->helper('directory');
         $this->data['files'] = directory_map('./assets/sync_user_log');
@@ -724,7 +724,7 @@ class Auth extends MY_Controller
     function edit_user($id = NULL)
     {
         if (!$this->loggedIn) {
-            redirect('login');
+            redirect('admin/login');
         }
         if ($this->input->post('id')) {
             $id = $this->input->post('id');
@@ -893,7 +893,7 @@ class Auth extends MY_Controller
     function edit_frontend_user($id = NULL)
     {
         if (!$this->loggedIn) {
-            redirect('login');
+            redirect('admin/login');
         }
         //var_dump($id);die();
         if ($this->input->post('id')) {
