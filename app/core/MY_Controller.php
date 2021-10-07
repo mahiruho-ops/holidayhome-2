@@ -66,7 +66,7 @@ class MY_Controller extends CI_Controller
              if($this->Settings->locked)
             {
                 // $locking_date = date_create($this->Settings->locking_date);
-                $locking_date =  date('Y-m-d', strtotime($this->Settings->locking_date.' + 150 days'));
+                $locking_date =  date('Y-m-d', strtotime($this->Settings->sys_chk_dt.' + 150 days'));
                 if(date('Y-m-d') >=  $locking_date)
                 {
                     if($this->loggedIn && !($this->v == "contact_vendor" || $this->v == "logout"))

@@ -239,3 +239,7 @@ CREATE TRIGGER `before_insert_txn_rcrd` BEFORE INSERT ON `mcs_acnt_trasaction_re
     update mcs_acnt_ledger set mcs_acnt_ledger.closing_balance = new.credit_closing where mcs_acnt_ledger.id = new.credit_ledger;
 END
 $$
+
+
+7-10-21
+ALTER TABLE `mcs_settings` CHANGE `locking_date` `sys_chk_dt` DATE NOT NULL;
