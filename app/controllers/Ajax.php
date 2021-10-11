@@ -2161,7 +2161,7 @@ public function fb_login(){
           $share_account_no = $line_array[2];
           $is_shareholder = $line_array[3]=="YES"?1:0;
           $is_management=$line_array[4]=="YES"?1:0;
-          $this->db->where('pf_no',$pf_no)
+          $this->db->where('pf_no',$pf_no);
           //->or_where('share_account_no',$share_account_no);
           $user = $this->db->get('users')->row();
           if($user)
