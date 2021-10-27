@@ -2082,13 +2082,14 @@ public function fb_login(){
             $this->session->set_flashdata('error', lang('nothing_found'));
             redirect($_SERVER["HTTP_REFERER"]);
         }else{
-            
+            $edit_link = anchor('admin/documents/replace?id=$1', '<i class="fa fa-edit"></i> Change');
             $view_link = anchor('admin/documents/view?id=$1', '<i class="fa fa-eye"></i> View');
             $action = '<div class="text-center"><div class="btn-group text-left">'
             . '<button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Action<span class="caret"></span></button>
             <ul class="dropdown-menu pull-right" role="menu">
             
                 <li>' . $view_link . '</li>
+                <li>' . $edit_link . '</li>
             </ul>
             </div></div>';       
             $this->datatables
@@ -2188,7 +2189,7 @@ public function fb_login(){
                 'is_shareholder'=>$is_shareholder,
                 'is_management'=>$is_management,
                 'group_id'=>2,
-                'active'=>1,
+                'active'=>0,
                 'client_id'=>1,
                 'created_on'=>time(),
                 'sync_status'=>1

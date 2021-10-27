@@ -15,7 +15,7 @@
         </div> -->
     </div>
     <div class="box-content">
-        <object data="<?=base_url('assets/uploads/documents/'.$doc->file_name)?>" width="100%" style="height: calc(100vh - 25px);" name="<?=$doc->orig_name?>" type="<?=$doc->file_mime?>">File not supported.</object>
+        <object data="<?=base_url('assets/uploads/documents/'.$doc->file_name)?>" width="100%" style="height: calc(100vh - 25px);" name="<?=$doc->orig_name?>">File not supported.</object>
        
         
        
