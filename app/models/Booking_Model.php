@@ -233,6 +233,43 @@ class Booking_Model extends CI_Model
         return $categories;
     }
 
+    public function availbleRooms($hotel_id,$checkIn,$checkOut,$category_id=0,$include_blocked_room=false)
+    {
+        $bookedRoomForThisHotel= $this->getBookedRoomForHotel($hotel_id,$checkIn,$checkOut);
+        $bookedRoomIds = array_column($bookedRoomForThisHotel,"room_id");
+        if(count($bookedRoomIds)> 0)
+        {
+            $this->db->where_not_in('room.id',$bookedRoomIds);
+        }
+        $this->db->where('status!=','Hold')
+        ->where('room.hotel_id',$hotel_id)
+        ->join('room_type','room_type.room_id=room.id')
+        ->select('room.id,room.room_no,room.status,MIN(mcs_room_type.parity) AS min_parity,(SELECT mcs_room_type.id FROM mcs_room_type WHERE mcs_room_type.room_id = mcs_room.id AND mcs_room_type.parity =(SELECT MIN(mcs_room_type.parity) FROM mcs_room_type WHERE mcs_room_type.room_id = mcs_room.id limit 1) limit 1) AS room_type_id,(SELECT room_type FROM `mcs_room_type` WHERE mcs_room_type.id=room_type_id limit 1)as category_id');
+        if(!$include_blocked_room)
+        {
+            $this->db->where('status!=','Blocked');
+        }
+        if($category_id !=0)
+        {
+            $this->db->where('room_type.room_type',$category_id);
+        }
+        $this->db->where('room.status!=','Hold');
+        $this->db->group_by('room.id');
+        return $this->db->get('room')->result_array();
+    }
+   
+    public function getAvailableRooms($client_id,$startDate, $endDate)
+    {
+        // var_dump($startDate,$endDate);die();
+        $q = $this->db->get_where('hotel_master',array('client_id'=>$client_id));
+        $hotels = $q->result();
+        foreach($hotels as $hotel)
+        {
+            $hotel->available_rooms = $this->availbleRooms($hotel->id,$startDate, $endDate);
+        }
+        return $hotels;
+    }
+
     public function get_total_room_count($hotel_id){
         $this->db->select('*')
             ->from('room')

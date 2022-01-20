@@ -15,6 +15,8 @@ class Welcome extends MY_Controller
         }
         $this->load->library('form_validation');
         $this->load->model('db_model');
+        $this->load->model('calendar_model');
+        $this->load->model('Hotel_Model');
         $this->sma->logoutEmployeeExternal();
     }
 
@@ -25,7 +27,8 @@ class Welcome extends MY_Controller
             $this->session->set_flashdata('warning', 'Please complete your update by synchronizing your database.');
             redirect('sync');
         }
-
+        $this->data['hotels'] = $this->Hotel_Model->GetHotelByClient($this->Client_id);
+        //var_dump($this->data['hotels']);die();
         $bc = array(array('link' => '#', 'page' => lang('dashboard')));
         $meta = array('page_title' => lang('dashboard'), 'bc' => $bc);
         $this->page_construct('dashboard', $meta, $this->data);

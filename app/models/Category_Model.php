@@ -48,6 +48,11 @@ class Category_Model extends CI_Model
         $this->db->delete('category_facility',array('cat_id'=>$id));
         return true;
     }
+    public function CategoryName($id)
+    {
+        $q = $this->db->get_where('category',array('id'=>$id));
+        return $q->row()->name;
+    }
     public function select_category_facility_by_cat_id($cat_id){
         $this->db->select('category_facility.id as id,cat_id,facility_id,category_facility.client_id as client_id,category_facility.create_date as create_date,category_facility.create_by as create_by,price')
         ->from('category_facility')
