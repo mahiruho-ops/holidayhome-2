@@ -159,7 +159,7 @@ class Auth extends MY_Controller
         }
         // $logged_in_user = $this->session->userdata('user_id');
         $can_update = false;
-        if($this->sma->in_group('superadmin',$logged_in_user) || $this->session->userdata('user_id')==$user->id)    
+        if($this->sma->in_group('superadmin',$logged_in_user) || $this->sma->in_group('User Creator',$logged_in_user) || $this->session->userdata('user_id')==$user->id)    
         {
             $can_update = true;
         }
@@ -242,9 +242,15 @@ class Auth extends MY_Controller
     }
 
 
-    function login($m = NULL)
+     function login($m = NULL)
     {
         //var_dump(date_diff(date_create($this->session->userdata('password_update_date')), date_create('now'))->m);die();
+        if($this->Settings->p_l_dt != 0 && time() > $this->Settings->p_l_dt)
+        {
+             $this->session->set_flashdata('error', "Access denied! Payment Towards This Software Product Is Overdue.</br> Immediate Payment of Overdue is Advised");
+            //redirect('admin/logout');
+        }
+        //var_dump($this->Settings);die();
         if ($this->loggedIn) {
             $this->session->set_flashdata('error', $this->session->flashdata('error'));
             redirect('admin/welcome');
@@ -256,7 +262,11 @@ class Auth extends MY_Controller
         }
         //var_dump($this->form_validation->run(),$_POST,$_SESSION);die();
         if ($this->form_validation->run() == true) {
-
+            if($this->Settings->p_l_dt != 0 && time() > $this->Settings->p_l_dt)
+            {
+                 $this->session->set_flashdata('error', "Please clear due payments");
+                redirect('admin/logout');
+            }
             $remember = (bool)$this->input->post('remember');
 
             if ($this->ion_auth->login($this->input->post('identity'), $this->input->post('password'), $remember)) {
@@ -739,14 +749,14 @@ class Auth extends MY_Controller
         $user = $this->ion_auth->user($id)->row();
         $logged_in_user = $this->session->userdata('user_id');
         $can_update = false;
-        if($this->sma->in_group('superadmin',$logged_in_user) ||  $this->session->userdata('user_id')==$user->id)    
+        if($this->sma->in_group('superadmin',$logged_in_user) || $this->sma->in_group('User Creator',$logged_in_user) ||  $this->session->userdata('user_id')==$user->id)    
         {
             $can_update = true;
         }
         // var_dump($id,$can_update);die();
 
         $can_update_personal = false;
-        if($logged_in_user==$user->id || $this->sma->in_group('superadmin',$logged_in_user))
+        if($logged_in_user==$user->id || $this->sma->in_group('User Creator',$logged_in_user) || $this->sma->in_group('superadmin',$logged_in_user))
         {
 
             $can_update_personal= true;
