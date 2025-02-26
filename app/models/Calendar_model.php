@@ -40,6 +40,49 @@ class Calendar_model extends CI_Model
 
     }
 
+    public function GetAvailableRooms($hotel_id,$start, $end ,$interval_day = 1)
+    {
+        $begin = new DateTime($start);
+        $end = new DateTime($end);
+        //$end = $end->modify( '+1 day' ); 
+
+        $interval = new DateInterval('P1D');
+        $daterange = new DatePeriod($begin, $interval ,$end);
+        $result = array();
+        foreach($daterange as $date){
+            //echo $date->format("Ymd") . "<br>";
+            // var_dump($begin,$end,$date->format("Y-m-d"), $date->modify('+1 day')->format("Y-m-d"),$date);die();
+            $intervalString = "+".$interval_day." day";
+            //var_dump($intervalString);
+            $categories = $this->Booking_Model->availbleRoomsForHotel($hotel_id,$date->format("Y-m-d"), $date->modify($intervalString)->format("Y-m-d"));
+            $date->modify('-'.$interval_day.' day');
+            // var_dump($categories);die();
+            if(count($categories) > 0)
+            {
+                foreach($categories as $cat_id => $category)
+                {
+                    if(count($category["available_rooms"]) > 0)
+                    {
+                        $result[] = array(
+                            "color"=>"green",
+                            // "description"=>'description',
+                            "end"=>$date->format("Y-m-d"),
+                            "start"=>$date->format("Y-m-d"),
+                            "title"=>$this->Category_Model->CategoryName($cat_id) . " - ".join(array_column($category['available_rooms'],'room_no'),", "),
+                            "description"=>join(array_column($category['available_rooms'],'room_no'),", ")
+                        );
+
+                    }
+                     //var_dump($category);
+                }
+            }
+
+        }
+        
+        // var_dump($result);die();
+        return $result;
+    }
+
     public function getEventByID($id)
     {
         $q = $this->db->get_where('calendar', array('id' => $id), 1);

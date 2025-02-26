@@ -75,7 +75,7 @@ class Bkp_restor_model extends CI_Model
         //var_dump(PHP_OS,$_SERVER);die();
         $ALGORITHM = 'AES-128-CBC';
         $IV    = '12dasdq3g5b2434b';
-        $password =  rand(1,999999);
+        $password =  'X536j0MGHmc9KmsEm';
         // $this->load->dbutil();
         // $prefs = array(     
         //     'ignore'      => array('mcs_database_backup','mcs_user_logins'), 

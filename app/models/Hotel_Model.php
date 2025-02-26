@@ -536,4 +536,10 @@ class Hotel_Model extends CI_Model
     {
         return $this->db->get_where('allocation',array('allocation_id'=>$allocation_id))->result();
     }
+
+    public function GetHotelByClient($client_id)
+    {
+        $q = $this->db->get_where('hotel_master',array('client_id'=>$client_id));
+        return $q->result();
+    }
 }

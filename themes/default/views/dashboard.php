@@ -65,7 +65,7 @@
     ?>
     </div>
 </div>
-<div class="box">
+<!-- <div class="box">
     <div class="box-header">
         <h2 class="blue"><i class="fa fa-th"></i><span class="break"></span>Today's Booking</h2>
     </div>
@@ -77,18 +77,51 @@
             $this->load->view($this->theme.'booking/booking_list',$data);
         ?>
     </div>
-</div> 
+</div>  -->
 <div class="box">
     <div class="box-header">
-        <h2 class="blue"><i class="fa fa-th"></i><span class="break"></span>Calender</h2>
+        <h2 class="blue"><i class="fa fa-th"></i><span class="break"></span>Booking Calender</h2>
     </div>
     <div class="box-content">
         <div id='calendar'></div>
     </div>
 </div> 
 
+<div class="box">
+    <div class="box-header">
+        <h2 class="blue"><i class="fa fa-th"></i><span class="break"></span>Availibility Calender</h2>
+    </div>
+    <div class="box-content">
+        <p>Availbility against booking of <input type="number" style="width:50px" class="text-right" id="booking-days" value="1" min="1" /> night(s)</p>
+
+                <div class="row">
+                    <div class="col-md-6">
+
+                    <div class="form-group">
+                        <label for="availibility-hotel">Hotel</label>
+                        <select class="form-control" id="availibility-hotel">
+                            <?php
+                                foreach($hotels as $hotel)
+                                {
+                                ?>
+                                <option value="<?=$hotel->id?>"><?=$hotel->hotel_name?></option>
+                                <?php
+                                }
+                            ?>
+                        </select>
+                    </div>
+                    <button type="button" id="availibility_search_button" class="btn btn-sm">Go</button>
+                    </div>
+                </div>
+
+            
+
+        <div id='availbility-calendar'></div>
+    </div>
+</div> 
 <script src="<?= $assets; ?>js/hc/highcharts.js"></script>
 <script type="text/javascript">
+    
     $(function(){
         Highcharts.getOptions().colors = Highcharts.map(Highcharts.getOptions().colors, function (color) {
             return {

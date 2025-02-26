@@ -60,6 +60,38 @@ class Calendar extends MY_Controller
         // $this->sma->send_json($output_arrays);
         $this->sma->send_json($output_arrays);
     }
+    public function get_available_rooms()
+    {
+        $cal_lang = $this->get_cal_lang();
+        $this->load->library('fc', array('lang' => $cal_lang));
+
+        if (!isset($_GET['start']) || !isset($_GET['end'])) {
+            die("Please provide a date range.");
+        }
+        $interval = $this->input->get('interval');
+        $hotel = $this->input->get('hotel');
+        if ($cal_lang == 'ar') {
+            $start = $this->fc->convert2($this->input->get('start', true));
+            $end = $this->fc->convert2($this->input->get('end', true));
+        } else {
+            $start = $this->input->get('start', true); 
+            $end = $this->input->get('end', true); 
+        }
+        $input_arrays = $this->calendar_model->GetAvailableRooms($hotel,$start, $end,$interval);
+        
+        $start = $this->fc->parseDateTime($start);
+        $end = $this->fc->parseDateTime($end);
+        $output_arrays = array();
+        foreach ($input_arrays as $array) {
+            $this->fc->load_event($array);
+            if ($this->fc->isWithinDayRange($start, $end)) {
+                $output_arrays[] = $this->fc->toArray();
+            }
+        }
+
+        // $this->sma->send_json($output_arrays);
+        $this->sma->send_json($input_arrays);
+    }
 
     public function add_event()
     {

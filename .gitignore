@@ -2,3 +2,5 @@ app/temp/
 app/logs/
 .vscode/launch.json
 *zip
+assets/captcha/*
+assets/db_backup/*

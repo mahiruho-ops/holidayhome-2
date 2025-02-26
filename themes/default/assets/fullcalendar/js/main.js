@@ -1,7 +1,18 @@
-var fcDelay = 200, fcClicks = 0, fcTimer = null;
+var fcDelay = 200, fcClicks = 0, fcTimer = null, interval =1, hotel_id=0;
 $(document).ready(function(){
     var startDate, endDate;
     var currentEvent;
+    hotel_id = $("#availibility-hotel").val();
+    $("#booking-days").change(function(){
+        $('#availbility-calendar').fullCalendar('removeEventSource', site.base_url+'calendar/get_available_rooms?hotel='+hotel_id+'&interval=' + interval);
+        interval = $(this).val();
+        $('#availbility-calendar').fullCalendar('addEventSource', site.base_url+'calendar/get_available_rooms?hotel='+hotel_id+'&interval=' + interval);  
+    });
+    $("#availibility_search_button").click(function(){
+        $('#availbility-calendar').fullCalendar('removeEventSource', site.base_url+'calendar/get_available_rooms?hotel='+hotel_id+'&interval=' + interval);
+        hotel_id = $("#availibility-hotel").val();
+        $('#availbility-calendar').fullCalendar('addEventSource', site.base_url+'calendar/get_available_rooms?hotel='+hotel_id+'&interval=' + interval);  
+    });
     $('#color').colorpicker();
     // Fullcalendar
     $('#calendar').fullCalendar({
@@ -37,6 +48,108 @@ $(document).ready(function(){
         },
         // Get all events stored in database
         events: site.base_url+'calendar/get_events',
+        // Handle Day Click
+        // dayClick: function(date, event, view) {
+        //     startDate = date.format();
+        //     modal({
+        //         buttons: {
+        //             add: {
+        //                 id: 'add-event',
+        //                 css: 'btn-primary submit',
+        //                 label: cal_lang.add_event
+        //             }
+        //         },
+        //         title: cal_lang.add_event+' (' + date.format() + ')'
+        //     });
+        // },
+        // Event Mouseover
+        eventMouseover: function(calEvent, jsEvent, view){
+            if (calEvent.description) {
+            var tooltip = '<div class="event-tooltip">' + calEvent.description + '</div>';
+            $("body").append(tooltip);
+            $(this).mouseover(function(e) {
+                $(this).css('z-index', 10000);
+                $('.event-tooltip').fadeIn('500');
+                $('.event-tooltip').fadeTo('10', 1.9);
+            }).mousemove(function(e) {
+                    $('.event-tooltip').css('top', e.pageY + 10);
+                    $('.event-tooltip').css('left', e.pageX + 20);
+                });
+        }
+        },
+        eventMouseout: function(calEvent, jsEvent) {
+            $(this).css('z-index', 8);
+            $('.event-tooltip').remove();
+        },
+        // Handle Existing Event Click
+        eventClick: function(calEvent, jsEvent, view) {
+            currentEvent = calEvent;
+
+            if( ! currentEvent.url) {
+                modal({
+                    buttons: {
+                        delete: {
+                            id: 'delete-event',
+                            css: 'btn-danger pull-left',
+                            label: cal_lang.delete
+                        },
+                        update: {
+                            id: 'update-event',
+                            css: 'btn-primary submit',
+                            label: cal_lang.edit_event
+                        }
+                    },
+                    title: cal_lang.edit_event+' "' + calEvent.title + '"',
+                    event: calEvent
+                });
+            }
+        }
+    });
+
+     $('#availbility-calendar').fullCalendar({
+        lang: currentLangCode,
+        isRTL: (site.settings.user_rtl == 1 ? true : false),
+        eventLimit: true,
+        timeFormat: '',
+        height: 550,
+        // timezone: site.settings.timezone, // 'local', 'UTC' or timezone
+        ignoreTimezone: false,
+        selectable: true,
+        selectHelper: true,
+  //       views: {
+  //   basicSevenDay: {
+  //     type: 'basic',
+  //     duration: { days: (8) },
+  //     buttonText: '7 day'
+  //   }
+  // },
+ //defaultView: 'basicWeek',
+        select: function(start, end) {
+            startDate = start.format();
+            endDate = end.format();
+            modal({
+                buttons: {
+                    add: {
+                        id: 'add-event',
+                        css: 'btn-primary submit',
+                        label: cal_lang.add_event
+                    }
+                },
+                title: start.format("DD-MMM, YYYY"),
+                date:startDate
+            });
+            // $('#current_date').val(startDate);
+        },
+        header: {
+            // left: 'prev, next, today',
+            //center: 'title',
+            right: 'today, prevYear,prev,next,nextYear'
+        },
+  //        header: {
+  //   center: 'agendaFourDay' // buttons for switching between views
+  // },
+        // Get all events stored in database
+        events: site.base_url+'calendar/get_available_rooms?hotel='+hotel_id+'&interval=' + interval,
         // Handle Day Click
         // dayClick: function(date, event, view) {
         //     startDate = date.format();

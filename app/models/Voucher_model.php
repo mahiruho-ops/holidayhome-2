@@ -58,6 +58,16 @@ class Voucher_model extends CI_Model
         return false;
     }
 
+    public function updateDocument($data,$id)
+    {
+        //var_dump($data,$id);die();
+        if($this->db->update('document',$data,array('id'=>$id)))
+        {
+            return true;
+        }
+        return false;
+    }
+
     public function getDoc($id)
     {
         $q = $this->db->get_where('document',array('id'=>$id));

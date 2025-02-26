@@ -245,12 +245,14 @@ class Auth extends MY_Controller
      function login($m = NULL)
     {
         //var_dump(date_diff(date_create($this->session->userdata('password_update_date')), date_create('now'))->m);die();
+
         if($this->Settings->p_l_dt != 0 && time() > $this->Settings->p_l_dt)
         {
              $this->session->set_flashdata('error', "Access denied! Payment Towards This Software Product Is Overdue.</br> Immediate Payment of Overdue is Advised");
             //redirect('admin/logout');
         }
         //var_dump($this->Settings);die();
+
         if ($this->loggedIn) {
             $this->session->set_flashdata('error', $this->session->flashdata('error'));
             redirect('admin/welcome');
