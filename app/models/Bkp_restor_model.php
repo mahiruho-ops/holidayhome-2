@@ -86,11 +86,13 @@ class Bkp_restor_model extends CI_Model
         $DBUSER= $this->db->username;
         $DBPASSWD=$this->db->password;
         $DATABASE=$this->db->database;
-
+        $HOST = $this->db->hostname;
         $filename = "mHotel_backup-" . date("d-m-Y-H-i-s") . ".sql";
         $file_path = 'assets/db_backup/'.$filename;
-         $cmd = (PHP_OS == 'WINNT' ? "C:\\xampp\mysql\bin\\" : ""). "mysqldump -u $DBUSER --password=$DBPASSWD $DATABASE --ignore-table=$DATABASE.mcs_database_backup > $file_path";   
-     //echo $cmd; die();
+        // var_dump(PHP_OS,$DBUSER,$DBPASSWD,$DATABASE);die();
+        //--ignore-table=$DATABASE.mcs_database_backup
+         $cmd = (PHP_OS == 'WINNT' ? "C:\\xampp\mysql\bin\\" : ""). "mysqldump -h $HOST -u $DBUSER --password=$DBPASSWD $DATABASE > $file_path";   
+    //  echo $cmd; die();
         passthru( $cmd );
         
        
